@@ -42,7 +42,7 @@ Verdict: PASS.
 Toolchain: Lean 4.33.1 + Mathlib
 Flags:     lake env lean -DwarningAsError=true
 
-(A) All-Dimension Formalization: LewAllDimensions.lean (1,510 lines)
+(A) All-Dimension Formalization: LewAllDimensions.lean (1,593 lines)
     Command:   lake env lean -DwarningAsError=true LewAllDimensions.lean
     Exit Code: 0 (0 errors, 0 warnings, 0 sorry)
 
@@ -87,7 +87,7 @@ Flags:     lake env lean -DwarningAsError=true
         (k : ℕ) (hk : n - 2 < k) :
         sumTopEigs F k < (F.card : ℝ) + (k : ℝ) * ((k : ℝ) - 1) / 2 + 2 * (k : ℝ)
 
-Verdict: PASS (3,246 total lines of zero-sorry Lean 4.33.1 + Mathlib).
+Verdict: PASS (3,329 total lines of zero-sorry Lean 4.33.1 + Mathlib).
 
 4. GATE 3 — AXIOM AUDIT (#print axioms)
 --------------------------------------------------------------------------------
@@ -97,6 +97,9 @@ Verbatim output from Lean 4.33.1:
   'LewAllDimensions.lew_high_indices_general' depends on axioms: [propext, Classical.choice, Quot.sound]
   'LewAllDimensions.lew_high_indices_general_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
   'LewAllDimensions.lew_high_indices_from_cone_dim' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'LewAllDimensions.referee_face_charpoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Referee.sorted_pad' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'LewAllDimensions.referee_face_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
   'LewHighIndices.lew_moment_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
   'LewHighIndices.lew_high_indices' depends on axioms: [propext, Classical.choice, Quot.sound]
   'LewHighIndices.lew_high_indices_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -147,6 +150,8 @@ Verdict: PASS.
 6. SCOPE BOUNDARY DISCLOSURE
 --------------------------------------------------------------------------------
 - Kernel-verified in Lean 4.33.1 + Mathlib:
+    * Restriction to any admissible lower-face set preserves the descending
+      spectrum up to trailing zeros (referee_face_spectrum).
     * All-dimension moment bound M_{n,r}(k) for all r >= 2, 1 <= k <= R
       (LewAllDimensions.lew_moment_bound_general).
     * All-dimension Lew inequality for k^2 + a*k + b >= 0 and strictness for
@@ -164,12 +169,12 @@ Verdict: PASS.
 
 7. SHA-256 ARTIFACT MANIFEST
 --------------------------------------------------------------------------------
-b8773d360b91d0dfc73862381008bfa1f86988b68b1247c11764a565967e12db  paper.pdf
-b6baee1060f664d3a75b32fdb6fc292b4845898e6696413c0c16c7afa7668643  paper.tex
+4099afaab232c64a42e923a2b80e4d27a6708577500f9ab5dca57e2b77b79d11  paper.pdf
+e5e7ad78e3731f762df1c7f36dab2298e0f71123f46d0c3a3b5b465f662e6f87  paper.tex
 121a6fd1d5873b6c8a2e7ccfc90e6b2d6e8af48635a73b917b18f4d15a84ae94  Proof.lean
-051f8489665afe541c99e0cef0d2e932a1407e2b366c36b7ea86a58cbe930c90  LewAllDimensions.lean
+e16627a64d8e275d0fce41814022d4f47d227add6a28dcd0d75dd0a74d4f534b  LewAllDimensions.lean
 27719a0e820880fa45f5b5a46011f18057b457e0df9ce2df64d1287dab041d43  verify.py
-2e3ee2428aadff34a7780f91ac525d375b191a8386398d2535d0d59a1d760577  verify_lew_general_r.py
+0f3ffa692b6c2a252732ec7f1617896564f8a7894d8d36700b2e8c2dad8fd1ff  verify_lew_general_r.py
 3adc926f1c27260a9014be9c93c53907b5dd64dda54a6ba96dd3b41b38b10ada  ../../assets/figures/lew-simplicial-high-indices-light.svg
 b62c4d939459c33e5b3603fa581fb42ad48a34fbd715bd2c53cd5fd309dc73b7  ../../assets/figures/lew-simplicial-high-indices-dark.svg
 ================================================================================

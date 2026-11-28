@@ -45,7 +45,7 @@ We resolve Conjecture~\#239534 from the spectral graph theory conjecture corpus 
 \[
   \mu_2(G) + \rk(A(G)) \le 2m,
 \]
-where $\mu_2(G)$ denotes the second largest eigenvalue of the combinatorial Laplacian $\Lap(G) = D(G) - A(G)$ and $\rk(A(G))$ denotes the rank of the adjacency matrix over $\mathbb{R}$. Since $\mu_2(G) \le m$ holds unconditionally from positive semidefiniteness and trace, the inequality reduces to nonsingular trees ($m = n - 1$ and $\rk(A(G)) = n$), where it asserts $\mu_2(T) \le n - 2$. We prove via inductive leaf pruning that every finite acyclic graph with trivial adjacency kernel admits a perfect matching (forcing $n$ to be even), deduce the sharp vertex and edge-degree constraints $2d_u \le n$ and $2(d_u + d_v) \le n + 4$, settle all even orders $n \ge 8$ via the Anderson--Morley upper bound, and close $n \in \{2,4,6\}$ via explicit Courant--Fischer hyperplane witnesses. Equality holds solely for $K_2$, $K_3$, and $P_4$. The universal theorem is formalized and kernel-verified end to end in \textsf{Lean}~4.33.1 with \textsf{Mathlib} using only the three standard foundational axioms.
+where $\mu_2(G)$ denotes the second largest eigenvalue of the combinatorial Laplacian $\Lap(G) = D(G) - A(G)$ and $\rk(A(G))$ denotes the rank of the adjacency matrix over $\mathbb{R}$. Since $\mu_2(G) \le m$ holds unconditionally from positive semidefiniteness and trace, the inequality reduces to nonsingular trees ($m = n - 1$ and $\rk(A(G)) = n$), where it asserts $\mu_2(T) \le n - 2$. We prove via inductive leaf pruning that every finite acyclic graph with trivial adjacency kernel admits a perfect matching (forcing $n$ to be even), deduce the sharp vertex and edge-degree constraints $2d_u \le n$ and $2(d_u + d_v) \le n + 4$, settle all even orders $n \ge 8$ via the Anderson--Morley upper bound, and close the small even orders by the Laplacian kernel, degree bounds and Courant--Fischer witnesses. Proposition~\ref{prop:eq} shows that equality holds solely for $K_2$, $K_3$, and $P_4$. The universal inequality is formalized and kernel-verified end to end in \textsf{Lean}~4.33.1 with \textsf{Mathlib} using only the three standard foundational axioms.
 \end{abstract}
 
 \section{Introduction and Main Result}
@@ -125,7 +125,7 @@ The obstruction to proving~\eqref{eq:main} by elementary invariant linear progra
   \node[font=\scriptsize, text=black!75] at (12.58,-1.15) {Crimson: matching $M$;\ \ $\max_{uv\in E}(d_u+d_v) = \frac{n}{2}+2 \le n-2$ ($n\ge 8$).};
 \end{tikzpicture}%
 }
-\caption{Left: the three connected graphs attaining equality in Theorem~\ref{thm:main}. Right: the $2k$-vertex comb tree $C_k$, which maximizes $\max_{uv \in E}(d_u + d_v) = \frac{n}{2} + 2$ among all nonsingular trees.}
+\caption{Left: the three connected graphs attaining equality in Theorem~\ref{thm:main}. Right: the $2k$-vertex comb tree $C_k$ ($k\ge2$), which maximizes $\max_{uv \in E}(d_u + d_v) = \frac{n}{2} + 2$ among all nonsingular trees.}
 \label{fig:extremal}
 \end{figure}
 
@@ -261,7 +261,7 @@ Module / Audit Stage & Verification Scope & Size / Count & Status \\
 \texttt{SmallEvenTrees} & $n \in \{2,4,6\}$ + main \texttt{conjecture\_239534} & 496 LOC & Kernel OK \\
 \midrule
 \texttt{verify.py} (Part 1) & All connected graphs $2 \le n \le 7$ (Sturm $\mathbb{Z}[x]$) & 995 classes & Exact PASS \\
-\texttt{verify.py} (Parts 2--3) & All trees $2 \le n \le 10$ + combs $C_k$ ($n \le 16$) & 216 trees & Exact PASS \\
+\texttt{verify.py} (Parts 2--3) & All trees $2 \le n \le 10$ + combs $C_k$ ($n \le 16$) & 216 test cases & Exact PASS \\
 \bottomrule
 \end{tabular}
 \caption{Summary of the \textsf{Lean}~4.33.1 formalization (\texttt{Proof.lean}) and exact rational/Sturm audit (\texttt{verify.py}).}
@@ -285,7 +285,7 @@ Universitext, Springer, New York, 2012.
 \bibitem{cazenave2026}
 T.~Cazenave,
 Lemmas and conjectures in spectral graph theory,
-preprint (2026), \texttt{arXiv:2611.03879v1}.
+\href{https://arxiv.org/abs/2611.03879v1}{arXiv:2611.03879v1} (2026).
 
 \bibitem{duhamel2026}
 E.~Duhamel and T.~Cazenave,

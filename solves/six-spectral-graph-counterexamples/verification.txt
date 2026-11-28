@@ -74,5 +74,5 @@ Organization: Beacon Light · iDirect Ships (https://idirectships.com/beacon-lig
 [SHA-256 ARTIFACT DIGESTS]
   534df4b57efdb7e1c16abaa48dc5e7e08985eb34775d1618c3175c51b6304a9c  Proof.lean
   fea97091f9ca47415d0bdf5eb241aa6aebb48cf45a5a5369b04887d909ea309a  verify.py
-  15dd7f1dd2314e2a0e66cf7af0a41460b2c277dfec24c6c03f47e6fa18f5d102  paper.tex
-  1f52ddf5ac61ff9218777e53c9e8fc05b0da3f3e91022d9f3c396e44cf410c83  paper.pdf
+  663577f500d2df71cd3a79846ba0bfb6ecfd7e7bdf09bd293a99791a733b4431  paper.tex
+  9eaf6b39b7471caef9043fd3befa19e7633a887f9caa95ff09c31522d87ecd4e  paper.pdf

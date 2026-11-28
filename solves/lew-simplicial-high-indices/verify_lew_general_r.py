@@ -66,6 +66,7 @@ def check_frame_and_cone(n, r, R, d):
     assert B*B.T + lower.T*lower == n*sp.eye(B.rows)
     gram = B.T*B
     assert gram*gram == n*gram and gram.trace() == n*R
+    assert gram.trace() - len(facets) == moment(n, r, R, R) == r * comb(n, r + 1)
     kernel = gram.multiply_elementwise(gram)
     abs_incidence = incidence(faces, facets, False)
     assert kernel == r*s*sp.eye(B.cols) + abs_incidence.T*abs_incidence

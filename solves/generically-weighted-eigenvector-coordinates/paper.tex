@@ -66,7 +66,7 @@ We resolve all three parts of Question~7.5 negatively via structural obstruction
 For $\Lsym_\Gamma(w) = I - D_w^{-1/2} A_w D_w^{-1/2}$, $\Lrw_\Gamma(w) = I - D_w^{-1} A_w$, and $A_\Gamma(w)$, unit-eigenvalue congruence gives $\ker(\Lsym_\Gamma(w) - I) = D_w^{1/2}\ker A_\Gamma(w)$ and $\ker(\Lrw_\Gamma(w) - I) = \ker A_\Gamma(w)$: even when simple spectrum holds for all $w > 0$ (on $P_5$) or generically on $2$-connected bipartite ($K_{2,3}$) and $2$-connected non-bipartite ($K_{2,3}+e$) graphs, forced zeros in $\ker A_\Gamma(w)$ yield repeated zero entries in nonconstant eigenvectors for all $w \in (0, \infty)^E$.
 Moreover, $\Lrw_\Gamma(w)$ fails on \emph{every} connected bipartite graph ($n \ge 3$) via $\Lrw_\Gamma(w)\chi = 2\chi$.
 For directed graphs with a spanning diverging tree, every sink $s$ forces $\Lin_\Gamma(w) e_s = d_w^-(s) e_s$ with $n - 1 \ge 2$ zeros, and on $S_3^+$ every nonconstant right and left eigenvector repeats zeros for all distinct positive weights.
-An exact census of all $141$ connected graphs on $3 \le n \le 6$ vertices motivates a generic-nonsingularity dichotomy, and all universal counterexamples are formally verified in Lean~4 with Mathlib.
+An exact census of all $141$ connected graphs on $3 \le n \le 6$ vertices motivates a generic-nonsingularity dichotomy, and Lean verifies the four universal-existence refutations.
 \end{abstract}
 
 \maketitle
@@ -105,7 +105,7 @@ To eliminate convention ambiguity, we treat both standard normalizations of the 
 \]
 Notice that $\Lrw_\Gamma(w)\ones = 0$, whereas $\Lsym_\Gamma(w)$ is symmetric with trivial $0$-eigenspace spanned by $D_\Gamma(w)^{1/2}\ones$.
 Accordingly, for any matrix $M \in \R^{V \times V}$, we say that $M$ is \emph{weakly separating} if $M$ has $n$ distinct real eigenvalues (with an eigenbasis of $\R^V$) and every nonconstant right eigenvector of $M$ has pairwise distinct coordinates; if in addition no eigenvector has a zero coordinate, we say that $M$ is \emph{separating}.
-(For $\Lsym_\Gamma(w)$, every eigenvector orthogonal to $D_\Gamma(w)^{1/2}\ones$ is automatically nonconstant, as verified in Lemma~\ref{lem:bridge}, so our refutations apply identically under either phrasing of~\ref{cond:S3}.)
+The symmetric normalized witness on $P_5$ is orthogonal to its trivial mode $D_w^{1/2}\ones$. For the directed operator we test nonconstant right modes. On the out-star with distinct weights the nonzero right modes also violate~\ref{cond:S2}, independently of the choice of subspace for~\ref{cond:S3}.
 
 \begin{theorem}[Universal Counterexamples for Parts~1 and~2]
 \label{thm:undirected}
@@ -134,8 +134,8 @@ For completeness we also record the dual zero-row-sum out-degree Laplacian $\Lou
 \label{thm:directed}
 \leavevmode
 \begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em,itemsep=2pt]
-  \item \textbf{General Sink Obstruction:} Let $\mathcal{D} = (V, \vec{E})$ be any digraph on $n \ge 3$ vertices possessing a sink vertex $s \in V$ ($d^+(s) = 0$) with $d^-(s) \ge 1$---in particular, \emph{every} rooted spanning diverging tree on $n \ge 3$ vertices. For every $w \in (0, \infty)^{\vec{E}}$, the unit coordinate vector $e_s$ satisfies $\Lin_{\mathcal{D}}(w) e_s = d_w^-(s) e_s$ with $d_w^-(s) > 0$, is nonconstant, and vanishes on all $n - 1 \ge 2$ vertices of $V \setminus \{s\}$, violating both~\ref{cond:S2} and~\ref{cond:S3}.
-  \item \textbf{Diverging Star $S_3^+$ ($n = 4$):} On $S_3^+$ with arcs $0 \to 1, 0 \to 2, 0 \to 3$ and weights $(a, b, c) \in (0, \infty)^3$, $\Lin_{S_3^+}(a, b, c)$ has simple spectrum $\{0, a, b, c\}$ whenever $a, b, c$ are pairwise distinct, yet \emph{every} nonconstant right eigenvector has $3$ zero coordinates and \emph{every} nonconstant left eigenvector (orthogonal to $\ones$) has $2$ zero coordinates; for non-distinct weights,~\ref{cond:S1} fails. Under $\Lout$, $S_3^+$ has a $3$-dimensional kernel at $\lambda = 0$ for all $(a,b,c) \in (0,\infty)^3$, while the converging star $S_3^-$ ($1,2,3 \to 0$) satisfies $\Lout_{S_3^-}(a,b,c) = \Lin_{S_3^+}(a,b,c)$.
+  \item \textbf{General Sink Obstruction:} Let $\mathcal{D} = (V, \vec{E})$ be any digraph on $n \ge 3$ vertices possessing a sink vertex $s \in V$ ($d^+(s) = 0$) with $d^-(s) \ge 1$, as happens at any non-root leaf when $\mathcal D$ itself is an out-tree. For every $w \in (0, \infty)^{\vec{E}}$, the unit coordinate vector $e_s$ satisfies $\Lin_{\mathcal{D}}(w) e_s = d_w^-(s) e_s$ with $d_w^-(s) > 0$, is nonconstant, and vanishes on all $n - 1 \ge 2$ vertices of $V \setminus \{s\}$, violating both~\ref{cond:S2} and~\ref{cond:S3}.
+  \item \textbf{Diverging Star $S_3^+$ ($n = 4$):} On $S_3^+$ with arcs $0 \to 1, 0 \to 2, 0 \to 3$ and weights $(a, b, c) \in (0, \infty)^3$, $\Lin_{S_3^+}(a, b, c)$ has simple spectrum $\{0, a, b, c\}$ whenever $a, b, c$ are pairwise distinct, yet \emph{every} nonconstant right eigenvector has $3$ zero coordinates and every left eigenvector at a nonzero eigenvalue is orthogonal to $\ones$ and has exactly two zeros. The left zero eigenspace is spanned by $e_0$. For repeated weights,~\ref{cond:S1} fails. Under $\Lout$, $S_3^+$ has a $3$-dimensional kernel at $\lambda = 0$ for all $(a,b,c) \in (0,\infty)^3$, while the converging star $S_3^-$ ($1,2,3 \to 0$) satisfies $\Lout_{S_3^-}(a,b,c) = \Lin_{S_3^+}(a,b,c)$.
 \end{enumerate}
 \end{theorem}
 
@@ -230,7 +230,7 @@ Because $\Gamma$ is connected on $n \ge 3$ vertices, both $V_1$ and $V_2$ are no
     \node[font=\scriptsize\bfseries, text=ZeroRedStroke] at (0.2, -0.30) {$0$};
   \end{scope}
 \end{tikzpicture}
-\caption{Minimal counterexamples for Question~7.5 of~\cite{PMGG2026}. Double-ringed crimson vertices vanish identically across all positive weights $w \in (0, \infty)^E$: (a) $P_5$ at $\lambda = 0$ of $A_w$ and $\lambda = 1$ of $\Lsym_w, \Lrw_w$; (b) $2$-connected non-bipartite $K_{2,3}+e = K_2 \vee \overline{K_3}$ whenever $\rk B = 2$ (with~\ref{cond:S1} failing when $\rk B = 1$); (c) right eigenmode $e_1 = (0,1,0,0)^{\TP}$ for $\lambda = a$ on $S_3^+$.}
+\caption{Counterexamples for Question~7.5 of~\cite{PMGG2026}. Double-ringed crimson vertices vanish identically across all positive weights $w \in (0, \infty)^E$: (a) $P_5$ at $\lambda = 0$ of $A_w$ and $\lambda = 1$ of $\Lsym_w, \Lrw_w$; (b) $2$-connected non-bipartite $K_{2,3}+e = K_2 \vee \overline{K_3}$ whenever $\rk B = 2$ (with~\ref{cond:S1} failing when $\rk B = 1$); (c) right eigenmode $e_1 = (0,1,0,0)^{\TP}$ for $\lambda = a$ on $S_3^+$.}
 \label{fig:counterexamples}
 \end{figure}
 
@@ -243,7 +243,7 @@ By Lemma~\ref{lem:bridge}, $f^{(1)}, f^{(2)} \in \ker(\Lrw_{K_{1,3}}(w) - I)$ an
 Both $A_{P_5}(w)$ and $\Lsym_{P_5}(w)$ are symmetric Jacobi tridiagonal matrices with strictly nonzero superdiagonal entries ($w_k > 0$ and $-w_k / \sqrt{d_{k-1}(w) d_k(w)} < 0$, respectively).
 In any eigenpair $M x = \mu x$ of such a matrix, $x_0 = 0$ inductively forces $x_1 = x_2 = x_3 = x_4 = 0$; hence every eigenspace has dimension at most $1$, so all $5$ eigenvalues of $A_{P_5}(w)$ and of $\Lsym_{P_5}(w)$---and therefore by similarity $\Lrw_{P_5}(w) = D_w^{-1/2} \Lsym_{P_5}(w) D_w^{1/2}$, also of $\Lrw_{P_5}(w)$---are simple for \emph{every} $w \in (0, \infty)^4$.
 Direct multiplication gives $A_{P_5}(w) f^*(w) = 0$ for $f^*(w) = (w_2 w_4, 0, -w_1 w_4, 0, w_1 w_3)^{\TP} \neq 0$, whose coordinates $1$ and $3$ vanish identically.
-Applying Lemma~\ref{lem:bridge} produces the unique $\lambda = 1$ eigenlines $\spn(f^*(w))$ of $\Lrw_{P_5}(w)$ and $\spn(D_w^{1/2} f^*(w))$ of $\Lsym_{P_5}(w)$, which are nonconstant (and orthogonal to $D_w^{1/2}\ones$) yet satisfy $f_1 = f_3 = 0$ and $u_1 = u_3 = 0$ for all $w \in (0, \infty)^4$.
+Applying Lemma~\ref{lem:bridge} produces the unique $\lambda = 1$ eigenlines $\spn(f^*(w))$ of $\Lrw_{P_5}(w)$ and $\spn(D_w^{1/2} f^*(w))$ of $\Lsym_{P_5}(w)$, where $u=D_w^{1/2}f^*(w)$ is orthogonal to $D_w^{1/2}\ones$ and the random-walk vector satisfies $d_w^{\TP} f^*(w)=0$. Both modes are nonconstant and satisfy $f_1 = f_3 = 0$ and $u_1 = u_3 = 0$ for all $w \in (0, \infty)^4$.
 
 \textup{(iii)} On both $K_{2,3}$ ($w_{01} = 0$) and $K_{2,3} + e$ ($w_{01} > 0$), write $A_\Gamma(w) = \bigl(\begin{smallmatrix} C & B \\ B^{\TP} & 0 \end{smallmatrix}\bigr)$ where $C = \bigl(\begin{smallmatrix} 0 & w_{01} \\ w_{01} & 0 \end{smallmatrix}\bigr)$ and $B = (b_{ij}) \in (0, \infty)^{\{0,1\} \times \{2,3,4\}}$.
 Note that $K_{2,3}$ is $2$-connected, and adding $e = \{0,1\}$ preserves $2$-connectivity while creating triangles $\{0,1,2\}, \{0,1,3\}, \{0,1,4\}$, so $K_{2,3} + e$ is $2$-connected and non-bipartite.
@@ -257,16 +257,14 @@ For every positive weighting $w$, there are two exhaustive cases:
   \item If $f^{\times}(w) \neq 0$ (i.e.\ $\rk B = 2$, an open dense subset of $(0, \infty)^E$), then $f^{\times}(w) \in \ker A_\Gamma(w) \setminus \{0\}$ satisfies $f^{\times}_0 = f^{\times}_1 = 0$; by Lemma~\ref{lem:bridge}, $A_\Gamma(w)$, $\Lrw_\Gamma(w)$, and $\Lsym_\Gamma(w)$ each admit a nonconstant eigenvector with $v_0 = v_1 = 0$, violating~\ref{cond:S2} and~\ref{cond:S3}.
   \item If $f^{\times}(w) = 0$ (i.e.\ $\rk B = 1$), then $b_{02} b_{13} = b_{03} b_{12}$ and $b_{02} b_{14} = b_{04} b_{12}$. Hence the two vectors $g^{(1)} = (0, 0, b_{03}, -b_{02}, 0)^{\TP}$ and $g^{(2)} = (0, 0, b_{04}, 0, -b_{02})^{\TP}$ are linearly independent in $\ker A_\Gamma(w)$ (as $b_{02} > 0$), violating~\ref{cond:S1} for all three operators by Lemma~\ref{lem:bridge}.
 \end{itemize}
-Finally, evaluating exact rational Krylov determinants at prime weights (Section~\ref{sec:census}) confirms that both $K_{2,3}$ and $K_{2,3}+e$ have simple spectrum generically.
+At consecutive prime weights the characteristic polynomials of $A_w$ and $D_w^{-1}A_w$ are square-free on both supports (Section~\ref{sec:census}). Their discriminants are therefore generically nonzero. Similarity gives simplicity for symmetric normalization as well.
 \end{proof}
 
-\begin{remark}[Gallai--Edmonds / Dulmage--Mendelsohn Forced-Zero Mechanism]
-\label{rem:gallai-edmonds}
-More generally, let $\Gamma = (V, E)$ be any connected graph with generic adjacency nullity $\nu(\Gamma) = n - \max_{w \in \R^E} \rk A_\Gamma(w) \ge 1$.
-By Tutte's skew-symmetric/symmetric matching rank correspondence and the Gallai--Edmonds decomposition, $\nu(\Gamma) \ge 1$ occurs whenever $\Gamma$ fails to admit a spanning vertex-disjoint union of edges and odd cycles (a Sachs elementary spanning subgraph).
-If $\nu(\Gamma) \ge 2$, then~\ref{cond:S1} fails identically for $A_\Gamma(w)$, $\Lsym_\Gamma(w)$, and $\Lrw_\Gamma(w)$.
-If $\nu(\Gamma) = 1$, write $Z(\Gamma) = \{v \in V : f_v = 0 \text{ for all generic } f \in \ker A_\Gamma(w)\}$ for the forced-zero set, comprising the Gallai--Edmonds barrier $A(\Gamma)$ together with $C(\Gamma)$~\cite{LovaszPlummer1986}.
-Since $\Gamma$ is connected on $n \ge 3$ vertices and $\nu(\Gamma) = 1$, $A(\Gamma) \neq \varnothing$ ($|Z(\Gamma)| \ge 1$), so~\ref{cond:S2} fails identically whenever $\nu(\Gamma) \ge 1$; whenever $|Z(\Gamma)| \ge 2$,~\ref{cond:S3} fails identically as well.
+\begin{remark}[Forced zeros from diagonal cofactors]
+Work over the rational function field of the independent edge weights. Expanding the symmetric adjacency determinant shows that it is nonzero precisely when disjoint edges and odd cycles cover the vertices. An even cycle in a permutation cover can be replaced by alternating edges. Conversely, the two orientations of each odd cycle contribute the same sign to its monomial.
+If the generic nullity is at least two, all $(n-1)$-minors vanish identically. Every positive specialization then fails~\ref{cond:S1} for adjacency and both normalized Laplacians.
+At generic corank one, let $f$ generate the kernel. Symmetry and $A_w\operatorname{adj}(A_w)=0$ give $\operatorname{adj}(A_w)=c f f^{\TP}$ for some $c\ne0$. Thus $Z(\Gamma)$ consists precisely of the vertices whose diagonal cofactors vanish identically. On each edge $ij$, differentiating $\det A_w=0$ with respect to $w_{ij}$ gives $2c f_i f_j=0$. The support of $f$ is independent, so a connected graph with an edge has at least one forced zero.
+For any positive weighting, take generic positive weights tending to it and a unit kernel vector at each. A convergent subsequence has a unit limit in the specialized kernel with zeros throughout $Z(\Gamma)$, even if the rank drops. One zero violates~\ref{cond:S2}. Two zeros also violate~\ref{cond:S3}, since a nonzero vector with a zero coordinate is nonconstant. Lemma~\ref{lem:bridge} transfers these zeros to both normalized operators.
 \end{remark}
 
 % ============================================================================
@@ -276,7 +274,7 @@ Since $\Gamma$ is connected on $n \ge 3$ vertices and $\nu(\Gamma) = 1$, $A(\Gam
 
 Theorem~\ref{thm:directed} illuminates a sharp contrast between simple spectrum and eigenvector coordinate separation on directed graphs.
 To prove generic simple spectrum on digraphs admitting a spanning diverging tree $\mathcal{T}$, Poignard, Pereira, and Pade~\cite[Proof of Theorem~6.6]{PPP2018} set arc weights outside $\mathcal{T}$ to zero; in topological order from the root, $\Lin_{\mathcal{T}}(w)$ becomes lower triangular with diagonal $(0, d_w^-(v_2), \dots, d_w^-(v_n))$.
-However, every spanning diverging tree on $n \ge 3$ vertices has at least one sink leaf $s \neq r$, and sinks force coordinate collapse in $\Lin_{\mathcal{D}}(w)$:
+When the entire digraph is an out-tree on $n \ge 3$ vertices, it has a sink leaf $s \neq r$. Sinks of the digraph force coordinate collapse in $\Lin_{\mathcal{D}}(w)$:
 
 \begin{proof}[Proof of Theorem~\ref{thm:directed}]
 \textup{(i)} Let $s \in V$ satisfy $d^+(s) = 0$ and $d^-(s) \ge 1$.
@@ -307,7 +305,7 @@ Finally, $\Lout_{S_3^+}(a,b,c)$ has nonzero entries only in row~$0$, so $\dim \k
 \label{rem:strong-conn}
 More generally, if $\mathcal{D}$ has a spanning diverging tree but is \emph{not} strongly connected, then its terminal strongly connected component $C \subsetneq V$ has no outgoing arcs to $V \setminus C$.
 Consequently $\Lin_{\mathcal{D}}(w)$ is block lower triangular with respect to $(V \setminus C, C)$, so every eigenmode localized to $C$ vanishes identically on $V \setminus C$ (forcing repeated zeros whenever $|V \setminus C| \ge 2$).
-Conversely, strong connectivity removes this block obstruction: on the strongly connected $3$-vertex digraph with arcs $0 \to 1 \to 2 \to 0$ and $1 \to 0$ weighted by $(1, 2, 4, 5)$, exact rational Krylov determinants certify that $\Lin_{\mathcal{D}}(w)$ has simple real spectrum and separating right and left eigenvectors.
+Conversely, strong connectivity removes this block obstruction: on the strongly connected $3$-vertex digraph with arcs $0 \to 1 \to 2 \to 0$ and $1 \to 0$ weighted by $(1, 2, 4, 5)$, the characteristic polynomial $x(x^2-12x+24)$ has three distinct real roots. Rational Krylov tests on the matrix and its transpose certify separation of the left and right modes, excluding the constant right mode from the coordinate-difference test.
 \end{remark}
 
 % ============================================================================
@@ -321,10 +319,10 @@ To determine whether any obstruction beyond generic adjacency singularity (and b
 For each graph $\Gamma$ where $A_\Gamma(w)$ is nonsingular at distinct prime edge weights $w \in \Z_{>0}^E$, we certify positive separating witnesses purely over $\Q$ via Kalman--Krylov determinants~\cite[Lemma~3.1]{PMGG2026}:
 \begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em,itemsep=1pt]
   \item For $A_\Gamma(w) \in \Z^{n \times n}$, nonvanishing of $\det[e_v, A_w e_v, \dots, A_w^{n-1} e_v]$ for all $v \in V$ and of $\det[e_i - e_j, A_w(e_i - e_j), \dots, A_w^{n-1}(e_i - e_j)]$ for all $i < j$ certifies~\ref{cond:S1},~\ref{cond:S2}, and pairwise distinct coordinates on \emph{every} eigenvector of $A_\Gamma(w)$.
-  \item For $\Lrw_\Gamma(w) = I - P_w$ with $P_w = D_w^{-1} A_w \in \Q^{n \times n}$ and $Q_w = A_w D_w^{-1} \in \Q^{n \times n}$, similarity $S_w = D_w^{-1/2} A_w D_w^{-1/2} = D_w^{1/2} P_w D_w^{-1/2}$ implies $\det K_{e_v}(P_w) \neq 0 \iff \det K_{e_v}(S_w) \neq 0$, certifying~\ref{cond:S1} and~\ref{cond:S2} simultaneously for $\Lrw_\Gamma(w)$ and $\Lsym_\Gamma(w)$. Since $\ones^{\TP}(I - Q_w) = 0$, the $(n-1)\times(n-1)$ principal minor of $[e_i - e_j, Q_w(e_i - e_j), \dots, Q_w^{n-2}(e_i - e_j)]$ over $\Q$ certifies~\ref{cond:S3} for $\Lrw_\Gamma(w)$ on $\ones^\perp$.
+  \item For $\Lrw_\Gamma(w) = I - P_w$ with $P_w = D_w^{-1} A_w \in \Q^{n \times n}$ and $Q_w = A_w D_w^{-1} \in \Q^{n \times n}$, similarity $S_w = D_w^{-1/2} A_w D_w^{-1/2} = D_w^{1/2} P_w D_w^{-1/2}$ implies $\det K_{e_v}(P_w) \neq 0 \iff \det K_{e_v}(S_w) \neq 0$, certifying~\ref{cond:S1} and~\ref{cond:S2} simultaneously for $\Lrw_\Gamma(w)$ and $\Lsym_\Gamma(w)$. Since $\ones^{\TP}(I - Q_w) = 0$, the $(n-1)\times(n-1)$ maximal minor obtained by deleting the last row of $[e_i - e_j, Q_w(e_i - e_j), \dots, Q_w^{n-2}(e_i - e_j)]$ over $\Q$ certifies~\ref{cond:S3} for the nonconstant right modes of $\Lrw_\Gamma(w)$: the Krylov columns of $Q_w=P_w^{\TP}$ span $\ones^\perp$.
   \item For $\Lsym_\Gamma(w) = I - S_w$, note $S_w^m(e_i \pm e_j) = d_i^{-1/2} D_w^{1/2} P_w^m(e_i \pm r e_j)$ with $r = \sqrt{d_i / d_j}$. Interpolating $F_{ij}(r) = \det K_{e_i + r e_j}(P_w) = E_{ij}(r^2) + r\,O_{ij}(r^2) \in \Q[r]$ at $r = 0, 1, \dots, n$, the rational norm $N_{ij} = F_{ij}(r) F_{ij}(-r) = E_{ij}(d_i/d_j)^2 - (d_i/d_j) O_{ij}(d_i/d_j)^2 \in \Q$ satisfies $N_{ij} \neq 0$ if and only if $|u_k(i)| \neq |u_k(j)|$ across all $n$ orthonormal eigenvectors $u_k$ of $\Lsym_\Gamma(w)$ (under~\ref{cond:S1}), certifying $u_k(i) \neq u_k(j)$.
 \end{enumerate}
-On the remaining $28$ graphs, exact SymPy symbolic nullspace computation over $\Q(w_e : e \in E)$ determines $\nu(\Gamma) \ge 1$ and the forced-zero set $Z(\Gamma)$.
+For each of the eleven Stratum IV graphs, consecutive prime edge weights in atlas order give $\gcd(p,p^\prime)=1$ for the characteristic polynomials of both $A_w$ and $P_w$. On the $28$ generically singular graphs, exact SymPy symbolic nullspace computation over $\Q(w_e : e \in E)$ determines $\nu(\Gamma) \ge 1$ and the forced-zero set $Z(\Gamma)$.
 
 \begin{table}[t]
 \centering
@@ -361,7 +359,7 @@ Let $\Gamma = (V, E)$ be a connected graph on $n \ge 3$ vertices.
 \end{conjecture}
 
 \subsection*{Formal verification in Lean~4}
-All universal counterexamples and general structural obstructions in Theorems~\ref{thm:undirected} and~\ref{thm:directed}, Proposition~\ref{prop:bipartite-rw}, and Lemma~\ref{lem:bridge}---including the universal $\forall w > 0$ refutations on $K_{1,3}$, $P_5$ (with everywhere-simple spectrum), $2$-connected $K_{2,3}$, $2$-connected non-bipartite $K_{2,3}+e$, all connected bipartite graphs ($n \ge 3$) for $\Lrw$, general directed sinks ($n \ge 3$), and $S_3^+ / S_3^-$ under both $\Lin$ and $\Lout$---have been formalized and machine-checked in Lean~4.33.1 against Mathlib (\texttt{Proof.lean}).
+Lean proves four negations of universal existence of weakly separating weights (symmetric normalization, random-walk normalization, adjacency and the row-sum in-Laplacian), the kernel correspondences and the out-Laplacian star checks. On $P_5$ it proves simplicity for adjacency and symmetric normalization and constructs the repeated-zero modes for all three operators. Similarity gives random-walk simplicity. Exact multiplicities, left eigenline formulas and the finite census use the arguments and computations above.
 Every main theorem compiles with \texttt{-DwarningAsError=true}, zero \texttt{sorry} declarations, and \texttt{\#print axioms} depending solely on the standard foundational axioms \texttt{[propext, Classical.choice, Quot.sound]}.
 
 \begin{thebibliography}{9}

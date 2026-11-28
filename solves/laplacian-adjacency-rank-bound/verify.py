@@ -19,8 +19,7 @@ Verification suite (100% exact integer, Fraction, and Sturm-sequence algebra):
        - degree bounds 2*d(u) <= n and 2*(d(u)+d(v)) <= n + 4 on matched trees;
        - exact sharp bound mu_2(T) <= n - 2 on all perfectly matched trees.
   3. Exact parametric/family checks on matched trees up to n = 16 (paths P_{2k},
-     combs C_k attaining max_{uv}(d_u + d_v) = k + 2 = n/2 + 2, and balanced
-     matched caterpillars), comparing exact Laplacian spectra against the
+     combs C_k attaining max_{uv}(d_u + d_v) = k + 2 = n/2 + 2 for k >= 2), comparing exact Laplacian spectra against the
      Anderson-Morley bound n/2 + 2 <= n - 2 for all even n >= 8.
 """
 
@@ -326,7 +325,7 @@ def verify_trees_and_leaf_pruning_up_to_10():
                     if n >= 6:
                         assert cmp_tree == -1, f"Unexpected equality on matched tree at n={n}"
             else:
-                # Singular tree: rank(A) <= n - 2, while mu_2 <= m = n - 1 => sum <= 2n - 3 < 2m
+                # Singular tree: rank(A) <= n - 1 = m and mu_2 <= m.
                 c = 2 * m - rk
                 cmp_sing = compare_second_largest_root_to_int(p_L, c, 2 * m)
                 assert cmp_sing == -1

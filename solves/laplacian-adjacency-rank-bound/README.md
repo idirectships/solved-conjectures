@@ -17,14 +17,14 @@
 
 For every finite simple connected graph $G$ on $n \ge 2$ vertices with $m$ edges,
 $$\mu_2(G) + \operatorname{rk}(A(G)) \le 2m,$$
-where $A(G)$ is the real $0$–$1$ adjacency matrix, $\mathcal{L}(G) = D(G) - A(G)$ is the combinatorial Laplacian, and $\mu_2(G)$ is the second largest eigenvalue of $\mathcal{L}(G)$ counted with multiplicity. Equality holds if and only if $G \in \{K_2, K_3, P_4\}$.
+where $A(G)$ is the real $0$–$1$ adjacency matrix, $\mathcal{L}(G) = D(G) - A(G)$ is the combinatorial Laplacian, and $\mu_2(G)$ is the second largest eigenvalue of $\mathcal{L}(G)$ counted with multiplicity. Proposition 7 of the manuscript proves that equality holds if and only if $G \in \{K_2, K_3, P_4\}$.
 
 ### Proof Architecture
 
 1. **Trace Reduction (`lapEig_one_le_m`):** Positive semidefiniteness $\mathcal{L}(G) \succeq 0$ and $\operatorname{tr}(\mathcal{L}(G)) = 2m$ immediately imply $\mu_2(G) \le m$. Whenever $m \ge n$ (cyclic graphs) or $\operatorname{rk}(A(G)) \le n - 1$ (singular trees), $\operatorname{rk}(A(G)) \le m$ closes the inequality directly.
 2. **Nonsingular Tree Leaf Pruning (`acyclic_ker_zero_has_perfectMatching`):** In the sole remaining case, $G$ is a tree ($m = n - 1$) with $\ker A(G) = \{0\}$ ($\operatorname{rk}(A) = n$). Strong induction on $|V|$ via degree-$1$ leaf pruning constructs a fixed-point-free adjacency-respecting involution $p : V \to V$ (a perfect matching), forcing $n$ to be even.
-3. **Matched-Tree Degree Constraints (`tree_pm_degree_le`, `tree_pm_edge_degree_sum_le`):** Acyclicity (absence of $C_3$ and $C_4$) implies $2 d_u \le n$ for every vertex $u$ and $2(d_u + d_v) \le n + 4$ for every edge $uv \in E(G)$, attained by the $2k$-vertex comb tree $C_k$.
-4. **Closing Even Orders:** For all even $n \ge 8$, the Anderson–Morley bound (`anderson_morley`) gives $\mu_2(G) \le \mu_1(G) \le \max_{uv}(d_u + d_v) \le \frac{n}{2} + 2 \le n - 2$. Orders $n = 2$ ($K_2$), $n = 4$ ($P_4$, hyperplane $x_u = x_v$), and $n = 6$ ($P_6$ / $C_3$, hyperplane $x_u = 0$ at a degree-$3$ hub) are closed via explicit Courant–Fischer witnesses (`cf2_upper`).
+3. **Matched-Tree Degree Constraints (`tree_pm_degree_le`, `tree_pm_edge_degree_sum_le`):** If the graph is acyclic with a perfect matching, then $2 d_u \le n$ for every vertex $u$ and $2(d_u + d_v) \le n + 4$ for every edge $uv \in E(G)$. The comb $C_k$ attains the edge bound for $k\ge2$.
+4. **Closing Even Orders:** For all even $n \ge 8$, the Anderson–Morley bound (`anderson_morley`) gives $\mu_2(G) \le \mu_1(G) \le \max_{uv}(d_u + d_v) \le \frac{n}{2} + 2 \le n - 2$. At order two the Laplacian kernel gives $\mu_2=0$. At order four the proof uses the hyperplane $x_u=x_v$. At order six the edge-degree-sum bound handles $P_6$, and the other case uses $x_u=0$ at a degree-three hub.
 
 ---
 

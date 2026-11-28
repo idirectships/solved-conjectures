@@ -67,7 +67,7 @@
   <text x="316" y="337" font-size="9.8" font-weight="600" fill="#991B1B">&#8658; Zero separating weights in (0, &#8734;)&#8311;!</text>
   <rect x="36" y="370" width="512" height="136" rx="8" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1"/>
   <text x="52" y="392" font-size="12.2" font-weight="700" fill="#18181B">3. Directed Diverging Star S&#8323;&#8314; (Spanning Arborescence, n = 4)</text>
-  <text x="52" y="409" font-size="10.6" fill="#52525B">L_in = D_in &#8722; A_in has simple spec &#123;0, a, b, c&#125;, yet every nonconstant right/left mode repeats 0</text>
+  <text x="52" y="409" font-size="10.6" fill="#52525B">For distinct a, b, c, the spectrum is simple and every nonconstant right/left mode repeats 0</text>
   <line x1="117" y1="458" x2="222" y2="426" stroke="#64748B" stroke-width="2.0" marker-end="url(#arrow)"/>
   <text x="166.0" y="437.0" font-size="10" font-style="italic" font-weight="600" fill="#18181B">a</text>
   <line x1="117" y1="458" x2="222" y2="458" stroke="#64748B" stroke-width="2.0" marker-end="url(#arrow)"/>

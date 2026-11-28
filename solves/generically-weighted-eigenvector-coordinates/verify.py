@@ -190,7 +190,7 @@ def cert_norm_lap_rw_separating(n: int, P_q: list[list[Fraction]], Q_q: list[lis
 
 def verify_symbolic_counterexamples() -> dict:
     print("========================================================================")
-    print("1. EXACT SYMPY SYMBOLIC CERTIFICATES FOR QUESTION 7.5 (ALL CONVENTIONS)")
+    print("1. EXACT SYMPY SYMBOLIC CERTIFICATES FOR QUESTION 7.5 (FOUR OPERATORS)")
     print("========================================================================")
 
     # --- 1A. Path P_3 (0 - 1 - 2): (S2) fails identically; L_rw fails (S3) identically ---
@@ -331,6 +331,7 @@ def verify_symbolic_counterexamples() -> dict:
     # Left eigenvectors (Lin_s3.T * y = lam * y) for lam = a, b, c:
     l1, l2, l3 = sp.Matrix([-1, 1, 0, 0]), sp.Matrix([-1, 0, 1, 0]), sp.Matrix([-1, 0, 0, 1])
     assert Lin_s3.T * l1 == a * l1 and Lin_s3.T * l2 == b * l2 and Lin_s3.T * l3 == c * l3
+    assert Lin_s3.T * sp.eye(4)[:, 0] == sp.zeros(4, 1)  # Left zero mode at the root.
     for lv in (l1, l2, l3):
         assert sum(lv) == 0  # Orthogonal to 1!
 
@@ -359,8 +360,9 @@ def verify_symbolic_counterexamples() -> dict:
     ])
     e3 = sp.Matrix([0, 0, 0, 1])
     assert Lin_p4 * e3 == c * e3
-    print("  [Directed S_3^+ (n=4) & P_4^+] L_in spec = {0, a, b, c}; every nonconstant right eigvec has")
-    print("              3 zero coords and every nonconstant left eigvec has 2 zero coords (L_out also fails).")
+    print("  [Directed star] For distinct positive a,b,c each nonconstant right mode has three zeros.")
+    print("              Left modes at nonzero eigenvalues have two zeros; the left zero mode has three.")
+    print("  [Directed path] The sink coordinate vector is a right eigenvector for every positive weighting.")
 
     return {"symbolic_certificates_passed": True}
 
@@ -466,6 +468,12 @@ def classify_atlas_exact() -> dict:
                 strata["III_null1_z1"].append((idx, n, m, forced_zeros, edges))
             else:
                 assert len(forced_zeros) >= 2
+                # A single square-free specialization makes each discriminant generically nonzero.
+                adjacency = sp.Matrix(A_q)
+                transition = sp.diag(*(1 / sum(row) for row in A_q)) * adjacency
+                for matrix in (adjacency, transition):
+                    poly = matrix.charpoly().as_poly()
+                    assert poly.gcd(poly.diff()).degree() == 0, f"Repeated root on {G.name}"
                 strata["IV_null1_z2plus"].append((idx, n, m, len(forced_zeros), biconn, bip, edges))
                 if biconn:
                     biconn_failures.append(
@@ -484,6 +492,9 @@ def classify_atlas_exact() -> dict:
     c4 = len(strata["IV_null1_z2plus"])
     c5 = len(strata["V_null2plus"])
     assert (c1, c2, c3, c4, c5) == (102, 11, 1, 11, 16)
+    assert [atlas[row[0]].name for row in strata["IV_null1_z2plus"]] == [
+        "G30", "G31", "G34", "G35", "G37", "G40", "G44", "G46", "G100", "G114", "G133"
+    ]
     assert c1 + c2 + c3 + c4 + c5 == 141
     assert len(biconn_failures) == 4
 
@@ -540,7 +551,6 @@ def verify_directed_dichotomy() -> dict:
                 assert Lin * es == in_wt * es
                 assert sum(1 for k in range(n) if es[k, 0] == 0) == n - 1 >= 2
 
-    # Conversely, check a strongly connected digraph on n = 3 (bidirected/chorded cycle 0->1->2->0, 0->2)
     # with integer weights: verify exact Q Krylov separation of right eigenvectors!
     # Directed cycle 0 -> 1 -> 2 -> 0 + 1 -> 0 with weights w(0->1)=1, w(1->2)=2, w(2->0)=4, w(1->0)=5:
     Lin_sc = [
@@ -548,17 +558,23 @@ def verify_directed_dichotomy() -> dict:
         [Fraction(-1), Fraction(1), Fraction(0)],
         [Fraction(0), Fraction(-2), Fraction(2)],
     ]
-    # Check Q-Krylov on 1^perp via L_in^T (left) and via Krylov of e_v & (e_i - e_j) on L_in^T:
+    # The roots are 0 and 6 ± 2 sqrt(3). Full Krylov determinants on L
+    # test the left modes, including the nonconstant left zero mode.
+    x = sp.Symbol("x")
+    assert sp.Matrix(Lin_sc).charpoly(x).as_expr() == (x * (x**2 - 12*x + 24)).expand()
+    # Transposing tests the right modes. Differences span the sum-zero subspace.
     Lin_sc_T = [[Lin_sc[r][c] for r in range(3)] for c in range(3)]
     for v in range(3):
         ev = [Fraction(1 if k == v else 0) for k in range(3)]
-        assert rat_det(cols_to_square(krylov_cols(Lin_sc_T, ev, 3))) != 0
+        for matrix in (Lin_sc, Lin_sc_T):
+            assert rat_det(cols_to_square(krylov_cols(matrix, ev, 3))) != 0
     for i in range(3):
         for j in range(i + 1, 3):
             eij = [Fraction(1 if k == i else (-1 if k == j else 0)) for k in range(3)]
+            assert rat_det(cols_to_square(krylov_cols(Lin_sc, eij, 3))) != 0
             assert rat_det(cols_to_square(krylov_cols(Lin_sc_T, eij, 2), rows_keep=2)) != 0
 
-    print(f"  Verified {arborescence_count} rooted spanning diverging trees (3 <= n <= 5): 100% have sink eigvec e_s")
+    print(f"  Verified {arborescence_count} root choices on unlabeled trees (3 <= n <= 5): 100% have sink eigvec e_s")
     print("  with n - 1 >= 2 equal zero coordinates; strongly connected 3-node witness passes Q-Krylov.")
     return {"rooted_arborescences_verified": arborescence_count, "strongly_connected_witness_verified": True}
 

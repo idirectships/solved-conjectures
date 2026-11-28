@@ -120,7 +120,7 @@ variable {n : ℕ} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj]
 private theorem lap_isHermitian : (G.lapMatrix ℝ).IsHermitian :=
   (G.posSemidef_lapMatrix ℝ).isHermitian
 
-/-- Second largest Laplacian eigenvalue `μ₂` (0-indexed `eigenvalues₀ 1`). -/
+/-- Laplacian eigenvalue at descending index `i` (index 1 gives `μ₂`). -/
 noncomputable def lapEig (i : Fin (Fintype.card (Fin n))) : ℝ :=
   (lap_isHermitian G).eigenvalues₀ i
 

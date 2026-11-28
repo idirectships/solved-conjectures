@@ -24,6 +24,8 @@
 | `#767422` | $\lambda_2 \le \operatorname{diam}^{\operatorname{rk}(A)}$ | $B_{82} = P_4(164,82,82,164)$ | $492$ | $\lambda_2 = 82 > 81 = 3^4$ | `refute_767422` |
 | `#3580` | $\lambda_2 \le \operatorname{rk}(A)^{\operatorname{rk}(A)}$ | $B_{257} = P_4(514,257,257,514)$ | $1542$ | $\lambda_2 = 257 > 256 = 4^4$ | `refute_3580` |
 
+The manuscript derives the exact spectra in the table. Lean proves the strict violations using variational bounds, including $\lambda_2(B_t)\ge t$. The four listed $t$ values are the first violations within this blowup family. Minimum order among all connected graphs is a separate question.
+
 ---
 
 ## Artifacts in This Directory
@@ -31,8 +33,8 @@
 | File | Description |
 |---|---|
 | [`paper.pdf`](./paper.pdf) / [`paper.tex`](./paper.tex) | 5-page mathematical paper detailing the variational SOS/Courant–Fischer certificates and bounded-rank blowup mechanism. |
-| [`Proof.lean`](./Proof.lean) | 818-line Lean 4.33.1 + Mathlib formalization proving all six refutations directly against the invariant definitions of `SpectralLean/Invariants.lean`. |
-| [`verify.py`](./verify.py) | Standalone exact SymPy + `Fraction` checker verifying characteristic polynomials, full spectra, BFS distances, ranks, and strict rational inequalities. |
+| [`Proof.lean`](./Proof.lean) | 818-line Lean 4.33.1 + Mathlib formalization proving all six refutations using invariants definitionally equal to those in `SpectralLean/Invariants.lean`. |
+| [`verify.py`](./verify.py) | Standalone exact SymPy + `Fraction` checker checking full matrices and distances on the windmill and $B_1,B_2,B_3$, the symbolic blowup quotient, and the four large parameter substitutions. |
 | [`verification.txt`](./verification.txt) | Complete Four-Gate verification receipt and SHA-256 digests. |
 
 ---

@@ -107,12 +107,26 @@ PY
   if [[ "$HAVE_LEAN" -eq 1 ]]; then
     for lf in "$entry_dir"/*.lean; do
       echo "[RUN ] Gate 2 & 3: (cd $LEAN_WS && lake env lean -DwarningAsError=true $lf)"
-      axiom_out="$(cd "$LEAN_WS" && lake env lean -DwarningAsError=true "$lf")"
-      echo "$axiom_out"
-      if echo "$axiom_out" | grep -Fq "sorryAx"; then
-        echo "[FAIL] sorryAx detected in axiom output for $lf!" >&2
+      if ! axiom_out="$(cd "$LEAN_WS" && lake env lean -DwarningAsError=true "$lf")"; then
+        printf '%s\n' "$axiom_out" >&2
         exit 1
       fi
+      printf '%s\n' "$axiom_out"
+      python3 - "$lf" "$axiom_out" <<'PYAX'
+import re
+import sys
+from pathlib import Path
+
+queries = set(re.findall(r"^#print axioms (\S+)", Path(sys.argv[1]).read_text(), re.M))
+reports = re.findall(r"'([^']+)' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)", sys.argv[2])
+if not queries or {name for name, _ in reports} != queries:
+    sys.exit("Missing or unexpected axiom report")
+allowed = {"propext", "Classical.choice", "Quot.sound"}
+for name, dependencies in reports:
+    extra = {axiom.strip() for axiom in dependencies.split(",") if axiom.strip()} - allowed
+    if extra:
+        sys.exit(f"Unexpected axiom dependencies for {name}: {sorted(extra)}")
+PYAX
       echo "[PASS] Gate 2 & 3: Lean kernel + standard-axiom audit passed for $lf"
     done
   else

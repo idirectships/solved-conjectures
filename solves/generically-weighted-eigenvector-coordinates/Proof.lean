@@ -14,38 +14,18 @@ distinct coordinates"*):
 > spanning diverging tree, the setting in which simple spectrum is generic by [4, Theorem 6.6]?*
 
 We formalize universal counterexamples over **all** positive edge-weight vectors `w ∈ (0, ∞)^E`
-across every standard operator convention:
+for the symmetric and random-walk normalized Laplacians, symmetric adjacency and the
+row-sum directed in-Laplacian. The final four `refute_question_7_5_*` theorems each exhibit
+an admissible support on which every positive weighting fails weak separation.
 
-1. **Part (1) — Normalized Laplacians (Both Symmetric `normLapSym` and Random-Walk `normLapRW`):**
-   - `bipartite_normLapRW_universal_failure`: On **every** connected bipartite graph (`n ≥ 3`),
-     `normLapRW` has a nonconstant `2`-eigenvector with repeated coordinates for all `w > 0`.
-   - `part1_K13_mul_eigenvalue`: On `K_{1,3}` (`n = 4`), `λ = 1` has multiplicity `≥ 2` for all `w > 0`.
-   - `part1_P5_universal_failure`: On `P_5` (`n = 5`), `normLapSym` has simple spectrum for **all**
-     `w > 0`, yet every `1`-eigenvector (for both `normLapSym` and `normLapRW`) is nonconstant,
-     orthogonal to the trivial mode, and satisfies `v 1 = 0 ∧ v 3 = 0` identically.
-   - `part1_K23_universal_failure` & `part1_K23PlusEdge_universal_failure`: Even on 2-connected
-     bipartite `K_{2,3}` and 2-connected **non-bipartite** `K_{2,3} + e` (`n = 5`), **no** positive
-     weight vector satisfies `(S1) ∧ (S3)` (or `(S1) ∧ (S2)`).
-   - `refute_question_7_5_part1_sym` & `refute_question_7_5_part1_rw`.
-
-2. **Part (2) — Weighted Adjacency Matrices (`adjW`) with Fixed Support:**
-   - `part2_K13_mul_eigenvalue`: On `K_{1,3}`, `λ = 0` has multiplicity `≥ 2` for all `w > 0`.
-   - `part2_P5_universal_failure`: On `P_5`, `adjW P5 w` has simple spectrum for **all** `w > 0`,
-     yet `0` is an eigenvalue whose nonconstant eigenvectors satisfy `f 1 = 0 ∧ f 3 = 0` identically.
-   - `part2_K23_universal_failure` & `part2_K23PlusEdge_universal_failure`: Universal failure for
-     all `w > 0` on 2-connected bipartite `K_{2,3}` and 2-connected non-bipartite `K_{2,3} + e`.
-   - `refute_question_7_5_part2_adj`.
-
-3. **Part (3) — Directed Graphs with a Spanning Diverging Tree:**
-   - `directed_sink_universal_failure`: Any digraph (`n ≥ 3`) with a sink of positive in-weight has
-     a unit coordinate right eigenvector `e_s` of `dirLapIn` vanishing on `n - 1 ≥ 2` vertices.
-   - `part3_S3Plus_inLap_universal_failure`: The diverging star `S_3^+` (`0 → {1,2,3}`) admits a
-     spanning diverging tree and has simple spectrum `{0, a, b, c}` for all pairwise distinct
-     `a, b, c > 0`, yet **every** nonconstant right eigenvector has 3 zero coordinates and **every**
-     nonconstant left eigenvector (orthogonal to `1`) has 2 zero coordinates for all `a, b, c > 0`.
-   - `part3_S3Plus_outLap_universal_failure` & `part3_S3Minus_outLap_universal_failure`: Convention
-     audit for the out-degree directed Laplacian `dirLapOut`.
-   - `refute_question_7_5_part3_directed`.
+* `P5_universal_failure` supplies simple adjacency and symmetric normalized spectra and
+  a repeated zero pair for all three undirected operators. At normalized eigenvalue one,
+  the symmetric witness is orthogonal to the square-root degree vector.
+* `K23_universal_failure` and `K23PlusEdge_universal_failure` treat two-connected supports.
+* `directed_sink_universal_failure` constructs a right eigenvector at any sink with an
+  incoming arc. For distinct weights on the out-star, each nonconstant right eigenvector
+  has three zeros. Each left mode at a nonzero eigenvalue has at least two zeros.
+* `dirLapOut_convention_audit` treats the out-Laplacian on the out-star and its reversal.
 -/
 
 namespace Q75WeightedEigenvectors
@@ -412,9 +392,8 @@ theorem ker_adjW_isNonconstant {n : ℕ} (hn : 2 ≤ n)
   rw [hall j, hfi0]
   rfl
 
-/-- Universal correspondence between `ker (adjW G w)` and the `1`-eigenspace of `normLapSym G w`:
-    `u` is a `1`-eigenvector of `normLapSym G w` iff `D_w^{-1/2} u` lies in `ker (adjW G w) \ {0}`,
-    preserving zero coordinates, nonconstancy, and orthogonality to `D_w^{1/2} 1`. -/
+/-- A nonzero adjacency kernel vector yields a symmetric normalized unit-eigenvalue mode
+    with the same zeros, orthogonal to the square-root degree vector. -/
 theorem normLapSym_one_eigenvector_of_ker_adjW {n : ℕ} (hn : 2 ≤ n)
     {G : SimpleGraph (Fin n)} [DecidableRel G.Adj] (hconn : G.Connected)
     {w : Sym2 (Fin n) → ℝ} (hw : PosWeights G w) {f : Fin n → ℝ}
@@ -1207,7 +1186,7 @@ def dirLapOut {n : ℕ} (D : Digraph n) [DecidableRel D.Adj]
 
 /-- **Universal Directed Sink Obstruction (`n ≥ 3`):**
     In *any* digraph `D` on `n ≥ 3` vertices with a sink vertex `s` (out-degree `0`) that has at
-    least one incoming arc (e.g., *every* non-root leaf of *every* spanning diverging tree!),
+    least one incoming arc (for instance, a non-root leaf when the digraph itself is an out-tree),
     the unit basis vector `Pi.single s 1` is a nonconstant right eigenvector of `dirLapIn D w`
     vanishing on all `n - 1 ≥ 2` other vertices (`¬ Function.Injective` and `¬ HasNoZeroCoord`). -/
 theorem directed_sink_universal_failure {n : ℕ} (hn : 3 ≤ n)
@@ -1305,8 +1284,8 @@ theorem S3Plus_hasSpanningDivergingTree : HasSpanningDivergingTree S3Plus := by
     2. Whenever `w 0 1`, `w 0 2`, `w 0 3` are pairwise distinct (generic positive weights!),
        `dirLapIn S3Plus w` has strictly simple real spectrum `{0, w 0 1, w 0 2, w 0 3}`,
        **every** nonconstant right eigenvector has **3** equal zero coordinates, and **every**
-       nonconstant left eigenvector (`(dirLapIn S3Plus w)ᵀ *ᵥ y = μ • y` with `μ ≠ 0` or `∑ y_i = 0`)
-       satisfies `∑ i, y i = 0` and has **2** equal zero coordinates! -/
+       left eigenvector (`(dirLapIn S3Plus w)ᵀ *ᵥ y = μ • y` with `μ ≠ 0` or `∑ y_i = 0`)
+       satisfies `∑ i, y i = 0` and has at least two zero coordinates. -/
 theorem S3Plus_inLap_universal_failure {w : Fin 4 → Fin 4 → ℝ} (hw : PosDirWeights S3Plus w) :
     ¬ IsWeaklySeparatingGeneral (dirLapIn S3Plus w) ∧
     ((w 0 1 ≠ w 0 2 ∧ w 0 1 ≠ w 0 3 ∧ w 0 2 ≠ w 0 3) →
@@ -1601,3 +1580,39 @@ end Q75WeightedEigenvectors
 #print axioms Q75WeightedEigenvectors.refute_question_7_5_part2_adj
 #print axioms Q75WeightedEigenvectors.refute_question_7_5_part3_directed
 
+namespace Q75WeightedEigenvectors
+example {n : ℕ} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] :
+    PosWeights G (fun _ => 1) := fun _ _ _ => zero_lt_one
+example {n : ℕ} (D : Digraph n) : PosDirWeights D (fun _ _ => 1) :=
+  fun _ _ _ => zero_lt_one
+example : ∃ w : Fin 4 → Fin 4 → ℝ, PosDirWeights S3Plus w ∧
+    w 0 1 ≠ w 0 2 ∧ w 0 1 ≠ w 0 3 ∧ w 0 2 ≠ w 0 3 := by
+  refine ⟨fun _ j => (j.val : ℝ) + 1, (fun _ _ _ => by positivity), ?_⟩
+  norm_num
+end Q75WeightedEigenvectors
+
+namespace Q75WeightedEigenvectors
+open Matrix
+theorem referee_sym_kernel_iff {n : ℕ} (hn : 2 ≤ n)
+    {G : SimpleGraph (Fin n)} [DecidableRel G.Adj] (hc : G.Connected)
+    {w : Sym2 (Fin n) → ℝ} (hw : PosWeights G w) (f : Fin n → ℝ) :
+    let u := fun i => Real.sqrt (degW G w i) * f i
+    normLapSym G w *ᵥ u = u ↔ adjW G w *ᵥ f = 0 := by
+  intro u
+  have hp i : Real.sqrt (degW G w i) ≠ 0 := (Real.sqrt_pos.mpr (degW_pos hn hc hw i)).ne'
+  have hs : (Matrix.diagonal fun i => (Real.sqrt (degW G w i))⁻¹) *ᵥ u = f := by
+    ext i
+    rw [mulVec_diagonal]
+    exact inv_mul_cancel_left₀ (hp i) (f i)
+  rw [normLapSym, sub_mulVec, one_mulVec, ← mulVec_mulVec, ← mulVec_mulVec, hs]
+  constructor
+  · intro h
+    ext i
+    have hi := congrFun h i
+    rw [Pi.sub_apply, mulVec_diagonal] at hi
+    exact (mul_eq_zero.mp (sub_eq_self.mp hi)).resolve_left (inv_ne_zero (hp i))
+  · intro h
+    rw [h, mulVec_zero, sub_zero]
+end Q75WeightedEigenvectors
+
+#print axioms Q75WeightedEigenvectors.referee_sym_kernel_iff

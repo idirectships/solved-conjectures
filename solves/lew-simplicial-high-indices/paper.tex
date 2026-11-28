@@ -57,10 +57,10 @@ Using an exact unsigned-incidence recursion for the squared boundary-overlap ker
   S_k\bigl(L_{r-1}^+(X)\bigr) - f_r(X) \;\le\; \frac{n k \bigl((r - 1)R + k\bigr)}{r R + k},
 \]
 with equality attained at the cone multiplicity index $k = d = \binom{n-2}{r-1}$ by the simplicial cone $v_0 * K_{n-1}^{(r)}$.
-Direct algebraic comparison proves Lew's Conjecture~1.5 in every dimension $r \ge 2$ for all indices $k \ge k_0(n, r)$, where $k_0(n, r) = \frac{2(r-1)}{r}n + O_r(1) = O_r(n)$ out of $R = \binom{n-1}{r} = \Theta_r(n^r)$ cycle-space indices, strictly below the cone multiplicity $d = \Theta_r(n^{r-1})$ whenever $r \ge 3$, $n \ge r + 2$, and $(r, n) \ne (3, 5)$.
+Direct algebraic comparison proves Lew's Conjecture~1.5 in every dimension $r \ge 2$ for all indices $k \ge k_0(n, r)$, where $k_0(n, r) = \frac{2(r-1)}{r}n + O_r(1) = O_r(n)$ out of $R = \binom{n-1}{r} = \Theta_r(n^r)$ ambient cycle-space indices (at most $R$ positive eigenvalues), strictly below the cone multiplicity $d = \Theta_r(n^{r-1})$ whenever $r \ge 3$, $n \ge r + 2$, and $(r, n) \ne (3, 5)$.
 In dimension $r = 2$ (triangle complexes), the comparison factors linearly at the exact threshold $k_0(n, 2) = d = n - 2$, yielding $S_k(L_1^+(X)) \le f_2(X) + \binom{k}{2} + 2k$ for all $k \ge n - 2$, strict inequality for all $k > n - 2$, and equality at $k = n - 2$ if and only if $X_2$ consists of all $\binom{n-1}{2}$ triangles through one fixed apex vertex.
 The proof is independent of the graph Brouwer theorem.
-All universal inequality statements across dimensions $r \ge 2$---the rational moment bound, the high-index resolution for $k^2 + a k + b \ge 0$ (including all $k \ge d$), strictness for $k^2 + a k + b > 0$, and the sharp $k \ge n - 2$ specialization at $r = 2$---are formally verified in Lean~4 with Mathlib using standard axioms only; cone moment saturation, asymptotic threshold comparisons, and the necessity direction of the $r = 2$ endpoint cone characterization are proved analytically and verified by exact symbolic arithmetic in SymPy.
+Lean verifies the rational moment bound, the weak and strict polynomial implications, the range $k\ge d$, the triangle inequalities and the lower-face spectrum bridge. The real-root and ceiling formulas, asymptotics, cone saturation and triangle endpoint classification follow from analytic proofs. Exact SymPy checks cover symbolic identities and finite parameter ranges.
 \end{abstract}
 
 \maketitle
@@ -92,7 +92,7 @@ Second, Lew~\cite[Conjecture~1.5]{Lew2025} proposed a direct higher-dimensional 
 where $S_k(M)$ denotes the sum of the $k$ largest eigenvalues of a positive-semidefinite matrix $M$, padded by zeros if $k$ exceeds the matrix order.
 At $r = 1$, $L_0^+(X) = L(G)$ and $\binom{k}{2} + k = \binom{k+1}{2}$, recovering~\eqref{eq:graph-brouwer}.
 
-Prior results on~\eqref{eq:lew-conj} for $r \ge 2$ include Lew's proof of $k = 1$~\cite[Proposition~7.4]{Lew2025}, the general quadratic bound $S_k(L_{r-1}^+(X)) \le f_r(X) + \binom{(r+1)k}{2}$~\cite[Corollary~1.7]{Lew2025}, and Lew's cone spectral shift~\cite[Lemma~7.2 and Proposition~7.3]{Lew2025}, which shows that coning a graph Brouwer equality instance over an $(r-1)$-simplex produces equality in~\eqref{eq:lew-conj}.
+Prior results on~\eqref{eq:lew-conj} for $r \ge 2$ include Lew's proof of $k = 1$~\cite[Proposition~7.4]{Lew2025}, the general quadratic bound $S_k(L_{r-1}^+(X)) \le f_r(X) + \binom{(r+1)k}{2}$~\cite[Corollary~1.7]{Lew2025}, and Lew's cone spectral shift~\cite[Lemma~7.2 and Proposition~7.3]{Lew2025}, which shows that coning a graph Brouwer equality instance over a simplex on $r-1$ vertices (of dimension $r-2$) produces equality in~\eqref{eq:lew-conj}.
 More recently, Zhang, Song, and Fan~\cite[Theorem~1.6]{ZhangSongFan2026} applied~\eqref{eq:graph-brouwer} to $(r-2)$-face links to obtain
 \[
   S_k\bigl(L_{r-1}^+(X)\bigr) \;\le\; \frac{r+1}{2}\, f_r(X) + \frac{f_{r-2}(X)}{r}\binom{k+1}{2},
@@ -111,7 +111,7 @@ Let $B \in \R^{\binom{[n]}{r} \times \binom{[n]}{s}}$ denote the complete orient
 For any $r$-simplex family $F \subseteq \binom{[n]}{s}$, write $L_F = B_F B_F^{\TP} = \sum_{t \in F} b_t b_t^{\TP}$.
 As shown in Lemma~\ref{lem:zero-padding}, if $X$ is \emph{any} simplicial complex on $[n]$ with $X_r = F$, omitted $(r-1)$-faces outside the boundaries of $F$ contribute only zero rows and columns to $L_F$, so $S_k(L_{r-1}^+(X)) = S_k(L_F)$ for every $k \ge 1$.
 
-Our first main theorem gives a sharp rational envelope for $S_k(L_F) - |F|$ across all dimensions $r \ge 2$ and all indices $1 \le k \le R$.
+Our first main theorem gives a rational envelope, attained at $k=d$ and $k=R$, for $S_k(L_F) - |F|$ across all dimensions $r \ge 2$ and all indices $1 \le k \le R$.
 
 \begin{theorem}[All-Dimension Universal Rational Moment Bound]
 \label{thm:all-dim-moment}
@@ -120,7 +120,7 @@ Let $r \ge 2$ and $n \ge r + 1$, and put $R = \binom{n-1}{r}$ and $d = \binom{n-
 \label{eq:all-dim-moment}
   S_k(L_F) - |F| \;\le\; M_{n,r}(k) \;\coloneqq\; \frac{n k \bigl((r - 1)R + k\bigr)}{r R + k}.
 \end{equation}
-For $k > R$, $S_k(L_F) = S_R(L_F)$ and hence $S_k(L_F) - |F| \le M_{n,r}(R) = (n - 1)R$.
+For $k \ge R$, the rank bound gives $S_k(L_F)=\tr L_F=(r+1)|F|$. Thus $S_k(L_F)-|F|=r|F|\le M_{n,r}(R)=\frac{n r R}{r+1}=r\binom{n}{r+1}$, attained by the complete family.
 Moreover, in every dimension $r \ge 2$, the cone family $F_{\cone} = \{\, t \in \binom{[n]}{r+1} : v_0 \in t \,\}$ over $K_{n-1}^{(r)}$ attains equality in~\eqref{eq:all-dim-moment} at $k = d$, where $S_d(L_{F_{\cone}}) - |F_{\cone}| = M_{n,r}(d) = n d - R$.
 \end{theorem}
 
@@ -153,7 +153,7 @@ Then:
     \qquad
     k_0(n, r) \;=\; \frac{2(r - 1)}{r} n + O_r(1),
   \]
-  establishing~\eqref{eq:lew-conj} for all but the first $O_r(n)$ out of $R = \binom{n-1}{r} = \Theta_r(n^r)$ nontrivial spectral indices (and out of $\binom{n}{r} = \Theta_r(n^r)$ total indices when $f_{r-1}(X) = \binom{n}{r}$).
+  establishing~\eqref{eq:lew-conj} for all but the first $O_r(n)$ out of $R = \binom{n-1}{r} = \Theta_r(n^r)$ ambient cycle-space indices (at most $R$ positive eigenvalues). The operator has $\binom{n}{r} = \Theta_r(n^r)$ total indices when $f_{r-1}(X) = \binom{n}{r}$.
 \end{enumerate}
 \end{theorem}
 
@@ -162,7 +162,7 @@ While the cone $v_0 * K_{n-1}^{(r)}$ saturates the moment envelope $M_{n,r}(k)$ 
 
 In dimension $r = 2$ (triangle complexes), the threshold quadratic $k^2 + a k + b$ factors into linear factors over $\mathbb{Z}$, pinning $\kappa(n, 2) = k_0(n, 2) = d = n - 2$ exactly and permitting a complete equality classification at the endpoint $k = n - 2$.
 
-\begin{theorem}[Sharp High-Index Theorem and Strictness for Triangle Complexes]
+\begin{theorem}[Moment-Comparison Threshold and Strictness for Triangle Complexes]
 \label{thm:r2-sharp}
 Let $n \ge 3$, $R = \binom{n-1}{2}$, and let $X$ be any simplicial complex on $n$ vertices with triangle set $F = X_2 \subseteq \binom{[n]}{3}$.
 \begin{enumerate}[label=(\alph*), leftmargin=2.2em]
@@ -675,12 +675,12 @@ Since $L_{F_{\cone}}$ already has $n - 2$ eigenvalues equal to $n$, Weyl monoton
 \label{sec:verification}
 % ============================================================================
 
-The archival proof bundle accompanying this paper contains four reproducible verification artifacts: a general-dimension Lean~4 + Mathlib formalization (\texttt{LewAllDimensions.lean}, $1{,}510$ lines), a standalone triangle-complex Lean~4 + Mathlib formalization (\texttt{Proof.lean}, $1{,}736$ lines), an all-dimension symbolic checker (\texttt{verify\_lew\_general\_r.py}), and an exhaustive $r = 2$ orbit census script (\texttt{verify.py}).
+The archival proof bundle accompanying this paper contains four reproducible verification artifacts: a general-dimension Lean~4 + Mathlib formalization (\texttt{LewAllDimensions.lean}, $1{,}593$ lines), a standalone triangle-complex Lean~4 + Mathlib formalization (\texttt{Proof.lean}, $1{,}736$ lines), an all-dimension symbolic checker (\texttt{verify\_lew\_general\_r.py}), and an exhaustive $r = 2$ orbit census script (\texttt{verify.py}).
 
 \subsection*{Lean~4 kernel verification (\texorpdfstring{$r \ge 2$ and $r = 2$}{r >= 2 and r = 2})}
 Under Lean~4.33.1 with Mathlib and \texttt{-DwarningAsError=true}, both \texttt{LewAllDimensions.lean} and \texttt{Proof.lean} compile with zero warnings.
 The general formalization \texttt{LewAllDimensions.lean} encodes $j$-element faces on \texttt{Fin n} as \texttt{KSub n j}, signed boundaries as \texttt{Bmat n r} via element rank \texttt{posIn}, unsigned inclusions as \texttt{Cmat n j}, the upper $(r-1)$-Laplacian $L_F$ as \texttt{lapSimp F}, and $S_k(L_F)$ as \texttt{sumTopEigs F k} (zero-padded for $k > \binom{n}{r}$).
-In \texttt{Proof.lean}, ordered pairs \texttt{Edge n} and triples \texttt{Triple n} give an independent concrete formalization for $r = 2$.
+For every lower-face set containing the facets of $F$, \texttt{referee\_face\_spectrum} identifies the descending ambient spectrum with the restricted spectrum followed by zeros (Lemma~\ref{lem:zero-padding}). In \texttt{Proof.lean}, ordered pairs \texttt{Edge n} and triples \texttt{Triple n} give an independent concrete formalization for $r = 2$.
 Table~\ref{tab:lean-map} summarizes the formal verification coverage across all main results.
 
 \begin{table}[ht]
@@ -694,8 +694,8 @@ Table~\ref{tab:lean-map} summarizes the formal verification coverage across all 
 Manuscript result & Formal / symbolic artifact & Scope & Status \\
 \midrule
 Thm.~\ref{thm:all-dim-moment} (bound~\eqref{eq:all-dim-moment}) & \texttt{lew\_moment\_bound\_general} & $\forall r \ge 2,\, n \ge r+1,\, 1 \le k \le R$ & Lean~4 kernel \\
-Thm.~\ref{thm:all-dim-lew}(a) ($k \ge k_0$) & \texttt{lew\_high\_indices\_general} & $\forall r \ge 2,\, k \ge 1,\, k^2+ak+b \ge 0$ & Lean~4 kernel \\
-Thm.~\ref{thm:all-dim-lew}(a) ($k > \kappa$) & \texttt{lew\_high\_indices\_general\_strict} & $\forall r \ge 2,\, k \ge 1,\, k^2+ak+b > 0$ & Lean~4 kernel \\
+Thm.~\ref{thm:all-dim-lew}(a) ($P(k)\ge0$) & \texttt{lew\_high\_indices\_general} & $\forall r \ge 2,\, k \ge 1,\, k^2+ak+b \ge 0$ & Lean~4 kernel \\
+Thm.~\ref{thm:all-dim-lew}(a) ($P(k)>0$) & \texttt{lew\_high\_indices\_general\_strict} & $\forall r \ge 2,\, k \ge 1,\, k^2+ak+b > 0$ & Lean~4 kernel \\
 Thm.~\ref{thm:all-dim-lew}(a) ($k \ge d$) & \texttt{lew\_high\_indices\_from\_cone\_dim} & $\forall r \ge 2,\, n \ge r+1,\, k \ge \binom{n-2}{r-1}$ & Lean~4 kernel \\
 Thm.~\ref{thm:r2-sharp}(a) ($r = 2$) & \texttt{lew\_moment\_bound} & $\forall n \ge 3,\, F,\, 1 \le k \le R$ & Lean~4 kernel \\
 Thm.~\ref{thm:r2-sharp}(b) ($r = 2$) & \texttt{lew\_high\_indices} & $\forall n \ge 3,\, F,\, k \ge n-2$ & Lean~4 kernel \\
@@ -706,7 +706,7 @@ Thm.~\ref{thm:equality} ($r = 2$ cone) & \S\ref{sec:equality} + \texttt{verify.p
 \end{tabular}
 \end{table}
 
-Querying \texttt{\#print axioms} across all four declarations in \texttt{LewAllDimensions} and all three declarations in \texttt{LewHighIndices} reports strictly the three standard classical axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}, with zero \texttt{sorry} declarations or compiler-trust axioms.
+Querying \texttt{\#print axioms} on the seven inequalities and the three lower-face comparison theorems reports strictly the three standard classical axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}, with zero \texttt{sorry} declarations or compiler-trust axioms.
 
 \subsection*{Exact all-dimension threshold table (\texorpdfstring{$r \in \{2, 3, 4\}$, $4 \le n \le 9$}{r in 2..4, 4 <= n <= 9})}
 For each pair $(r, n) \in \{2, 3, 4\} \times \{4, \dots, 9\}$, \texttt{verify\_lew\_general\_r.py} constructs the exact signed and unsigned boundary matrices over $\mathbb{Q}$, verifies Lemma~\ref{lem:complete-boundary} and the full unsigned recursion of Lemma~\ref{lem:unsigned-recursion}, computes the exact top centered eigenvalue of $K$ via the swap-distance quotient on $\binom{[n]}{r+1}$, confirms cone saturation at $k = d = \binom{n-2}{r-1}$ (Proposition~\ref{prop:cone-spectrum}), and checks $M_{n,r}(\min(k, R)) \le H_r(k) \iff k \ge k_0(n, r)$ across every index $1 \le k \le \binom{n}{r}$.
@@ -768,7 +768,7 @@ $6$ & $20$ & $2{,}136$ & $1{,}048{,}576$ & $6$ (one cone $v_0 * K_5$ per apex $v
 
 \subsection*{Acknowledgments and Machine-Verification Statement}
 Large language model reasoning tools were used to assist in mathematical proof exploration and in drafting the Lean~4 formalizations.
-All universal inequality claims in Theorem~\ref{thm:all-dim-moment}, Theorem~\ref{thm:all-dim-lew}(a), and Theorem~\ref{thm:r2-sharp} were deterministically verified by the Lean~4.33.1 kernel against Mathlib (\texttt{LewAllDimensions.lean} and \texttt{Proof.lean}), and all finite symbolic and exhaustive orbit checks were deterministically verified in SymPy (\texttt{verify.py} and \texttt{verify\_lew\_general\_r.py}).
+The kernel verifies the inequalities under the polynomial and cone-index hypotheses in Table~\ref{tab:lean-map}. Section~\ref{sec:threshold-cone} converts the polynomial test to a real-root threshold. Section~\ref{sec:equality} proves the triangle rigidity statement, with finite orbit checks through $n=6$.
 The author takes full responsibility for the mathematical exposition and correctness of the manuscript.
 
 % ============================================================================

@@ -1,12 +1,4 @@
-import Mathlib.Analysis.Matrix.Spectrum
-import Mathlib.Analysis.Matrix.PosDef
-import Mathlib.Data.Matrix.Basic
-import Mathlib.Data.Finset.Powerset
-import Mathlib.Data.Nat.Choose.Basic
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Algebra.Order.Chebyshev
-import Mathlib.Tactic
+import Mathlib
 
 /-!
 # Lew's Higher-Dimensional Brouwer Conjecture at High Indices (All Dimensions `r ≥ 2`)
@@ -1508,3 +1500,94 @@ end LewAllDimensions
 #print axioms LewAllDimensions.lew_high_indices_general
 #print axioms LewAllDimensions.lew_high_indices_general_strict
 #print axioms LewAllDimensions.lew_high_indices_from_cone_dim
+
+/-! ## Restriction to the lower faces of a complex -/
+
+namespace LewAllDimensions
+open Matrix
+theorem referee_face_charpoly {n r : ℕ} (F : Finset (KSub n (r+1)))
+    (H : Finset (KSub n r))
+    (closed : ∀ t ∈ F, ∀ e : KSub n r, e.val ⊆ t.val → e ∈ H) :
+    (lapSimp F).charpoly = ((lapSimp F).submatrix
+      (fun e : {e // e ∈ H} => e.val) (fun e : {e // e ∈ H} => e.val)).charpoly *
+      Polynomial.X ^ Fintype.card {e : KSub n r // e ∉ H} := by
+  classical
+  let E := Equiv.sumCompl (fun e : KSub n r => e ∈ H)
+  let L := lapSimp F
+  let A := L.submatrix (fun e : {e // e ∈ H} => e.val) (fun e : {e // e ∈ H} => e.val)
+  have row (e j : KSub n r) (h : e ∉ H) : L e j = 0 :=
+    Finset.sum_eq_zero fun t ht => by
+      rw [Bmat_eq_zero_of_not_sub e t (fun hs => h (closed t ht e hs)), zero_mul]
+  have col (i e : KSub n r) (h : e ∉ H) : L i e = 0 := by
+    change (∑ t ∈ F, Bmat n r i t * Bmat n r e t) = 0
+    exact Finset.sum_eq_zero fun t ht => by
+      rw [Bmat_eq_zero_of_not_sub e t (fun hs => h (closed t ht e hs)), mul_zero]
+  have blocks : reindex E.symm E.symm L = fromBlocks A 0 0 0 := by
+    ext i j
+    cases i with
+    | inl i => cases j with
+               | inl j => rfl
+               | inr j => exact col _ _ j.property
+    | inr i => cases j <;> exact row _ _ i.property
+  rw [← charpoly_reindex E.symm L, blocks, charpoly_fromBlocks_zero₁₂, charpoly_zero]
+end LewAllDimensions
+
+open Matrix Polynomial
+namespace Referee
+theorem sorted_pad {ι κ : Type} [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ]
+    {M : Matrix ι ι ℝ} {A : Matrix κ κ ℝ} (hM : M.IsHermitian) (hA : A.PosSemidef)
+    (q : ℕ) (h : M.charpoly = A.charpoly * X ^ q) :
+    List.ofFn hM.eigenvalues₀ = List.ofFn hA.1.eigenvalues₀ ++ List.replicate q 0 := by
+  classical
+  have vals {ι : Type} [Fintype ι] [DecidableEq ι] {T : Matrix ι ι ℝ} (hT : T.IsHermitian) :
+      (List.ofFn hT.eigenvalues₀ : Multiset ℝ) = T.charpoly.roots := by
+    rw [hT.roots_charpoly_eq_eigenvalues₀, Fin.univ_val_map]
+    rfl
+  have perm : (List.ofFn hM.eigenvalues₀).Perm (List.ofFn hA.1.eigenvalues₀ ++ List.replicate q 0) := by
+    apply Multiset.coe_eq_coe.mp
+    rw [← Multiset.coe_add, vals hM, vals hA.1, h, Polynomial.roots_mul
+      (mul_ne_zero A.charpoly_monic.ne_zero (pow_ne_zero _ Polynomial.X_ne_zero)), Polynomial.roots_X_pow]
+    simp [Multiset.nsmul_singleton, Multiset.coe_replicate]
+  apply perm.eq_of_pairwise' (r := (· ≥ ·)) hM.eigenvalues₀_antitone.sortedGE_ofFn.pairwise
+  apply List.pairwise_append.mpr
+  refine ⟨hA.1.eigenvalues₀_antitone.sortedGE_ofFn.pairwise, ?_, ?_⟩
+  · simp
+  · intro a ha b hb
+    obtain ⟨i, rfl⟩ := List.mem_ofFn.mp ha
+    have he : b = 0 := (List.eq_of_mem_replicate hb)
+    subst b
+    simpa [Matrix.IsHermitian.eigenvalues] using
+      hA.eigenvalues_nonneg ((Fintype.equivOfCardEq (Fintype.card_fin _)) i)
+end Referee
+
+namespace LewAllDimensions
+open Matrix
+theorem referee_face_spectrum {n r : ℕ} (F : Finset (KSub n (r+1)))
+    (H : Finset (KSub n r))
+    (closed : ∀ t ∈ F, ∀ e : KSub n r, e.val ⊆ t.val → e ∈ H) :
+    let A := (lapSimp F).submatrix
+      (fun e : {e // e ∈ H} => e.val) (fun e : {e // e ∈ H} => e.val)
+    let hA : A.PosSemidef := (lapSimp_posSemidef F).submatrix _
+    List.ofFn (lapSimp_isHermitian F).eigenvalues₀ =
+      List.ofFn hA.1.eigenvalues₀ ++ List.replicate (Fintype.card {e : KSub n r // e ∉ H}) 0 :=
+  Referee.sorted_pad (lapSimp_isHermitian F) ((lapSimp_posSemidef F).submatrix _) _ (referee_face_charpoly F H closed)
+end LewAllDimensions
+
+#print axioms LewAllDimensions.referee_face_charpoly
+#print axioms Referee.sorted_pad
+#print axioms LewAllDimensions.referee_face_spectrum
+
+namespace LewAllDimensions
+
+-- On the complete triangle family on four vertices, P(2) = 0 and P(3) = 6.
+example : sumTopEigs (Finset.univ : Finset (KSub 4 3)) 2 ≤
+    ((Finset.univ : Finset (KSub 4 3)).card : ℝ) + 2 * (2 - 1) / 2 + 2 * 2 :=
+  lew_high_indices_general (r := 2) (by decide) (by decide) _ 2 (by decide)
+    (by norm_num [threshA, threshB, Rdim, Nat.choose])
+
+example : sumTopEigs (Finset.univ : Finset (KSub 4 3)) 3 <
+    ((Finset.univ : Finset (KSub 4 3)).card : ℝ) + 3 * (3 - 1) / 2 + 2 * 3 :=
+  lew_high_indices_general_strict (r := 2) (by decide) (by decide) _ 3 (by decide)
+    (by norm_num [threshA, threshB, Rdim, Nat.choose])
+
+end LewAllDimensions

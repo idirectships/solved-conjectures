@@ -1,5 +1,5 @@
 ========================================================================
-1. EXACT SYMPY SYMBOLIC CERTIFICATES FOR QUESTION 7.5 (ALL CONVENTIONS)
+1. EXACT SYMPY SYMBOLIC CERTIFICATES FOR QUESTION 7.5 (FOUR OPERATORS)
 ========================================================================
   [P_3 (n=3)] ker(A_w) = span([-w2, 0, w1]) -> f_1 == 0 identically ((S2) fails);
               L_rw(w)*[1,-1,1]^T == 2*[1,-1,1]^T -> repeated +1 coords ((S3) fails for L_rw).
@@ -9,8 +9,9 @@
   [K_{2,3} & K_{2,3}+e (n=5, 2-connected bipartite & non-bipartite)]
               Symbolic nullspace has dim 1 generically and f_0 == f_1 == 0 identically!
   [Bipartite L_rw Obstruction] Verified symbolically on P_4, C_4, K_{3,3}: L_rw(w) chi == 2 chi.
-  [Directed S_3^+ (n=4) & P_4^+] L_in spec = {0, a, b, c}; every nonconstant right eigvec has
-              3 zero coords and every nonconstant left eigvec has 2 zero coords (L_out also fails).
+  [Directed star] For distinct positive a,b,c each nonconstant right mode has three zeros.
+              Left modes at nonzero eigenvalues have two zeros; the left zero mode has three.
+  [Directed path] The sink coordinate vector is a right eigenvector for every positive weighting.
 
 ========================================================================
 2. EXACT 5-STRATUM CENSUS OF ALL 141 CONNECTED GRAPHS ON 3 <= n <= 6
@@ -25,9 +26,9 @@
 ========================================================================
 3. DIRECTED ARBORESCENCE SINK OBSTRUCTION VS. STRONGLY CONNECTED WITNESS
 ========================================================================
-  Verified 26 rooted spanning diverging trees (3 <= n <= 5): 100% have sink eigvec e_s
+  Verified 26 root choices on unlabeled trees (3 <= n <= 5): 100% have sink eigvec e_s
   with n - 1 >= 2 equal zero coordinates; strongly connected 3-node witness passes Q-Krylov.
 
 ========================================================================
-ALL EXACT SYMBOLIC & RATIONAL CHECKS PASSED IN 17.438s (EXIT 0)
+ALL EXACT SYMBOLIC & RATIONAL CHECKS PASSED IN 5.710s (EXIT 0)
 ========================================================================

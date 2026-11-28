@@ -47,7 +47,7 @@
 \noindent
 We disprove six open conjectures (\texttt{\#1053896}, \texttt{\#2637105}, \texttt{\#767395}, \texttt{\#767400}, \texttt{\#767422}, and \texttt{\#3580}) from the spectral graph theory corpus of Duhamel and Cazenave (\texttt{arXiv:2611.03879v1}), each listed with status \texttt{ouverte} among the $14{,}150$ unrefuted problems surviving numerical screening across $281{,}672$ connected graphs. Two structural constructions account for all six refutations and explain why standard small-order databases missed them:
 (1)~the $13$-vertex windmill graph $W(7,2)$ (two $K_7$ cliques sharing a universal apex) has $\dia = 2$, $\lambda_2 = 5$, $\lambda_1 = \frac{5+\sqrt{73}}{2} < 7$, and $\mu_2 = 7$, simultaneously violating $\lambda_2 \le \lambda_1 \ln(\dia)$ (\texttt{\#1053896}) and $\lambda_2 \le \ln(\dia)\mu_2$ (\texttt{\#2637105}) because $\ln 2 < \frac{7}{10}$; and
-(2)~the weighted $P_4$-blowup $B_t = P_4(2t, t, t, 2t)$ on $n = 6t$ vertices holds $\rk(A(B_t)) = 4$, $\rad(B_t) = 2$, and $\dia(B_t) = 3$ constant for every $t \ge 1$ while scaling $\lambda_2(B_t) = t$, refuting four polynomial/exponential upper bounds on $\lambda_2$ in terms of $(\rk(A), \rad, \dia)$ at minimal integer thresholds $t \in \{17, 65, 82, 257\}$ ($n \in \{102, 390, 492, 1542\}$). All six counterexamples are formalized and kernel-verified in \textsf{Lean}~4.33.1 with \textsf{Mathlib} directly against the canonical invariant definitions of \texttt{SpectralLean}.
+(2)~the weighted $P_4$-blowup $B_t = P_4(2t, t, t, 2t)$ on $n = 6t$ vertices holds $\rk(A(B_t)) = 4$, $\rad(B_t) = 2$, and $\dia(B_t) = 3$ constant for every $t \ge 1$ while scaling $\lambda_2(B_t) = t$, refuting four polynomial/exponential upper bounds on $\lambda_2$ in terms of $(\rk(A), \rad, \dia)$ at the first violating integers in this family, $t \in \{17, 65, 82, 257\}$ ($n \in \{102, 390, 492, 1542\}$). Global minimum orders remain undetermined here. All six counterexamples are formalized and kernel-verified in \textsf{Lean}~4.33.1 with \textsf{Mathlib} using invariants definitionally equal to those of \texttt{SpectralLean}.
 \end{abstract}
 
 \section{Introduction and Summary of Counterexamples}
@@ -56,11 +56,11 @@ The spectral graph conjecture registry of Duhamel and Cazenave~\cite{duhamel2026
 
 Empirical survival across small graphs and classical families can, however, arise from two distinct finite-size illusions:
 \begin{enumerate}[nosep,label=(\roman*)]
-  \item \emph{Logarithmic threshold delay}: When $\dia(G) = 2$, the factor $\ln(\dia) = \ln 2 \approx 0.6931$ discounts $\lambda_1$ and $\mu_2$ by roughly $30.7\%$. On the windmill family $W(k,2)$ ($n = 2k - 1$), $\lambda_2 = k - 2$ whereas $\lambda_1(W(k,2)) = \frac{k-2 + \sqrt{(k-2)^2 + 8(k-1)}}{2} = k + O(1)$, so $\lambda_2 / \lambda_1 \to 1 > \ln 2$ as $k \to \infty$. Yet because of the Perron shift from the shared apex, both $\lambda_2 \le \lambda_1 \ln 2$ and $\lambda_2 \le \mu_2 \ln 2$ hold for every $k \le 5$ ($n \le 9$), escaping the exhaustive $n \le 9$ database before failing simultaneously at $k = 7$ ($n = 13$).
-  \item \emph{Bounded-rank twin inflation}: Complete bipartite graphs $K_{a,b}$ have $\rk(A) = 2$ and $\lambda_2 = 0$, so blowing up $K_2$ cannot make $\lambda_2$ positive. By contrast, $P_4$ has two positive eigenvalues; blowing up its four vertices into independent sets of sizes $(2t, t, t, 2t)$ preserves $\rk(A) = 4$, $\rad = 2$, and $\dia = 3$ identically while scaling $\lambda_2(B_t) = t \to \infty$, eventually defeating arbitrarily large towers such as $\rk(A)^{\rk(A)} = 256$ only once $n > 1{,}500$.
+  \item \emph{Logarithmic threshold delay}: When $\dia(G) = 2$, the factor $\ln(\dia) = \ln 2 \approx 0.6931$ discounts $\lambda_1$ and $\mu_2$ by roughly $30.7\%$. On the windmill family $W(k,2)$ ($n = 2k - 1$), $\lambda_2 = k - 2$ whereas $\lambda_1(W(k,2)) = \frac{k-2 + \sqrt{(k-2)^2 + 8(k-1)}}{2} = k + O(1)$, so $\lambda_2 / \lambda_1 \to 1 > \ln 2$ as $k \to \infty$. Yet because of the Perron shift from the shared apex, both $\lambda_2 \le \lambda_1 \ln 2$ and $\lambda_2 \le \mu_2 \ln 2$ hold for every $k \le 5$ ($n \le 9$), escaping the exhaustive $n \le 9$ database. The adjacency bound first fails at $k=6$, and both fail at $k = 7$ ($n = 13$).
+  \item \emph{Bounded-rank twin inflation}: Complete bipartite graphs $K_{a,b}$ ($a,b\ge1$) have $\rk(A)=2$. Their second eigenvalue is $0$ for $a+b\ge3$ and $-1$ for $K_{1,1}$, so blowing up $K_2$ cannot make $\lambda_2$ positive. By contrast, $P_4$ has two positive eigenvalues; blowing up its four vertices into independent sets of sizes $(2t, t, t, 2t)$ preserves $\rk(A) = 4$, $\rad = 2$, and $\dia = 3$ identically while scaling $\lambda_2(B_t) = t \to \infty$, exceeding $\rk(A)^{\rk(A)}=256$ first at $t=257$ ($n=1542$).
 \end{enumerate}
 
-Table~\ref{tab:summary} summarizes the six refuted open conjectures, their counterexamples, and the exact certificates verified in \textsf{Lean}~4.33.1 + \textsf{Mathlib}.
+Table~\ref{tab:summary} summarizes the six refuted open conjectures, their counterexamples, and the exact spectral values derived below. Lean proves the six strict violations using variational bounds.
 
 \begin{table}[h]
 \centering
@@ -148,7 +148,7 @@ ID & Open Conjecture & Graph $G$ & $n$ & Exact Refutation Certificate & Lean The
 
 \section{Canonical Invariants and Variational Spectral Certificates}
 
-To guarantee zero semantic drift between our formal disproofs and the corpus of~\cite{cazenave2026}, our \textsf{Lean}~4 development copies the invariant definitions of \texttt{SpectralLean/Invariants.lean} verbatim: for \texttt{G : SimpleGraph (Fin n)} with $n \ge 2$, \texttt{adjEig G i} and \texttt{lapEig G i} denote the descending eigenvalues \texttt{eigenvalues\textsubscript{0} i} of \texttt{G.adjMatrix R} and \texttt{G.lapMatrix R} (indexed from \texttt{0}, so $\lambda_1, \lambda_2$ and $\mu_1, \mu_2$ are indices \texttt{0} and \texttt{1}), \texttt{(G.adjMatrix R).rank} is the real matrix rank, \texttt{ecc G v}, \texttt{rad G}, and \texttt{dia G} are the shortest-path eccentricity, radius, and diameter, and \texttt{log} is the natural logarithm \texttt{Real.log} (matching \texttt{np.log} in \texttt{prouveur/evalnum.py}).
+To guarantee zero semantic drift between our formal disproofs and the corpus of~\cite{cazenave2026}, our \textsf{Lean}~4 development uses definitions definitionally equal to those in \texttt{SpectralLean/Invariants.lean}: for \texttt{G : SimpleGraph (Fin n)} with $n \ge 2$, \texttt{adjEig G i} and \texttt{lapEig G i} denote the descending eigenvalues \texttt{eigenvalues\textsubscript{0} i} of \texttt{G.adjMatrix R} and \texttt{G.lapMatrix R} (indexed from \texttt{0}, so $\lambda_1, \lambda_2$ and $\mu_1, \mu_2$ are indices \texttt{0} and \texttt{1}), \texttt{(G.adjMatrix R).rank} is the real matrix rank, \texttt{ecc G v}, \texttt{rad G}, and \texttt{dia G} are the shortest-path eccentricity, radius, and diameter, and \texttt{log} is the natural logarithm \texttt{Real.log} (matching \texttt{np.log} in \texttt{prouveur/evalnum.py}).
 
 Rather than factoring degree-$13$ or degree-$1542$ characteristic polynomials inside \textsf{Lean}, we certify all required eigenvalue bounds directly from symmetric quadratic forms via three elementary variational lemmas.
 
@@ -293,7 +293,7 @@ theorem refute_3580 :
 \end{verbatim}
 \end{footnotesize}
 
-Compiling under \texttt{lake env lean -DwarningAsError=true} exits with code~\texttt{0} (zero warnings, zero \texttt{sorry}). Querying \texttt{\#print axioms} across all six refutation theorems listed in Table~\ref{tab:summary} outputs solely the three standard axioms (\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}), with no native boolean-reflection axioms. Independently, \texttt{verify.py} confirms all characteristic polynomials, spectra, BFS distances, matrix ranks, and rational inequalities via \textsf{SymPy} and \texttt{Fraction} with zero floating-point operations.
+Compiling under \texttt{lake env lean -DwarningAsError=true} exits with code~\texttt{0} (zero warnings, zero \texttt{sorry}). Querying \texttt{\#print axioms} across all six refutation theorems listed in Table~\ref{tab:summary} outputs solely the three standard axioms (\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}), with no native boolean-reflection axioms. Independently, \texttt{verify.py} checks full matrices and distances for the windmill and $B_1,B_2,B_3$, the symbolic blowup quotient, and the four large parameter substitutions.
 
 \begin{thebibliography}{9}
 
@@ -305,7 +305,7 @@ Universitext, Springer, New York, 2012.
 \bibitem{cazenave2026}
 T.~Cazenave,
 Lemmas and conjectures in spectral graph theory,
-preprint (2026), \texttt{arXiv:2611.03879v1}.
+\href{https://arxiv.org/abs/2611.03879v1}{arXiv:2611.03879v1} (2026).
 
 \bibitem{duhamel2026}
 E.~Duhamel and T.~Cazenave,
