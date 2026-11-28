@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="540" viewBox="0 0 1160 540" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#64748B"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1160" height="540" fill="#FFFFFF"/>
+  <rect x="18" y="18" width="548" height="504" rx="10" fill="#FAF9F5" stroke="#E2E0D8" stroke-width="1.2"/>
+  <rect x="582" y="18" width="560" height="504" rx="10" fill="#FAF9F5" stroke="#E2E0D8" stroke-width="1.2"/>
+  <text x="38" y="46" font-size="14.5" font-weight="700" fill="#18181B">A. Universal Counterexamples Across All Positive Weights w &#8712; (0, &#8734;)^E</text>
+  <text x="38" y="65" font-size="11.3" fill="#52525B">Crimson double-ringed vertices carry forced coordinate 0 identically in every separating candidate</text>
+  <rect x="36" y="80" width="512" height="124" rx="8" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1"/>
+  <text x="52" y="102" font-size="12.2" font-weight="700" fill="#18181B">1. Weighted Path P&#8325; (Tree, n = 5): Simple Spectrum &#8704; w &gt; 0, Yet f&#8321; = f&#8323; = 0</text>
+  <text x="52" y="119" font-size="10.6" fill="#52525B">ker A_w = ker(L_rw &#8722; I) = span(w&#8322;w&#8324;, 0, &#8722;w&#8321;w&#8324;, 0, w&#8321;w&#8323;)&#160;&#183;&#160;ker(L_sym &#8722; I) = D_w^(1/2) ker A_w</text>
+  <line x1="101" y1="162" x2="171" y2="162" stroke="#64748B" stroke-width="2.2"/>
+  <text x="136.0" y="154" font-size="10.2" fill="#52525B" text-anchor="middle"><tspan font-style="italic">w</tspan><tspan dy="2.5" font-size="8">1</tspan></text>
+  <line x1="201" y1="162" x2="271" y2="162" stroke="#64748B" stroke-width="2.2"/>
+  <text x="236.0" y="154" font-size="10.2" fill="#52525B" text-anchor="middle"><tspan font-style="italic">w</tspan><tspan dy="2.5" font-size="8">2</tspan></text>
+  <line x1="301" y1="162" x2="371" y2="162" stroke="#64748B" stroke-width="2.2"/>
+  <text x="336.0" y="154" font-size="10.2" fill="#52525B" text-anchor="middle"><tspan font-style="italic">w</tspan><tspan dy="2.5" font-size="8">3</tspan></text>
+  <line x1="401" y1="162" x2="471" y2="162" stroke="#64748B" stroke-width="2.2"/>
+  <text x="436.0" y="154" font-size="10.2" fill="#52525B" text-anchor="middle"><tspan font-style="italic">w</tspan><tspan dy="2.5" font-size="8">4</tspan></text>
+  <circle cx="86" cy="162" r="14.5" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="86" y="166" font-size="11" font-weight="700" fill="#18181B" text-anchor="middle">v0</text>
+  <text x="86" y="195" font-size="10" font-weight="500" fill="#52525B" text-anchor="middle">+w₂w₄</text>
+  <circle cx="186" cy="162" r="18.5" fill="none" stroke="#BE123C" stroke-width="1.4" stroke-dasharray="3,2"/>
+  <circle cx="186" cy="162" r="14.5" fill="#FEE2E2" stroke="#BE123C" stroke-width="2"/>
+  <text x="186" y="166" font-size="11" font-weight="700" fill="#18181B" text-anchor="middle">v1</text>
+  <text x="186" y="195" font-size="10" font-weight="700" fill="#BE123C" text-anchor="middle">0</text>
+  <circle cx="286" cy="162" r="14.5" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="286" y="166" font-size="11" font-weight="700" fill="#18181B" text-anchor="middle">v2</text>
+  <text x="286" y="195" font-size="10" font-weight="500" fill="#52525B" text-anchor="middle">−w₁w₄</text>
+  <circle cx="386" cy="162" r="18.5" fill="none" stroke="#BE123C" stroke-width="1.4" stroke-dasharray="3,2"/>
+  <circle cx="386" cy="162" r="14.5" fill="#FEE2E2" stroke="#BE123C" stroke-width="2"/>
+  <text x="386" y="166" font-size="11" font-weight="700" fill="#18181B" text-anchor="middle">v3</text>
+  <text x="386" y="195" font-size="10" font-weight="700" fill="#BE123C" text-anchor="middle">0</text>
+  <circle cx="486" cy="162" r="14.5" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="486" y="166" font-size="11" font-weight="700" fill="#18181B" text-anchor="middle">v4</text>
+  <text x="486" y="195" font-size="10" font-weight="500" fill="#52525B" text-anchor="middle">+w₁w₃</text>
+  <rect x="36" y="216" width="512" height="142" rx="8" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1"/>
+  <text x="52" y="238" font-size="12.2" font-weight="700" fill="#18181B">2. Join K&#8322;,&#8323; + e = K&#8322; &#8744; K&#772;&#8323; (2-Connected, Non-Bipartite, n = 5)</text>
+  <text x="52" y="255" font-size="10.6" fill="#52525B">Adding apex chord e = &#123;v&#8320;, v&#8321;&#125; creates 3 triangles, yet f&#8320; = f&#8321; = 0 holds &#8704; rank-2 weights w &gt; 0</text>
+  <line x1="126" y1="286" x2="250" y2="274" stroke="#64748B" stroke-width="1.5" opacity="0.78"/>
+  <line x1="126" y1="286" x2="250" y2="309" stroke="#64748B" stroke-width="1.5" opacity="0.78"/>
+  <line x1="126" y1="286" x2="250" y2="344" stroke="#64748B" stroke-width="1.5" opacity="0.78"/>
+  <line x1="126" y1="332" x2="250" y2="274" stroke="#64748B" stroke-width="1.5" opacity="0.78"/>
+  <line x1="126" y1="332" x2="250" y2="309" stroke="#64748B" stroke-width="1.5" opacity="0.78"/>
+  <line x1="126" y1="332" x2="250" y2="344" stroke="#64748B" stroke-width="1.5" opacity="0.78"/>
+  <line x1="112" y1="300" x2="112" y2="318" stroke="#7C3AED" stroke-width="2.8"/>
+  <text x="86" y="313" font-size="10" font-weight="700" fill="#7C3AED" text-anchor="end">e (w&#8320;&#8321;)</text>
+  <circle cx="112" cy="286" r="17.5" fill="none" stroke="#BE123C" stroke-width="1.4" stroke-dasharray="3,2"/>
+  <circle cx="112" cy="286" r="13.5" fill="#FEE2E2" stroke="#BE123C" stroke-width="2"/>
+  <text x="112" y="290" font-size="10.5" font-weight="700" fill="#18181B" text-anchor="middle">v0</text>
+  <circle cx="112" cy="332" r="17.5" fill="none" stroke="#BE123C" stroke-width="1.4" stroke-dasharray="3,2"/>
+  <circle cx="112" cy="332" r="13.5" fill="#FEE2E2" stroke="#BE123C" stroke-width="2"/>
+  <text x="112" y="336" font-size="10.5" font-weight="700" fill="#18181B" text-anchor="middle">v1</text>
+  <circle cx="264" cy="274" r="13.5" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.9"/>
+  <text x="264" y="278" font-size="10.5" font-weight="700" fill="#18181B" text-anchor="middle">v2</text>
+  <circle cx="264" cy="309" r="13.5" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.9"/>
+  <text x="264" y="313" font-size="10.5" font-weight="700" fill="#18181B" text-anchor="middle">v3</text>
+  <circle cx="264" cy="344" r="13.5" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.9"/>
+  <text x="264" y="348" font-size="10.5" font-weight="700" fill="#18181B" text-anchor="middle">v4</text>
+  <rect x="304" y="270" width="228" height="74" rx="6" fill="#FEF2F2" stroke="#BE123C" stroke-width="1"/>
+  <text x="316" y="289" font-size="10.5" font-weight="700" fill="#991B1B">Universal Dichotomy (&#8704; w &gt; 0):</text>
+  <text x="316" y="306" font-size="10.0" fill="#18181B">&#8226; rank(B) = 1 &#8658; dim ker A_w &#8805; 2 ((S1) fails)</text>
+  <text x="316" y="322" font-size="10.0" fill="#18181B">&#8226; rank(B) = 2 &#8658; B&#7488;x = 0 forces x&#8320; = x&#8321; = 0</text>
+  <text x="316" y="337" font-size="9.8" font-weight="600" fill="#991B1B">&#8658; Zero separating weights in (0, &#8734;)&#8311;!</text>
+  <rect x="36" y="370" width="512" height="136" rx="8" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1"/>
+  <text x="52" y="392" font-size="12.2" font-weight="700" fill="#18181B">3. Directed Diverging Star S&#8323;&#8314; (Spanning Arborescence, n = 4)</text>
+  <text x="52" y="409" font-size="10.6" fill="#52525B">L_in = D_in &#8722; A_in has simple spec &#123;0, a, b, c&#125;, yet every nonconstant right/left mode repeats 0</text>
+  <line x1="117" y1="458" x2="222" y2="426" stroke="#64748B" stroke-width="2.0" marker-end="url(#arrow)"/>
+  <text x="166.0" y="437.0" font-size="10" font-style="italic" font-weight="600" fill="#18181B">a</text>
+  <line x1="117" y1="458" x2="222" y2="458" stroke="#64748B" stroke-width="2.0" marker-end="url(#arrow)"/>
+  <text x="166.0" y="453.0" font-size="10" font-style="italic" font-weight="600" fill="#18181B">b</text>
+  <line x1="117" y1="458" x2="222" y2="490" stroke="#64748B" stroke-width="2.0" marker-end="url(#arrow)"/>
+  <text x="166.0" y="469.0" font-size="10" font-style="italic" font-weight="600" fill="#18181B">c</text>
+  <circle cx="102" cy="458" r="17.5" fill="none" stroke="#BE123C" stroke-width="1.4" stroke-dasharray="3,2"/>
+  <circle cx="102" cy="458" r="13.5" fill="#FEE2E2" stroke="#BE123C" stroke-width="2"/>
+  <text x="102" y="462" font-size="10.5" font-weight="700" fill="#18181B" text-anchor="middle">v0</text>
+  <circle cx="238" cy="426" r="12.5" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.9"/>
+  <text x="238" y="430" font-size="10.2" font-weight="700" fill="#18181B" text-anchor="middle">v1</text>
+  <circle cx="238" cy="458" r="16.5" fill="none" stroke="#BE123C" stroke-width="1.3" stroke-dasharray="3,2"/>
+  <circle cx="238" cy="458" r="12.5" fill="#FEE2E2" stroke="#BE123C" stroke-width="1.9"/>
+  <text x="238" y="462" font-size="10.2" font-weight="700" fill="#18181B" text-anchor="middle">v2</text>
+  <circle cx="238" cy="490" r="16.5" fill="none" stroke="#BE123C" stroke-width="1.3" stroke-dasharray="3,2"/>
+  <circle cx="238" cy="490" r="12.5" fill="#FEE2E2" stroke="#BE123C" stroke-width="1.9"/>
+  <text x="238" y="494" font-size="10.2" font-weight="700" fill="#18181B" text-anchor="middle">v3</text>
+  <rect x="272" y="423" width="262" height="72" rx="6" fill="#FFFFFF" stroke="#E2E0D8" stroke-width="1"/>
+  <text x="284" y="441" font-size="10.2" font-weight="700" fill="#18181B">Eigenmodes for &#955; &#8712; &#123;a, b, c&#125; (e.g. &#955; = a):</text>
+  <text x="284" y="458" font-size="9.9" fill="#991B1B" font-weight="600">Right: e&#8321; = (0, 1, 0, 0)&#7488; &#8594; three zeros!</text>
+  <text x="284" y="474" font-size="9.9" fill="#991B1B" font-weight="600">Left:  y&#8321; = (&#8722;1, 1, 0, 0)&#7488; &#8594; two zeros!</text>
+  <text x="284" y="489" font-size="9.3" fill="#52525B">Every sink s in any digraph gives L_in e_s = d&#8315;(s) e_s</text>
+  <text x="602" y="46" font-size="14.5" font-weight="700" fill="#18181B">B. Exact 5-Stratum Census: All 141 Connected Graphs (3 &#8804; n &#8804; 6)</text>
+  <text x="602" y="65" font-size="11.3" fill="#52525B">Zero-float SymPy symbolic nullspaces + exact &#8474;-Krylov certificates across all three operators</text>
+  <text x="604" y="92" font-size="10.4" font-weight="700" fill="#71717A">STRUCTURAL STRATUM &amp; COUNT (OF 141)</text>
+  <text x="954" y="92" font-size="10.4" font-weight="700" fill="#71717A" text-anchor="middle">A_w</text>
+  <text x="1024" y="92" font-size="10.4" font-weight="700" fill="#71717A" text-anchor="middle">L_sym</text>
+  <text x="1096" y="92" font-size="10.4" font-weight="700" fill="#71717A" text-anchor="middle">L_rw</text>
+  <rect x="600" y="104" width="524" height="60" rx="7" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1"/>
+  <text x="614" y="123" font-size="11.4" font-weight="700" fill="#18181B">I. Full Generic Rank, Non-Bipartite</text>
+  <text x="614" y="138" font-size="9.8" fill="#52525B">det A(w) ≠ 0 generically, odd cycle present</text>
+  <rect x="614" y="146" width="250.0" height="9" rx="4.5" fill="#F1F0EA"/>
+  <rect x="614" y="146" width="180.9" height="9" rx="4.5" fill="#059669"/>
+  <text x="872" y="154" font-size="10.4" font-weight="700" fill="#18181B">102 / 141</text>
+  <rect x="923" y="122" width="62" height="24" rx="5" fill="#ECFDF5" stroke="#059669" stroke-width="1"/>
+  <text x="954" y="138" font-size="9.2" font-weight="700" fill="#065F46" text-anchor="middle">PASS</text>
+  <rect x="993" y="122" width="62" height="24" rx="5" fill="#ECFDF5" stroke="#059669" stroke-width="1"/>
+  <text x="1024" y="138" font-size="9.2" font-weight="700" fill="#065F46" text-anchor="middle">PASS</text>
+  <rect x="1065" y="122" width="62" height="24" rx="5" fill="#ECFDF5" stroke="#059669" stroke-width="1"/>
+  <text x="1096" y="138" font-size="9.2" font-weight="700" fill="#065F46" text-anchor="middle">PASS</text>
+  <rect x="600" y="172" width="524" height="60" rx="7" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1"/>
+  <text x="614" y="191" font-size="11.4" font-weight="700" fill="#18181B">II. Full Generic Rank, Bipartite</text>
+  <text x="614" y="206" font-size="9.8" fill="#52525B">P₄, C₄, P₆, C₆, K₃,₃, ... (λ_max(L_rw) = 2)</text>
+  <rect x="614" y="214" width="250.0" height="9" rx="4.5" fill="#F1F0EA"/>
+  <rect x="614" y="214" width="19.5" height="9" rx="4.5" fill="#D97706"/>
+  <text x="872" y="222" font-size="10.4" font-weight="700" fill="#18181B">11 / 141</text>
+  <rect x="923" y="190" width="62" height="24" rx="5" fill="#ECFDF5" stroke="#059669" stroke-width="1"/>
+  <text x="954" y="206" font-size="9.2" font-weight="700" fill="#065F46" text-anchor="middle">PASS</text>
+  <rect x="993" y="190" width="62" height="24" rx="5" fill="#ECFDF5" stroke="#059669" stroke-width="1"/>
+  <text x="1024" y="206" font-size="9.2" font-weight="700" fill="#065F46" text-anchor="middle">PASS</text>
+  <rect x="1065" y="190" width="62" height="24" rx="5" fill="#FEF2F2" stroke="#DC2626" stroke-width="1"/>
+  <text x="1096" y="206" font-size="9.2" font-weight="700" fill="#991B1B" text-anchor="middle">FAIL (S3)</text>
+  <rect x="600" y="240" width="524" height="60" rx="7" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1"/>
+  <text x="614" y="259" font-size="11.4" font-weight="700" fill="#18181B">III. Rank-Deficient: null_gen = 1, |Z| = 1</text>
+  <text x="614" y="274" font-size="9.8" fill="#52525B">Uniquely P₃ (center vertex forced 0)</text>
+  <rect x="614" y="282" width="250.0" height="9" rx="4.5" fill="#F1F0EA"/>
+  <rect x="614" y="282" width="4.0" height="9" rx="4.5" fill="#D97706"/>
+  <text x="872" y="290" font-size="10.4" font-weight="700" fill="#18181B">1 / 141</text>
+  <rect x="923" y="258" width="62" height="24" rx="5" fill="#FFFBEB" stroke="#D97706" stroke-width="1"/>
+  <text x="954" y="274" font-size="9.2" font-weight="700" fill="#92400E" text-anchor="middle">FAIL (S2)</text>
+  <rect x="993" y="258" width="62" height="24" rx="5" fill="#FFFBEB" stroke="#D97706" stroke-width="1"/>
+  <text x="1024" y="274" font-size="9.2" font-weight="700" fill="#92400E" text-anchor="middle">FAIL (S2)</text>
+  <rect x="1065" y="258" width="62" height="24" rx="5" fill="#FEF2F2" stroke="#DC2626" stroke-width="1"/>
+  <text x="1096" y="274" font-size="9.2" font-weight="700" fill="#991B1B" text-anchor="middle">FAIL (S2,3)</text>
+  <rect x="600" y="308" width="524" height="60" rx="7" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1"/>
+  <text x="614" y="327" font-size="11.4" font-weight="700" fill="#18181B">IV. Rank-Deficient: null_gen = 1, |Z| ≥ 2</text>
+  <text x="614" y="342" font-size="9.8" fill="#52525B">P₅, K₂,₃ (2-conn), K₂,₃+e (2-conn non-bip), ...</text>
+  <rect x="614" y="350" width="250.0" height="9" rx="4.5" fill="#F1F0EA"/>
+  <rect x="614" y="350" width="19.5" height="9" rx="4.5" fill="#DC2626"/>
+  <text x="872" y="358" font-size="10.4" font-weight="700" fill="#18181B">11 / 141</text>
+  <rect x="923" y="326" width="62" height="24" rx="5" fill="#FEF2F2" stroke="#DC2626" stroke-width="1"/>
+  <text x="954" y="342" font-size="9.2" font-weight="700" fill="#991B1B" text-anchor="middle">FAIL (S2,3)</text>
+  <rect x="993" y="326" width="62" height="24" rx="5" fill="#FEF2F2" stroke="#DC2626" stroke-width="1"/>
+  <text x="1024" y="342" font-size="9.2" font-weight="700" fill="#991B1B" text-anchor="middle">FAIL (S2,3)</text>
+  <rect x="1065" y="326" width="62" height="24" rx="5" fill="#FEF2F2" stroke="#DC2626" stroke-width="1"/>
+  <text x="1096" y="342" font-size="9.2" font-weight="700" fill="#991B1B" text-anchor="middle">FAIL (S2,3)</text>
+  <rect x="600" y="376" width="524" height="60" rx="7" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1"/>
+  <text x="614" y="395" font-size="11.4" font-weight="700" fill="#18181B">V. Multi-Nullity: null_gen ≥ 2</text>
+  <text x="614" y="410" font-size="9.8" fill="#52525B">K₁,₃, K₂,₄ (2-conn), K₂,₄+e (2-conn non-bip), ...</text>
+  <rect x="614" y="418" width="250.0" height="9" rx="4.5" fill="#F1F0EA"/>
+  <rect x="614" y="418" width="28.4" height="9" rx="4.5" fill="#DC2626"/>
+  <text x="872" y="426" font-size="10.4" font-weight="700" fill="#18181B">16 / 141</text>
+  <rect x="923" y="394" width="62" height="24" rx="5" fill="#FEF2F2" stroke="#DC2626" stroke-width="1"/>
+  <text x="954" y="410" font-size="9.2" font-weight="700" fill="#991B1B" text-anchor="middle">FAIL (S1)</text>
+  <rect x="993" y="394" width="62" height="24" rx="5" fill="#FEF2F2" stroke="#DC2626" stroke-width="1"/>
+  <text x="1024" y="410" font-size="9.2" font-weight="700" fill="#991B1B" text-anchor="middle">FAIL (S1)</text>
+  <rect x="1065" y="394" width="62" height="24" rx="5" fill="#FEF2F2" stroke="#DC2626" stroke-width="1"/>
+  <text x="1096" y="410" font-size="9.2" font-weight="700" fill="#991B1B" text-anchor="middle">FAIL (S1)</text>
+  <rect x="600" y="450" width="524" height="56" rx="7" fill="#ECFDF5" stroke="#059669" stroke-width="1.1"/>
+  <text x="614" y="470" font-size="11.2" font-weight="700" fill="#065F46">Sharp Positive Replacement Dichotomy (Verified Across All 141 Graphs on n &#8804; 6):</text>
+  <text x="614" y="487" font-size="10.1" fill="#18181B">&#8226; A_w &amp; L_sym satisfy (S1)&#8743;(S2)&#8743;(S3) generically &#8660; det A_&#915;(w) &#8800; 0 (113 / 113 pass; 0 / 28 rank-def. pass)</text>
+  <text x="614" y="501" font-size="10.1" fill="#18181B">&#8226; L_rw satisfies (S1)&#8743;(S2)&#8743;(S3) generically &#8660; det A_&#915;(w) &#8800; 0 and &#915; is non-bipartite (102 / 102 pass)</text>
+</svg>
