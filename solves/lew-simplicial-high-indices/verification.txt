@@ -1,49 +1,175 @@
 ================================================================================
-FOUR-GATE VERIFICATION RECEIPT
-Entry: solves/lew-simplicial-high-indices
-Target: Alan Lew Conjecture 1.5 (arXiv:2508.04209v1) for r = 2, k >= n - 2
-Date: 2026-11-28
-Organization: LIGHTHOUSE Research · iDirect Ships
+LIGHTHOUSE 4-GATE FORMAL VERIFICATION RECEIPT
+Universal Moment Bounds and High-Index Resolution of Lew's Conjecture 1.5
+Author: Drew Garman (LIGHTHOUSE Research, iDirect Ships)
+Date:   2026-11-28
+Target: Alan Lew, "Sums of Laplacian eigenvalues and sums of degrees"
+        (arXiv:2508.04209v1, Conjecture 1.5, August 2025)
 ================================================================================
 
-[GATE 1] STATEMENT FIDELITY AUDIT
-  - Edge set: Edge n = { p : Fin n x Fin n // p.1 < p.2 } (cardinality C(n, 2))
-  - Triangle set: Triple n = { t : Fin n x Fin n x Fin n // t.1 < t.2.1 /\ t.2.1 < t.2.2 }
-  - Boundary operator: Bmat n encodes the standard alternating 2-boundary partial_2
-  - Upper 1-Laplacian: lapTri F = B_F * B_F^T on R^(Edge n)
-  - Partial eigenvalue sum: sumTopEigs F k sums the top k eigenvalues of lapTri F,
-    zero-padded for k > C(n, 2), matching S_k(L_1^+(X)) in arXiv:2508.04209v1.
-  - Status: PASS
+1. GATE 0 — PRIMARY LITERATURE & NOVELTY AUDIT
+--------------------------------------------------------------------------------
+Checked primary arXiv sources and published literature:
+  [1] A. Lew, arXiv:2508.04209v1 (Aug 2025): proposes Conjecture 1.5,
+        S_k(L_{r-1}^+(X)) <= f_r(X) + C(k,2) + r*k  (1 <= k <= f_{r-1}(X));
+      proves k = 1 (Prop. 7.4), weak bound f_r + C((r+1)k, 2) (Cor. 1.7),
+      and sufficiency of coned graph equality instances (Lemma 7.2, Prop. 7.3).
+  [2] P. K. Kothari and S. Tudose, arXiv:2606.12197 (Jun 2026): proves the
+      graph Brouwer conjecture (r = 1) for all indices k.
+  [3] H.-Z. Zhang, Y.-M. Song, and Y.-Z. Fan, arXiv:2607.20910v1 (Jul 2026):
+      cites Lew's Conjecture 1.5 as open; proves Theorem 1.6 with leading term
+      ((r+1)/2) * f_r(X) > f_r(X) for r >= 2.
 
-[GATE 2] LEAN 4.33.1 + MATHLIB KERNEL BUILD
-  - Toolchain: Lean 4.33.1 + Mathlib
-  - Artifact: solves/lew-simplicial-high-indices/Proof.lean (1,736 lines)
-  - Command: lake env lean -DwarningAsError=true Proof.lean
-  - Exit Code: 0 (0 errors, 0 warnings, 0 sorry)
-  - Public Theorems Verified:
-      * LewHighIndices.lew_moment_bound
-      * LewHighIndices.lew_high_indices
-      * LewHighIndices.lew_high_indices_strict
-  - Status: PASS
+Verdict: PASS. None of [1]-[3] derives the universal rational moment bound
+M_{n,r}(k) = n*k*((r-1)*R + k)/(r*R + k), the all-dimension O_r(n) threshold
+resolution k >= k_0(n, r), strictness above kappa(n, r), or uniqueness of the
+cone v_0 * K_{n-1} at the r = 2 endpoint k = n - 2.
 
-[GATE 3] AXIOM AUDIT (#print axioms)
+2. GATE 1 — STATEMENT FIDELITY & QUANTIFIER AUDIT
+--------------------------------------------------------------------------------
+- Operator equivalence: For any simplicial complex X on n >= r + 1 vertices
+  with r-simplex set F subseteq C([n], r+1), omitted (r-1)-faces outside the
+  boundaries of F contribute only zero rows and columns to B_F B_F^T. Since
+  L_{r-1}^+(X) is positive semidefinite, zero-padded eigenvalue partial sums
+  satisfy S_k(L_{r-1}^+(X)) = S_k(L_F) for all integers k >= 1.
+- Boundary cases audited: n = r + 1 (single r-simplex, R = d = k_0 = 1),
+  F = empty (active rank p = 0), and k > R = C(n-1, r) (rank saturation).
+
+Verdict: PASS.
+
+3. GATE 2 — LEAN 4.33.1 + MATHLIB KERNEL COMPILATION
+--------------------------------------------------------------------------------
+Toolchain: Lean 4.33.1 + Mathlib
+Flags:     lake env lean -DwarningAsError=true
+
+(A) All-Dimension Formalization: LewAllDimensions.lean (1,510 lines)
+    Command:   lake env lean -DwarningAsError=true LewAllDimensions.lean
+    Exit Code: 0 (0 errors, 0 warnings, 0 sorry)
+
+    Formalized public theorem signatures:
+
+    theorem lew_moment_bound_general {n r : ℕ} (hr : 2 ≤ r) (hn : r + 1 ≤ n)
+        (F : Finset (KSub n (r + 1))) (k : ℕ) (_hk1 : 1 ≤ k) (_hkR : k ≤ Rdim n r) :
+        sumTopEigs F k - (F.card : ℝ) ≤
+          (n : ℝ) * (k : ℝ) * (((r : ℝ) - 1) * (Rdim n r : ℝ) + (k : ℝ)) /
+            ((r : ℝ) * (Rdim n r : ℝ) + (k : ℝ))
+
+    theorem lew_high_indices_general {n r : ℕ} (hr : 2 ≤ r) (hn : r + 1 ≤ n)
+        (F : Finset (KSub n (r + 1))) (k : ℕ) (hk1 : 1 ≤ k)
+        (hthresh : 0 ≤ (k : ℝ) ^ 2 + threshA n r * (k : ℝ) + threshB n r) :
+        sumTopEigs F k ≤ (F.card : ℝ) + (k : ℝ) * ((k : ℝ) - 1) / 2 + (r : ℝ) * (k : ℝ)
+
+    theorem lew_high_indices_general_strict {n r : ℕ} (hr : 2 ≤ r) (hn : r + 1 ≤ n)
+        (F : Finset (KSub n (r + 1))) (k : ℕ) (hk1 : 1 ≤ k)
+        (hthresh : 0 < (k : ℝ) ^ 2 + threshA n r * (k : ℝ) + threshB n r) :
+        sumTopEigs F k < (F.card : ℝ) + (k : ℝ) * ((k : ℝ) - 1) / 2 + (r : ℝ) * (k : ℝ)
+
+    theorem lew_high_indices_from_cone_dim {n r : ℕ} (hr : 2 ≤ r) (hn : r + 1 ≤ n)
+        (F : Finset (KSub n (r + 1))) (k : ℕ) (hk : (n - 2).choose (r - 1) ≤ k) :
+        sumTopEigs F k ≤ (F.card : ℝ) + (k : ℝ) * ((k : ℝ) - 1) / 2 + (r : ℝ) * (k : ℝ)
+
+(B) Triangle-Complex Formalization (r = 2): Proof.lean (1,736 lines)
+    Command:   lake env lean -DwarningAsError=true Proof.lean
+    Exit Code: 0 (0 errors, 0 warnings, 0 sorry)
+
+    Formalized public theorem signatures:
+
+    theorem lew_moment_bound {n : ℕ} (hn : 3 ≤ n) (F : Finset (Triple n))
+        (k : ℕ) (_hk1 : 1 ≤ k) (_hkR : k ≤ Rdim n) :
+        sumTopEigs F k - (F.card : ℝ) ≤
+          (n : ℝ) * (k : ℝ) * ((Rdim n : ℝ) + (k : ℝ)) / (2 * (Rdim n : ℝ) + (k : ℝ))
+
+    theorem lew_high_indices {n : ℕ} (hn : 3 ≤ n) (F : Finset (Triple n))
+        (k : ℕ) (hk : n - 2 ≤ k) :
+        sumTopEigs F k ≤ (F.card : ℝ) + (k : ℝ) * ((k : ℝ) - 1) / 2 + 2 * (k : ℝ)
+
+    theorem lew_high_indices_strict {n : ℕ} (hn : 3 ≤ n) (F : Finset (Triple n))
+        (k : ℕ) (hk : n - 2 < k) :
+        sumTopEigs F k < (F.card : ℝ) + (k : ℝ) * ((k : ℝ) - 1) / 2 + 2 * (k : ℝ)
+
+Verdict: PASS (3,246 total lines of zero-sorry Lean 4.33.1 + Mathlib).
+
+4. GATE 3 — AXIOM AUDIT (#print axioms)
+--------------------------------------------------------------------------------
+Verbatim output from Lean 4.33.1:
+
+  'LewAllDimensions.lew_moment_bound_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'LewAllDimensions.lew_high_indices_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'LewAllDimensions.lew_high_indices_general_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'LewAllDimensions.lew_high_indices_from_cone_dim' depends on axioms: [propext, Classical.choice, Quot.sound]
   'LewHighIndices.lew_moment_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
   'LewHighIndices.lew_high_indices' depends on axioms: [propext, Classical.choice, Quot.sound]
   'LewHighIndices.lew_high_indices_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
-  - Custom axioms / sorryAx / native boolean reflection: NONE
-  - Status: PASS
 
-[GATE 4] INDEPENDENT EXACT-ARITHMETIC VERIFIER (verify.py)
-  - Command: python3 solves/lew-simplicial-high-indices/verify.py
-  - Exit Code: 0
-  - Verbatim Output:
+Zero sorryAx, zero custom axioms, zero Lean.ofReduceBool / Lean.trustCompiler.
+
+Verdict: PASS.
+
+5. GATE 4 — INDEPENDENT EXACT-ARITHMETIC VERIFICATION (SYMPY)
+--------------------------------------------------------------------------------
+(A) Triangle-complex exact identities & exhaustive orbit census (3 <= n <= 6):
+    Command:   python3 verify.py
+    Exit Code: 0
+    Output:
       Exact scalar, fringe, frame, inclusion-space, moment and projector checks passed.
       n=3: 2 orbits, 2 labeled families, 1 endpoint equalities
       n=4: 5 orbits, 16 labeled families, 4 endpoint equalities
       n=5: 34 orbits, 1024 labeled families, 5 endpoint equalities
       n=6: 2136 orbits, 1048576 labeled families, 6 endpoint equalities
-  - Status: PASS
 
-[SHA-256 ARTIFACT DIGESTS]
-  121a6fd1d5873b6c8a2e7ccfc90e6b2d6e8af48635a73b917b18f4d15a84ae94  Proof.lean
-  27719a0e820880fa45f5b5a46011f18057b457e0df9ce2df64d1287dab041d43  verify.py
+(B) All-dimension exact boundaries, centered kernel & 18-row threshold grid:
+    Command:   python3 -B verify_lew_general_r.py
+    Exit Code: 0
+    Output:
+      r  n   N   R  centered_top  k0  cone
+      2  4   4   3             8   2     2
+      2  5  10   6            10   3     3
+      2  6  20  10            12   4     4
+      2  7  35  15            14   5     5
+      2  8  56  21            16   6     6
+      2  9  84  28            18   7     7
+      3  4   1   1          None   1     1
+      3  5   5   4            15   3     3
+      3  6  15  10            18   4     6
+      3  7  35  20            21   5    10
+      3  8  70  35            24   6    15
+      3  9 126  56            27   8    21
+      4  4   inapplicable
+      4  5   1   1          None   1     1
+      4  6   6   5            24   3     4
+      4  7  21  15            28   4    10
+      4  8  56  35            32   6    20
+      4  9 126  70            36   7    35
+      All exact checks passed.
+
+Verdict: PASS.
+
+6. SCOPE BOUNDARY DISCLOSURE
+--------------------------------------------------------------------------------
+- Kernel-verified in Lean 4.33.1 + Mathlib:
+    * All-dimension moment bound M_{n,r}(k) for all r >= 2, 1 <= k <= R
+      (LewAllDimensions.lew_moment_bound_general).
+    * All-dimension Lew inequality for k^2 + a*k + b >= 0 and strictness for
+      k^2 + a*k + b > 0 (LewAllDimensions.lew_high_indices_general[_strict]).
+    * Unconditional cone-dimension threshold k >= C(n-2, r-1) for all r >= 2
+      (LewAllDimensions.lew_high_indices_from_cone_dim).
+    * Sharp r = 2 moment bound, k >= n - 2 inequality, and k > n - 2 strictness
+      (LewHighIndices.lew_moment_bound, lew_high_indices, lew_high_indices_strict).
+- Analytic proof + SymPy exact arithmetic (not formalized in Lean 4):
+    * Exact cone spectrum and moment saturation M_{n,r}(d) = n*d - R (Prop. 4.1).
+    * Strict separation k_0(n, r) <= d - 1 for r >= 3 outside n = r + 1 and
+      (r, n) = (3, 5), and asymptotic k_0(n, r) = 2(r-1)n/r + O_r(1) (Thm. 1.2(b,c)).
+    * Necessity direction of the r = 2 endpoint cone equality classification at
+      k = n - 2 (Thm. 1.4; verified exhaustively through n = 6, 1,048,576 families).
+
+7. SHA-256 ARTIFACT MANIFEST
+--------------------------------------------------------------------------------
+21112b776be25985543a2dbdcf4f4caba1acc0b2ad08bc0d6bc15daaa43ef842  paper.pdf
+bb6a98243afc91d5047bfed606e13b476171d003564fe3b0c578ff0f6ac4f51e  paper.tex
+121a6fd1d5873b6c8a2e7ccfc90e6b2d6e8af48635a73b917b18f4d15a84ae94  Proof.lean
+051f8489665afe541c99e0cef0d2e932a1407e2b366c36b7ea86a58cbe930c90  LewAllDimensions.lean
+27719a0e820880fa45f5b5a46011f18057b457e0df9ce2df64d1287dab041d43  verify.py
+2e3ee2428aadff34a7780f91ac525d375b191a8386398d2535d0d59a1d760577  verify_lew_general_r.py
+3adc926f1c27260a9014be9c93c53907b5dd64dda54a6ba96dd3b41b38b10ada  figure-light.svg
+b62c4d939459c33e5b3603fa581fb42ad48a34fbd715bd2c53cd5fd309dc73b7  figure-dark.svg
+================================================================================

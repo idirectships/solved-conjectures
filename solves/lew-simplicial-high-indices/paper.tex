@@ -1,0 +1,839 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage[margin=1.10in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\definecolor{MomentBlue}{HTML}{1D4ED8}
+\definecolor{LewAmber}{HTML}{B45309}
+\definecolor{ConeGreen}{HTML}{047857}
+\definecolor{CrossCrimson}{HTML}{BE123C}
+\definecolor{BandFill}{HTML}{EFF6FF}
+\definecolor{SlackFill}{HTML}{FEF3C7}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\cone}{cone}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\spanop}{span}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\TP}{\mathsf{T}}
+\newcommand{\ones}{\mathbf{1}}
+
+\title[Moment Bounds and Lew's Higher-Dimensional Brouwer Conjecture]{Universal Moment Bounds and High-Index Resolution of Lew's Higher-Dimensional Brouwer Conjecture}
+
+\author{Drew Garman}
+\address{LIGHTHOUSE Research, iDirect Ships, Phoenix, AZ, USA}
+\urladdr{https://drewgarman.dev \quad \text{\normalfont\texttt{https://idirectships.com/lighthouse}}}
+\date{November 28, 2026}
+
+\subjclass[2020]{Primary 05E45, 05C50; Secondary 15A42, 68V20}
+\keywords{Simplicial complex, upper Hodge Laplacian, Brouwer's conjecture, eigenvalue partial sums, overlap kernel, cone complex, Lean~4 formalization}
+
+\begin{document}
+
+\begin{abstract}
+Let $X$ be a finite simplicial complex on $n \ge r + 1$ vertices with $r \ge 2$, and let $S_k(L_{r-1}^+(X))$ denote the sum of the $k$ largest eigenvalues of its upper $(r-1)$-dimensional Hodge Laplacian $L_{r-1}^+(X) = \partial_r \partial_r^{\TP}$, extended by zeros.
+Lew (2025) conjectured that $S_k(L_{r-1}^+(X)) \le f_r(X) + \binom{k}{2} + rk$ for every $1 \le r \le \dim X$ and $1 \le k \le f_{r-1}(X)$, generalizing Brouwer's Laplacian conjecture from graphs ($r = 1$) to simplicial complexes.
+Using an exact unsigned-incidence recursion for the squared boundary-overlap kernel $K_{tu} = \langle b_t, b_u \rangle^2$ on $\binom{[n]}{r+1}$, we establish a universal rational moment bound valid in every dimension $r \ge 2$: for all $1 \le k \le R = \binom{n-1}{r}$,
+\[
+  S_k\bigl(L_{r-1}^+(X)\bigr) - f_r(X) \;\le\; \frac{n k \bigl((r - 1)R + k\bigr)}{r R + k},
+\]
+with equality attained at the cone multiplicity index $k = d = \binom{n-2}{r-1}$ by the simplicial cone $v_0 * K_{n-1}^{(r)}$.
+Direct algebraic comparison proves Lew's Conjecture~1.5 in every dimension $r \ge 2$ for all indices $k \ge k_0(n, r)$, where $k_0(n, r) = \frac{2(r-1)}{r}n + O_r(1) = O_r(n)$ out of $R = \binom{n-1}{r} = \Theta_r(n^r)$ cycle-space indices, strictly below the cone multiplicity $d = \Theta_r(n^{r-1})$ whenever $r \ge 3$, $n \ge r + 2$, and $(r, n) \ne (3, 5)$.
+In dimension $r = 2$ (triangle complexes), the comparison factors linearly at the exact threshold $k_0(n, 2) = d = n - 2$, yielding $S_k(L_1^+(X)) \le f_2(X) + \binom{k}{2} + 2k$ for all $k \ge n - 2$, strict inequality for all $k > n - 2$, and equality at $k = n - 2$ if and only if $X_2$ consists of all $\binom{n-1}{2}$ triangles through one fixed apex vertex.
+The proof is independent of the graph Brouwer theorem.
+All universal inequality statements across dimensions $r \ge 2$---the rational moment bound, the high-index resolution for $k^2 + a k + b \ge 0$ (including all $k \ge d$), strictness for $k^2 + a k + b > 0$, and the sharp $k \ge n - 2$ specialization at $r = 2$---are formally verified in Lean~4 with Mathlib using standard axioms only; cone moment saturation, asymptotic threshold comparisons, and the necessity direction of the $r = 2$ endpoint cone characterization are proved analytically and verified by exact symbolic arithmetic in SymPy.
+\end{abstract}
+
+\maketitle
+\enlargethispage{4pt}
+
+% ============================================================================
+\section{Introduction and Main Results}
+\label{sec:intro}
+% ============================================================================
+
+For a finite simple graph $G = (V, E)$ with Laplacian matrix $L(G) = D_G D_G^{\TP}$ and eigenvalues $\lambda_1(L(G)) \ge \lambda_2(L(G)) \ge \dots \ge \lambda_{|V|}(L(G)) = 0$, Brouwer conjectured that the spectral partial sums $S_k(L(G)) = \sum_{i=1}^k \lambda_i(L(G))$ satisfy
+\begin{equation}
+\label{eq:graph-brouwer}
+  S_k\bigl(L(G)\bigr) \;\le\; |E(G)| + \binom{k+1}{2}
+  \qquad (1 \le k \le |V(G)|);
+\end{equation}
+see Brouwer and Haemers~\cite[\S3.1]{BrouwerHaemers2012} and the closely related degree-conjugate majorization conjecture of Grone and Merris~\cite{GroneMerris1994}, proved by Bai~\cite{Bai2011}.
+Following resolutions at $k = 2$ by Haemers, Mohammadian, and Tayfeh-Rezaie~\cite{HMTR2010} and at $k = 3$ by Wang, Lin, Zhang, and Ye~\cite{WangEtAl2026}, Kothari and Tudose~\cite{KothariTudose2026} recently settled~\eqref{eq:graph-brouwer} for all graphs and all indices $k$.
+
+Let $X$ be a finite simplicial complex on vertex set $V$, fix an ordering of $V$, and for $1 \le r \le \dim X$ let $\partial_r \colon \R^{X_r} \to \R^{X_{r-1}}$ denote the oriented $r$-dimensional simplicial boundary operator, where $X_j$ is the set of $j$-dimensional faces of $X$ and $f_j(X) = |X_j|$.
+The \emph{upper $(r-1)$-Laplacian} $L_{r-1}^+(X) = \partial_r \partial_r^{\TP}$ and the \emph{down $r$-Laplacian} $L_r^-(X) = \partial_r^{\TP} \partial_r$ are positive-semidefinite real symmetric operators sharing the same nonzero spectrum counted with multiplicity.
+Two central partial-sum problems generalize~\eqref{eq:graph-brouwer} and Grone--Merris majorization to higher dimensions.
+First, Duval and Reiner~\cite[Conjecture~1.2]{DuvalReiner2002} conjectured that the spectrum of $L_r^-(X)$ is majorized by the conjugate partition of the vertex facet-degree sequence; Huang~\cite{Huang2026} recently proved the universal second partial-sum inequality while constructing counterexamples at every index $k \ge 5$.
+Second, Lew~\cite[Conjecture~1.5]{Lew2025} proposed a direct higher-dimensional extension of Brouwer's conjecture: for every finite simplicial complex $X$, every $1 \le r \le \dim X$, and every $1 \le k \le f_{r-1}(X)$,
+\begin{equation}
+\label{eq:lew-conj}
+  S_k\bigl(L_{r-1}^+(X)\bigr) \;\le\; f_r(X) + \binom{k}{2} + r k,
+\end{equation}
+where $S_k(M)$ denotes the sum of the $k$ largest eigenvalues of a positive-semidefinite matrix $M$, padded by zeros if $k$ exceeds the matrix order.
+At $r = 1$, $L_0^+(X) = L(G)$ and $\binom{k}{2} + k = \binom{k+1}{2}$, recovering~\eqref{eq:graph-brouwer}.
+
+Prior results on~\eqref{eq:lew-conj} for $r \ge 2$ include Lew's proof of $k = 1$~\cite[Proposition~7.4]{Lew2025}, the general quadratic bound $S_k(L_{r-1}^+(X)) \le f_r(X) + \binom{(r+1)k}{2}$~\cite[Corollary~1.7]{Lew2025}, and Lew's cone spectral shift~\cite[Lemma~7.2 and Proposition~7.3]{Lew2025}, which shows that coning a graph Brouwer equality instance over an $(r-1)$-simplex produces equality in~\eqref{eq:lew-conj}.
+More recently, Zhang, Song, and Fan~\cite[Theorem~1.6]{ZhangSongFan2026} applied~\eqref{eq:graph-brouwer} to $(r-2)$-face links to obtain
+\[
+  S_k\bigl(L_{r-1}^+(X)\bigr) \;\le\; \frac{r+1}{2}\, f_r(X) + \frac{f_{r-2}(X)}{r}\binom{k+1}{2},
+\]
+which for $r \ge 2$ carries a leading coefficient $\frac{r+1}{2} > 1$ on $f_r(X)$ and an $O(n^{r-1} k^2)$ additive term.
+
+\subsection*{Main results}
+Fix integers $r \ge 2$ and $n \ge r + 1$, and put
+\[
+  s \;=\; r + 1, \qquad
+  N \;=\; \binom{n}{s}, \qquad
+  R \;=\; \binom{n-1}{r}, \qquad
+  d \;=\; \binom{n-2}{r-1}.
+\]
+Let $B \in \R^{\binom{[n]}{r} \times \binom{[n]}{s}}$ denote the complete oriented $(r-1, r)$-boundary matrix on $[n] = \{0, \dots, n-1\}$.
+For any $r$-simplex family $F \subseteq \binom{[n]}{s}$, write $L_F = B_F B_F^{\TP} = \sum_{t \in F} b_t b_t^{\TP}$.
+As shown in Lemma~\ref{lem:zero-padding}, if $X$ is \emph{any} simplicial complex on $[n]$ with $X_r = F$, omitted $(r-1)$-faces outside the boundaries of $F$ contribute only zero rows and columns to $L_F$, so $S_k(L_{r-1}^+(X)) = S_k(L_F)$ for every $k \ge 1$.
+
+Our first main theorem gives a sharp rational envelope for $S_k(L_F) - |F|$ across all dimensions $r \ge 2$ and all indices $1 \le k \le R$.
+
+\begin{theorem}[All-Dimension Universal Rational Moment Bound]
+\label{thm:all-dim-moment}
+Let $r \ge 2$ and $n \ge r + 1$, and put $R = \binom{n-1}{r}$ and $d = \binom{n-2}{r-1}$. For every $r$-simplex family $F \subseteq \binom{[n]}{r+1}$ and every integer $1 \le k \le R$,
+\begin{equation}
+\label{eq:all-dim-moment}
+  S_k(L_F) - |F| \;\le\; M_{n,r}(k) \;\coloneqq\; \frac{n k \bigl((r - 1)R + k\bigr)}{r R + k}.
+\end{equation}
+For $k > R$, $S_k(L_F) = S_R(L_F)$ and hence $S_k(L_F) - |F| \le M_{n,r}(R) = (n - 1)R$.
+Moreover, in every dimension $r \ge 2$, the cone family $F_{\cone} = \{\, t \in \binom{[n]}{r+1} : v_0 \in t \,\}$ over $K_{n-1}^{(r)}$ attains equality in~\eqref{eq:all-dim-moment} at $k = d$, where $S_d(L_{F_{\cone}}) - |F_{\cone}| = M_{n,r}(d) = n d - R$.
+\end{theorem}
+
+Comparing $M_{n,r}(k)$ directly with Lew's excess bound $H_r(k) \coloneqq \binom{k}{2} + r k$ settles Conjecture~1.5 in every dimension $r \ge 2$ above an explicit $O_r(n)$ threshold $k_0(n, r)$.
+
+\begin{theorem}[High-Index Resolution of Lew's Conjecture~1.5 in Every Dimension $r \ge 2$]
+\label{thm:all-dim-lew}
+Let $r \ge 2$ and $n \ge r + 1$, with $R = \binom{n-1}{r}$ and $d = \binom{n-2}{r-1}$. Define
+\begin{equation}
+\label{eq:k0-def}
+\begin{aligned}
+  a &= rR + 2r - 1 - 2n, &\qquad
+  b &= R\bigl(r(2r - 1) - 2n(r - 1)\bigr), \\
+  \kappa(n, r) &= \frac{-a + \sqrt{a^2 - 4b}}{2}, &\qquad
+  k_0(n, r) &= \bigl\lceil \kappa(n, r) \bigr\rceil.
+\end{aligned}
+\end{equation}
+Then:
+\begin{enumerate}[label=(\alph*), leftmargin=2.2em]
+  \item $1 \le k_0(n, r) \le d \le R$, and for every simplicial complex $X$ on $n$ vertices and every integer $k \ge k_0(n, r)$,
+  \begin{equation}
+  \label{eq:all-dim-lew}
+    S_k\bigl(L_{r-1}^+(X)\bigr) \;\le\; f_r(X) + \binom{k}{2} + r k,
+  \end{equation}
+  with strict inequality for every $k > \kappa(n, r)$.
+  \item The threshold satisfies $k_0(n, r) = d$ if and only if $r = 2$, $n = r + 1$, or $(r, n) = (3, 5)$; in all other cases $k_0(n, r) \le d - 1$.
+  \item For each fixed $r \ge 2$ as $n \to \infty$,
+  \[
+    \kappa(n, r) \;=\; \frac{2(r - 1)}{r} n - (2r - 1) + O_r(n^{2-r}),
+    \qquad
+    k_0(n, r) \;=\; \frac{2(r - 1)}{r} n + O_r(1),
+  \]
+  establishing~\eqref{eq:lew-conj} for all but the first $O_r(n)$ out of $R = \binom{n-1}{r} = \Theta_r(n^r)$ nontrivial spectral indices (and out of $\binom{n}{r} = \Theta_r(n^r)$ total indices when $f_{r-1}(X) = \binom{n}{r}$).
+\end{enumerate}
+\end{theorem}
+
+Part~(b) of Theorem~\ref{thm:all-dim-lew} uncovers an unexpected dimensional dichotomy between $r = 2$ and $r \ge 3$.
+While the cone $v_0 * K_{n-1}^{(r)}$ saturates the moment envelope $M_{n,r}(k)$ at $k = d = \binom{n-2}{r-1}$ in every dimension, for $r \ge 3$ and $n \ge r + 2$ the cone itself has strict slack against Lew's bound~\eqref{eq:all-dim-lew} at $k = d$, and $M_{n,r}(k)$ already drops below $H_r(k)$ at the linear scale $k_0(n, r) = O_r(n) \ll \Theta_r(n^{r-1}) = d$ (for instance, at $(r, n) = (4, 9)$ we have $k_0 = 7$ versus $d = 35$ and $R = 70$; see Table~\ref{tab:threshold-grid}).
+
+In dimension $r = 2$ (triangle complexes), the threshold quadratic $k^2 + a k + b$ factors into linear factors over $\mathbb{Z}$, pinning $\kappa(n, 2) = k_0(n, 2) = d = n - 2$ exactly and permitting a complete equality classification at the endpoint $k = n - 2$.
+
+\begin{theorem}[Sharp High-Index Theorem and Strictness for Triangle Complexes]
+\label{thm:r2-sharp}
+Let $n \ge 3$, $R = \binom{n-1}{2}$, and let $X$ be any simplicial complex on $n$ vertices with triangle set $F = X_2 \subseteq \binom{[n]}{3}$.
+\begin{enumerate}[label=(\alph*), leftmargin=2.2em]
+  \item For all $1 \le k \le R$, $S_k(L_1^+(X)) - |F| \le \frac{n k (R + k)}{2R + k}$.
+  \item For every integer $k \ge n - 2$,
+  \begin{equation}
+  \label{eq:r2-lew}
+    S_k\bigl(L_1^+(X)\bigr) \;=\; S_k(L_F) \;\le\; |F| + \binom{k}{2} + 2k,
+  \end{equation}
+  and the inequality is strict for every $k > n - 2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Endpoint Equality Classification at $r = 2$, $k = n - 2$]
+\label{thm:equality}
+Let $n \ge 3$ and $F \subseteq \binom{[n]}{3}$. Equality holds in~\eqref{eq:r2-lew} at $k = n - 2$,
+\[
+  S_{n-2}(L_F) \;=\; |F| + \binom{n-2}{2} + 2(n - 2),
+\]
+if and only if there exists a vertex $v_0 \in [n]$ such that $F = \{\, t \in \binom{[n]}{3} : v_0 \in t \,\}$, that is, $F$ is the triangle set of the cone $v_0 * K_{n-1}$ (with $|F| = R = \binom{n-1}{2}$ and $S_{n-2}(L_F) = n(n - 2)$).
+\end{theorem}
+
+\begin{figure}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+  % ---- Left Panel: Bounds for r = 2, n = 7, R = 15 ----
+  \begin{scope}[shift={(0,0)}]
+    \fill[BandFill] (2.40,0.45) rectangle (6.40,4.50);
+    \draw[CrossCrimson, densely dashed, line width=0.7pt] (2.40,0.45) -- (2.40,4.50);
+
+    \fill[SlackFill, opacity=0.65]
+      (2.40,1.030) -- (2.80,1.233) -- (3.20,1.465) -- (3.60,1.726) -- (4.00,2.016) --
+      (4.40,2.335) -- (4.80,2.683) -- (5.20,3.060) -- (5.60,3.466) -- (6.00,3.901) -- (6.40,4.365) --
+      (6.40,2.480) -- (6.00,2.322) -- (5.60,2.167) -- (5.20,2.013) -- (4.80,1.862) --
+      (4.40,1.719) -- (4.00,1.577) -- (3.60,1.438) -- (3.20,1.302) -- (2.80,1.166) -- cycle;
+
+    \foreach \yv/\ylbl in {0/0, 20/20, 60/60, 100/100, 135/135} {
+      \pgfmathsetmacro{\yy}{0.45 + 0.029*\yv}
+      \draw[black!12, line width=0.4pt] (0.40,\yy) -- (6.55,\yy);
+      \node[left, font=\scriptsize, inner sep=2pt] at (0.38,\yy) {\ylbl};
+    }
+    \foreach \kv/\klbl in {1/1, 5/{5}, 9/9, 13/13, 15/{15}} {
+      \pgfmathsetmacro{\xx}{0.40 + 0.40*\kv}
+      \draw[black!10, line width=0.4pt] (\xx,0.45) -- (\xx,4.50);
+      \draw[black!70, line width=0.6pt] (\xx,0.45) -- (\xx,0.37);
+      \node[below, font=\scriptsize, inner sep=2pt] at (\xx,0.36) {\klbl};
+    }
+
+    \draw[->, line width=0.75pt, black!85] (0.40,0.45) -- (6.68,0.45);
+    \draw[->, line width=0.75pt, black!85] (0.40,0.45) -- (0.40,4.65);
+    \node[below, font=\footnotesize] at (3.50,-0.04) {Index $k$ ($r=2,\; n=7,\; R=15,\; k_0=n-2=5$)};
+    \node[rotate=90, above, font=\footnotesize] at (-0.28,2.50) {Excess $S_k(L_F) - f_2$};
+
+    \draw[LewAmber, densely dashed, line width=1.25pt]
+      plot[smooth] coordinates {
+        (0.80,0.508) (1.20,0.595) (1.60,0.711) (2.00,0.856) (2.40,1.030)
+        (2.80,1.233) (3.20,1.465) (3.60,1.726) (4.00,2.016) (4.40,2.335)
+        (4.80,2.683) (5.20,3.060) (5.60,3.466) (6.00,3.901) (6.40,4.365)
+      };
+
+    \draw[MomentBlue, line width=1.35pt]
+      plot[smooth] coordinates {
+        (0.80,0.555) (1.20,0.666) (1.60,0.783) (2.00,0.905) (2.40,1.030)
+        (2.80,1.158) (3.20,1.290) (3.60,1.425) (4.00,1.563) (4.40,1.719)
+        (4.80,1.862) (5.20,2.013) (5.60,2.167) (6.00,2.322) (6.40,2.480)
+      };
+
+    \draw[ConeGreen, line width=1.15pt]
+      (1.60,0.624) -- (2.00,0.827) -- (2.40,1.030) -- (6.40,1.320);
+
+    \draw[CrossCrimson, line width=1.1pt] (2.40,1.030) circle (3.2pt);
+    \fill[CrossCrimson] (2.40,1.030) circle (1.5pt);
+    \draw[CrossCrimson, line width=0.6pt] (2.51,1.00) -- (3.00,0.75);
+    \node[right, font=\scriptsize, text=CrossCrimson] at (2.98,0.73) {$k=k_0=5$ (excess $20$)};
+
+    \fill[white, draw=black!20, rounded corners=2pt] (0.56,2.82) rectangle (4.14,4.36);
+    \draw[LewAmber, densely dashed, line width=1.2pt] (0.70,4.10) -- (1.18,4.10);
+    \node[right, font=\scriptsize] at (1.22,4.10) {Lew bound $\binom{k}{2}+2k$};
+    \draw[MomentBlue, line width=1.3pt] (0.70,3.62) -- (1.18,3.62);
+    \node[right, font=\scriptsize] at (1.22,3.62) {Moment bound $M_{7,2}(k)$};
+    \draw[ConeGreen, line width=1.15pt] (0.70,3.14) -- (1.18,3.14);
+    \node[right, font=\scriptsize] at (1.22,3.14) {$S_k(L_{\cone(K_6)}) - f_2$};
+
+    \node[font=\scriptsize, text=LewAmber!90!black] at (5.75,2.62) {strict slack};
+  \end{scope}
+
+  % ---- Right Panel: Extremal Cone Complex v_0 * K_6 ----
+  \begin{scope}[shift={(11.05,2.42)}]
+    \coordinate (A) at (0,1.88);
+    \coordinate (V1) at (-1.75,0.05);
+    \coordinate (V2) at (-0.65,0.48);
+    \coordinate (V3) at (0.75,0.44);
+    \coordinate (V4) at (1.75,-0.02);
+    \coordinate (V5) at (1.15,-0.68);
+    \coordinate (V6) at (-1.15,-0.68);
+
+    \fill[MomentBlue!12] (A) -- (V1) -- (V2) -- cycle;
+    \fill[MomentBlue!10] (A) -- (V2) -- (V3) -- cycle;
+    \fill[MomentBlue!12] (A) -- (V3) -- (V4) -- cycle;
+    \fill[MomentBlue!18] (A) -- (V6) -- (V1) -- cycle;
+    \fill[MomentBlue!18] (A) -- (V4) -- (V5) -- cycle;
+    \fill[MomentBlue!24] (A) -- (V5) -- (V6) -- cycle;
+
+    \foreach \u/\v in {V1/V3, V1/V4, V1/V5, V2/V4, V2/V5, V2/V6, V3/V5, V3/V6, V4/V6} {
+      \draw[black!35, densely dashed, line width=0.45pt] (\u) -- (\v);
+    }
+    \draw[black!65, line width=0.75pt] (V1) -- (V2) -- (V3) -- (V4) -- (V5) -- (V6) -- cycle;
+
+    \foreach \v in {V1,V2,V3,V4,V5,V6} {
+      \draw[MomentBlue, line width=0.95pt] (A) -- (\v);
+    }
+
+    \foreach \v/\pos/\lbl in {V1/left/$v_1$, V2/below/$v_2$, V3/below/$v_3$, V4/right/$v_4$, V5/below right/$v_5$, V6/below left/$v_6$} {
+      \fill[black!85] (\v) circle (1.7pt);
+      \node[\pos, font=\scriptsize, inner sep=2pt] at (\v) {\lbl};
+    }
+    \fill[CrossCrimson] (A) circle (2.3pt);
+    \node[above, font=\footnotesize, text=CrossCrimson] at (A) {$v_0$ (apex)};
+
+    \node[align=center, font=\scriptsize] at (0,-1.52)
+      {Cone $F_{\cone} = v_0 * K_{n-1}^{(r)}$ ($f_r = R = \binom{n-1}{r}$)\\[2pt]
+       Nonzero spectrum: $n^{(d)},\; 1^{(R-d)}$ ($d = \binom{n-2}{r-1}$)\\[2pt]
+       Saturates $S_d - R = M_{n,r}(d) = nd - R$};
+  \end{scope}
+\end{tikzpicture}%
+}
+\caption{Left: Excess partial-sum bounds at $r = 2$, $n = 7$ ($R = 15$), showing the triple intersection $M_{7,2}(5) = \binom{5}{2} + 10 = S_5(L_{\cone(K_6)}) - 15 = 20$ at $k = n - 2 = 5$ and strict separation for $k > 5$. Right: The simplicial cone $v_0 * K_{n-1}^{(r)}$, which saturates the moment bound~\eqref{eq:all-dim-moment} at $k = d = \binom{n-2}{r-1}$ in every dimension $r \ge 2$ and uniquely attains~\eqref{eq:r2-lew} at $r = 2$, $k = n - 2$.}
+\label{fig:moment-crossing}
+\end{figure}
+
+\subsection*{Organization}
+Section~\ref{sec:boundary} establishes the complete boundary identities and active-eigenspace reduction in general dimension $r \ge 2$.
+Section~\ref{sec:kernel-moment} proves the unsigned-incidence recursion for the overlap kernel $K$, derives the centered norm bound $y^{\TP} K y \le r n \|y\|_2^2$, and proves Theorem~\ref{thm:all-dim-moment}.
+Section~\ref{sec:threshold-cone} analyzes the threshold polynomial and cone spectrum in general dimension, proving Theorems~\ref{thm:all-dim-lew} and~\ref{thm:r2-sharp}.
+Section~\ref{sec:equality} diagonalizes $K$ on the $r = 2$ inclusion flag to establish endpoint rigidity (Theorem~\ref{thm:equality}) and non-apex perturbation slack.
+Section~\ref{sec:verification} documents our Lean~4 formalizations across all dimensions $r \ge 2$ and at $r = 2$, the $18$-row threshold grid ($r \in \{2, 3, 4\}$, $4 \le n \le 9$), and the exhaustive $r = 2$ census through $n = 6$.
+
+% ============================================================================
+\section{Complete Boundary Identities and Spectral Reduction}
+\label{sec:boundary}
+% ============================================================================
+
+Fix integers $r \ge 2$ and $n \ge s \coloneqq r + 1$, and order $[n] = \{0, 1, \dots, n-1\}$ naturally.
+Identify $\binom{[n]}{j}$ with increasing $j$-tuples $(v_0 < v_1 < \dots < v_{j-1})$ in $[n]$.
+Let $B \in \R^{\binom{[n]}{r} \times \binom{[n]}{s}}$ and $D \in \R^{\binom{[n]}{r-1} \times \binom{[n]}{r}}$ denote the standard alternating boundary matrices: for $t = (v_0, \dots, v_r) \in \binom{[n]}{s}$ and $e \in \binom{[n]}{r}$,
+\[
+  B_{e, t} \;=\;
+  \begin{cases}
+    (-1)^j & \text{if } e = t \setminus \{v_j\} \text{ for some } 0 \le j \le r,\\
+    0 & \text{otherwise},
+  \end{cases}
+\]
+and analogously for $D$ (which is nonempty since $r - 1 \ge 1$).
+Write $b_t \in \R^{\binom{[n]}{r}}$ for column $t$ of $B$, so $\|b_t\|_2^2 = s = r + 1$.
+For any $F \subseteq \binom{[n]}{s}$, let $L_F = B_F B_F^{\TP} = \sum_{t \in F} b_t b_t^{\TP}$.
+
+\begin{lemma}[Invariance under omitted lower faces]
+\label{lem:zero-padding}
+Let $X$ be any simplicial complex on vertex set $[n]$ with $r$-simplices $F = X_r \subseteq \binom{[n]}{s}$ and $(r-1)$-simplices $X_{r-1} \subseteq \binom{[n]}{r}$. Then $S_k(L_{r-1}^+(X)) = S_k(L_F)$ for every integer $k \ge 1$.
+\end{lemma}
+
+\begin{proof}
+Since $X$ is closed under taking faces, every $(r-1)$-face in the boundary of every $t \in F$ belongs to $X_{r-1}$.
+Hence the rows of $B_F$ indexed by $\binom{[n]}{r} \setminus X_{r-1}$ vanish identically, so $L_F$ is orthogonally congruent to $L_{r-1}^+(X) \oplus 0_{\binom{n}{r} - f_{r-1}(X)}$.
+Because $L_{r-1}^+(X) \succeq 0$, appending zero eigenvalues leaves $S_k$ invariant for every $k \ge 1$.
+\end{proof}
+
+\begin{lemma}[Complete $(r-1)$-dimensional Hodge decomposition]
+\label{lem:complete-boundary}
+Let $r \ge 2$, $n \ge s = r + 1$, $N = \binom{n}{s}$, $R = \binom{n-1}{r}$, and $W = \frac{1}{n} B B^{\TP} \in \R^{\binom{[n]}{r} \times \binom{[n]}{r}}$. Then:
+\begin{enumerate}[label=(\alph*), leftmargin=2.2em]
+  \item $D B = 0$ and $B B^{\TP} + D^{\TP} D = n I_{\binom{[n]}{r}}$.
+  \item $W^{\TP} = W$, $W B = B$, $W^2 = W$, $\tr W = R$, and $s N = n R$.
+  \item For every $F \subseteq \binom{[n]}{s}$, $W L_F = L_F W = L_F$ and $0 \preceq L_F \preceq n W$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The simplicial chain identity $\partial_{r-1} \partial_r = 0$ gives $D B = 0$.
+Compare $(B B^{\TP})_{e_1, e_2}$ and $(D^{\TP} D)_{e_1, e_2}$ for $e_1, e_2 \in \binom{[n]}{r}$.
+If $e_1 = e_2$, then $e_1$ lies in $n - r$ $s$-subsets and contains $r$ $(r-1)$-subsets, giving $(n - r) + r = n$.
+If $e_1 \ne e_2$ and $|e_1 \cap e_2| \le r - 2$, then $|e_1 \cup e_2| \ge r + 2 > s$, so both off-diagonal entries vanish.
+If $|e_1 \cap e_2| = r - 1$, then $\sigma = e_1 \cap e_2 \in \binom{[n]}{r-1}$ is their unique common $(r-1)$-face and $t_0 = e_1 \cup e_2 \in \binom{[n]}{s}$ is their unique common $s$-face.
+Moreover, the only $r$-subsets of $t_0$ containing $\sigma$ are $e_1$ and $e_2$, so $0 = (D b_{t_0})_\sigma = D_{\sigma, e_1} B_{e_1, t_0} + D_{\sigma, e_2} B_{e_2, t_0}$.
+Since these four incidence entries lie in $\{\pm 1\}$, $B_{e_1, t_0} B_{e_2, t_0} = - D_{\sigma, e_1} D_{\sigma, e_2} = -(D^{\TP} D)_{e_1, e_2}$, proving~(a).
+
+Multiplying~(a) on the right by $B$ and applying $D B = 0$ gives $B B^{\TP} B = n B$, so $W B = B$ and $W^2 = W$.
+Taking traces gives $n \tr W = \tr(B B^{\TP}) = (n - r)\binom{n}{r} = n \binom{n-1}{r} = n R$, while $\tr(B^{\TP} B) = s N = \tr(B B^{\TP}) = n R$, proving~(b).
+Finally, $W b_t = b_t$ implies $W L_F = L_F$, and $n W - L_F = \sum_{t \notin F} b_t b_t^{\TP} \succeq 0$, proving~(c).
+\end{proof}
+
+\begin{lemma}[Active eigenspace projector reduction]
+\label{lem:spectral-reduction}
+Let $r \ge 2$, $n \ge r + 1$, $F \subseteq \binom{[n]}{r+1}$, and $k \ge 1$. There exists an integer $p$ with $0 \le p \le \min(k, R)$ such that either:
+\begin{enumerate}[label=(\roman*), leftmargin=2.2em]
+  \item $p = 0$ and $S_k(L_F) = 0$; or
+  \item $1 \le p \le R$ and there exists a symmetric matrix $P \in \R^{\binom{[n]}{r} \times \binom{[n]}{r}}$ satisfying $P^{\TP} = P = P^2$, $W P = P$, $\tr P = p$, and $S_k(L_F) = \tr(P L_F)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $u_1, \dots, u_{\binom{n}{r}}$ be an orthonormal eigenbasis of $L_F$ with eigenvalues $\lambda_1 \ge \dots \ge \lambda_{\binom{n}{r}} \ge 0$, and put $I_+ = \{\, i \le \min(k, \binom{n}{r}) : \lambda_i > 0 \,\}$ and $p = |I_+| \le k$.
+If $p = 0$, then $S_k(L_F) = 0$.
+If $p \ge 1$, set $P = \sum_{i \in I_+} u_i u_i^{\TP}$, so $P^{\TP} = P = P^2$, $\tr P = p$, and $\tr(P L_F) = \sum_{i \in I_+} \lambda_i = S_k(L_F)$.
+For $i \in I_+$, $\lambda_i W u_i = W L_F u_i = L_F u_i = \lambda_i u_i$ gives $W u_i = u_i$, so $W P = P = P W$.
+Consequently $(W - P)^2 = W - P$ is symmetric idempotent, whence $R - p = \tr(W - P) = \|W - P\|_F^2 \ge 0$.
+\end{proof}
+
+% ============================================================================
+\section{Unsigned Incidence Recursion and the Universal Moment Bound}
+\label{sec:kernel-moment}
+% ============================================================================
+
+Equip $\R^{\binom{[n]}{r} \times \binom{[n]}{r}}$ with the Frobenius inner product $\langle X, Y \rangle_F = \tr(X^{\TP} Y)$, and define the linear operator $A \colon \R^{\binom{[n]}{r} \times \binom{[n]}{r}} \to \R^{\binom{[n]}{s}}$ by $(A Z)_t = \langle Z, b_t b_t^{\TP} \rangle_F = b_t^{\TP} Z b_t$.
+Its adjoint is $A^* y = \sum_{t \in \binom{[n]}{s}} y_t\, b_t b_t^{\TP}$, and the symmetric overlap operator $K = A A^*$ on $\R^{\binom{[n]}{s}}$ has entries
+\[
+  K_{tu} \;=\; \langle b_t, b_u \rangle^2 \qquad \bigl(t, u \in \tbinom{[n]}{s}\bigr).
+\]
+For each $1 \le j \le s$, let $C_j \in \R^{\binom{[n]}{j-1} \times \binom{[n]}{j}}$ denote the unsigned $(0, 1)$ inclusion matrix with entries $(C_j)_{a, b} = \ones_{a \subseteq b}$; in particular, $\binom{[n]}{0} = \{\emptyset\}$ is a singleton and $C_1 = \ones_n^{\TP} \in \R^{1 \times n}$.
+
+\begin{lemma}[All-dimension unsigned incidence recursion]
+\label{lem:unsigned-recursion}
+For every $r \ge 2$ and $n \ge s = r + 1$:
+\begin{enumerate}[label=(\alph*), leftmargin=2.2em]
+  \item $K = s(s - 1) I_{\binom{[n]}{s}} + C_s^{\TP} C_s$.
+  \item For every $2 \le j \le s$, $C_j C_j^{\TP} = (n - 2j + 2) I_{\binom{[n]}{j-1}} + C_{j-1}^{\TP} C_{j-1}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) On the diagonal, $K_{tt} = \|b_t\|_2^4 = s^2 = s(s - 1) + s = s(s - 1) + (C_s^{\TP} C_s)_{tt}$.
+For distinct $s$-subsets $t \ne u$, $|t \cap u| \le s - 1 = r$.
+If $|t \cap u| = r$, then $t \cap u$ is their unique shared $r$-face, so $\langle b_t, b_u \rangle = \pm 1$ and $K_{tu} = 1 = (C_s^{\TP} C_s)_{tu}$; if $|t \cap u| \le r - 1$, they share no $r$-face and both entries vanish.
+
+(b) Let $a, a' \in \binom{[n]}{j-1}$.
+If $a = a'$, then $a$ lies in $n - (j - 1) = n - j + 1$ $j$-subsets and contains $j - 1$ $(j - 2)$-subsets, matching $(n - 2j + 2) + (j - 1) = n - j + 1$.
+If $a \ne a'$, then $(C_j C_j^{\TP})_{a, a'}$ and $(C_{j-1}^{\TP} C_{j-1})_{a, a'}$ both equal $1$ when $|a \cap a'| = j - 2$ (via $a \cup a'$ and $a \cap a'$, respectively) and both equal $0$ when $|a \cap a'| \le j - 3$.
+\end{proof}
+
+\begin{proposition}[Centered overlap kernel bound]
+\label{prop:centered-kernel}
+Let $r \ge 2$ and $n \ge s = r + 1$.
+\begin{enumerate}[label=(\alph*), leftmargin=2.2em]
+  \item For every $1 \le j \le s$ and every centered vector $v \in \ones_{\binom{[n]}{j}}^\perp$, $\|C_j v\|_2^2 \le (j - 1)(n - j) \|v\|_2^2$.
+  \item For every centered vector $y \in \ones_{\binom{[n]}{s}}^\perp$,
+  \begin{equation}
+  \label{eq:all-dim-K-bound}
+    y^{\TP} K y \;\le\; r n \|y\|_2^2.
+  \end{equation}
+  Moreover, $K \ones = s n \ones$, and whenever $n \ge r + 2$, the eigenvalue $r n$ is attained on $\ones^\perp$ by $y_t = \ones_{i \in t} - \ones_{j \in t}$ for any distinct $i, j \in [n]$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Every column of $C_j$ has sum $j$ and every row has sum $n - j + 1$.
+Thus $C_j$ maps $\ones_{\binom{[n]}{j}}^\perp$ into $\ones_{\binom{[n]}{j-1}}^\perp$, $C_j^{\TP}$ maps $\ones_{\binom{[n]}{j-1}}^\perp$ into $\ones_{\binom{[n]}{j}}^\perp$, and these two restrictions are mutually adjoint, so they have equal operator norms.
+We prove~(a) by induction on $j \in \{1, \dots, s\}$.
+For $j = 1$, $\ones_{\binom{[n]}{0}}^\perp = \{0\}$ (and directly $C_1 v = \ones_n^{\TP} v = 0$ for $v \in \ones_n^\perp$), giving $\|C_1 v\|_2^2 = 0 = (1 - 1)(n - 1)\|v\|_2^2$.
+For $2 \le j \le s$, assume the claim holds at $j - 1$, and let $w \in \ones_{\binom{[n]}{j-1}}^\perp$.
+Applying Lemma~\ref{lem:unsigned-recursion}(b) and the induction hypothesis gives
+\begin{align*}
+  \|C_j^{\TP} w\|_2^2 \;=\; w^{\TP} C_j C_j^{\TP} w
+  &\;=\; (n - 2j + 2)\|w\|_2^2 + \|C_{j-1} w\|_2^2 \\
+  &\;\le\; \bigl((n - 2j + 2) + (j - 2)(n - j + 1)\bigr)\|w\|_2^2
+  \;=\; (j - 1)(n - j)\|w\|_2^2.
+\end{align*}
+Since $(C_j|_{\ones^\perp})^* = C_j^{\TP}|_{\ones^\perp}$, it follows that $\|C_j v\|_2^2 \le (j - 1)(n - j)\|v\|_2^2$ for all $v \in \ones_{\binom{[n]}{j}}^\perp$, proving~(a).
+Note that this equality-plus-induction step requires no sign assumption on $n - 2j + 2$ and covers $j > (n + 2)/2$ directly.
+
+Setting $j = s = r + 1$ in~(a) and applying Lemma~\ref{lem:unsigned-recursion}(a) to $y \in \ones_{\binom{[n]}{s}}^\perp$ gives
+\[
+  y^{\TP} K y \;=\; r(r + 1)\|y\|_2^2 + \|C_s y\|_2^2
+  \;\le\; \bigl(r(r + 1) + r(n - r - 1)\bigr)\|y\|_2^2
+  \;=\; r n \|y\|_2^2.
+\]
+Each row of $K$ sums to $s^2 + s(n - s) = s n$.
+When $n \ge s + 1$ and $i \ne j$, the vector $u_{\{i\}}(t) = \ones_{i \in t}$ satisfies $(K u_{\{i\}})(t) = s^2 + (s - 1)(n - s) = r n + s$ if $i \in t$ and $(K u_{\{i\}})(t) = s$ if $i \notin t$ (replacing any of the $s$ elements of $t$ by $i$); subtracting for $i$ and $j$ cancels the constant $s \ones$ and yields $K(u_{\{i\}} - u_{\{j\}}) = r n (u_{\{i\}} - u_{\{j\}})$ with $u_{\{i\}} - u_{\{j\}} \ne 0$.
+\end{proof}
+
+\begin{proposition}[Projector first and second moments in dimension $r \ge 2$]
+\label{prop:all-dim-moments}
+Let $r \ge 2$, $n \ge s = r + 1$, $R = \binom{n-1}{r}$, and $1 \le p \le R$. Let $P \in \R^{\binom{[n]}{r} \times \binom{[n]}{r}}$ satisfy $P^{\TP} = P = P^2$, $W P = P$, and $\tr P = p$, and put $x_t = b_t^{\TP} P b_t$ for $t \in \binom{[n]}{s}$. Then $x_t \ge 0$ for all $t$,
+\begin{equation}
+\label{eq:all-dim-x-moments}
+  \sum_{t \in \binom{[n]}{s}} x_t \;=\; n p,
+  \qquad\text{and}\qquad
+  \sum_{t \in \binom{[n]}{s}} x_t^2 \;\le\; n p\Bigl(r + \frac{p}{R}\Bigr).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Since $P = P^{\TP} P$ and $P W = (W P)^{\TP} = P$, we have $x_t = \|P b_t\|_2^2 \ge 0$ and $\sum_t x_t = \tr(P B B^{\TP}) = n \tr(P W) = n p$.
+Set $Z = P - \frac{p}{R} W$.
+Using $P^2 = P = P W = W P$, $W^2 = W$, $\tr P = p$, and $\tr W = R$, we find $\|Z\|_F^2 = \tr(Z^2) = p - \frac{p^2}{R}$.
+Because $(A W)_t = b_t^{\TP} W b_t = \|b_t\|_2^2 = s$, the vector $y = A Z = x - \frac{s p}{R} \ones$ has coordinate sum $n p - N \frac{s p}{R} = 0$ by $s N = n R$ (Lemma~\ref{lem:complete-boundary}(b)).
+By Cauchy--Schwarz and Proposition~\ref{prop:centered-kernel}(b),
+\begin{equation}
+\label{eq:all-dim-cs}
+  \|y\|_2^4 \;=\; \langle Z, A^* y \rangle_F^2 \;\le\; \|Z\|_F^2\, (y^{\TP} K y) \;\le\; r n \Bigl(p - \frac{p^2}{R}\Bigr) \|y\|_2^2,
+\end{equation}
+whence $\|y\|_2^2 \le r n (p - p^2/R)$ (both for $y = 0$ and $y \ne 0$).
+Restoring the mean via $y \perp \ones$ and $N = \frac{n R}{s}$ yields
+\[
+  \sum_{t \in \binom{[n]}{s}} x_t^2 \;=\; \|y\|_2^2 + N\Bigl(\frac{s p}{R}\Bigr)^2
+  \;\le\; r n\Bigl(p - \frac{p^2}{R}\Bigr) + \frac{s n p^2}{R}
+  \;=\; n p\Bigl(r + \frac{p}{R}\Bigr),
+\]
+since $s - r = 1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:all-dim-moment} (Inequality~\eqref{eq:all-dim-moment})]
+First let $P$ be any projector as in Proposition~\ref{prop:all-dim-moments} of rank $1 \le p \le R$, and put $c = r + \frac{p}{R}$.
+Because $r \ge 2$ and $p \ge 1$, we have $c > 2$, so $1 - \frac{2}{c} > 0$.
+Therefore the scalar quadratic
+\begin{equation}
+\label{eq:hc-def}
+  h_c(u) \;=\; \frac{u^2}{c^2} + \Bigl(1 - \frac{2}{c}\Bigr) u \qquad (u \ge 0)
+\end{equation}
+satisfies $h_c(u) \ge 0$ (with equality iff $u = 0$) and $h_c(u) - (u - 1) = \frac{(u - c)^2}{c^2} \ge 0$ (with equality iff $u = c$).
+Applying $x_t - 1 \le h_c(x_t)$ on $F$, $0 \le h_c(x_t)$ outside $F$, and~\eqref{eq:all-dim-x-moments} gives
+\begin{equation}
+\label{eq:trace-bound-general}
+  \tr(P L_F) - |F| \;\le\; \sum_{t \in \binom{[n]}{s}} h_c(x_t)
+  \;\le\; \frac{n p c}{c^2} + \Bigl(1 - \frac{2}{c}\Bigr) n p
+  \;=\; n p\Bigl(1 - \frac{1}{c}\Bigr)
+  \;=\; M_{n,r}(p).
+\end{equation}
+Moreover, $\xi \mapsto M_{n,r}(\xi) = \frac{n \xi ((r - 1)R + \xi)}{r R + \xi}$ is strictly increasing on $[0, \infty)$ because for $0 \le \xi_1 < \xi_2$,
+\begin{equation}
+\label{eq:M-mono}
+  M_{n,r}(\xi_2) - M_{n,r}(\xi_1) \;=\;
+  \frac{n(\xi_2 - \xi_1)\bigl(r(r - 1)R^2 + r R(\xi_1 + \xi_2) + \xi_1 \xi_2\bigr)}{(r R + \xi_1)(r R + \xi_2)} \;>\; 0.
+\end{equation}
+For any $k \ge 1$, Lemma~\ref{lem:spectral-reduction} supplies $0 \le p \le \min(k, R)$ such that either $p = 0$ (giving $S_k(L_F) - |F| = -|F| \le 0 \le M_{n,r}(\min(k, R))$) or $p \ge 1$ (giving $S_k(L_F) - |F| \le M_{n,r}(p) \le M_{n,r}(\min(k, R))$ by~\eqref{eq:trace-bound-general} and~\eqref{eq:M-mono}).
+This proves~\eqref{eq:all-dim-moment} for $1 \le k \le R$ and the $M_{n,r}(R)$ cap for $k > R$; saturation by $F_{\cone}$ at $k = d$ is proved in Proposition~\ref{prop:cone-spectrum} below.
+\end{proof}
+
+% ============================================================================
+\section{Cone Saturation, Threshold Asymptotics, and High-Index Proofs}
+\label{sec:threshold-cone}
+% ============================================================================
+
+We next compute the exact spectrum of the simplicial cone $v_0 * K_{n-1}^{(r)}$ in every dimension $r \ge 2$ and use it to locate the threshold $k_0(n, r)$ relative to $d = \binom{n-2}{r-1}$.
+
+\begin{proposition}[General-dimension cone spectrum and moment saturation]
+\label{prop:cone-spectrum}
+Let $r \ge 2$, $n \ge r + 1$, $R = \binom{n-1}{r}$, and $d = \binom{n-2}{r-1}$. For $v_0 \in [n]$, let $F_{\cone} = \{\, t \in \binom{[n]}{r+1} : v_0 \in t \,\}$. Then $|F_{\cone}| = R$, the nonzero eigenvalues of $L_{F_{\cone}}$ consist of $n$ with multiplicity $d$ and $1$ with multiplicity $R - d$, and at $k = d$,
+\[
+  S_d(L_{F_{\cone}}) - |F_{\cone}| \;=\; n d - R \;=\; M_{n,r}(d).
+\]
+\end{proposition}
+
+\begin{proof}
+Relabeling vertices if necessary, take $v_0 = 0$, so $|F_{\cone}| = \binom{n-1}{r} = R$.
+Partition $\binom{[n]}{r}$ into the $R$ base faces $E_{\mathrm{base}} = \binom{[n]\setminus\{0\}}{r}$ and the $\binom{n-1}{r-1}$ apex faces $E_{\mathrm{apex}} = \{\, \{0\} \cup \sigma : \sigma \in \binom{[n]\setminus\{0\}}{r-1} \,\}$.
+Each facet $t = \{0\} \cup e \in F_{\cone}$ ($e \in E_{\mathrm{base}}$) has boundary entry $+1$ on $e$ and $-D_0(\sigma, e)$ on $\{0\} \cup \sigma$, where $D_0 \in \R^{\binom{[n]\setminus\{0\}}{r-1} \times E_{\mathrm{base}}}$ is the complete oriented boundary from $r$-subsets to $(r-1)$-subsets on the $(n - 1)$-element base $[n] \setminus \{0\}$.
+Hence
+\begin{equation}
+\label{eq:general-cone-gram}
+  B_{F_{\cone}}^{\TP} B_{F_{\cone}} \;=\; I_R + D_0^{\TP} D_0.
+\end{equation}
+On the $(n - 1)$-vertex base, if $r = 2$, $D_0$ is the vertex--edge incidence matrix of $K_{n-1}$ and $D_0 D_0^{\TP} = (n - 1)I_{n-1} - J_{n-1}$ has nonzero eigenvalue $n - 1$ with multiplicity $n - 2 = \binom{n-2}{1} = d$; if $r \ge 3$, applying Lemma~\ref{lem:complete-boundary}(a)--(b) with $(n - 1, r - 1)$ in place of $(n, r)$ shows that $\frac{1}{n-1} D_0 D_0^{\TP}$ is an orthogonal projector of trace $\binom{(n-1)-1}{r-1} = \binom{n-2}{r-1} = d$.
+In every dimension $r \ge 2$, $D_0^{\TP} D_0$ therefore has eigenvalue $n - 1$ with multiplicity $d$ and $0$ with multiplicity $R - d$.
+By~\eqref{eq:general-cone-gram}, $B_{F_{\cone}}^{\TP} B_{F_{\cone}}$ (and hence $L_{F_{\cone}}$) has nonzero eigenvalues $n$ (multiplicity $d$) and $1$ (multiplicity $R - d$), so $S_d(L_{F_{\cone}}) - |F_{\cone}| = n d - R$.
+Finally, since $\frac{d}{R} = \frac{\binom{n-2}{r-1}}{\binom{n-1}{r}} = \frac{r}{n - 1}$, we have $r + \frac{d}{R} = \frac{r n}{n - 1}$ and
+\[
+  M_{n,r}(d) \;=\; n d \Bigl(1 - \frac{n - 1}{r n}\Bigr) \;=\; n d - \frac{n - 1}{r} d \;=\; n d - R. \qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:all-dim-lew}]
+Put $H_r(k) = \binom{k}{2} + r k = \frac{1}{2}k(k + 2r - 1)$.
+For any real $k > 0$, clearing the positive factor $\frac{k}{2(r R + k)}$ gives
+\begin{equation}
+\label{eq:threshold-poly}
+  \frac{2(r R + k)}{k}\bigl(H_r(k) - M_{n,r}(k)\bigr)
+  \;=\; (k + 2r - 1)(r R + k) - 2n\bigl((r - 1)R + k\bigr)
+  \;=\; k^2 + a k + b,
+\end{equation}
+with $a$ and $b$ as in~\eqref{eq:k0-def}.
+Write $n = r + 1 + q$ with $q \ge 0$.
+Direct expansion gives
+\[
+  b \;=\; R\bigl(r(2r - 1) - 2(r + 1 + q)(r - 1)\bigr) \;=\; R\bigl(2 - r - 2q(r - 1)\bigr) \;\le\; 0,
+\]
+with $b = 0$ if and only if $(r, q) = (2, 0)$, i.e., $(r, n) = (2, 3)$, where $R = 1$, $a = -1$, $k^2 + a k + b = k(k - 1)$, and $\kappa(3, 2) = 1$.
+Whenever $(r, n) \ne (2, 3)$, we have $b < 0$ and hence $a^2 - 4b > a^2 \ge 0$, so $P_{n,r}(k) \coloneqq k^2 + a k + b$ has one negative root and a unique positive root $\kappa(n, r) > 0$.
+Thus for positive integers $k$, $P_{n,r}(k) \ge 0 \iff k \ge \kappa(n, r) \iff k \ge k_0(n, r) = \lceil \kappa(n, r) \rceil$, and $P_{n,r}(k) > 0 \iff k > \kappa(n, r)$.
+
+To prove $k_0(n, r) \le d$, evaluate $H_r(d) - M_{n,r}(d)$ using $M_{n,r}(d) = n d - R = n d - \frac{n - 1}{r} d$ and $n = r + 1 + q$:
+\begin{equation}
+\label{eq:cone-slack}
+  H_r(d) - M_{n,r}(d) \;=\; \frac{d}{2}\Bigl(d + 2r - 1 - 2n + \frac{2(n - 1)}{r}\Bigr)
+  \;=\; \frac{d}{2}\Bigl(d - 1 - \frac{2(r - 1)}{r} q\Bigr).
+\end{equation}
+Since $d = \binom{r - 1 + q}{r - 1}$, Pascal's identity gives $d = 1$ at $q = 0$ and increments $\binom{r - 2 + j}{r - 2} \ge \binom{r - 1}{r - 2} = r - 1$ for each $1 \le j \le q$, whence $d \ge 1 + (r - 1)q$.
+Substituting into~\eqref{eq:cone-slack} yields
+\[
+  d - 1 - \frac{2(r - 1)}{r} q \;\ge\; \frac{(r - 1)(r - 2)}{r} q \;\ge\; 0,
+\]
+with equality if and only if $r = 2$ or $q = 0$.
+Hence $P_{n,r}(d) \ge 0$, forcing $\kappa(n, r) \le d$ and $1 \le k_0(n, r) \le d \le R$.
+Now let $X$ be any simplicial complex on $n$ vertices with $F = X_r$, and let $k \ge k_0(n, r)$.
+By Lemma~\ref{lem:zero-padding} and Theorem~\ref{thm:all-dim-moment}:
+\begin{itemize}[leftmargin=1.8em]
+  \item If $k_0(n, r) \le k \le R$, then $S_k(L_{r-1}^+(X)) - f_r(X) \le M_{n,r}(k) \le H_r(k)$, with $M_{n,r}(k) < H_r(k)$ whenever $k > \kappa(n, r)$.
+  \item If $k > R$, then $k > d \ge \kappa(n, r)$ and $H_r(k) > H_r(R) \ge M_{n,r}(R) \ge S_R(L_F) - |F| = S_k(L_F) - |F|$, so strict inequality always holds.
+\end{itemize}
+This proves~(a).
+
+For~(b), when $r = 2$,~\eqref{eq:cone-slack} vanishes at $d = n - 2$, so $\kappa(n, 2) = k_0(n, 2) = d$; when $q = 0$ ($n = r + 1$), $R = d = 1 \ge k_0(r + 1, r) \ge 1$.
+Now assume $r \ge 3$ and $q \ge 1$, so $d \ge r \ge 3$.
+Because $k \mapsto M_{n,r}(k)/k = \frac{n((r - 1)R + k)}{r R + k}$ is strictly increasing on $(0, \infty)$, we have $\frac{M_{n,r}(d - 1)}{d - 1} < \frac{M_{n,r}(d)}{d}$, whence
+\begin{align*}
+  \frac{2\bigl(H_r(d - 1) - M_{n,r}(d - 1)\bigr)}{d - 1}
+  &\;>\; (d + 2r - 2) - \frac{2 M_{n,r}(d)}{d} \\
+  &\;=\; d - 2 - \frac{2(r - 1)}{r} q
+  \;\ge\; -1 + \frac{(r - 1)(r - 2)}{r} q.
+\end{align*}
+The right-hand side is at least $-1 + \frac{6}{4} = \frac{1}{2} > 0$ for all $r \ge 4$, $q \ge 1$, and at least $-1 + \frac{2}{3} \cdot 2 = \frac{1}{3} > 0$ for $r = 3$, $q \ge 2$.
+Thus $H_r(d - 1) > M_{n,r}(d - 1)$, giving $\kappa(n, r) < d - 1$ and $k_0(n, r) \le d - 1$ in all these cases.
+At the single remaining pair $(r, n) = (3, 5)$ ($q = 1$), $R = 4$, $d = 3$, and $M_{5,3}(2) = \frac{50}{7} > 7 = H_3(2)$ while $M_{5,3}(3) = 11 < 12 = H_3(3)$, so $k_0(5, 3) = 3 = d$.
+
+For~(c), setting $k = \kappa = \kappa(n, r)$ in $(k + 2r - 1)(r R + k) = 2n\bigl((r - 1)R + k\bigr)$ and dividing by $r R + \kappa$ gives
+\[
+  \kappa + 2r - 1 \;=\; 2n\Bigl(1 - \frac{R}{r R + \kappa}\Bigr) \;=\; \frac{2(r - 1)}{r} n + \frac{2 n \kappa}{r(r R + \kappa)}.
+\]
+The first expression shows $0 < \kappa < 2n$, and substituting this into the last term yields $0 < \frac{2 n \kappa}{r(r R + \kappa)} < \frac{4 n^2}{r^2 R} = O_r(n^{2-r})$ for fixed $r \ge 2$, proving~(c).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:r2-sharp}]
+Specializing Theorem~\ref{thm:all-dim-moment} to $r = 2$ gives~(a).
+At $r = 2$, substituting $2R = (n - 1)(n - 2)$ into~\eqref{eq:threshold-poly} gives the exact integer factorization
+\begin{equation}
+\label{eq:r2-factor}
+  (k + 3)(2R + k) - 2n(R + k) \;=\; (k - n + 2)\bigl(k + (n - 1)(n - 3)\bigr).
+\end{equation}
+Since $n \ge 3$ and $k \ge 1$ imply $k + (n - 1)(n - 3) \ge k > 0$, the positive root is $\kappa(n, 2) = k_0(n, 2) = n - 2$, so Theorem~\ref{thm:all-dim-lew}(a) yields~\eqref{eq:r2-lew} for all $k \ge n - 2$ and strict inequality for all $k > n - 2$.
+\end{proof}
+
+% ============================================================================
+\section{Inclusion-Flag Diagonalization and Endpoint Rigidity at \texorpdfstring{$r = 2$}{r = 2}}
+\label{sec:equality}
+% ============================================================================
+
+To classify all equality instances in Theorem~\ref{thm:equality} at $r = 2$ and $k = n - 2$, we refine Proposition~\ref{prop:centered-kernel} at $r = 2$ ($s = 3$) by diagonalizing $K$ on the Johnson inclusion filtration of $\R^{T_n}$, where $T_n = \binom{[n]}{3}$.
+For $0 \le j \le 3$ and $a \in \binom{[n]}{j}$, define $u_a \in \R^{T_n}$ by $u_a(t) = \ones_{a \subseteq t}$ and put $U_j = \spanop\{\, u_a : a \in \binom{[n]}{j} \,\}$.
+Because $\sum_{a \supset b,\, |a|=j} u_a = (4 - j)u_b$ for $|b| = j - 1$, these subspaces are nested: $\spanop\{\ones\} = U_0 \subseteq U_1 \subseteq U_2 \subseteq U_3 = \R^{T_n}$.
+
+\begin{proposition}[Eigenspace characterization for $r = 2$]
+\label{prop:inclusion-flag}
+Let $r = 2$ and $n \ge 3$. For $0 \le j \le 3$ and every $a \in \binom{[n]}{j}$,
+\begin{equation}
+\label{eq:K-flag}
+  K u_a \;=\; \alpha_j u_a + (4 - j)\sum_{i \in a} u_{a \setminus \{i\}},
+  \qquad
+  (\alpha_0, \alpha_1, \alpha_2, \alpha_3) = (3n, 2n, n + 2, 6).
+\end{equation}
+Consequently, $K$ acts by $\alpha_j I$ on $U_j \cap U_{j-1}^\perp$ for $1 \le j \le 3$.
+In particular, if $n \ge 4$ and $y \in \ones^\perp$ satisfies $y^{\TP} K y = 2n \|y\|_2^2$, then $y \in U_1 \cap U_0^\perp$.
+\end{proposition}
+
+\begin{proof}
+Fix $a \in \binom{[n]}{j}$ and $t \in T_n$.
+If $a \subseteq t$, there are $(3 - j)(n - 3)$ triples $u \ne t$ containing $a$ with $|u \cap t| = 2$, so $(K u_a)(t) = 9 + (3 - j)(n - 3) = \alpha_j + j(4 - j)$, matching the right-hand side since all $j$ subsets $a \setminus \{i\}$ lie in $t$.
+If $|t \cap a| = j - 1$ with $a \setminus t = \{i_0\}$, then $u_a(t) = 0$ and replacing any of the $4 - j$ elements of $t \setminus a$ by $i_0$ gives $(K u_a)(t) = 4 - j$, matching the unique term $i = i_0$ on the right.
+If $|t \cap a| \le j - 2$, both sides vanish.
+This proves~\eqref{eq:K-flag}.
+Hence $(K - \alpha_j I)(U_j) \subseteq U_{j-1}$, and symmetry of $K$ implies $(K - \alpha_j I)(U_j \cap U_{j-1}^\perp) = \{0\}$.
+Since $\ones^\perp = \bigoplus_{j=1}^3 (U_j \cap U_{j-1}^\perp)$ and $\max(n + 2, 6) < 2n$ for $n \ge 4$, equality $y^{\TP} K y = 2n \|y\|_2^2$ on $\ones^\perp$ forces $y \in U_1 \cap U_0^\perp$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:equality}]
+Sufficiency is the $r = 2$ case of Proposition~\ref{prop:cone-spectrum}, since $d = n - 2$ and $n(n - 2) = \binom{n-1}{2} + \binom{n-2}{2} + 2(n - 2)$.
+
+Conversely, assume $S_{n-2}(L_F) = |F| + \binom{n-2}{2} + 2(n - 2)$.
+In Lemma~\ref{lem:spectral-reduction} at $k = n - 2 \ge 1$, $p = 0$ is impossible since $\binom{n-2}{2} + 2(n - 2) \ge 2 > 0$, and strict monotonicity~\eqref{eq:M-mono} forces $p = k = n - 2$, together with equality throughout~\eqref{eq:trace-bound-general} and~\eqref{eq:all-dim-x-moments} at $c = 2 + \frac{n-2}{R} = \frac{2n}{n - 1}$.
+Contact of $h_c(x_t)$ with $x_t - 1$ on $F$ and with $0$ outside $F$, combined with $\sum_{t \in T_n} x_t = n(n - 2)$, gives
+\begin{equation}
+\label{eq:contact}
+  x \;=\; c\, \ones_F,
+  \qquad
+  |F| \;=\; \frac{n(n - 2)}{c} \;=\; \binom{n-1}{2} \;=\; R,
+  \qquad
+  S_{n-2}(L_F) \;=\; n(n - 2).
+\end{equation}
+For $n = 3$, $|F| = 1$ gives the single triangle $\{0, 1, 2\}$.
+For $n = 4$, $|F| = 3 = |T_4| - 1$, and any $3$ triples in $T_4$ form the cone from the vertex opposite the omitted triple.
+
+Suppose $n \ge 5$.
+Equality in the second-moment bound~\eqref{eq:all-dim-x-moments} forces either $y = x - \frac{3(n-2)}{R}\ones = 0$ (impossible since $0 < R < \binom{n}{3}$ makes $x = c\ones_F$ nonconstant) or equality in~\eqref{eq:all-dim-cs}, hence $y^{\TP} K y = 2n \|y\|_2^2$ and $x = y + \frac{3(n-2)}{R}\ones \in U_1$ by Proposition~\ref{prop:inclusion-flag}.
+Write $x_{\{i,j,\ell\}} = a_i + a_j + a_\ell$ for vertex weights $a_0, \dots, a_{n-1} \in \R$.
+For any distinct $i, j \in [n]$, choosing $\{\ell, q\} \subseteq [n] \setminus \{i, j\}$ ($n - 2 \ge 3$) and subtracting $x_{\{j,\ell,q\}} \in \{0, c\}$ from $x_{\{i,\ell,q\}} \in \{0, c\}$ gives $a_i - a_j \in \{-c, 0, c\}$.
+Since $x$ is nonconstant, $[n]$ partitions into two nonempty classes $V_{\mathrm{hi}} = \{i : a_i = a_{\min} + c\}$ and $V_{\mathrm{lo}} = \{i : a_i = a_{\min}\}$.
+If $|V_{\mathrm{hi}}| \ge 2$ and $|V_{\mathrm{lo}}| \ge 2$, pick $i_1, i_2 \in V_{\mathrm{hi}}$, $j_1, j_2 \in V_{\mathrm{lo}}$, and a fifth vertex $w \in [n] \setminus \{i_1, i_2, j_1, j_2\}$ ($n \ge 5$); then $x_{\{i_1, i_2, w\}} - x_{\{j_1, j_2, w\}} = 2c$, contradicting $x_t \in \{0, c\}$.
+Hence one weight class is a singleton $\{v_0\}$, forcing either $F = \{t \in T_n : v_0 \in t\}$ or $F = \binom{[n]\setminus\{v_0\}}{3}$.
+In the latter case $F$ is supported on $n - 1$ vertices, so Lemma~\ref{lem:zero-padding} and Lemma~\ref{lem:complete-boundary}(c) on $[n] \setminus \{v_0\}$ imply $\|L_F\|_{\mathrm{op}} \le n - 1$ and $S_{n-2}(L_F) \le (n - 1)(n - 2) < n(n - 2)$, contradicting~\eqref{eq:contact} (even at $n = 6$, where $\binom{5}{3} = 10 = R$).
+Thus $F = \{t \in T_n : v_0 \in t\}$.
+\end{proof}
+
+\begin{remark}[Exact linear slack under non-apex perturbations]
+\label{rem:perturbation}
+Adjoining any $j \ge 1$ distinct non-apex triangles on $[n]$ to $F_{\cone} = \{t \in T_n : v_0 \in t\}$ yields a family $F_j$ with $L_{F_{\cone}} \preceq L_{F_j} \preceq n W$.
+Since $L_{F_{\cone}}$ already has $n - 2$ eigenvalues equal to $n$, Weyl monotonicity fixes $S_{n-2}(L_{F_j}) = n(n - 2)$ while $|F_j| = R + j$ increases by $j$, producing an exact deficit $S_{n-2}(L_{F_j}) - \bigl(|F_j| + \binom{n-2}{2} + 2(n - 2)\bigr) = -j$.
+\end{remark}
+
+% ============================================================================
+\section{Machine Verification and Computational Census}
+\label{sec:verification}
+% ============================================================================
+
+The archival proof bundle accompanying this paper contains four reproducible verification artifacts: a general-dimension Lean~4 + Mathlib formalization (\texttt{LewAllDimensions.lean}, $1{,}510$ lines), a standalone triangle-complex Lean~4 + Mathlib formalization (\texttt{Proof.lean}, $1{,}736$ lines), an all-dimension symbolic checker (\texttt{verify\_lew\_general\_r.py}), and an exhaustive $r = 2$ orbit census script (\texttt{verify.py}).
+
+\subsection*{Lean~4 kernel verification (\texorpdfstring{$r \ge 2$ and $r = 2$}{r >= 2 and r = 2})}
+Under Lean~4.33.1 with Mathlib and \texttt{-DwarningAsError=true}, both \texttt{LewAllDimensions.lean} and \texttt{Proof.lean} compile with zero warnings.
+The general formalization \texttt{LewAllDimensions.lean} encodes $j$-element faces on \texttt{Fin n} as \texttt{KSub n j}, signed boundaries as \texttt{Bmat n r} via element rank \texttt{posIn}, unsigned inclusions as \texttt{Cmat n j}, the upper $(r-1)$-Laplacian $L_F$ as \texttt{lapSimp F}, and $S_k(L_F)$ as \texttt{sumTopEigs F k} (zero-padded for $k > \binom{n}{r}$).
+In \texttt{Proof.lean}, ordered pairs \texttt{Edge n} and triples \texttt{Triple n} give an independent concrete formalization for $r = 2$.
+Table~\ref{tab:lean-map} summarizes the formal verification coverage across all main results.
+
+\begin{table}[ht]
+\centering
+\caption{Verification status of main theorems across \texttt{LewAllDimensions.lean}, \texttt{Proof.lean}, and SymPy.}
+\label{tab:lean-map}
+\footnotesize
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Manuscript result & Formal / symbolic artifact & Scope & Status \\
+\midrule
+Thm.~\ref{thm:all-dim-moment} (bound~\eqref{eq:all-dim-moment}) & \texttt{lew\_moment\_bound\_general} & $\forall r \ge 2,\, n \ge r+1,\, 1 \le k \le R$ & Lean~4 kernel \\
+Thm.~\ref{thm:all-dim-lew}(a) ($k \ge k_0$) & \texttt{lew\_high\_indices\_general} & $\forall r \ge 2,\, k \ge 1,\, k^2+ak+b \ge 0$ & Lean~4 kernel \\
+Thm.~\ref{thm:all-dim-lew}(a) ($k > \kappa$) & \texttt{lew\_high\_indices\_general\_strict} & $\forall r \ge 2,\, k \ge 1,\, k^2+ak+b > 0$ & Lean~4 kernel \\
+Thm.~\ref{thm:all-dim-lew}(a) ($k \ge d$) & \texttt{lew\_high\_indices\_from\_cone\_dim} & $\forall r \ge 2,\, n \ge r+1,\, k \ge \binom{n-2}{r-1}$ & Lean~4 kernel \\
+Thm.~\ref{thm:r2-sharp}(a) ($r = 2$) & \texttt{lew\_moment\_bound} & $\forall n \ge 3,\, F,\, 1 \le k \le R$ & Lean~4 kernel \\
+Thm.~\ref{thm:r2-sharp}(b) ($r = 2$) & \texttt{lew\_high\_indices} & $\forall n \ge 3,\, F,\, k \ge n-2$ & Lean~4 kernel \\
+Thm.~\ref{thm:r2-sharp}(b) (strict) & \texttt{lew\_high\_indices\_strict} & $\forall n \ge 3,\, F,\, k > n-2$ & Lean~4 kernel \\
+Prop.~\ref{prop:cone-spectrum}, Thm.~\ref{thm:all-dim-lew}(b,c) & \S\ref{sec:threshold-cone} + \texttt{verify\_lew\_general\_r.py} & $\forall r \ge 2,\, n \ge r+1$ & Prose + SymPy \\
+Thm.~\ref{thm:equality} ($r = 2$ cone) & \S\ref{sec:equality} + \texttt{verify.py} & $\forall n \ge 3$ (census $n \le 6$) & Prose + SymPy \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Querying \texttt{\#print axioms} across all four declarations in \texttt{LewAllDimensions} and all three declarations in \texttt{LewHighIndices} reports strictly the three standard classical axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}, with zero \texttt{sorry} declarations or compiler-trust axioms.
+
+\subsection*{Exact all-dimension threshold table (\texorpdfstring{$r \in \{2, 3, 4\}$, $4 \le n \le 9$}{r in 2..4, 4 <= n <= 9})}
+For each pair $(r, n) \in \{2, 3, 4\} \times \{4, \dots, 9\}$, \texttt{verify\_lew\_general\_r.py} constructs the exact signed and unsigned boundary matrices over $\mathbb{Q}$, verifies Lemma~\ref{lem:complete-boundary} and the full unsigned recursion of Lemma~\ref{lem:unsigned-recursion}, computes the exact top centered eigenvalue of $K$ via the swap-distance quotient on $\binom{[n]}{r+1}$, confirms cone saturation at $k = d = \binom{n-2}{r-1}$ (Proposition~\ref{prop:cone-spectrum}), and checks $M_{n,r}(\min(k, R)) \le H_r(k) \iff k \ge k_0(n, r)$ across every index $1 \le k \le \binom{n}{r}$.
+Table~\ref{tab:threshold-grid} displays the resulting $18$-row grid, illustrating the rapid divergence between $k_0(n, r) = O_r(n)$ and $d = \binom{n-2}{r-1}$ for $r \ge 3$.
+
+\begin{table}[ht]
+\centering
+\caption{Exact parameters, top centered overlap eigenvalue $r n$ of $K|_{\ones^\perp}$, high-index threshold $k_0(n, r) = \lceil \kappa(n, r) \rceil$, and cone multiplicity $d = \binom{n-2}{r-1}$ across $r \in \{2, 3, 4\}$ and $4 \le n \le 9$ (\texttt{verify\_lew\_general\_r.py}).}
+\label{tab:threshold-grid}
+\small
+\begin{tabular}{@{}rrrrrrrl@{}}
+\toprule
+$r$ & $n$ & $N = \binom{n}{r+1}$ & $R = \binom{n-1}{r}$ & $\max_{\ones^\perp} \lambda(K)$ & $k_0(n, r)$ & $d = \binom{n-2}{r-1}$ & Regime note \\
+\midrule
+$2$ & $4$ & $4$   & $3$  & $8$  & $2$ & $2$  & $k_0 = d = n - 2$ \\
+$2$ & $5$ & $10$  & $6$  & $10$ & $3$ & $3$  & $k_0 = d = n - 2$ \\
+$2$ & $6$ & $20$  & $10$ & $12$ & $4$ & $4$  & $k_0 = d = n - 2$ \\
+$2$ & $7$ & $35$  & $15$ & $14$ & $5$ & $5$  & $k_0 = d = n - 2$ \\
+$2$ & $8$ & $56$  & $21$ & $16$ & $6$ & $6$  & $k_0 = d = n - 2$ \\
+$2$ & $9$ & $84$  & $28$ & $18$ & $7$ & $7$  & $k_0 = d = n - 2$ \\
+\midrule
+$3$ & $4$ & $1$   & $1$  & none & $1$ & $1$  & single $3$-simplex ($\ones^\perp = \{0\}$) \\
+$3$ & $5$ & $5$   & $4$  & $15$ & $3$ & $3$  & exceptional equality $k_0 = d$ \\
+$3$ & $6$ & $15$  & $10$ & $18$ & $4$ & $6$  & $k_0 < d$ ($7$ of $10$ cycle indices) \\
+$3$ & $7$ & $35$  & $20$ & $21$ & $5$ & $10$ & $k_0 < d$ ($16$ of $20$ cycle indices) \\
+$3$ & $8$ & $70$  & $35$ & $24$ & $6$ & $15$ & $k_0 < d$ ($30$ of $35$ cycle indices) \\
+$3$ & $9$ & $126$ & $56$ & $27$ & $8$ & $21$ & $k_0 < d$ ($49$ of $56$ cycle indices) \\
+\midrule
+$4$ & $4$ & ---   & ---  & ---  & --- & ---  & inapplicable ($n < r + 1$) \\
+$4$ & $5$ & $1$   & $1$  & none & $1$ & $1$  & single $4$-simplex ($\ones^\perp = \{0\}$) \\
+$4$ & $6$ & $6$   & $5$  & $24$ & $3$ & $4$  & $k_0 < d$ ($3$ of $5$ cycle indices) \\
+$4$ & $7$ & $21$  & $15$ & $28$ & $4$ & $10$ & $k_0 < d$ ($12$ of $15$ cycle indices) \\
+$4$ & $8$ & $56$  & $35$ & $32$ & $6$ & $20$ & $k_0 < d$ ($30$ of $35$ cycle indices) \\
+$4$ & $9$ & $126$ & $70$ & $36$ & $7$ & $35$ & $k_0 < d$ ($64$ of $70$ cycle indices) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{Exhaustive \texorpdfstring{$r = 2$}{r = 2} finite census (\texorpdfstring{$3 \le n \le 6$}{3 <= n <= 6})}
+For triangle complexes ($r = 2$), \texttt{verify.py} enumerates all $S_n$-isomorphism orbits of $2^{\binom{n}{3}}$ labeled families on $3 \le n \le 6$ vertices, isolates all roots of exact integer characteristic polynomials to rational Sturm intervals of width at most $10^{-12}$, and verifies Theorems~\ref{thm:r2-sharp} and~\ref{thm:equality} across every family and every index $1 \le k \le \binom{n}{2}$ (Table~\ref{tab:census}).
+It also checks the exact characteristic polynomials $\chi_{B_F^{\TP} B_F}(t) = (t - 4)(t^3 - 8t^2 + 18t - 10)$ and $\chi_{B_{F'}^{\TP} B_{F'}}(t) = (t - 5)(t - 3)^2(t - 1)(t^2 - 6t + 4)$ for $F = \{012, 013, 024, 124\}$ and $F' = F \cup \{025, 125\}$, showing that adjoining a degree-two vertex outside a complete heavy core can raise $S_3$ by more than $2$ even when the global Duval--Reiner inequality~\cite{DuvalReiner2002,Huang2026} holds.
+
+\begin{table}[ht]
+\centering
+\caption{Exhaustive exact-arithmetic census of all triangle families on $3 \le n \le 6$ vertices (\texttt{verify.py}).}
+\label{tab:census}
+\small
+\begin{tabular}{@{}rrrrl@{}}
+\toprule
+$n$ & $\binom{n}{3}$ & $S_n$-orbits & Labeled families $2^{\binom{n}{3}}$ & Labeled equalities at $k = n - 2$ \\
+\midrule
+$3$ & $1$  & $2$       & $2$           & $1$ ($\{0, 1, 2\}$) \\
+$4$ & $4$  & $5$       & $16$          & $4$ (one cone $v_0 * K_3$ per apex $v_0 \in [4]$) \\
+$5$ & $10$ & $34$      & $1{,}024$     & $5$ (one cone $v_0 * K_4$ per apex $v_0 \in [5]$) \\
+$6$ & $20$ & $2{,}136$ & $1{,}048{,}576$ & $6$ (one cone $v_0 * K_5$ per apex $v_0 \in [6]$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{Acknowledgments and Machine-Verification Statement}
+Large language model reasoning tools were used to assist in mathematical proof exploration and in drafting the Lean~4 formalizations.
+All universal inequality claims in Theorem~\ref{thm:all-dim-moment}, Theorem~\ref{thm:all-dim-lew}(a), and Theorem~\ref{thm:r2-sharp} were deterministically verified by the Lean~4.33.1 kernel against Mathlib (\texttt{LewAllDimensions.lean} and \texttt{Proof.lean}), and all finite symbolic and exhaustive orbit checks were deterministically verified in SymPy (\texttt{verify.py} and \texttt{verify\_lew\_general\_r.py}).
+The author takes full responsibility for the mathematical exposition and correctness of the manuscript.
+
+% ============================================================================
+\begin{thebibliography}{99}
+
+\bibitem{Bai2011}
+H.~Bai,
+\emph{The Grone--Merris conjecture},
+Trans. Amer. Math. Soc. \textbf{363} (2011), no.~8, 4463--4474.
+
+\bibitem{BrouwerHaemers2012}
+A.~E. Brouwer and W.~H. Haemers,
+\emph{Spectra of Graphs},
+Universitext, Springer, New York, 2012.
+
+\bibitem{DuvalReiner2002}
+A.~M. Duval and V.~Reiner,
+\emph{Shifted simplicial complexes are Laplacian integral},
+Trans. Amer. Math. Soc. \textbf{354} (2002), no.~11, 4313--4344.
+
+\bibitem{GroneMerris1994}
+R.~Grone and R.~Merris,
+\emph{The Laplacian spectrum of a graph~II},
+SIAM J. Discrete Math. \textbf{7} (1994), no.~2, 221--229.
+
+\bibitem{HMTR2010}
+W.~H. Haemers, A.~Mohammadian, and B.~Tayfeh-Rezaie,
+\emph{On the sum of Laplacian eigenvalues of graphs},
+Linear Algebra Appl. \textbf{432} (2010), no.~9, 2214--2221.
+
+\bibitem{Huang2026}
+J.~Huang,
+\emph{The Duval--Reiner conjecture: counterexamples and the second partial-sum inequality},
+preprint (2026), \href{https://arxiv.org/abs/2607.20051}{arXiv:2607.20051}.
+
+\bibitem{KothariTudose2026}
+P.~K. Kothari and S.~Tudose,
+\emph{On Brouwer's Laplacian conjecture},
+preprint (2026), \href{https://arxiv.org/abs/2606.12197}{arXiv:2606.12197}.
+
+\bibitem{Lew2025}
+A.~Lew,
+\emph{Sums of Laplacian eigenvalues and sums of degrees},
+preprint (2025), \href{https://arxiv.org/abs/2508.04209}{arXiv:2508.04209}.
+
+\bibitem{Mathlib}
+The mathlib Community,
+\emph{The Lean mathematical library},
+in Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP~2020), ACM, 2020, pp.~367--381.
+
+\bibitem{Lean4}
+L.~de~Moura and S.~Ullrich,
+\emph{The Lean~4 theorem prover and programming language},
+in Automated Deduction---CADE~28, Lecture Notes in Comput. Sci., vol.~12699, Springer, Cham, 2021, pp.~625--635.
+
+\bibitem{WangEtAl2026}
+K.~Wang, Z.~Lin, S.~Zhang, and C.~Ye,
+\emph{A proof of Brouwer's conjecture for $k = 3$},
+Linear Algebra Appl. \textbf{736} (2026), 189--213.
+
+\bibitem{ZhangSongFan2026}
+H.-Z. Zhang, Y.-M. Song, and Y.-Z. Fan,
+\emph{Degree majorization and Laplacian eigenvalue sums for simplicial complexes},
+preprint (2026), \href{https://arxiv.org/abs/2607.20910}{arXiv:2607.20910}.
+
+\end{thebibliography}
+
+\end{document}
