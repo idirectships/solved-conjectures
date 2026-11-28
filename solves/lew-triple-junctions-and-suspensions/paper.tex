@@ -1,0 +1,109 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ck}[1]{\tbinom{#1}{2}}
+\title[Triple junctions and equal-link suspensions]{Sums of simplicial Laplacian eigenvalues for triple junctions and equal-link suspensions}
+\author{Drew Garman}
+\address{Beacon Light $\cdot$ iDirect Ships}
+\date{}
+\subjclass[2020]{05E45, 05C50}
+\begin{document}
+\begin{abstract}
+Lew's upper bound for sums of simplicial Laplacian eigenvalues holds at every positive index for triangle families of maximum edge degree three, with arbitrary support, and for every triangle family on at most six supporting vertices. In dimension three, every tetrahedral pseudomanifold (ridge degree at most two, including all triangulated $3$-manifolds with or without boundary) satisfies Lew's bound at every positive index; more generally, every $r$-pseudomanifold satisfies it whenever $2k\ge r+3$. In every dimension, adjoining any positive number of distinct apices with equal links preserves the inequalities through a prescribed index. A three-page book and a cone on the diamond graph attain equality at the first and second indices, respectively. The accompanying Lean proof includes the finite reductions and rational spectral certificates.
+\end{abstract}
+\maketitle
+\section{Statements}
+Let $F$ be a family of $m$ distinct $(r+1)$-element sets. Order the vertices and let $B$ be the oriented boundary matrix, with sign $(-1)^i$ for deleting the vertex in position $i$, starting at zero. Write $S_k$ for the sum of the largest $k$ eigenvalues of $BB^T$, extending the spectrum by zeros. The Gram matrix $G=B^TB$ has the same nonzero spectrum. Lew's Conjecture~1.5~\cite{lew} asserts
+\begin{equation}\label{target}
+ S_k\le m+rk+\ck{k} \qquad(k\ge1).
+\end{equation}
+The support consists of the vertices occurring in $F$. Ridge degrees below count facets in $F$ containing a given $r$-element ridge.
+\begin{theorem}\label{tri}
+For triangle families ($r=2$), \eqref{target} holds at all positive indices if the support has at most six vertices, or if every edge has degree at most three.
+\end{theorem}
+\begin{theorem}\label{three-man}
+For every $r$-dimensional family in which each ridge lies in at most two facets, \eqref{target} holds whenever $2k\ge r+3$. In particular, for $r=3$, every tetrahedral $3$-pseudomanifold (including every triangulated $3$-manifold with or without boundary) satisfies \eqref{target} at all positive indices $k\ge1$.
+\end{theorem}
+\begin{theorem}\label{susp}
+Let $G_0$ be a family of $s$ facets of size $r+1$. Choose $h\ge1$ fresh vertices. Form the $hs$ facets obtained by adding one fresh vertex to one base facet. If the base satisfies \eqref{target} at indices $1,\ldots,k$, the resulting family satisfies it at index $k$ with dimension $r+1$.
+\end{theorem}
+The suspension statement takes the base inequalities as hypotheses. In particular it applies at every index to either class in Theorem~\ref{tri} and to Theorem~\ref{three-man}.
+
+\section{Spectral estimates}
+Put $A=G-(r+1)I$ and let $e$ count unordered adjacent facet pairs (pairs sharing a ridge). Then $\tr A=0$ and $\tr A^2=2e$. If $1\le k\le m$, a rank-$k$ spectral projection $P$ for the largest eigenvalues satisfies
+\[
+ S_k(A)=\tr((P-kI/m)A),\qquad S_k(A)^2\le2ek(m-k)/m.
+\]
+Here and below $S_k(A)$ uses the eigenvalues inside the dimension of the signed matrix. By the arithmetic--geometric mean inequality the square root is at most $m-k+ek/(2m)$. Hence $k\ge1+e/m$ suffices for~\eqref{target} when $m>0$. In particular, if every ridge has degree at most two, then $2e=\sum_\tau d_\tau(d_\tau-1)\le\sum_\tau d_\tau=(r+1)m$, so $2k\ge r+3$ gives $2(k-1)m\ge(r+1)m\ge2e$; combining this with the universal $k=1,2$ bounds of~\cite{two} at $r=3$ proves Theorem~\ref{three-man}. For $k\ge m$ use $S_k=m(r+1)$. For $n$ supporting vertices the full simplex boundary identity gives $G\preceq nI$, hence $S_k\le nk$. We use the first- and second-index bounds from~\cite{two}. Their proofs, the support bound and the moment bound are included in the formalization.
+
+\paragraph{Six vertices.}
+The inequality $e\le\ck m$ handles $m\le2k-1$ by the density bound. For $k\ge5$ and $m\ge2k$ the support bound $6k\le m+2k+\ck k$ suffices. At $k=3$ the moment test handles $m\le5$ and the support bound handles $m\ge9$. At $k=4$ the corresponding ranges are $m\le7$ and $m\ge10$. Thus for either middle index it suffices to check families in the following four columns. The cutoffs may deliberately retain extra families.
+\[
+\begin{array}{c|rrrr}
+m&6&7&8&9\\ \hline
+\text{retain if }2e>&24&28&34&54
+\end{array}
+\]
+Encode the twenty triples in lexicographic order by the bits of a natural number, starting with the least significant bit. An exhaustive Boolean identity in Lean proves that each retained mask is listed below or has a smaller mask under one of eight explicit relabelings preserving the Gram spectrum. Induction on the mask is therefore sufficient. The entries in the last two columns follow from rational diagonalizations.
+\[
+\begin{array}{r|rr@{\qquad}r|rr}
+\text{mask}&S_3&S_4&\text{mask}&S_3&S_4\\\hline
+127&15&18&191&16&18\\
+255&17&20&495&16&20\\
+1151&16&19&1207&15&19\\
+1215&16&20&1719&16&20\\
+3127&15&18&3135&16&19\\
+3255&15&20&11443&15&20
+\end{array}
+\]
+For each representative the certificate checks $UV=VU=I$ and $GU=U\operatorname{diag}(\lambda)$ over the rationals, with $\lambda$ decreasing. Sorting the support and discarding unused vertex rows leaves the Gram spectrum unchanged. The empty family satisfies~\eqref{target} directly.
+
+For the three exceptional eight-facet configurations, take triangle $123$ and cone to vertex $0$ all edges of $K_5$ on $1,\ldots,5$ except three. Deleting $\{14,24,34\}$, $\{14,24,45\}$ and $\{14,15,45\}$ gives masks $1719,1215,1151$, respectively, after relabeling. In the first two cases the descending signed spectrum is $(3,2,2,1,-1,-2,-2,-3)$. In the third it is $(3,3,1,0,0,-2,-2,-3)$. Thus each has $S_3(A)=S_3(-A)=7$, one below the required bound of eight.
+
+\section{Maximum edge degree three}
+Write $d_b$ for the degree of edge $b$, and $L$ for the number of edges of degree one or two. Counting incidences gives $e=\sum_b\ck{d_b}=3m-L$. The density estimate handles $k\ge4$. At $k=3$ the moment estimate suffices if $6e(m-3)\le m^3$, in particular when $m\ge15$. Assume a counterexample minimal in $m$. The preceding estimates allow us to take $6\le m\le14$.
+
+\paragraph{Deleting a sparse facet.}
+Suppose a facet has at most two neighbors. Order it first in $G$, so its diagonal entry is $3$, its off-diagonal column is $a$ and $d=\lVert a\rVert^2\le2$. Write $\lambda_1\ge\lambda_2\ge\lambda_3$ for the three leading eigenvalues of the old Gram matrix. Put $t=m+9-\sum_{i=1}^3\lambda_i$. Minimality gives $t\ge1$, and the old second-index bound gives $t-(3-\lambda_3)\ge2$. Thus $t(t-3+\lambda_3)\ge d$. With $u_1,u_2$ the first two old unit modes extended by zero in the new coordinate and $b=(t,a)$, we have
+\[
+ G\preceq \lambda_3 I+\sum_{i=1}^2(\lambda_i-\lambda_3)u_i u_i^T
+       +\frac{t}{t^2+d}bb^T .
+\]
+Indeed the old matrix is bounded by clipping all its remaining eigenvalues at $\lambda_3$. For $z$ in the new coordinate and $y$ the inner product of $a$ with the old coordinates, the remaining inequality is
+$(3-\lambda_3)z^2+2zy\le t(tz+y)^2/(t^2+d)$.
+Completing the square reduces it to $t(t-3+\lambda_3)\ge d$. Taking the trace on a leading three-plane and applying Bessel's inequality gives $S_3\le\sum_i\lambda_i+t=m+9$. Consequently every facet has at least three neighbors. A vertex in just one triangle would give that triangle at most two neighbors across its opposite edge. Every vertex in the support therefore occurs at least twice.
+
+\paragraph{Vertex links.}
+At a supporting vertex let $g$ be its triangle degree and let $\ell$ count its incident edges of degree one or two. Its simple link graph has $g$ edges and maximum degree three. For $g=2,3,4$ one has $\ell\ge3$, and for $g=5$ one has $\ell\ge2$. To see these bounds, let $s$ count the link vertices of degree three. The degree sum lies between $3s+\ell$ and $3s+2\ell$. A degree-three vertex needs at least four nonisolated vertices, two such vertices meet at least five edges, and three meet at least six edges. These inequalities give the claimed small cases. For $g=6$, the degree sum excludes $\ell=1$, and $\ell=0$ gives the cubic graph on four vertices. For $g=7,8$ the same degree sum excludes $\ell=0$. It follows that
+\[
+ 18\le 3g+4\ell,\qquad
+ 27\le 3g+7\ell\quad\text{unless the link is }K_4 .
+\]
+Sum over the support, using $\sum g=3m$ and $\sum\ell=2L$. Failure requires $m+9<3n$ and $m^3<6(3m-L)(m-3)$. Combining these inequalities with $18n\le9m+8L$ and $n\ge7$ leaves
+\[
+ (n,m,L_{\max})=(7,9,6),\ (7,10,6),\ (7,11,5).
+\]
+In each case $9m+14L<27n$, so some link is $K_4$.
+
+Label this vertex $6$ and its four neighbors $0,1,2,3$. Its six incident triangles are forced. All other triangles are among the twenty triples on $0,\ldots,5$. For reproducibility the final Boolean calculation is the following finite test, evaluated on all $2^{20}$ masks by the Lean kernel. For each mask adjoin the six forced triangles, count the $21$ edge degrees and the seven vertex degrees, and retain the mask exactly when all edge degrees are at most three, all vertex degrees are at least two, and $(m,L)$ meets one of the three displayed conditions. The resulting bit vector is zero. The formal proof supplies the relabeling and proves that each bit reads the incidence counts of its associated family. This proves Theorem~\ref{tri}.
+
+\section{Suspension and sharp examples}
+Let $D$ be the base boundary matrix. Ordering the apices before all base vertices gives the Gram matrix
+\[
+ I_h\otimes D^TD+J_h\otimes I_s,
+\]
+where $J_h$ is the all-ones matrix. Along the constant apex direction the base spectrum shifts by $h$. The other $h-1$ copies retain the base spectrum. Select $k$ leading modes, with $p$ in the shifted copy and $q_i$ in each other copy. The case $k\ge hs$ follows by trace. Apply the base inequality to each nonempty selection. The shift contributes $hp$. To check the total, reserve $p$ from the new dimension term $k$ for the shifted copy. For each ordinary copy with $q_i=0$, its unused allowance $s\ge p$ pays for another $p$. Each nonempty ordinary copy supplies the cross term $p q_i\ge p$ in $\ck{k}-\ck p-\sum_i\ck{q_i}$. All other cross terms are nonnegative. This gives $S_k\le hs+(r+1)k+\ck{k}$ and proves Theorem~\ref{susp}.
+
+Three triangles on one edge have Gram matrix $2I_3+J_3$, giving sums $5,7,9$. Equality holds at index one. Coning the five edges of $K_4$ with one edge removed gives five triangles, maximum edge degree three and $S_2=10=5+4+1$. Indeed the base graph Laplacian has spectrum $4,4,2,0$, and coning shifts the facet Gram eigenvalues by one.
+
+\paragraph{Independent checks.}
+The exact verifier traverses vertex-permutation orbits for each fixed ambient size $4,5,6$ and checks indices one through ten using rational root enclosures. It finds respectively $5,34,2136$ orbits including each empty family. Separately it sorts seven vertex degrees and realizes admissible sequences by choosing all remaining triangles through their least vertex. In the three windows this gives $6$, $5727$ and $22716$ labeled realizations before the strict moment test, with zero survivors.
+\begin{thebibliography}{2}
+\bibitem{lew} A. Lew, \emph{Sums of Laplacian eigenvalues and sums of degrees}, \href{https://arxiv.org/abs/2508.04209}{arXiv:2508.04209} (2025).
+\bibitem{two} D. Garman, \emph{The two largest eigenvalues of a simplicial upper Laplacian}, Beacon Light, Solved Conjectures, entry \texttt{lew-second-index-and-surfaces}.
+\end{thebibliography}
+\end{document}

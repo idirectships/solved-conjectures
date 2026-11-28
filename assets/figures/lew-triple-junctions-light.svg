@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" viewBox="0 0 760 343">
+  <title id="title">Sharp bounds with a triple junction</title>
+  <desc id="desc">Three triangles share the highlighted central edge of a book. Its first eigenvalue is five. The five edges of a diamond graph joined to a new apex give a sharp second sum of ten.</desc>
+  <rect width="760" height="343" rx="12" fill="#faf9f5"/>
+  <g font-family="Arial, sans-serif" fill="#172d32">
+    <text x="33" y="40" font-size="24" font-weight="bold">Sharp bounds with a triple junction</text>
+    <path d="M33 57H727M380 77V309" fill="none" stroke="#bdc8c7"/>
+    <text x="33" y="88" font-size="18">Three-page book</text>
+    <text x="407" y="88" font-size="18">Cone over the diamond graph</text>
+    <path d="M173 139 191 219 75 190Z" fill="#dceee7" stroke="#197669" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M173 139 191 219 211 107Z" fill="#edf5ef" stroke="#197669" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M173 139 191 219 303 186Z" fill="#d0e6df" stroke="#197669" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M173 139 191 219" fill="none" stroke="#172d32" stroke-width="4"/>
+    <circle cx="173" cy="139" r="5.5" fill="#172d32" stroke="#faf9f5" stroke-width="2"/><circle cx="191" cy="219" r="5.5" fill="#172d32" stroke="#faf9f5" stroke-width="2"/><circle cx="75" cy="190" r="5.5" fill="#172d32" stroke="#faf9f5" stroke-width="2"/><circle cx="211" cy="107" r="5.5" fill="#172d32" stroke="#faf9f5" stroke-width="2"/><circle cx="303" cy="186" r="5.5" fill="#172d32" stroke="#faf9f5" stroke-width="2"/>
+    <path d="M485 168 568 116 650 168 568 227Z M485 168H650" fill="none" stroke="#197669" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="485" cy="168" r="5.5" fill="#172d32" stroke="#faf9f5" stroke-width="2"/><circle cx="568" cy="116" r="5.5" fill="#172d32" stroke="#faf9f5" stroke-width="2"/><circle cx="650" cy="168" r="5.5" fill="#172d32" stroke="#faf9f5" stroke-width="2"/><circle cx="568" cy="227" r="5.5" fill="#172d32" stroke="#faf9f5" stroke-width="2"/>
+    <g fill="#506769" font-size="14">
+      <text x="33" y="266">Three triangles meet along the central edge.</text>
+      <text x="407" y="266">Join each of the five edges to one new apex.</text>
+    </g>
+    <g font-size="19" font-weight="bold">
+      <text x="33" y="300">S₁ = 5 = 3 + 2</text>
+      <text x="407" y="300">S₂ = 10 = 5 + 4 + 1</text>
+    </g>
+  </g>
+</svg>
