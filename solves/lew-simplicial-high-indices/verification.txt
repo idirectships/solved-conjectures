@@ -1,7 +1,7 @@
 ================================================================================
-LIGHTHOUSE 4-GATE FORMAL VERIFICATION RECEIPT
+BEACON LIGHT 4-GATE FORMAL VERIFICATION RECEIPT
 Universal Moment Bounds and High-Index Resolution of Lew's Conjecture 1.5
-Author: Drew Garman (LIGHTHOUSE Research, iDirect Ships)
+Author: Drew Garman (Beacon Light · iDirect Ships — https://idirectships.com/beacon-light)
 Date:   2026-11-28
 Target: Alan Lew, "Sums of Laplacian eigenvalues and sums of degrees"
         (arXiv:2508.04209v1, Conjecture 1.5, August 2025)
@@ -164,12 +164,12 @@ Verdict: PASS.
 
 7. SHA-256 ARTIFACT MANIFEST
 --------------------------------------------------------------------------------
-21112b776be25985543a2dbdcf4f4caba1acc0b2ad08bc0d6bc15daaa43ef842  paper.pdf
-bb6a98243afc91d5047bfed606e13b476171d003564fe3b0c578ff0f6ac4f51e  paper.tex
+b8773d360b91d0dfc73862381008bfa1f86988b68b1247c11764a565967e12db  paper.pdf
+b6baee1060f664d3a75b32fdb6fc292b4845898e6696413c0c16c7afa7668643  paper.tex
 121a6fd1d5873b6c8a2e7ccfc90e6b2d6e8af48635a73b917b18f4d15a84ae94  Proof.lean
 051f8489665afe541c99e0cef0d2e932a1407e2b366c36b7ea86a58cbe930c90  LewAllDimensions.lean
 27719a0e820880fa45f5b5a46011f18057b457e0df9ce2df64d1287dab041d43  verify.py
 2e3ee2428aadff34a7780f91ac525d375b191a8386398d2535d0d59a1d760577  verify_lew_general_r.py
-3adc926f1c27260a9014be9c93c53907b5dd64dda54a6ba96dd3b41b38b10ada  figure-light.svg
-b62c4d939459c33e5b3603fa581fb42ad48a34fbd715bd2c53cd5fd309dc73b7  figure-dark.svg
+3adc926f1c27260a9014be9c93c53907b5dd64dda54a6ba96dd3b41b38b10ada  ../../assets/figures/lew-simplicial-high-indices-light.svg
+b62c4d939459c33e5b3603fa581fb42ad48a34fbd715bd2c53cd5fd309dc73b7  ../../assets/figures/lew-simplicial-high-indices-dark.svg
 ================================================================================

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # ==============================================================================
 # Solved Conjectures — Four-Gate Verification Harness
-# LIGHTHOUSE Research · iDirect Ships
+# Beacon Light · iDirect Ships (https://idirectships.com/beacon-light)
 #
 # Runs Gate 2/3 (Lean 4.33.1 + Mathlib kernel check with -DwarningAsError=true
 # and #print axioms audit) and Gate 4 (independent exact-arithmetic Python
@@ -82,11 +82,11 @@ for entry in "${ENTRIES[@]}"; do
     exit 1
   fi
 
-  # Static hygiene check on Proof.lean: strip Lean line/block comments and check for sorry/admit
-  if ! python3 - "$lean_file" <<'PY'
+  # Static hygiene check on all *.lean files in entry_dir: strip comments and check for sorry/admit
+  for lf in "$entry_dir"/*.lean; do
+    if ! python3 - "$lf" <<'PY'
 import re, sys
 src = open(sys.argv[1], encoding="utf-8").read()
-# Iteratively strip nested /- ... -/ block comments, then -- line comments
 prev = None
 while prev != src:
     prev = src
@@ -95,30 +95,35 @@ src = re.sub(r"--[^\n]*", " ", src)
 if re.search(r"\b(sorry|admit|sorryAx)\b", src):
     sys.exit(1)
 PY
-  then
-    echo "[FAIL] Detected forbidden sorry/admit token in $lean_file" >&2
-    exit 1
-  fi
-  echo "[PASS] Static hygiene audit: 0 sorry / 0 admit ($lean_file)"
+    then
+      echo "[FAIL] Detected forbidden sorry/admit token in $lf" >&2
+      exit 1
+    fi
+    echo "[PASS] Static hygiene audit: 0 sorry / 0 admit ($lf)"
+  done
 
   # Gate 2 & Gate 3: Lean 4 + Mathlib kernel & axiom verification
   if [[ "$HAVE_LEAN" -eq 1 ]]; then
-    echo "[RUN ] Gate 2 & 3: (cd $LEAN_WS && lake env lean -DwarningAsError=true $lean_file)"
-    axiom_out="$(cd "$LEAN_WS" && lake env lean -DwarningAsError=true "$lean_file")"
-    echo "$axiom_out"
-    if echo "$axiom_out" | grep -Fq "sorryAx"; then
-      echo "[FAIL] sorryAx detected in axiom output for $entry!" >&2
-      exit 1
-    fi
-    echo "[PASS] Gate 2 & 3: Lean kernel + standard-axiom audit passed for $entry"
+    for lf in "$entry_dir"/*.lean; do
+      echo "[RUN ] Gate 2 & 3: (cd $LEAN_WS && lake env lean -DwarningAsError=true $lf)"
+      axiom_out="$(cd "$LEAN_WS" && lake env lean -DwarningAsError=true "$lf")"
+      echo "$axiom_out"
+      if echo "$axiom_out" | grep -Fq "sorryAx"; then
+        echo "[FAIL] sorryAx detected in axiom output for $lf!" >&2
+        exit 1
+      fi
+      echo "[PASS] Gate 2 & 3: Lean kernel + standard-axiom audit passed for $lf"
+    done
   else
     echo "[SKIP] Gate 2 & 3: Local Mathlib Lake workspace not configured (set MATHLIB_PROJECT_DIR to run live Lean kernel build; recorded transcript in solves/$entry/verification.txt)"
   fi
 
-  # Gate 4: Independent exact-arithmetic Python checker
-  echo "[RUN ] Gate 4: python3 solves/$entry/verify.py"
-  python3 "$py_file"
-  echo "[PASS] Gate 4: Exact-arithmetic check passed for $entry"
+  # Gate 4: Independent exact-arithmetic Python checker(s)
+  for pf in "$entry_dir"/verify*.py; do
+    echo "[RUN ] Gate 4: python3 solves/$entry/$(basename "$pf")"
+    python3 "$pf"
+    echo "[PASS] Gate 4: Exact-arithmetic check passed for $(basename "$pf")"
+  done
 done
 
 echo ""

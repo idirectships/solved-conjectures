@@ -1,7 +1,7 @@
 # Sharp Bound on Second Laplacian Eigenvalue and Adjacency Rank (Conjecture `#239534`)
 
 **Status:** **PROVED** (Universally Machine-Verified in Lean 4.33.1 + Mathlib)  
-**Author:** Drew Garman (*LIGHTHOUSE Research · iDirect Ships*)  
+**Author:** Drew Garman (*Beacon Light · iDirect Ships*, [`https://idirectships.com/beacon-light`](https://idirectships.com/beacon-light))  
 **Primary Source Conjecture:** Duhamel–Cazenave Spectral Graph Theory Corpus, Conjecture `#239534` (`statut = ouverte`), featured in Tristan Cazenave, *"Lemmas and Conjectures in Spectral Graph Theory"* (`arXiv:2611.03879v1`, Section 7)
 
 <p align="center">

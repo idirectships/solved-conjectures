@@ -1,7 +1,7 @@
 # Six Spectral Graph Counterexamples (`#1053896`, `#2637105`, `#767395`, `#767400`, `#767422`, `#3580`)
 
 **Status:** **DISPROVED** (All 6 Refutations Machine-Verified in Lean 4.33.1 + Mathlib)  
-**Author:** Drew Garman (*LIGHTHOUSE Research · iDirect Ships*)  
+**Author:** Drew Garman (*Beacon Light · iDirect Ships*, [`https://idirectships.com/beacon-light`](https://idirectships.com/beacon-light))  
 **Primary Source Corpus:** Duhamel–Cazenave Spectral Graph Theory Conjecture Corpus (`arXiv:2611.03879v1`, `index_conjectures.csv`, `statut = ouverte`)
 
 <p align="center">

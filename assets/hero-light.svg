@@ -37,19 +37,19 @@
   <line x1="985" y1="92" x2="939.7" y2="55.8" stroke="#BE123C" stroke-width="1.2" opacity="0.26"/>
   <circle cx="939.7" cy="55.8" r="3.2" fill="#1D4ED8" opacity="0.45"/>
   <circle cx="985" cy="92" r="4.6" fill="#BE123C" opacity="0.65"/>
-  <rect x="44" y="38" width="292" height="24" rx="12" fill="#F4F3EE" stroke="#E2E0D8" stroke-width="1"/>
+  <rect x="44" y="38" width="246" height="24" rx="12" fill="#F4F3EE" stroke="#E2E0D8" stroke-width="1"/>
   <circle cx="60" cy="50" r="4" fill="#047857"/>
-  <text x="72" y="54" font-size="10.8" font-weight="700" letter-spacing="0.9" fill="#52525B">LIGHTHOUSE RESEARCH &#183; iDIRECT SHIPS</text>
+  <text x="72" y="54" font-size="10.8" font-weight="700" letter-spacing="0.9" fill="#52525B">BEACON LIGHT &#183; iDIRECT SHIPS</text>
   <text x="44" y="98" font-size="31" font-weight="800" letter-spacing="-0.6" fill="#18181B">Solved Conjectures</text>
   <text x="44" y="125" font-size="14" fill="#52525B">Machine-verified resolutions of open problems in spectral graph theory and simplicial combinatorics</text>
-  <text x="44" y="146" font-size="12.2" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" fill="#71717A">Lean 4.33.1 + Mathlib (-DwarningAsError=true) &#183; Standard Axioms Only &#183; Exact Symbolic Verification</text>
+  <text x="44" y="146" font-size="12.0" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" fill="#71717A">Lean 4.33.1 + Mathlib (-DwarningAsError=true) &#183; Standard Axioms &#183; idirectships.com/beacon-light</text>
   <rect x="44" y="172" width="246" height="68" rx="8" fill="#FFFFFF" stroke="#E2E0D8" stroke-width="1.1"/>
   <rect x="44" y="184" width="3.5" height="44" rx="1.75" fill="#1D4ED8"/>
   <text x="59" y="202" font-size="13.2" font-weight="700" fill="#18181B">8 Open Conjectures Settled</text>
   <text x="59" y="222" font-size="10.6" fill="#52525B">2 universal theorems + 6 refutations</text>
   <rect x="306" y="172" width="246" height="68" rx="8" fill="#FFFFFF" stroke="#E2E0D8" stroke-width="1.1"/>
   <rect x="306" y="184" width="3.5" height="44" rx="1.75" fill="#047857"/>
-  <text x="321" y="202" font-size="13.2" font-weight="700" fill="#18181B">3,770 Lines of Lean 4</text>
+  <text x="321" y="202" font-size="13.2" font-weight="700" fill="#18181B">5,280 Lines of Lean 4</text>
   <text x="321" y="222" font-size="10.6" fill="#52525B">0 sorry &#183; 0 compiler warnings</text>
   <rect x="568" y="172" width="246" height="68" rx="8" fill="#FFFFFF" stroke="#E2E0D8" stroke-width="1.1"/>
   <rect x="568" y="184" width="3.5" height="44" rx="1.75" fill="#BE123C"/>

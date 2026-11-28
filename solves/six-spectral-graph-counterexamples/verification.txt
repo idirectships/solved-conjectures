@@ -4,7 +4,7 @@ Entry: solves/six-spectral-graph-counterexamples
 Targets: Duhamel-Cazenave Open Conjectures #1053896, #2637105, #767395,
          #767400, #767422, and #3580 (arXiv:2611.03879v1)
 Date: 2026-11-28
-Organization: LIGHTHOUSE Research · iDirect Ships
+Organization: Beacon Light · iDirect Ships (https://idirectships.com/beacon-light)
 ================================================================================
 
 [GATE 1] STATEMENT FIDELITY AUDIT
@@ -74,5 +74,5 @@ Organization: LIGHTHOUSE Research · iDirect Ships
 [SHA-256 ARTIFACT DIGESTS]
   534df4b57efdb7e1c16abaa48dc5e7e08985eb34775d1618c3175c51b6304a9c  Proof.lean
   fea97091f9ca47415d0bdf5eb241aa6aebb48cf45a5a5369b04887d909ea309a  verify.py
-  bc85fd107423d4e2fbd17b306b1d5a6bbf551ae17b78bdacf2c777350b61936f  paper.tex
-  ed6fab6899c02d074a45407fa7178aaadfa983ee8d1d5c0a6ebafd60ad76eba7  paper.pdf
+  15dd7f1dd2314e2a0e66cf7af0a41460b2c277dfec24c6c03f47e6fa18f5d102  paper.tex
+  1f52ddf5ac61ff9218777e53c9e8fc05b0da3f3e91022d9f3c396e44cf410c83  paper.pdf

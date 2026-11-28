@@ -1,13 +1,13 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg">
-    <img alt="Solved Conjectures — Machine-Verified Mathematics by LIGHTHOUSE · iDirect Ships" src="./assets/hero-light.svg" width="100%">
+    <img alt="Solved Conjectures — Machine-Verified Mathematics by Beacon Light · iDirect Ships" src="./assets/hero-light.svg" width="100%">
   </picture>
 </p>
 
 # Solved Conjectures — Machine-Verified Mathematics
 
-> **LIGHTHOUSE Research · iDirect Ships**  
+> **Beacon Light · iDirect Ships** ([`idirectships.com/beacon-light`](https://idirectships.com/beacon-light))  
 > Formal proofs and exact counterexamples settling open mathematical conjectures in **Lean 4.33.1 + Mathlib**, audited under a strict four-gate verification standard with zero `sorry`, zero compiler warnings, standard foundational axioms only, and standalone zero-float symbolic verifiers.
 
 ---
@@ -16,7 +16,7 @@
 
 | # | Problem / Registry ID | Source Reference | Verdict | Lean 4 + Mathlib | Exact Checker | Paper & Receipt |
 |---:|---|---|---|---|---|---|
-| **1** | **Lew's Conjecture 1.5** ($r = 2$, $k \ge n - 2$)<br>*High-index upper $1$-Laplacian partial sums on triangle complexes* | Alan Lew (`arXiv:2508.04209v1`, Conj. 1.5); cited open in `arXiv:2607.20910v1` | **PROVED** *(Universal, $k \ge n - 2$; strict for $k > n - 2$)* | [`Proof.lean`](./solves/lew-simplicial-high-indices/Proof.lean)<br>*(1,736 LOC)* | [`verify.py`](./solves/lew-simplicial-high-indices/verify.py) | [`README`](./solves/lew-simplicial-high-indices/README.md) · [`Receipt`](./solves/lew-simplicial-high-indices/verification.txt) |
+| **1** | **Lew's Conjecture 1.5** ($r \ge 2$, $k \ge k_0(n, r)$)<br>*High-index upper Hodge Laplacian partial sums on simplicial complexes* | Alan Lew (`arXiv:2508.04209v1`, Conj. 1.5); cited open in `arXiv:2607.20910v1` | **PROVED** *(All $r \ge 2$, $k \ge k_0(n,r) = O_r(n)$; sharp $k \ge n - 2$ at $r = 2$)* | [`LewAllDimensions.lean`](./solves/lew-simplicial-high-indices/LewAllDimensions.lean) · [`Proof.lean`](./solves/lew-simplicial-high-indices/Proof.lean)<br>*(3,246 LOC)* | [`verify.py`](./solves/lew-simplicial-high-indices/verify.py) · [`verify_lew_general_r.py`](./solves/lew-simplicial-high-indices/verify_lew_general_r.py) | [`paper.pdf`](./solves/lew-simplicial-high-indices/paper.pdf) · [`Receipt`](./solves/lew-simplicial-high-indices/verification.txt) |
 | **2** | **Duhamel–Cazenave Conjecture `#239534`**<br>$\mu_2(G) + \operatorname{rk}(A(G)) \le 2m$ *for all connected graphs* | Tristan Cazenave (`arXiv:2611.03879v1`, Featured Open Problem, §7) | **PROVED** *(Universal, $\forall\,n \ge 2$; equality iff $K_2, K_3, P_4$)* | [`Proof.lean`](./solves/laplacian-adjacency-rank-bound/Proof.lean)<br>*(1,216 LOC)* | [`verify.py`](./solves/laplacian-adjacency-rank-bound/verify.py) | [`paper.pdf`](./solves/laplacian-adjacency-rank-bound/paper.pdf) · [`Receipt`](./solves/laplacian-adjacency-rank-bound/verification.txt) |
 | **3** | **Six Spectral Graph Conjectures**<br>`#1053896`, `#2637105`, `#767395`, `#767400`, `#767422`, `#3580` | Duhamel–Cazenave Corpus (`arXiv:2611.03879v1`, `statut = ouverte`) | **DISPROVED** *(6 explicit connected counterexamples)* | [`Proof.lean`](./solves/six-spectral-graph-counterexamples/Proof.lean)<br>*(818 LOC)* | [`verify.py`](./solves/six-spectral-graph-counterexamples/verify.py) | [`paper.pdf`](./solves/six-spectral-graph-counterexamples/paper.pdf) · [`Receipt`](./solves/six-spectral-graph-counterexamples/verification.txt) |
 
@@ -24,10 +24,10 @@
 
 ## Paper Showcase
 
-### 1. Lew's Simplicial High-Index Theorem for Triangle Complexes
-- **Directory:** [`solves/lew-simplicial-high-indices/`](./solves/lew-simplicial-high-indices/)
-- **Main Result:** For every $n \ge 3$ and every triangle family $F \subseteq \binom{[n]}{3}$ with upper $1$-Laplacian $L_F = B_F B_F^\top$ and $R = \binom{n-1}{2}$, establishes the universal rational moment inequality $S_k(L_F) - |F| \le \frac{nk(R+k)}{2R+k}$ for all $1 \le k \le R$, resolving Lew's Conjecture 1.5 ($S_k(L_F) \le |F| + \binom{k}{2} + 2k$) across the entire high-index regime $k \ge n - 2$, proving strict inequality for all $k > n - 2$, and characterizing the cone over $K_{n-1}$ as the unique extremizer at $k = n - 2$.
-- **Key Technique:** Centered Frobenius–Gram second-moment bound $y^\top K y \le 2n \|y\|_2^2$ via unsigned incidence identities $K = 6I + B_{\mathrm{abs}}^\top B_{\mathrm{abs}}$ and quadratic contact majorization.
+### 1. Universal Moment Bounds and High-Index Resolution of Lew's Higher-Dimensional Brouwer Conjecture
+- **Directory:** [`solves/lew-simplicial-high-indices/`](./solves/lew-simplicial-high-indices/) · **Manuscript:** [`paper.pdf`](./solves/lew-simplicial-high-indices/paper.pdf) ([`paper.tex`](./solves/lew-simplicial-high-indices/paper.tex))
+- **Main Result:** Establishes the universal rational moment bound $S_k(L_{r-1}^+(X)) - f_r(X) \le \frac{nk((r-1)R+k)}{rR+k}$ for every dimension $r \ge 2$ and $1 \le k \le R = \binom{n-1}{r}$, resolving Lew's Conjecture 1.5 across all high indices $k \ge k_0(n, r) = \frac{2(r-1)}{r}n + O_r(1) = O_r(n)$ (with sharp threshold $k \ge n - 2$, strictness for $k > n - 2$, and unique cone extremizer $v_0 * K_{n-1}$ at $r = 2$).
+- **Key Technique:** Exact unsigned-incidence recursion on the fourth-order boundary overlap kernel $K_{tu} = \langle b_t, b_u \rangle^2$ and quadratic contact majorization.
 
 ### 2. A Sharp Bound on the Second Laplacian Eigenvalue and Adjacency Rank of Connected Graphs
 - **Directory:** [`solves/laplacian-adjacency-rank-bound/`](./solves/laplacian-adjacency-rank-bound/) · **Manuscript:** [`paper.pdf`](./solves/laplacian-adjacency-rank-bound/paper.pdf) ([`paper.tex`](./solves/laplacian-adjacency-rank-bound/paper.tex))
@@ -42,6 +42,15 @@
 ---
 
 ## Visual Highlights
+
+### Entry #1 — Universal Moment Bound & Unique Cone Extremizer (`Lew Conjecture 1.5`)
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/figures/lew-simplicial-high-indices-dark.svg">
+    <img alt="Lew Conjecture 1.5 — Excess Spectral Sum Bounds and Unique Cone Extremizer" src="./assets/figures/lew-simplicial-high-indices-light.svg" width="100%">
+  </picture>
+</p>
 
 ### Entry #2 — Nonsingular Tree Spectral Ceiling & Extremal Comb Structure (`#239534`)
 
@@ -70,9 +79,9 @@ Every entry in this repository is required to clear four independent verificatio
 | Gate | Requirement | Enforcement Criterion |
 |---|---|---|
 | **Gate 1 — Statement Audit** | Line-by-line semantic match against the primary paper or conjecture registry (`arXiv:2508.04209v1`, `arXiv:2611.03879v1`, `SpectralLean/Invariants.lean`), including boundary indexing, eigenvalue ordering, logarithm base, and degenerate edge cases. | Zero weakened hypotheses; exact quantifier and domain parity documented in `verification.txt`. |
-| **Gate 2 — Lean 4.33.1 + Mathlib Kernel Build** | End-to-end formalization compiled cleanly under `lake env lean -DwarningAsError=true Proof.lean`. | Exit code `0`; zero `sorry`; zero `admit`; zero compiler or linter warnings. |
-| **Gate 3 — Axiom Check** | Explicit `#print axioms` query on every public theorem in `Proof.lean`. | Depends strictly on `[propext, Classical.choice, Quot.sound]` — zero `sorryAx`, zero custom axioms, zero `Lean.ofReduceBool` / `Lean.trustCompiler`. |
-| **Gate 4 — Independent Exact-Arithmetic Checker** | Standalone Python script (`verify.py`) checking finite families, boundary cases, characteristic polynomials, matrix ranks, and algebraic certificates in exact integer, `Fraction`, SymPy, or Sturm-sequence arithmetic. | Exit code `0` with **zero floating-point approximations** in any proof certificate. |
+| **Gate 2 — Lean 4.33.1 + Mathlib Kernel Build** | End-to-end formalization compiled cleanly under `lake env lean -DwarningAsError=true`. | Exit code `0`; zero `sorry`; zero `admit`; zero compiler or linter warnings. |
+| **Gate 3 — Axiom Check** | Explicit `#print axioms` query on every public theorem. | Depends strictly on `[propext, Classical.choice, Quot.sound]` — zero `sorryAx`, zero custom axioms, zero `Lean.ofReduceBool` / `Lean.trustCompiler`. |
+| **Gate 4 — Independent Exact-Arithmetic Checker** | Standalone Python scripts (`verify*.py`) checking finite families, boundary cases, characteristic polynomials, matrix ranks, and algebraic certificates in exact integer, `Fraction`, SymPy, or Sturm-sequence arithmetic. | Exit code `0` with **zero floating-point approximations** in any proof certificate. |
 
 ---
 
@@ -106,6 +115,8 @@ solved-conjectures/
 │   ├── hero-light.svg
 │   ├── hero-dark.svg
 │   └── figures/
+│       ├── lew-simplicial-high-indices-light.svg
+│       ├── lew-simplicial-high-indices-dark.svg
 │       ├── laplacian-adjacency-rank-light.svg
 │       ├── laplacian-adjacency-rank-dark.svg
 │       ├── six-spectral-counterexamples-light.svg
@@ -114,8 +125,12 @@ solved-conjectures/
 │   └── verify_all.sh
 └── solves/
     ├── lew-simplicial-high-indices/
+    │   ├── paper.tex
+    │   ├── paper.pdf
+    │   ├── LewAllDimensions.lean
     │   ├── Proof.lean
     │   ├── verify.py
+    │   ├── verify_lew_general_r.py
     │   ├── verification.txt
     │   └── README.md
     ├── laplacian-adjacency-rank-bound/
@@ -138,4 +153,4 @@ solved-conjectures/
 
 ## Citation & License
 
-Authored by **Drew Garman** (*LIGHTHOUSE Research · iDirect Ships*). Released under the [MIT License](./LICENSE).
+Authored by **Drew Garman** (*Beacon Light · iDirect Ships*, [`https://idirectships.com/beacon-light`](https://idirectships.com/beacon-light)). Released under the [MIT License](./LICENSE).

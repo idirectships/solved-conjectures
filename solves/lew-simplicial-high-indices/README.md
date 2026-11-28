@@ -1,6 +1,6 @@
 # Universal Moment Bounds and High-Index Resolution of Lew's Higher-Dimensional Brouwer Conjecture
 
-**Author:** Drew Garman (*LIGHTHOUSE Research · iDirect Ships*, [`drewgarman.dev`](https://drewgarman.dev) · [`idirectships.com/lighthouse`](https://idirectships.com/lighthouse))  
+**Author:** Drew Garman (*Beacon Light · iDirect Ships*, [`drewgarman.dev`](https://drewgarman.dev) · [`idirectships.com/beacon-light`](https://idirectships.com/beacon-light))  
 **Date:** November 28, 2026  
 **MSC 2020:** Primary `05E45`, `05C50`; Secondary `15A42`, `68V20` (`math.CO`)  
 **Target Problem:** Alan Lew, *"Sums of Laplacian eigenvalues and sums of degrees"*, [`arXiv:2508.04209v1`](https://arxiv.org/abs/2508.04209) (Conjecture 1.5, August 2025)  
@@ -8,9 +8,9 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./figure-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./figure-light.svg">
-    <img alt="Universal rational moment bound vs. Lew's higher-dimensional Brouwer bound and unique cone extremizer" src="./figure-light.svg" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="../../assets/figures/lew-simplicial-high-indices-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="../../assets/figures/lew-simplicial-high-indices-light.svg">
+    <img alt="Universal rational moment bound vs. Lew's higher-dimensional Brouwer bound and unique cone extremizer" src="../../assets/figures/lew-simplicial-high-indices-light.svg" width="100%">
   </picture>
 </p>
 
@@ -122,15 +122,15 @@ tectonic -X compile paper.tex
 
 | File | Description | Lines / Size | SHA-256 |
 |---|---|---|---|
-| [`paper.pdf`](./paper.pdf) | Compiled `amsart` manuscript (12 pages, 0 warnings/errors) | 12 pp (191 KB) | `21112b776be25985543a2dbdcf4f4caba1acc0b2ad08bc0d6bc15daaa43ef842` |
-| [`paper.tex`](./paper.tex) | Self-contained `arXiv` (`math.CO`) LaTeX + TikZ source | 839 lines | `bb6a98243afc91d5047bfed606e13b476171d003564fe3b0c578ff0f6ac4f51e` |
+| [`paper.pdf`](./paper.pdf) | Compiled `amsart` manuscript (12 pages, 0 warnings/errors) | 12 pp (191 KB) | `b8773d360b91d0dfc73862381008bfa1f86988b68b1247c11764a565967e12db` |
+| [`paper.tex`](./paper.tex) | Self-contained `arXiv` (`math.CO`) LaTeX + TikZ source | 839 lines | `b6baee1060f664d3a75b32fdb6fc292b4845898e6696413c0c16c7afa7668643` |
 | [`LewAllDimensions.lean`](./LewAllDimensions.lean) | Lean 4.33.1 + Mathlib proof for all dimensions $r \ge 2$ | 1,510 lines | `051f8489665afe541c99e0cef0d2e932a1407e2b366c36b7ea86a58cbe930c90` |
 | [`Proof.lean`](./Proof.lean) | Lean 4.33.1 + Mathlib proof for triangle complexes ($r = 2$) | 1,736 lines | `121a6fd1d5873b6c8a2e7ccfc90e6b2d6e8af48635a73b917b18f4d15a84ae94` |
 | [`verify.py`](./verify.py) | Exact SymPy frame verifier ($n \le 8$) & exhaustive census ($n \le 6$) | 190 lines | `27719a0e820880fa45f5b5a46011f18057b457e0df9ce2df64d1287dab041d43` |
 | [`verify_lew_general_r.py`](./verify_lew_general_r.py) | Exact SymPy all-dimension verifier ($r \in \{2,3,4\}, n \le 9$) | 132 lines | `2e3ee2428aadff34a7780f91ac525d375b191a8386398d2535d0d59a1d760577` |
 | [`verification.txt`](./verification.txt) | Complete 4-Gate formal verification receipt & axiom audit | — | — |
-| [`figure-light.svg`](./figure-light.svg) | Light-theme mathematical figure (bounds crossing & cone extremizer) | SVG | `3adc926f1c27260a9014be9c93c53907b5dd64dda54a6ba96dd3b41b38b10ada` |
-| [`figure-dark.svg`](./figure-dark.svg) | Dark-theme mathematical figure (bounds crossing & cone extremizer) | SVG | `b62c4d939459c33e5b3603fa581fb42ad48a34fbd715bd2c53cd5fd309dc73b7` |
+| [`lew-simplicial-high-indices-light.svg`](../../assets/figures/lew-simplicial-high-indices-light.svg) | Light-theme mathematical figure (bounds crossing & cone extremizer) | SVG | `3adc926f1c27260a9014be9c93c53907b5dd64dda54a6ba96dd3b41b38b10ada` |
+| [`lew-simplicial-high-indices-dark.svg`](../../assets/figures/lew-simplicial-high-indices-dark.svg) | Dark-theme mathematical figure (bounds crossing & cone extremizer) | SVG | `b62c4d939459c33e5b3603fa581fb42ad48a34fbd715bd2c53cd5fd309dc73b7` |
 
 ---
 
@@ -142,8 +142,8 @@ tectonic -X compile paper.tex
   title        = {Universal Moment Bounds and High-Index Resolution of {L}ew's Higher-Dimensional {B}rouwer Conjecture},
   year         = {2026},
   month        = nov,
-  institution  = {LIGHTHOUSE Research, iDirect Ships},
-  url          = {https://idirectships.com/lighthouse},
-  note         = {LIGHTHOUSE Archival Proof Bundle LH-003-01; Lean 4.33.1 + Mathlib formalization}
+  institution  = {Beacon Light, iDirect Ships},
+  url          = {https://idirectships.com/beacon-light},
+  note         = {Beacon Light Archival Proof Bundle BL-003-01; Lean 4.33.1 + Mathlib formalization}
 }
 ```

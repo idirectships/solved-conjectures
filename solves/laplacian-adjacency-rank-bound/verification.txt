@@ -4,7 +4,7 @@ Entry: solves/laplacian-adjacency-rank-bound
 Target: Duhamel-Cazenave Open Conjecture #239534 (arXiv:2611.03879v1, Section 7)
 Statement: For every connected simple graph G (n >= 2), mu_2(G) + rank(A(G)) <= 2m
 Date: 2026-11-28
-Organization: LIGHTHOUSE Research · iDirect Ships
+Organization: Beacon Light · iDirect Ships (https://idirectships.com/beacon-light)
 ================================================================================
 
 [GATE 1] STATEMENT FIDELITY AUDIT
@@ -84,5 +84,5 @@ Organization: LIGHTHOUSE Research · iDirect Ships
 [SHA-256 ARTIFACT DIGESTS]
   f53f09862b55ab45a26955bb04dc7b1fecfeb16a8b2fd31971dd05b3e60d0bbc  Proof.lean
   5babcfff479ae2261510d721046d7e71e0b9207c9e3eef51e474379755b78b12  verify.py
-  72da96a2cba44c18c48b9089c53eb0cecaf64c7e5e17b7ad1c3a1b56a60e69c7  paper.tex
-  4d2056813aa1e683d1fef41515b7ed3acddfa05a84d0579f2e661696728f4e09  paper.pdf
+  51090164f1cfd1768809e8bfa6c871dc464cff7d712aafe1000d2fdd291febc9  paper.tex
+  38a1b3a05d9677afc9ce81ff2f39b4fc568b9ddb477ff177763d6e6093362760  paper.pdf
