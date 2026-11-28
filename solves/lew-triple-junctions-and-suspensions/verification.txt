@@ -1,0 +1,118 @@
+Four-Gate verification record
+Triple junctions and equal-link suspensions
+28 November 2026
+
+Gate 1 — Statements and source identity
+
+The operator is the oriented upper Laplacian on the ridges of a family of
+distinct facets. Eigenvalues are ordered decreasingly and padded with zeros.
+The vertex count in the six-vertex theorem is the cardinality of the union
+of the facets. The edge-degree theorem has arbitrary ambient size and
+requires at most three selected triangles per edge. Each gives all k >= 1.
+The suspension theorem constructs the h*s facets over fresh apices and
+assumes the base inequalities through k. The formal operator on actual
+lower faces is related to the padded ambient operator by referee_face_spectrum.
+
+The following declaration bytes agree in Proof.lean, the second-index proof,
+and the high-index LewAllDimensions.lean. SHA-256 digests follow.
+
+KSub                    e94be8e32dbbf0b9c24bd2618c4002cb0b29e91f38aca5ed1ce6c644f332016a
+posIn                   1dfffe56912db86a8b799d317a62cabfa77c1adbd70957cb4074ce21a2d57697
+Cmat                    abb82cb6c8f5923d37c2ab3959d1da529942283ebc86634a3a9c5994f74b6282
+Bmat                    e77f641bdf80ed0eda1903f4bfaaf805c2152cb682927e37b3f3589d94072ab8
+lapSimp                 7046fbb138adc171dba5283e90a990f111d6a26ce44652d70efd577a1e32311d
+lapSimp_isHermitian     ec9c8df041ccf5168d90b679b3c61cdd54a991380a456cdb7cfb9788d3a3b75b
+lapSimp_posSemidef      1a218f81030de8c0ef97b8387500e02cbd4ab1fec06c118e4b9b9ac49160eb78
+sumTopEigs              11c61f28174e6f658752bd8edfc1b342cdab88acd41ef6a2b2550120b8640bb7
+
+Gate 2 — Lean kernel
+
+Lean 4.33.1 (819816b2e0a3bf405af45ae5c7af2491d8f5bee6)
+Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+Command from the pinned workspace, with PROOF_FILE pointing to the staged file
+  lake env lean -DwarningAsError=true "$PROOF_FILE"
+Exit status 0. Wall time 28.21 seconds. Compiler and linter warnings 0.
+The source has 4,457 lines and imports Mathlib alone.
+The static scan excludes placeholders, added axioms, opaque or unsafe
+declarations, foreign implementations and native decision procedures.
+Kernel reduction checks the finite identities and rational matrices.
+
+Gate 3 — Theorem dependencies
+
+The 29 exported theorem and lemma names match the 29 queries and reports.
+The three standard dependencies appear in every report. An expanded audit
+also queried 329 named source declarations, including private helpers.
+All expanded dependency sets are subsets of the same three axioms.
+
+'LewAllDimensions.referee_face_charpoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LewAllDimensions.sorted_pad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LewAllDimensions.referee_face_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LewAllDimensions.rotated_plane_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LewAllDimensions.ridge_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LewAllDimensions.lew_ridge_moment_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LewAllDimensions.lew_from_ridge_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LewAllDimensions.lew_index_one_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LewAllDimensions.lew_from_ridge_density_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LewAllDimensions.surface_from_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LewAllDimensions.sum_support_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LewAllDimensions.second_of_half_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LewAllDimensions.lew_pseudomanifold_all_indices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LewAllDimensions.sharp_cone_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LewAllDimensions.lew_second_index_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LewAllDimensions.diamond_cone_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LewAllDimensions.lew_edge_degree_three_from_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LewAllDimensions.lew_third_index_edge_degree_three_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LewAllDimensions.lew_five_vertices_all_indices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LewAllDimensions.three_page_book_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LewAllDimensions.diamond_triple_junction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LewAllDimensions.lew_six_vertices_all_indices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LewAllDimensions.equal_link_mode_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LewAllDimensions.lew_equal_link_suspension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LewAllDimensions.lew_third_index_edge_degree_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LewAllDimensions.lew_edge_degree_three_all_indices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LewAllDimensions.exceptional_signed_third_sums' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LewAllDimensions.lew_pseudomanifold_high_indices_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LewAllDimensions.lew_three_pseudomanifold_all_indices' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Gate 4 — Independent exact arithmetic
+
+Python 3.9.6 and SymPy 1.14.0. Exit status 0 both with the canonical
+reference supplied and in detached mode. The two transcripts agree.
+Command from the bundle directory
+  python3 verify.py
+
+Three-page book: 5, 7, 9. Diamond cone: 5, 10. Both have maximum edge degree 3.
+Three exceptional families: both signed third sums equal 7.
+Suspension Gram identity and characteristic polynomial: 12 parameter pairs (base facet sizes 1..4, h=2..4)
+3-pseudomanifold orbits on n=5,6: 42 nonempty orbits passed all k=1..12
+n=4: 5 orbits (4 nonempty), 16 labeled, k=1..10
+n=5: 34 orbits (33 nonempty), 1024 labeled, k=1..10
+n=6: 2136 orbits (2135 nonempty), 1048576 labeled, k=1..10
+local link minima {2: 3, 3: 3, 4: 3, 5: 2, 6: 0, 7: 1, 8: 1, 9: 0}
+n=7 m=9: 1 admissible sorted lists, 6 labeled realizations, 0 variance survivors
+n=7 m=10: 7 admissible sorted lists, 5727 labeled realizations, 0 variance survivors
+n=7 m=11: 8 admissible sorted lists, 22716 labeled realizations, 0 variance survivors
+All exact checks passed.
+
+The three fixed-ambient censuses have 2,175 entries including three empty
+entries, hence 2,172 nonempty entries. The seven-vertex realization counts
+retain sorted vertex degrees and count labeled families. The 24 entries
+in the manuscript's six-vertex spectral table also match an independent
+exact characteristic-polynomial evaluation.
+
+Manuscript and submission source
+
+Tectonic 0.17.0 compiled paper.tex and the copy extracted from the archive.
+Both builds produced four pages with identical extracted text, zero overfull
+boxes and zero undefined citations. The archive contains paper.tex at its
+root, with the bibliography embedded. Both SVG variants rendered successfully.
+
+Artifact SHA-256
+
+a364c05ff586d68528a2c8f777075c0610156c885746e4e0b09d13ffcb047d0f  Proof.lean
+a2fa00b7c132a0c79a0b05f34cb63cc5e022d64f27009ac5e21655e31bda38f4  README.md
+e4df337da4085cd0ab33ec2a09e443d0da873468fdafa715fb14ad921e1f0801  lew-triple-junctions-dark.svg
+8de4cbbb5df5e6cb7a8afd8328869f69d7c89fee4e4b9ee4325eaf3e600d1901  lew-triple-junctions-light.svg
+cf52665b56cfef7093fea6fd3a272ec1810a98df6e3b96c0d289e43306a02099  paper.pdf
+e469116ec04614fe08c9f0e4367a58d731a4b84673eb09ac94f134aa17e7466c  paper.tex
+166d0e4453bc4421d37a81b2d0c36c21584645192fa7cc06fe798c52370f6dca  verify.py

@@ -19,6 +19,7 @@ ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 ENTRIES=(
   "lew-simplicial-high-indices"
   "lew-second-index-and-surfaces"
+  "lew-triple-junctions-and-suspensions"
   "generically-weighted-eigenvector-coordinates"
   "laplacian-adjacency-rank-bound"
   "six-spectral-graph-counterexamples"
