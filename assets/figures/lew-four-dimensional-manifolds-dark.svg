@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 830 336" role="img" aria-labelledby="title desc">
+<title id="title">Facet adjacency and the spectra of two 4-dimensional examples</title>
+<desc id="desc">Each dot represents a facet. Each edge is a shared tetrahedron. The six facets of the boundary of a 5-simplex form a complete graph. Their Gram eigenvalues are six five times and zero once. Two glued 4-simplices share a tetrahedron and have eigenvalues six and four.</desc>
+<rect width="830" height="336" rx="12" fill="#101a22"/>
+<g font-family="Helvetica, Arial, sans-serif">
+<text x="31" y="38" font-size="22" font-weight="600" fill="#f2f0e7">Two 4-dimensional facet families</text>
+<text x="31" y="62" font-size="14" fill="#b0bec7">Each dot is a 4-simplex. Each edge is a shared tetrahedron.</text>
+<path d="M31 78H799 M414 94V311" fill="none" stroke="#40515c"/>
+<text x="203" y="104" text-anchor="middle" font-size="16" font-weight="600" fill="#f2f0e7">Boundary of the 5-simplex</text>
+<text x="619" y="104" text-anchor="middle" font-size="16" font-weight="600" fill="#f2f0e7">Two glued 4-simplices</text>
+<g stroke="#b0bec7" fill="none" stroke-width="1.6"><path d="M 203.00 112.00 L 259.29 144.50"/><path d="M 203.00 112.00 L 259.29 209.50"/><path d="M 203.00 112.00 L 203.00 242.00"/><path d="M 203.00 112.00 L 146.71 209.50"/><path d="M 203.00 112.00 L 146.71 144.50"/><path d="M 259.29 144.50 L 259.29 209.50"/><path d="M 259.29 144.50 L 203.00 242.00"/><path d="M 259.29 144.50 L 146.71 209.50"/><path d="M 259.29 144.50 L 146.71 144.50"/><path d="M 259.29 209.50 L 203.00 242.00"/><path d="M 259.29 209.50 L 146.71 209.50"/><path d="M 259.29 209.50 L 146.71 144.50"/><path d="M 203.00 242.00 L 146.71 209.50"/><path d="M 203.00 242.00 L 146.71 144.50"/><path d="M 146.71 209.50 L 146.71 144.50"/></g>
+<g fill="#6bd4c1" stroke="#101a22" stroke-width="2"><circle cx="203.00" cy="112.00" r="6"/><circle cx="259.29" cy="144.50" r="6"/><circle cx="259.29" cy="209.50" r="6"/><circle cx="203.00" cy="242.00" r="6"/><circle cx="146.71" cy="209.50" r="6"/><circle cx="146.71" cy="144.50" r="6"/></g>
+<path d="M550 177H688" stroke="#6bd4c1" stroke-width="3"/>
+<g fill="#6bd4c1"><circle cx="550" cy="177" r="8"/><circle cx="688" cy="177" r="8"/></g>
+<g text-anchor="middle" fill="#f2f0e7" font-size="16">
+<text x="203" y="273">Gram spectrum  (6, 6, 6, 6, 6, 0)</text>
+<text x="619" y="273">Gram spectrum  (6, 4)</text>
+</g>
+<g text-anchor="middle" fill="#b0bec7" font-size="14">
+<text x="203" y="298">All 15 ridges have degree two.</text>
+<text x="619" y="298">First-index equality  S₁ = 6 = 2 + 4.</text>
+</g></g></svg>

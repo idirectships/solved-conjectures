@@ -20,9 +20,11 @@ ENTRIES=(
   "lew-simplicial-high-indices"
   "lew-second-index-and-surfaces"
   "lew-triple-junctions-and-suspensions"
+  "lew-pseudomanifolds-through-fifteen"
   "generically-weighted-eigenvector-coordinates"
   "laplacian-adjacency-rank-bound"
   "six-spectral-graph-counterexamples"
+  "one-joined-path-trees"
 )
 
 MODE="auto"

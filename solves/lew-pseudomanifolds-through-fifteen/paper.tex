@@ -1,0 +1,229 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage[letterpaper,margin=1.06in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ck}[1]{\tbinom{#1}{2}}
+\newcommand{\topk}{S_k}
+\title{Sums of Laplacian eigenvalues on simplicial\protect\\
+pseudomanifolds through dimension fifteen}
+\author{Drew Garman\\[2pt]\small Beacon Light $\cdot$ iDirect Ships}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove Lew's Conjecture~1.5 at every positive index for families of
+$r$-simplices with ridge degree at most two, for $2\le r\le15$.
+This includes finite triangulations of manifolds with or without boundary in
+dimensions four and five. A clique of facets supported on one simplex
+forces a negative eigenvalue of the centered facet Gram matrix.
+A count of walks of length two bounds its second moment, and deleting
+two such cliques sharpens the count on the remaining facets. The proof
+reduces to integer inequalities in the facet count, index and clique sizes.
+A standalone Lean formalization checks the full reduction.
+\end{abstract}
+
+\section{The inequality}
+Let $F$ be a family of $m$ distinct $D$-element subsets of a finite ordered
+vertex set, where $D=r+1$. The oriented boundary matrix $B$ has one column
+per facet and one row per $r$-element ridge. An entry is $(-1)^j$ if the
+ridge results from deleting vertex $j$ in increasing order, starting at zero.
+Write $S_k$ for the sum of the $k$ largest eigenvalues of $BB^T$, padded by
+zeros. Adding unused ridge coordinates only adds zero eigenvalues.
+\begin{theorem}\label{main}
+If $2\le r\le15$ and each ridge belongs to at most two facets, then
+\[
+ S_k\le m+rk+\ck{k}\qquad(k\ge1).
+\]
+\end{theorem}
+This is the stated range of Lew's conjecture~\cite{lew}. The ridge-degree
+hypothesis suffices without connectivity or orientability. In particular,
+the result applies to the simplicial upper Laplacian of any finite
+triangulation of a four-dimensional spacetime manifold.
+
+Set $A=B^TB-DI$ and $T=m-k+\ck{k}$. For $k<m$ the target becomes
+$S_k(A)\le T$, using the ordinary ordered spectrum of the $m$-by-$m$
+matrix. For $k\ge m$, $S_k=mD$ gives the claim. Let $E$ count
+\emph{ordered} adjacent pairs of facets, where adjacency means sharing a
+ridge. Then $\tr A=0$, $\tr A^2=E$, and $E\le Dm$. The first two indices,
+the support estimate $S_k\le k|\bigcup F|$, and the indices $2k\ge r+3$
+follow from the results of~\cite{prior}. Their proofs are included in the
+Lean source.
+
+\clearpage
+\section{The clique and path estimates}
+For a vertex set $U$ of size $r+2$, put $C_U=\{f\in F:f\subset U\}$.
+Its members are pairwise adjacent. Let $c$ be the largest size of such a
+set of facets. If the ambient set has size less than $r+2$, there is at
+most one facet. Write $N(f)$ for the set of its neighbors.
+\begin{lemma}\label{geom}
+An exterior facet has at most one neighbor in $C_U$. Every common neighbor
+of adjacent facets $f,g$ is contained in $f\cup g$. Distinct nonadjacent
+facets have at most two common neighbors.
+\end{lemma}
+\begin{proof}
+For an exterior facet $w$, choose $x\in w\setminus U$. A neighbor in
+$C_U$ contains $w\setminus\{x\}$. Only one other facet can contain this
+ridge. Applying this observation to $U=f\cup g$ gives the second assertion.
+
+If $w$ is adjacent to both $f$ and $g$, the exchange distance
+$|f\setminus g|$ is at most two. For distinct nonadjacent endpoints it is
+exactly two. The vertex that $w$ drops from $f$ must belong to
+$f\setminus g$. Otherwise $w$ still contains both elements of
+$f\setminus g$, contrary to adjacency with $g$. Each of the two possible
+dropped vertices determines a ridge of $f$ and hence at most one neighbor.
+\end{proof}
+\begin{lemma}\label{walk}
+The number of ordered adjacent pairs satisfies
+\begin{equation}\label{path}
+ E^2\le m\big((c-3)E+2m(m-1)\big).
+\end{equation}
+If $C_U$ has size $c$ and its removal leaves $q=m-c$ facets with ordered
+edge count $E_1$, then
+\begin{equation}\label{cut}
+ E\le c(c-1)+2q+E_1 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $d_f=|N(f)|$. Count walks of length two by their ordered endpoints.
+Equal endpoints contribute $E$. Adjacent endpoints have at most $c-2$
+common neighbors by Lemma~\ref{geom}. Each of the $m(m-1)-E$ remaining
+pairs contributes at most two. Thus
+$\sum_f d_f^2\le E+(c-2)E+2(m(m-1)-E)$. Apply Cauchy--Schwarz
+to $\sum_f d_f=E$. For~\eqref{cut}, every exterior facet contributes at
+most one cross edge and each such edge has two directions.
+\end{proof}
+Both estimates hold in every subfamily. A bound on $c$ remains an upper
+bound after restricting to fewer facets.
+
+\begin{lemma}\label{least}
+If $C_U$ has $c>0$ facets, then $\lambda_{\min}(A)\le 1-c$.
+\end{lemma}
+\begin{proof}
+For $f\in C_U$ let $s_f$ be its incidence sign in the boundary of $U$.
+For two distinct facets in $C_U$, the two contributions to their common
+ridge in $\partial^2 U$ cancel. Hence the corresponding entry of $A$ is
+$-s_fs_g$, and $A[C_U]=I-ss^T$. Extend $s$ by zero outside $C_U$.
+Its Rayleigh quotient is $1-c$.
+\end{proof}
+
+\clearpage
+\section{Two second-moment tests}
+Write $x_1\ge\cdots\ge x_m$ for the eigenvalues of $A$, and let
+$P=x_1+\cdots+x_k$. Cauchy--Schwarz on the top $k$ and remaining $m-k$
+coordinates gives $mP^2\le E k(m-k)$. The first sufficient test is
+\begin{equation}\label{basic}
+ E k(m-k)\le mT^2.
+\end{equation}
+For $k\ge3$, $T\ge m$. In particular~\eqref{basic} holds for $m\ge Dk$.
+
+For the second test set $L=c-1$ and $h=m-k-1$. Assume $h>0$,
+$0\le L\le T$ and $T\le L(h+1)$. By Lemma~\ref{least}, $x_m\le-L$.
+Then
+\begin{equation}\label{enhanced}
+ Ekh\le T^2h+kL^2h+k(T-L)^2
+ \quad\Longrightarrow\quad P\le T.
+\end{equation}
+Indeed, the zero-sum comparison vector $y$ takes the values $a=T/k$ on
+the first $k$ entries, $b=(L-T)/h$ on the next $h$, and $-L$ on the
+last. If $P>T$, then
+\[
+ \langle y,x-y\rangle=(a-b)(P-T)+(-L-b)(x_m+L)>0.
+\]
+Here $a>b$ and $L+b\ge0$. Expanding $\|x\|^2$ about $y$ yields
+$E>\|y\|^2=T^2/k+(T-L)^2/h+L^2$, proving~\eqref{enhanced}.
+
+\paragraph{Finite arithmetic for Theorem~\ref{main}.}
+The preceding reductions leave $3\le k\le8$ and $k<m<16k$.
+For given $m,k,c$, form the largest integer $B$ permitted by either of
+\eqref{basic} and~\eqref{enhanced}, using the second only under its stated
+hypotheses. Start with $a=B+1$. Exclude $E\ge a$ if $a>16m$ or if the
+following test rejects $(m,c,a)$.
+\begin{align*}
+ &a>m(m-1),\\[-2pt]
+ &\hspace{8mm}\text{or}\quad
+  2a+3m\ge mc\quad\text{and}\quad a^2+3ma+2m^2>mca+2m^3 .
+\end{align*}
+The second line violates~\eqref{path} at $a$, where its quadratic
+difference is increasing for all larger arguments.
+
+If needed, delete $C_U$ and set $a_1=\max(0,a-c(c-1)-2q)$.
+By~\eqref{cut}, $E_1\ge a_1$. For each possible new maximum
+$0\le b\le\min(c,q)$, apply the same test to $(q,b,a_1)$.
+If it still passes, delete the second clique and test
+$(q-b,b,\max(0,a_1-b(b-1)-2(q-b)))$. The original maximum satisfies
+$c\le\min(m,r+2)\le17$. For every tuple in the finite range each branch
+rejects. The kernel checks this closed arithmetic statement in
+\texttt{scalar\_table}. The independent Python check solves the quadratic
+for its largest integral upper bound and works forward. It checks
+32,921 triples across $4\le r\le15$. This proves Theorem~\ref{main}.
+
+\clearpage
+\section{The four-dimensional window and witnesses}
+There is also a geometric route through the two requested dimensions.
+For $r=4$, the only index between two and the general high-index range is
+three. Here $T=m$. Using $E\le5m$ in~\eqref{basic} suffices for $m\ge11$,
+while $E\le m(m-1)$ suffices for $m\le5$. The support cap and the strict
+reverse of~\eqref{basic} give the following necessary conditions.
+\[
+\begin{array}{c|rrrrr}
+m&6&7&8&9&10\\ \hline
+\text{minimum supporting vertices}&8&8&8&9&9\\
+\text{minimum unordered edges}&13&15&18&21&24
+\end{array}
+\]
+In a facet-minimal third-index failure each facet has at least three
+neighbors. To see the deletion step, write the centered enlarged matrix
+as $\bigl(\begin{smallmatrix}0&v^T\\v&A_0\end{smallmatrix}\bigr)$,
+where $\|v\|^2=d$. In a test three-plane take two horizontal orthonormal
+directions with trace $x$, and the last unit direction $(s,tw)$ with $w$
+a horizontal unit vector orthogonal to them. Set $y=w^TA_0w$.
+The target minus this trace is
+$s^2(T-x)-2st\,v^Tw+t^2(T-x-y)$.
+The old second- and third-index bounds give $T-x\ge2$ and
+$T-x-y\ge1$, so the expression is nonnegative if $d\le2$.
+A disconnected minimal failure is excluded by splitting the top three
+modes among components and applying their inequalities at the allocated
+indices ($S_1(A),S_2(A)\le m-1$ when those indices exist).
+A supporting vertex occurring once would give its facet at most one
+neighbor through the opposite ridge.
+
+Greedily remove a largest simplex clique while it has size $c\ge3$.
+Within the current family a block has at most
+$\min(q,c(D+1-c))$ cross edges, where $q$ facets remain. For the
+triangle-free tail of $z$ facets use~\eqref{path} with $c=2$ and
+Mantel's bound. With $b\ge1$ removed blocks, connectivity bounds support
+by $D+2b-1+z$. Start at one block and follow a spanning tree of the
+contracted blocks and singleton facets. Each new block adds at most two
+vertices and each singleton at most one. If a pair of blocks has at least
+two cross edges, their supports intersect in at least $D$ vertices.
+Otherwise all cross edges between them would use the same $(D-1)$-ridge.
+Starting with this pair saves one more vertex. The integer partition
+test in \texttt{verify.py} leaves no patterns at $r=4,5$.
+In the displayed window, a disconnected graph of minimum degree three
+would split into parts of sizes $a,m-a\ge4$, and
+$\ck a+\ck{m-a}$ is below the required edge count. Thus none of the five
+specified dense 4D families exists, even allowing disconnected families.
+
+The boundary of the 5-simplex has six facets, all ridge degrees two,
+and Gram spectrum $(6,6,6,6,6,0)$ by Lemma~\ref{least}'s block formula.
+Two of its facets glued along their common tetrahedron form a 4-ball
+with spectrum $(6,4)$, attaining $S_1=6=m+4$.
+
+\paragraph{Range of the certificate.}
+The signed test with zero, one and two clique deletions closes all
+indices through dimensions $9,13,15$, respectively. At $r=16$ it admits
+$(k,m,c,E)=(6,48,16,816)$ even after imposing parity. The existence of
+a facet family realizing this tuple is undetermined by the test.
+
+\begin{thebibliography}{2}
+\bibitem{lew} A. Lew, \textit{Sums of Laplacian eigenvalues and sums of degrees},
+2025. \href{https://arxiv.org/abs/2508.04209v1}{arXiv:2508.04209v1}.
+\bibitem{prior} D. Garman, \textit{Sums of simplicial Laplacian eigenvalues for
+triple junctions and equal-link suspensions}, Lean development, 2026.
+\href{https://github.com/idirectships/solved-conjectures/tree/064fc105e9fd8948abf1edd83e7acc03d3ca6d5e/solves/lew-triple-junctions-and-suspensions}{Proof and manuscript}.
+\end{thebibliography}
+\end{document}
