@@ -1,0 +1,78 @@
+================================================================================
+FOUR-GATE VERIFICATION RECEIPT
+Entry: solves/six-spectral-graph-counterexamples
+Targets: Duhamel-Cazenave Open Conjectures #1053896, #2637105, #767395,
+         #767400, #767422, and #3580 (arXiv:2611.03879v1)
+Date: 2026-11-28
+Organization: LIGHTHOUSE Research · iDirect Ships
+================================================================================
+
+[GATE 1] STATEMENT FIDELITY AUDIT
+  - Invariants matched verbatim against SpectralLean/Invariants.lean:
+      * adjEig G i = (adj_isHermitian G).eigenvalues_0 i (descending)
+      * lapEig G i = (lap_isHermitian G).eigenvalues_0 i (descending)
+      * rank(A)    = (G.adjMatrix R).rank
+      * rad, dia   = minimum and maximum shortest-path eccentricities on Fin n
+      * log        = Real.log (natural logarithm, matching np.log in evalnum.py)
+  - Status: PASS
+
+[GATE 2] LEAN 4.33.1 + MATHLIB KERNEL BUILD
+  - Toolchain: Lean 4.33.1 + Mathlib
+  - Artifact: solves/six-spectral-graph-counterexamples/Proof.lean (818 lines)
+  - Command: lake env lean -DwarningAsError=true Proof.lean
+  - Exit Code: 0 (0 errors, 0 warnings, 0 sorry)
+  - Public Theorems Verified:
+      * SpectralRefutations.refute_1053896
+      * SpectralRefutations.refute_2637105
+      * SpectralRefutations.refute_767395
+      * SpectralRefutations.refute_767400
+      * SpectralRefutations.refute_767422
+      * SpectralRefutations.refute_3580
+  - Status: PASS
+
+[GATE 3] AXIOM AUDIT (#print axioms)
+  'SpectralRefutations.refute_1053896' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'SpectralRefutations.refute_2637105' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'SpectralRefutations.refute_767395' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'SpectralRefutations.refute_767400' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'SpectralRefutations.refute_767422' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'SpectralRefutations.refute_3580' depends on axioms: [propext, Classical.choice, Quot.sound]
+  - Custom axioms / sorryAx / native boolean reflection: NONE
+  - Status: PASS
+
+[GATE 4] INDEPENDENT EXACT-ARITHMETIC VERIFIER (verify.py)
+  - Command: python3 solves/six-spectral-graph-counterexamples/verify.py
+  - Exit Code: 0
+  - Verbatim Output:
+      ========================================================================
+      BUNDLE 1: 13-vertex Windmill Graph W(7, 2) (two K_7 sharing vertex 0)
+      ========================================================================
+        n = 13, m = 42, rad = 1, diam = 2
+        Exact charpoly(A) = (x - 5)*(x + 1)**10*(x**2 - 5*x - 12)
+        Exact spectrum(A) = {(5+sqrt(73))/2 [x1], 5 [x1], -1 [x10], (5-sqrt(73))/2 [x1]}
+        Exact charpoly(L) = x*(x - 13)*(x - 7)**10*(x - 1)
+        Exact spectrum(L) = {13 [x1], 7 [x10], 1 [x1], 0 [x1]}
+        Exact bound: e > 65/24 > 27/10 => (27/10)^7 = 10460353203/10000000 > 1024 = 2^10 => ln(2) < 7/10
+        #1053896 REFUTED: lambda_1 * ln(2) < 7 * 7/10 = 49/10 < 5 = lambda_2
+        #2637105 REFUTED: ln(2) * mu_2     < 7/10 * 7 = 49/10 < 5 = lambda_2
+        [PASS] Bundle 1 verified with ZERO floating-point ambiguity.
+
+      ========================================================================
+      BUNDLE 2: Parametric P_4-Blowup B_t = P_4(2t, t, t, 2t) (n = 6t)
+      ========================================================================
+        Symbolic quotient charpoly(Q) = (-2*t + x)*(-t + x)*(t + x)*(2*t + x)
+        Full-matrix SymPy check passed for t = 1, 2, 3 (n = 6, 12, 18): rank(A)=4, rad=2, diam=3, spectrum={2t, t, 0^(6t-4), -t, -2t}
+        #767395 (lambda_2 <= rank(A) ^ rad    ) REFUTED at t= 17 (n= 102): lambda_2 = 17 > 16
+        #767400 (lambda_2 <= rank(A) ^ diam   ) REFUTED at t= 65 (n= 390): lambda_2 = 65 > 64
+        #767422 (lambda_2 <= diam ^ rank(A)   ) REFUTED at t= 82 (n= 492): lambda_2 = 82 > 81
+        #3580   (lambda_2 <= rank(A) ^ rank(A)) REFUTED at t=257 (n=1542): lambda_2 = 257 > 256
+        [PASS] Bundle 2 verified with ZERO floating-point ambiguity.
+
+      ALL GATE 4 EXACT-ARITHMETIC CHECKS PASSED.
+  - Status: PASS
+
+[SHA-256 ARTIFACT DIGESTS]
+  534df4b57efdb7e1c16abaa48dc5e7e08985eb34775d1618c3175c51b6304a9c  Proof.lean
+  fea97091f9ca47415d0bdf5eb241aa6aebb48cf45a5a5369b04887d909ea309a  verify.py
+  bc85fd107423d4e2fbd17b306b1d5a6bbf551ae17b78bdacf2c777350b61936f  paper.tex
+  ed6fab6899c02d074a45407fa7178aaadfa983ee8d1d5c0a6ebafd60ad76eba7  paper.pdf

@@ -1,0 +1,49 @@
+================================================================================
+FOUR-GATE VERIFICATION RECEIPT
+Entry: solves/lew-simplicial-high-indices
+Target: Alan Lew Conjecture 1.5 (arXiv:2508.04209v1) for r = 2, k >= n - 2
+Date: 2026-11-28
+Organization: LIGHTHOUSE Research · iDirect Ships
+================================================================================
+
+[GATE 1] STATEMENT FIDELITY AUDIT
+  - Edge set: Edge n = { p : Fin n x Fin n // p.1 < p.2 } (cardinality C(n, 2))
+  - Triangle set: Triple n = { t : Fin n x Fin n x Fin n // t.1 < t.2.1 /\ t.2.1 < t.2.2 }
+  - Boundary operator: Bmat n encodes the standard alternating 2-boundary partial_2
+  - Upper 1-Laplacian: lapTri F = B_F * B_F^T on R^(Edge n)
+  - Partial eigenvalue sum: sumTopEigs F k sums the top k eigenvalues of lapTri F,
+    zero-padded for k > C(n, 2), matching S_k(L_1^+(X)) in arXiv:2508.04209v1.
+  - Status: PASS
+
+[GATE 2] LEAN 4.33.1 + MATHLIB KERNEL BUILD
+  - Toolchain: Lean 4.33.1 + Mathlib
+  - Artifact: solves/lew-simplicial-high-indices/Proof.lean (1,736 lines)
+  - Command: lake env lean -DwarningAsError=true Proof.lean
+  - Exit Code: 0 (0 errors, 0 warnings, 0 sorry)
+  - Public Theorems Verified:
+      * LewHighIndices.lew_moment_bound
+      * LewHighIndices.lew_high_indices
+      * LewHighIndices.lew_high_indices_strict
+  - Status: PASS
+
+[GATE 3] AXIOM AUDIT (#print axioms)
+  'LewHighIndices.lew_moment_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'LewHighIndices.lew_high_indices' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'LewHighIndices.lew_high_indices_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+  - Custom axioms / sorryAx / native boolean reflection: NONE
+  - Status: PASS
+
+[GATE 4] INDEPENDENT EXACT-ARITHMETIC VERIFIER (verify.py)
+  - Command: python3 solves/lew-simplicial-high-indices/verify.py
+  - Exit Code: 0
+  - Verbatim Output:
+      Exact scalar, fringe, frame, inclusion-space, moment and projector checks passed.
+      n=3: 2 orbits, 2 labeled families, 1 endpoint equalities
+      n=4: 5 orbits, 16 labeled families, 4 endpoint equalities
+      n=5: 34 orbits, 1024 labeled families, 5 endpoint equalities
+      n=6: 2136 orbits, 1048576 labeled families, 6 endpoint equalities
+  - Status: PASS
+
+[SHA-256 ARTIFACT DIGESTS]
+  121a6fd1d5873b6c8a2e7ccfc90e6b2d6e8af48635a73b917b18f4d15a84ae94  Proof.lean
+  27719a0e820880fa45f5b5a46011f18057b457e0df9ce2df64d1287dab041d43  verify.py

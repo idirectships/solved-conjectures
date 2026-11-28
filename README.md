@@ -1,0 +1,141 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg">
+    <img alt="Solved Conjectures — Machine-Verified Mathematics by LIGHTHOUSE · iDirect Ships" src="./assets/hero-light.svg" width="100%">
+  </picture>
+</p>
+
+# Solved Conjectures — Machine-Verified Mathematics
+
+> **LIGHTHOUSE Research · iDirect Ships**  
+> Formal proofs and exact counterexamples settling open mathematical conjectures in **Lean 4.33.1 + Mathlib**, audited under a strict four-gate verification standard with zero `sorry`, zero compiler warnings, standard foundational axioms only, and standalone zero-float symbolic verifiers.
+
+---
+
+## Catalog of Settled Conjectures
+
+| # | Problem / Registry ID | Source Reference | Verdict | Lean 4 + Mathlib | Exact Checker | Paper & Receipt |
+|---:|---|---|---|---|---|---|
+| **1** | **Lew's Conjecture 1.5** ($r = 2$, $k \ge n - 2$)<br>*High-index upper $1$-Laplacian partial sums on triangle complexes* | Alan Lew (`arXiv:2508.04209v1`, Conj. 1.5); cited open in `arXiv:2607.20910v1` | **PROVED** *(Universal, $k \ge n - 2$; strict for $k > n - 2$)* | [`Proof.lean`](./solves/lew-simplicial-high-indices/Proof.lean)<br>*(1,736 LOC)* | [`verify.py`](./solves/lew-simplicial-high-indices/verify.py) | [`README`](./solves/lew-simplicial-high-indices/README.md) · [`Receipt`](./solves/lew-simplicial-high-indices/verification.txt) |
+| **2** | **Duhamel–Cazenave Conjecture `#239534`**<br>$\mu_2(G) + \operatorname{rk}(A(G)) \le 2m$ *for all connected graphs* | Tristan Cazenave (`arXiv:2611.03879v1`, Featured Open Problem, §7) | **PROVED** *(Universal, $\forall\,n \ge 2$; equality iff $K_2, K_3, P_4$)* | [`Proof.lean`](./solves/laplacian-adjacency-rank-bound/Proof.lean)<br>*(1,216 LOC)* | [`verify.py`](./solves/laplacian-adjacency-rank-bound/verify.py) | [`paper.pdf`](./solves/laplacian-adjacency-rank-bound/paper.pdf) · [`Receipt`](./solves/laplacian-adjacency-rank-bound/verification.txt) |
+| **3** | **Six Spectral Graph Conjectures**<br>`#1053896`, `#2637105`, `#767395`, `#767400`, `#767422`, `#3580` | Duhamel–Cazenave Corpus (`arXiv:2611.03879v1`, `statut = ouverte`) | **DISPROVED** *(6 explicit connected counterexamples)* | [`Proof.lean`](./solves/six-spectral-graph-counterexamples/Proof.lean)<br>*(818 LOC)* | [`verify.py`](./solves/six-spectral-graph-counterexamples/verify.py) | [`paper.pdf`](./solves/six-spectral-graph-counterexamples/paper.pdf) · [`Receipt`](./solves/six-spectral-graph-counterexamples/verification.txt) |
+
+---
+
+## Paper Showcase
+
+### 1. Lew's Simplicial High-Index Theorem for Triangle Complexes
+- **Directory:** [`solves/lew-simplicial-high-indices/`](./solves/lew-simplicial-high-indices/)
+- **Main Result:** For every $n \ge 3$ and every triangle family $F \subseteq \binom{[n]}{3}$ with upper $1$-Laplacian $L_F = B_F B_F^\top$ and $R = \binom{n-1}{2}$, establishes the universal rational moment inequality $S_k(L_F) - |F| \le \frac{nk(R+k)}{2R+k}$ for all $1 \le k \le R$, resolving Lew's Conjecture 1.5 ($S_k(L_F) \le |F| + \binom{k}{2} + 2k$) across the entire high-index regime $k \ge n - 2$, proving strict inequality for all $k > n - 2$, and characterizing the cone over $K_{n-1}$ as the unique extremizer at $k = n - 2$.
+- **Key Technique:** Centered Frobenius–Gram second-moment bound $y^\top K y \le 2n \|y\|_2^2$ via unsigned incidence identities $K = 6I + B_{\mathrm{abs}}^\top B_{\mathrm{abs}}$ and quadratic contact majorization.
+
+### 2. A Sharp Bound on the Second Laplacian Eigenvalue and Adjacency Rank of Connected Graphs
+- **Directory:** [`solves/laplacian-adjacency-rank-bound/`](./solves/laplacian-adjacency-rank-bound/) · **Manuscript:** [`paper.pdf`](./solves/laplacian-adjacency-rank-bound/paper.pdf) ([`paper.tex`](./solves/laplacian-adjacency-rank-bound/paper.tex))
+- **Main Result:** Proves Cazenave's featured Open Conjecture `#239534` (`arXiv:2611.03879v1`, §7): $\mu_2(G) + \operatorname{rk}(A(G)) \le 2m$ for every finite simple connected graph $G$ on $n \ge 2$ vertices with $m$ edges, with equality solely at $K_2$, $K_3$, and $P_4$.
+- **Key Technique:** Reduction via $\mu_2(G) \le m$ to nonsingular trees ($m = n - 1$, $\ker A = \{0\}$), constructive strong-induction leaf pruning to extract a perfect-matching involution $p : V \to V$, acyclic degree-sum bounds $2d_u \le n$ and $2(d_u + d_v) \le n + 4$, Anderson–Morley closure for all even $n \ge 8$, and Courant–Fischer hyperplane witnesses for $n \in \{2, 4, 6\}$.
+
+### 3. Refutations of Six Open Spectral Graph Conjectures via Windmills and Weighted $P_4$-Blowups
+- **Directory:** [`solves/six-spectral-graph-counterexamples/`](./solves/six-spectral-graph-counterexamples/) · **Manuscript:** [`paper.pdf`](./solves/six-spectral-graph-counterexamples/paper.pdf) ([`paper.tex`](./solves/six-spectral-graph-counterexamples/paper.tex))
+- **Main Result:** Disproves six `ouverte` conjectures in the Duhamel–Cazenave registry (`#1053896`: $\lambda_2 \le \lambda_1 \ln(\operatorname{diam})$; `#2637105`: $\lambda_2 \le \ln(\operatorname{diam})\mu_2$; `#767395`: $\lambda_2 \le \operatorname{rk}(A)^{\operatorname{rad}}$; `#767400`: $\lambda_2 \le \operatorname{rk}(A)^{\operatorname{diam}}$; `#767422`: $\lambda_2 \le \operatorname{diam}^{\operatorname{rk}(A)}$; `#3580`: $\lambda_2 \le \operatorname{rk}(A)^{\operatorname{rk}(A)}$).
+- **Key Technique:** Two explicit mechanisms escaping small-order ($n \le 9$) numerical screening: (a) the $13$-vertex windmill $W(7,2)$ with $\operatorname{diam} = 2$, $\lambda_2 = 5$, $\lambda_1 = \frac{5+\sqrt{73}}{2} < 7$, $\mu_2 = 7$, and $\ln 2 < \frac{7}{10}$; and (b) the weighted $P_4$-blowup $B_t = P_4(2t, t, t, 2t)$ on $n = 6t$ vertices fixing $(\operatorname{rk}(A), \operatorname{rad}, \operatorname{diam}) = (4, 2, 3)$ while scaling $\lambda_2(B_t) = t$ across $t \in \{17, 65, 82, 257\}$.
+
+---
+
+## Visual Highlights
+
+### Entry #2 — Nonsingular Tree Spectral Ceiling & Extremal Comb Structure (`#239534`)
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/figures/laplacian-adjacency-rank-dark.svg">
+    <img alt="Conjecture #239534 — Nonsingular Tree Spectral Ceiling and Extremal Matched Comb" src="./assets/figures/laplacian-adjacency-rank-light.svg" width="100%">
+  </picture>
+</p>
+
+### Entry #3 — Windmill $W(7,2)$ & Weighted $P_4$-Blowup Counterexamples
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/figures/six-spectral-counterexamples-dark.svg">
+    <img alt="Six Spectral Graph Counterexamples — Windmill W(7,2) and Weighted P4-Blowup Bt" src="./assets/figures/six-spectral-counterexamples-light.svg" width="100%">
+  </picture>
+</p>
+
+---
+
+## Four-Gate Verification Standard
+
+Every entry in this repository is required to clear four independent verification gates before inclusion:
+
+| Gate | Requirement | Enforcement Criterion |
+|---|---|---|
+| **Gate 1 — Statement Audit** | Line-by-line semantic match against the primary paper or conjecture registry (`arXiv:2508.04209v1`, `arXiv:2611.03879v1`, `SpectralLean/Invariants.lean`), including boundary indexing, eigenvalue ordering, logarithm base, and degenerate edge cases. | Zero weakened hypotheses; exact quantifier and domain parity documented in `verification.txt`. |
+| **Gate 2 — Lean 4.33.1 + Mathlib Kernel Build** | End-to-end formalization compiled cleanly under `lake env lean -DwarningAsError=true Proof.lean`. | Exit code `0`; zero `sorry`; zero `admit`; zero compiler or linter warnings. |
+| **Gate 3 — Axiom Check** | Explicit `#print axioms` query on every public theorem in `Proof.lean`. | Depends strictly on `[propext, Classical.choice, Quot.sound]` — zero `sorryAx`, zero custom axioms, zero `Lean.ofReduceBool` / `Lean.trustCompiler`. |
+| **Gate 4 — Independent Exact-Arithmetic Checker** | Standalone Python script (`verify.py`) checking finite families, boundary cases, characteristic polynomials, matrix ranks, and algebraic certificates in exact integer, `Fraction`, SymPy, or Sturm-sequence arithmetic. | Exit code `0` with **zero floating-point approximations** in any proof certificate. |
+
+---
+
+## Reproduction
+
+### Quick Verification (Static Hygiene + Full Gate 4 Exact-Arithmetic Suite)
+
+Requires Python 3.10+ with [`sympy`](https://www.sympy.org/):
+
+```bash
+./scripts/verify_all.sh --python-only
+```
+
+### Full End-to-End Verification (Lean 4.33.1 + Mathlib Kernel + Gate 4 Suite)
+
+Point `MATHLIB_PROJECT_DIR` to any Lean `4.33.1` Lake workspace with a built Mathlib cache:
+
+```bash
+MATHLIB_PROJECT_DIR=/path/to/mathlib4-workspace ./scripts/verify_all.sh --require-lean
+```
+
+---
+
+## Repository Structure
+
+```text
+solved-conjectures/
+├── README.md
+├── LICENSE
+├── assets/
+│   ├── hero-light.svg
+│   ├── hero-dark.svg
+│   └── figures/
+│       ├── laplacian-adjacency-rank-light.svg
+│       ├── laplacian-adjacency-rank-dark.svg
+│       ├── six-spectral-counterexamples-light.svg
+│       └── six-spectral-counterexamples-dark.svg
+├── scripts/
+│   └── verify_all.sh
+└── solves/
+    ├── lew-simplicial-high-indices/
+    │   ├── Proof.lean
+    │   ├── verify.py
+    │   ├── verification.txt
+    │   └── README.md
+    ├── laplacian-adjacency-rank-bound/
+    │   ├── paper.tex
+    │   ├── paper.pdf
+    │   ├── Proof.lean
+    │   ├── verify.py
+    │   ├── verification.txt
+    │   └── README.md
+    └── six-spectral-graph-counterexamples/
+        ├── paper.tex
+        ├── paper.pdf
+        ├── Proof.lean
+        ├── verify.py
+        ├── verification.txt
+        └── README.md
+```
+
+---
+
+## Citation & License
+
+Authored by **Drew Garman** (*LIGHTHOUSE Research · iDirect Ships*). Released under the [MIT License](./LICENSE).

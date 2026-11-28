@@ -1,0 +1,306 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage[margin=0.95in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\definecolor{ink}{HTML}{18181B}
+\definecolor{accentblue}{HTML}{1D4ED8}
+\definecolor{accentgreen}{HTML}{047857}
+\definecolor{accentcrimson}{HTML}{BE123C}
+\definecolor{panelbg}{HTML}{FAF9F5}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\Lap}{\mathcal{L}}
+
+\title{\textbf{A Sharp Bound on the Second Laplacian Eigenvalue\\and Adjacency Rank of Connected Graphs}\\[3pt]
+\large Machine-Verified Resolution of Duhamel--Cazenave Conjecture \#239534}
+
+\author{Drew Garman\\
+\small LIGHTHOUSE Research $\cdot$ iDirect Ships}
+
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+We resolve Conjecture~\#239534 from the spectral graph theory conjecture corpus of Duhamel and Cazenave, highlighted as an open problem by Cazenave (\texttt{arXiv:2611.03879v1}, Section~7): for every finite simple connected graph $G$ on $n \ge 2$ vertices with $m$ edges,
+\[
+  \mu_2(G) + \rk(A(G)) \le 2m,
+\]
+where $\mu_2(G)$ denotes the second largest eigenvalue of the combinatorial Laplacian $\Lap(G) = D(G) - A(G)$ and $\rk(A(G))$ denotes the rank of the adjacency matrix over $\mathbb{R}$. Since $\mu_2(G) \le m$ holds unconditionally from positive semidefiniteness and trace, the inequality reduces to nonsingular trees ($m = n - 1$ and $\rk(A(G)) = n$), where it asserts $\mu_2(T) \le n - 2$. We prove via inductive leaf pruning that every finite acyclic graph with trivial adjacency kernel admits a perfect matching (forcing $n$ to be even), deduce the sharp vertex and edge-degree constraints $2d_u \le n$ and $2(d_u + d_v) \le n + 4$, settle all even orders $n \ge 8$ via the Anderson--Morley upper bound, and close $n \in \{2,4,6\}$ via explicit Courant--Fischer hyperplane witnesses. Equality holds solely for $K_2$, $K_3$, and $P_4$. The universal theorem is formalized and kernel-verified end to end in \textsf{Lean}~4.33.1 with \textsf{Mathlib} using only the three standard foundational axioms.
+\end{abstract}
+
+\section{Introduction and Main Result}
+
+In a systematic study of automated conjecture generation and formal proof discovery, Duhamel and Cazenave~\cite{duhamel2026} constructed a corpus of $305{,}755$ inequalities linking spectral and metric invariants of finite simple connected graphs. Combining numerical counterexample search, SMT deduction over a library of graph lemmas, automated lemma mining, and formalization in \textsf{Lean}~4/\textsf{Mathlib}, Cazenave~\cite{cazenave2026} refuted $162{,}964$ conjectures and proved $117{,}390$ (with $79{,}505$ verified end to end in \textsf{Lean}), leaving $14{,}150$ open conjectures unrefuted across $281{,}672$ test graphs.
+
+In Section~7 of~\cite{cazenave2026}, Cazenave highlights a curated shortlist of open problems surviving all automated deduction stages. Featured among them is Conjecture~\#239534 (status \texttt{ouverte} in row~239534 of \texttt{index\_conjectures.csv}), which couples the combinatorial Laplacian spectrum with the rank of the adjacency matrix.
+
+Let $G = (V, E)$ be a finite simple undirected graph on $n = |V| \ge 2$ vertices with $m = |E|$ edges. Let $A(G) \in \{0,1\}^{V \times V}$ be its adjacency matrix, $D(G) = \diag(d_v)_{v \in V}$ its degree matrix, and $\Lap(G) = D(G) - A(G)$ its combinatorial Laplacian over $\mathbb{R}$, with eigenvalues counted with multiplicity ordered as
+\[
+  \mu_1(G) \ge \mu_2(G) \ge \cdots \ge \mu_n(G) = 0.
+\]
+Write $\rk(A(G)) = \dim_{\mathbb{R}} \operatorname{im} A(G)$ for the real rank of $A(G)$. We prove Conjecture~\#239534 in full generality.
+
+\begin{theorem}[Resolution of Conjecture~\#239534]\label{thm:main}
+For every finite simple connected graph $G$ on $n \ge 2$ vertices with $m$ edges,
+\begin{equation}\label{eq:main}
+  \mu_2(G) + \rk(A(G)) \le 2m.
+\end{equation}
+\end{theorem}
+
+The obstruction to proving~\eqref{eq:main} by elementary invariant linear programming lies entirely in \emph{nonsingular trees}. Whenever $G$ contains a cycle ($m \ge n$) or has singular adjacency matrix ($\rk(A) \le n - 1$), one has $\rk(A(G)) \le m$, and~\eqref{eq:main} follows immediately from $\mu_2(G) \le m$. When $G = T$ is a tree with $\rk(A(T)) = n$, however, $m = n - 1$ while $\rk(A(T)) = m + 1$, requiring the sharper spectral bound $\mu_2(T) \le n - 2$. As noted in~\cite[Section~7]{cazenave2026}, $\rk(A(T)) = 2\nu(T)$ for trees~\cite{godsil2001}; nonsingularity forces a perfect matching on $T$, capping edge-degree sums at $\frac{n}{2} + 2$ and depressing $\mu_1(T)$ below $n - 2$ for all even $n \ge 8$, while $n \in \{4,6\}$ require targeted Courant--Fischer hyperplane witnesses.
+
+\begin{figure}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[every node/.style={font=\small}]
+  % Panel 1: Extremal equality graphs K2, K3, P4
+  \draw[rounded corners=6pt, fill=panelbg, draw=black!18] (-0.4,-1.55) rectangle (7.65,1.95);
+  \node[anchor=west, font=\bfseries\footnotesize, text=ink] at (-0.15,1.60) {A. Unique Equality Graphs ($\mu_2 + \rk(A) = 2m$)};
+
+  % K2
+  \filldraw[accentcrimson] (0.65,0.65) circle (2.8pt);
+  \filldraw[accentcrimson] (0.65,-0.25) circle (2.8pt);
+  \draw[thick, accentcrimson] (0.65,0.65) -- (0.65,-0.25);
+  \node[font=\footnotesize] at (0.65,-0.75) {$K_2$ ($n=2$)};
+  \node[font=\scriptsize, text=black!70] at (0.65,-1.15) {$0 + 2 = 2$};
+
+  % K3
+  \filldraw[accentcrimson] (2.85,0.80) circle (2.8pt);
+  \filldraw[accentcrimson] (2.28,-0.25) circle (2.8pt);
+  \filldraw[accentcrimson] (3.42,-0.25) circle (2.8pt);
+  \draw[thick, accentcrimson] (2.85,0.80) -- (2.28,-0.25) -- (3.42,-0.25) -- cycle;
+  \node[font=\footnotesize] at (2.85,-0.75) {$K_3$ ($n=3$)};
+  \node[font=\scriptsize, text=black!70] at (2.85,-1.15) {$3 + 3 = 6$};
+
+  % P4
+  \foreach \x in {4.65, 5.45, 6.25, 7.05} {
+    \filldraw[accentblue] (\x,0.20) circle (2.8pt);
+  }
+  \draw[ultra thick, accentcrimson] (4.65,0.20) -- (5.45,0.20);
+  \draw[thick, black!65] (5.45,0.20) -- (6.25,0.20);
+  \draw[ultra thick, accentcrimson] (6.25,0.20) -- (7.05,0.20);
+  \node[font=\footnotesize] at (5.85,-0.75) {$P_4$ ($n=4$)};
+  \node[font=\scriptsize, text=black!70] at (5.85,-1.15) {$2 + 4 = 6$};
+
+  % Panel 2: Extremal matched comb C_k
+  \draw[rounded corners=6pt, fill=panelbg, draw=black!18] (8.00,-1.55) rectangle (17.15,1.95);
+  \node[anchor=west, font=\bfseries\footnotesize, text=ink] at (8.25,1.60) {B. Extremal Matched Comb $C_k$ ($n = 2k$, $\rk(A) = n$)};
+
+  % Hub u and leaf p(u)
+  \filldraw[accentblue] (10.15,0.52) circle (3.1pt) node[above=3pt, font=\footnotesize] {$u$ ($d_u = k$)};
+  \filldraw[accentgreen] (8.70,0.52) circle (2.8pt) node[below=3pt, font=\scriptsize] {$p(u)$};
+  \draw[ultra thick, accentcrimson] (8.70,0.52) -- (10.15,0.52);
+
+  % Spine neighbors v_1, v_2, v_3 and their matched leaves
+  \foreach \y in {0.98, 0.24, -0.52} {
+    \filldraw[accentblue] (12.35,\y) circle (2.8pt);
+    \filldraw[accentgreen] (14.25,\y) circle (2.8pt);
+    \draw[thick, black!65] (10.15,0.52) -- (12.35,\y);
+    \draw[ultra thick, accentcrimson] (12.35,\y) -- (14.25,\y);
+  }
+  \node[font=\scriptsize] at (12.35,-0.10) {$\vdots$};
+  \node[font=\scriptsize] at (14.25,-0.10) {$\vdots$};
+  \node[right, font=\scriptsize, text=black!75] at (14.42,0.98) {$d_{v_1}=2$};
+  \node[right, font=\scriptsize, text=black!75] at (14.42,-0.52) {$d_u + d_{v_i} = \frac{n}{2} + 2$};
+  \node[font=\scriptsize, text=black!75] at (12.58,-1.15) {Crimson: matching $M$;\ \ $\max_{uv\in E}(d_u+d_v) = \frac{n}{2}+2 \le n-2$ ($n\ge 8$).};
+\end{tikzpicture}%
+}
+\caption{Left: the three connected graphs attaining equality in Theorem~\ref{thm:main}. Right: the $2k$-vertex comb tree $C_k$, which maximizes $\max_{uv \in E}(d_u + d_v) = \frac{n}{2} + 2$ among all nonsingular trees.}
+\label{fig:extremal}
+\end{figure}
+
+\section{Spectral Preliminaries and Reduction to Nonsingular Trees}
+
+Throughout, $G = (V, E)$ denotes a simple graph on $V = \{0, 1, \dots, n-1\}$ with $n \ge 2$. Its Laplacian quadratic form satisfies $x^\top \Lap(G) x = \sum_{uv \in E} (x_u - x_v)^2$ for all $x \in \mathbb{R}^V$, or $2 x^\top \Lap(G) x = \sum_{u \in V} \sum_{v \sim u} (x_u - x_v)^2$ over ordered adjacent pairs. Hence $\Lap(G)$ is positive semidefinite ($\mu_i(G) \ge 0$) and $\sum_{i=1}^n \mu_i(G) = \tr(\Lap(G)) = 2m$.
+
+\begin{lemma}[Universal Trace Ceiling]\label{lem:trace}
+For every simple graph $G$ on $n \ge 2$ vertices with $m$ edges, $\mu_2(G) \le m$.
+\end{lemma}
+\begin{proof}
+Since $n \ge 2$ and $\mu_i(G) \ge 0$ for all $i$, ordering $\mu_1(G) \ge \mu_2(G)$ yields $2\mu_2(G) \le \mu_1(G) + \mu_2(G) \le \sum_{i=1}^n \mu_i(G) = 2m$.
+\end{proof}
+
+We next establish two variational upper bounds mirroring \texttt{Proof.lean}: an elementary quadratic-form proof of the Anderson--Morley theorem~\cite{anderson1985} and a hyperplane specialization of Courant--Fischer.
+
+\begin{lemma}[Anderson--Morley Bound~\cite{anderson1985}]\label{lem:am}
+Let $G$ be a simple graph on $n \ge 1$ vertices with $d_u \ge 1$ for all $u \in V$. If $d_u + d_v \le B$ for every edge $uv \in E$, then $\mu_1(G) \le B$.
+\end{lemma}
+\begin{proof}
+For any $x \in \mathbb{R}^V$ and any adjacent pair $u \sim v$ with $d_u, d_v \ge 1$, the identity
+\[
+  (d_u + d_v)\!\left(\frac{x_u^2}{d_u} + \frac{x_v^2}{d_v}\right) - (x_u - x_v)^2
+  = \frac{(d_v x_u + d_u x_v)^2}{d_u d_v} \ge 0
+\]
+implies $(x_u - x_v)^2 \le B\bigl(x_u^2/d_u + x_v^2/d_v\bigr)$. Summing over all ordered adjacent pairs $(u,v)$ yields
+\[
+  2 x^\top \Lap(G) x = \sum_{u \in V}\sum_{v \sim u} (x_u - x_v)^2
+  \le B \sum_{u \in V}\sum_{v \sim u}\left(\frac{x_u^2}{d_u} + \frac{x_v^2}{d_v}\right)
+  = B\left(\sum_{u \in V} d_u \frac{x_u^2}{d_u} + \sum_{v \in V} d_v \frac{x_v^2}{d_v}\right)
+  = 2B \|x\|_2^2.
+\]
+Evaluating on a unit eigenvector of $\mu_1(G)$ gives $\mu_1(G) \le B$.
+\end{proof}
+
+\begin{lemma}[Courant--Fischer Hyperplane Test]\label{lem:cf2}
+Let $M \in \mathbb{R}^{n \times n}$ be real symmetric with $n \ge 2$ and eigenvalues $\nu_1 \ge \nu_2 \ge \cdots \ge \nu_n$. If there exists $w \in \mathbb{R}^n$ such that $z^\top M z \le c \|z\|_2^2$ whenever $z^\top w = 0$, then $\nu_2 \le c$.
+\end{lemma}
+\begin{proof}
+Let $e_1, e_2$ be orthonormal eigenvectors of $M$ for $\nu_1, \nu_2$. If $e_1^\top w = e_2^\top w = 0$, take $z = e_2$ to get $\nu_2 = e_2^\top M e_2 \le c$. Otherwise put $a = e_2^\top w$, $b = -e_1^\top w$, and $z = a e_1 + b e_2 \ne 0$. Then $z^\top w = 0$, $\|z\|_2^2 = a^2 + b^2 > 0$, and $\nu_2 (a^2 + b^2) \le \nu_1 a^2 + \nu_2 b^2 = z^\top M z \le c (a^2 + b^2)$, whence $\nu_2 \le c$.
+\end{proof}
+
+\paragraph{Reduction to Nonsingular Trees.}
+Let $G$ be connected on $n \ge 2$ vertices with $m$ edges, so $m \ge n - 1$ and $\rk(A(G)) \le n$. If $m \ge n$, or if $m = n - 1$ and $\rk(A(G)) \le n - 1$, then $\rk(A(G)) \le m$ and Lemma~\ref{lem:trace} yields $\mu_2(G) + \rk(A(G)) \le 2m$. Otherwise $m = n - 1$ (so $G$ is a tree) and $\rk(A(G)) = n$ (so $\ker A(G) = \{0\}$). Since $2m - \rk(A(G)) = n - 2$, Theorem~\ref{thm:main} reduces to showing $\mu_2(G) \le n - 2$ for every nonsingular tree on $n \ge 2$ vertices.
+
+\section{Leaf-Pruning Perfect Matchings and Degree Bounds}
+
+We prove directly by strong induction on $|V|$ that triviality of $\ker A(F)$ on an acyclic graph forces a perfect matching, represented as an adjacency-respecting involution.
+
+\begin{lemma}[Leaf-Pruning Perfect Matching]\label{lem:pm}
+Let $F = (V, E)$ be a finite acyclic simple graph with $\ker_{\mathbb{R}} A(F) = \{0\}$. Then there exists $p : V \to V$ satisfying $p(p(v)) = v$ and $v \sim p(v)$ for every $v \in V$. In particular, $|V|$ is even.
+\end{lemma}
+\begin{proof}
+We induct strongly on $k = |V|$. The case $k = 0$ is vacuous. For $k \ge 1$, every $w \in V$ satisfies $d_w \ge 1$, else $A(F) e_w = 0$ contradicts $\ker A(F) = \{0\}$. Pick $v_0 \in V$ and let $C$ be its connected component in $F$. The induced subgraph $T = F[C]$ is a tree, so $\sum_{w \in C} d_T(w) = 2(|C| - 1) < 2|C|$, yielding a vertex $u \in C$ with $d_F(u) = d_T(u) = 1$. Let $v$ be the unique neighbor of $u$ in $F$.
+
+Set $S = V \setminus \{u, v\}$ and $F' = F[S]$, which is acyclic on $k - 2$ vertices. To see $\ker A(F') = \{0\}$, let $x' \in \mathbb{R}^S$ satisfy $A(F') x' = 0$ and define $x \in \mathbb{R}^V$ by $x_v = 0$, $x_u = -\sum_{w \in S,\, v \sim w} x'_w$, and $x_w = x'_w$ for $w \in S$. Then $(A(F)x)_u = x_v = 0$, $(A(F)x)_v = x_u + \sum_{w \in S,\, v \sim w} x'_w = 0$, and for $w \in S$ (not adjacent to $u$, while $x_v = 0$) we have $(A(F)x)_w = (A(F')x')_w = 0$. Thus $x \in \ker A(F) = \{0\}$, forcing $x' = 0$. By induction, $F'$ has an involution $p' : S \to S$ with $w \sim p'(w)$; extending by $p(u) = v$ and $p(v) = u$ completes the induction. Bijecting $\{w : w < p(w)\}$ with $\{w : p(w) < w\}$ via $p$ shows $|V|$ is even.
+\end{proof}
+
+\begin{lemma}[Degree Bounds for Matched Acyclic Graphs]\label{lem:deg-bounds}
+Let $F = (V, E)$ be an acyclic simple graph on $n$ vertices admitting an involution $p : V \to V$ with $v \sim p(v)$ for all $v \in V$. Then:
+\begin{enumerate}[nosep,label=(\alph*)]
+  \item $2 d_u \le n$ for every $u \in V$;
+  \item $2(d_u + d_v) \le n + 4$ for every edge $uv \in E$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Note that $p$ is injective and $d_w \ge 1$ for all $w \in V$.
+
+\emph{(a)} Fix $u \in V$. Put $S_1 = \{u\} \cup N(u)$ ($|S_1| = d_u + 1$) and $S_2 = p(N(u) \setminus \{p(u)\})$ ($|S_2| = d_u - 1$). If $p(w) \in S_1$ for $w \in N(u) \setminus \{p(u)\}$, then $p(w) \ne u$ (since $w \ne p(u)$), so $p(w) \in N(u)$, creating the triangle $u - w - p(w) - u$. Thus $S_1 \cap S_2 = \emptyset$ and $n \ge |S_1 \sqcup S_2| = 2 d_u$.
+
+\emph{(b)} Fix $uv \in E$. Put $N_u = N(u) \setminus \{v\}$ ($|N_u| = d_u - 1$) and $N_v = N(v) \setminus \{u\}$ ($|N_v| = d_v - 1$). By triangle-freeness, $\mathrm{Core} = \{u,v\} \sqcup N_u \sqcup N_v$ has size $d_u + d_v$. Put $M_u = N_u \setminus \{p(u)\}$ ($|M_u| \ge d_u - 2$), $M_v = N_v \setminus \{p(v)\}$ ($|M_v| \ge d_v - 2$), and $\mathrm{Mates} = p(M_u \sqcup M_v)$ of size $\ge d_u + d_v - 4$. If $z = p(w) \in \mathrm{Core}$ for $w \in M_u$, then $z \ne u$ ($w \ne p(u)$); $z = v$ or $z \in N_u$ creates a triangle with $u,w$; and $z \in N_v$ creates the $4$-cycle $u - w - p(w) - v - u$. Symmetrically for $w \in M_v$, $\mathrm{Core} \cap \mathrm{Mates} = \emptyset$, so $n \ge |\mathrm{Core} \sqcup \mathrm{Mates}| \ge 2(d_u + d_v) - 4$.
+\end{proof}
+
+\section{Closing the Even Tree Regimes and Equality Characterization}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $G$ be a nonsingular tree on $n \ge 2$ vertices ($m = n - 1$). By Lemmas~\ref{lem:pm} and~\ref{lem:deg-bounds}, $n$ is even, $1 \le d_w \le n/2$ for all $w$, and $d_u + d_v \le n/2 + 2$ for every $uv \in E(G)$.
+
+\smallskip\noindent
+\textbf{Case 1: $n \ge 8$ (even).}
+Lemma~\ref{lem:am} with $B = \frac{n}{2} + 2$ gives $\mu_2(G) \le \mu_1(G) \le \frac{n}{2} + 2 \le n - 2$.
+
+\smallskip\noindent
+\textbf{Case 2: $n = 2$.}
+Since $\Lap(G)\mathbf{1} = 0$, $\det \Lap(G) = \mu_1(G)\mu_2(G) = 0$ with $\mu_1(G) \ge \mu_2(G) \ge 0$, forcing $\mu_2(G) = 0 = n - 2$.
+
+\smallskip\noindent
+\textbf{Case 3: $n = 4$.}
+Here $m = 3$ and $1 \le d_w \le 2$, so $\sum_w d_w = 6$ forces two degree-$2$ vertices $u \ne v$ and two leaves $a \ne b$. Acyclicity forces $u \sim v$ (else $N(u) = \{a,b\} = N(v)$ forms a $4$-cycle). Take $w = e_u - e_v$ in Lemma~\ref{lem:cf2}. For $x \in w^\perp$, $x_u = x_v$ kills $(x_u - x_v)^2$, while every vertex has degree $\le 1$ in $G - uv$; applying $(x_r - x_s)^2 \le 2(x_r^2 + x_s^2)$ on remaining ordered edges gives $2 x^\top \Lap(G) x \le 4\|x\|_2^2$, so $\mu_2(G) \le 2 = n - 2$.
+
+\smallskip\noindent
+\textbf{Case 4: $n = 6$.}
+Here $m = 5$, $1 \le d_w \le 3$, and $d_r + d_s \le 5$ on edges. If $d_r + d_s \le 4$ on all edges, Lemma~\ref{lem:am} gives $\mu_2(G) \le \mu_1(G) \le 4$. Otherwise some vertex $u$ has $d_u = 3$. Take $w = e_u$ ($x_u = 0$) in Lemma~\ref{lem:cf2}. In $G' = G - u$, $|E(G')| = 2$, so $d_{G'}(a) \le 2$ for all $a \ne u$; moreover $a \sim u \implies d_G(a) \le 5 - d_u = 2 \implies d_{G'}(a) \le 1$. On $e_u^\perp$, $(x_a - x_u)^2 = x_a^2$ and $(x_a - x_b)^2 \le 2(x_a^2 + x_b^2)$ yield
+\[
+  2 x^\top \Lap(G) x \le \sum_{a \ne u} \bigl(2\,\mathbf{1}_{a \sim u} + 4\,d_{G'}(a)\bigr) x_a^2 \le 8 \|x\|_2^2,
+\]
+whence $\mu_2(G) \le 4 = n - 2$.
+\end{proof}
+
+\begin{proposition}[Characterization of Equality]\label{prop:eq}
+Among all connected graphs $G$ on $n \ge 2$ vertices, $\mu_2(G) + \rk(A(G)) = 2m$ if and only if $G \in \{K_2, K_3, P_4\}$.
+\end{proposition}
+\begin{proof}
+Equality is immediate on $K_2$, $K_3$, and $P_4$. Conversely, if $\rk(A(G)) \le m$, equality forces $\mu_2(G) = m = \rk(A(G))$, so $\mu_1 = \mu_2 = m$ and $\mu_3 = \cdots = \mu_n = 0$; connectivity ($\dim\ker\Lap = 1$) gives $n \le 3$, singling out $K_3$. If $\rk(A(G)) > m$, $G$ is a nonsingular tree on even $n$ vertices with $\mu_2(G) = n - 2$: $n = 2$ gives $K_2$; $n = 4$ gives $P_4$; $n = 6$ has only $P_6$ ($\mu_2 = 3 < 4$) and $C_3$ ($\mu_2 = \frac{3+\sqrt{5}}{2} < 4$); at $n = 8$, $\mu_1(G) = \rho(D + A)$ is simple by Perron--Frobenius so $\mu_2(G) < \mu_1(G) \le 6$; and for $n \ge 10$, $\mu_2(G) \le \frac{n}{2} + 2 < n - 2$.
+\end{proof}
+
+\section{Formal Verification in Lean 4 and Exact Computational Audit}
+
+Theorem~\ref{thm:main} is formalized end to end in \textsf{Lean}~4.33.1 + \textsf{Mathlib} in \texttt{Proof.lean} ($1{,}216$ lines):
+
+\begin{small}
+\begin{verbatim}
+theorem conjecture_239534 {n : N} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj]
+    (h2 : 2 <= n) (hc : G.Connected) :
+    lapEig G <1, by simp; omega> + ((G.adjMatrix R).rank : R)
+      <= 2 * (G.edgeFinset.card : R)
+\end{verbatim}
+\end{small}
+
+Compiling under \texttt{lake env lean -DwarningAsError=true} succeeds with exit code~\texttt{0}, zero warnings, and zero \texttt{sorry}. Querying \texttt{\#print axioms} reports solely the three standard axioms (\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}).
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Module / Audit Stage & Verification Scope & Size / Count & Status \\
+\midrule
+\texttt{SpectralHelpers} & Rayleigh \& Courant--Fischer (\texttt{cf2\_upper}) & 115 LOC & Kernel OK \\
+\texttt{LaplacianInvariants} & $\tr(\Lap)=2m$, $\mu_2 \le m$, \texttt{anderson\_morley} & 184 LOC & Kernel OK \\
+\texttt{LeafPruning} & Perfect matching for $\ker A = 0$ acyclic graphs & 235 LOC & Kernel OK \\
+\texttt{DegreeBounds} & $2d_u \le n$ and $2(d_u+d_v) \le n+4$ & 186 LOC & Kernel OK \\
+\texttt{SmallEvenTrees} & $n \in \{2,4,6\}$ + main \texttt{conjecture\_239534} & 496 LOC & Kernel OK \\
+\midrule
+\texttt{verify.py} (Part 1) & All connected graphs $2 \le n \le 7$ (Sturm $\mathbb{Z}[x]$) & 995 classes & Exact PASS \\
+\texttt{verify.py} (Parts 2--3) & All trees $2 \le n \le 10$ + combs $C_k$ ($n \le 16$) & 216 trees & Exact PASS \\
+\bottomrule
+\end{tabular}
+\caption{Summary of the \textsf{Lean}~4.33.1 formalization (\texttt{Proof.lean}) and exact rational/Sturm audit (\texttt{verify.py}).}
+\label{tab:audit}
+\end{table}
+
+Independently, \texttt{verify.py} checks all $995$ non-isomorphic connected graphs on $2 \le n \le 7$ vertices and all $200$ trees on $2 \le n \le 10$ vertices using exact \texttt{Fraction} elimination, Faddeev--LeVerrier characteristic polynomials in $\mathbb{Z}[x]$, Yun square-free factorization, and Sturm root isolation, confirming zero violations and certifying $\{K_2, K_3, P_4\}$ as the sole equality graphs through $n = 7$.
+
+\begin{thebibliography}{9}
+
+\bibitem{anderson1985}
+W.~N. Anderson, Jr. and T.~D. Morley,
+Eigenvalues of the Laplacian of a graph,
+\emph{Linear and Multilinear Algebra} \textbf{18} (1985), no.~2, 141--145.
+
+\bibitem{brouwer2012}
+A.~E. Brouwer and W.~H. Haemers,
+\emph{Spectra of Graphs},
+Universitext, Springer, New York, 2012.
+
+\bibitem{cazenave2026}
+T.~Cazenave,
+Lemmas and conjectures in spectral graph theory,
+preprint (2026), \texttt{arXiv:2611.03879v1}.
+
+\bibitem{duhamel2026}
+E.~Duhamel and T.~Cazenave,
+Spectral graph theory conjecture generation,
+\emph{AAAI 2026 Workshop on AI for Research} (2026).
+
+\bibitem{godsil2001}
+C.~Godsil and G.~Royle,
+\emph{Algebraic Graph Theory},
+Graduate Texts in Mathematics, vol.~207, Springer, New York, 2001.
+
+\bibitem{mathlib2020}
+The \textsf{mathlib} Community,
+The \textsf{Lean} mathematical library,
+\emph{Proc.\ 9th ACM SIGPLAN Int.\ Conf.\ on Certified Programs and Proofs (CPP 2020)}, 367--381.
+
+\end{thebibliography}
+
+\end{document}

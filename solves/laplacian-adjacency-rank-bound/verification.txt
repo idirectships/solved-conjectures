@@ -1,0 +1,88 @@
+================================================================================
+FOUR-GATE VERIFICATION RECEIPT
+Entry: solves/laplacian-adjacency-rank-bound
+Target: Duhamel-Cazenave Open Conjecture #239534 (arXiv:2611.03879v1, Section 7)
+Statement: For every connected simple graph G (n >= 2), mu_2(G) + rank(A(G)) <= 2m
+Date: 2026-11-28
+Organization: LIGHTHOUSE Research · iDirect Ships
+================================================================================
+
+[GATE 1] STATEMENT FIDELITY AUDIT
+  - Registry Row: 239534,ouverte,,rank(A) <= (tr(L) - mu2)
+  - Adjacency Rank: (G.adjMatrix R).rank (real matrix rank of 0-1 adjacency matrix)
+  - Laplacian Spectrum: lapEig G 1 = (G.posSemidef_lapMatrix R).isHermitian.eigenvalues_0 1
+  - Edge Count Identity: tr(L) = 2 * G.edgeFinset.card = 2m
+  - Exact Equivalence with SpectralLean/Invariants.lean: VERIFIED
+  - Status: PASS
+
+[GATE 2] LEAN 4.33.1 + MATHLIB KERNEL BUILD
+  - Toolchain: Lean 4.33.1 + Mathlib
+  - Artifact: solves/laplacian-adjacency-rank-bound/Proof.lean (1,216 lines)
+  - Command: lake env lean -DwarningAsError=true Proof.lean
+  - Exit Code: 0 (0 errors, 0 warnings, 0 sorry)
+  - Public Theorem Verified:
+      theorem Conjecture239534.conjecture_239534
+        {n : Nat} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj]
+        (h2 : 2 <= n) (hc : G.Connected) :
+        lapEig G <1, by simp; omega> + ((G.adjMatrix R).rank : R)
+          <= 2 * (G.edgeFinset.card : R)
+  - Status: PASS
+
+[GATE 3] AXIOM AUDIT (#print axioms)
+  'Conjecture239534.conjecture_239534' depends on axioms: [propext, Classical.choice, Quot.sound]
+  - Custom axioms / sorryAx / native boolean reflection: NONE
+  - Status: PASS
+
+[GATE 4] INDEPENDENT EXACT-ARITHMETIC VERIFIER (verify.py)
+  - Command: python3 solves/laplacian-adjacency-rank-bound/verify.py
+  - Exit Code: 0
+  - Verbatim Output:
+      ========================================================================
+      PART 1: Exhaustive Exact Check on All Connected Graphs (2 <= n <= 7)
+      ========================================================================
+        n = 2:    1 non-isomorphic connected graphs verified [PASS]
+        n = 3:    2 non-isomorphic connected graphs verified [PASS]
+        n = 4:    6 non-isomorphic connected graphs verified [PASS]
+        n = 5:   21 non-isomorphic connected graphs verified [PASS]
+        n = 6:  112 non-isomorphic connected graphs verified [PASS]
+        n = 7:  853 non-isomorphic connected graphs verified [PASS]
+        Total connected isomorphism classes checked: 995
+        Exact equality cases (mu_2 + rank(A) == 2m): K_2, K_3, P_4
+        [PASS] Part 1 verified with ZERO floating-point operations.
+
+      ========================================================================
+      PART 2: Exhaustive Tree & Perfect-Matching Check (2 <= n <= 10)
+      ========================================================================
+        n =  2:   1 trees ( 1 perfectly matched) verified [PASS]
+        n =  3:   1 trees ( 0 perfectly matched) verified [PASS]
+        n =  4:   2 trees ( 1 perfectly matched) verified [PASS]
+        n =  5:   3 trees ( 0 perfectly matched) verified [PASS]
+        n =  6:   6 trees ( 2 perfectly matched) verified [PASS]
+        n =  7:  11 trees ( 0 perfectly matched) verified [PASS]
+        n =  8:  23 trees ( 5 perfectly matched) verified [PASS]
+        n =  9:  47 trees ( 0 perfectly matched) verified [PASS]
+        n = 10: 106 trees (15 perfectly matched) verified [PASS]
+        Total non-isomorphic trees checked: 200 (24 matched)
+        [PASS] Part 2 verified with ZERO floating-point operations.
+
+      ========================================================================
+      PART 3: Extremal Matched-Tree Families & Anderson-Morley Margin
+      ========================================================================
+        n =  2 (k = 1): P_2 and extremal Comb_1 (max(d_u+d_v) = 2 vs bound 0) [PASS]
+        n =  4 (k = 2): P_4 and extremal Comb_2 (max(d_u+d_v) = 4 vs bound 2) [PASS]
+        n =  6 (k = 3): P_6 and extremal Comb_3 (max(d_u+d_v) = 5 vs bound 4) [PASS]
+        n =  8 (k = 4): P_8 and extremal Comb_4 (max(d_u+d_v) = 6 vs bound 6) [PASS]
+        n = 10 (k = 5): P_10 and extremal Comb_5 (max(d_u+d_v) = 7 vs bound 8) [PASS]
+        n = 12 (k = 6): P_12 and extremal Comb_6 (max(d_u+d_v) = 8 vs bound 10) [PASS]
+        n = 14 (k = 7): P_14 and extremal Comb_7 (max(d_u+d_v) = 9 vs bound 12) [PASS]
+        n = 16 (k = 8): P_16 and extremal Comb_8 (max(d_u+d_v) = 10 vs bound 14) [PASS]
+        [PASS] Part 3 verified with ZERO floating-point operations.
+
+      ALL GATE 4 EXACT-ARITHMETIC CHECKS FOR CONJECTURE #239534 PASSED.
+  - Status: PASS
+
+[SHA-256 ARTIFACT DIGESTS]
+  f53f09862b55ab45a26955bb04dc7b1fecfeb16a8b2fd31971dd05b3e60d0bbc  Proof.lean
+  5babcfff479ae2261510d721046d7e71e0b9207c9e3eef51e474379755b78b12  verify.py
+  72da96a2cba44c18c48b9089c53eb0cecaf64c7e5e17b7ad1c3a1b56a60e69c7  paper.tex
+  4d2056813aa1e683d1fef41515b7ed3acddfa05a84d0579f2e661696728f4e09  paper.pdf

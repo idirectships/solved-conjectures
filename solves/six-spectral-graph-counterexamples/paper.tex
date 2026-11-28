@@ -1,0 +1,326 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage[margin=0.91in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\definecolor{ink}{HTML}{18181B}
+\definecolor{accentblue}{HTML}{1D4ED8}
+\definecolor{accentgreen}{HTML}{047857}
+\definecolor{accentcrimson}{HTML}{BE123C}
+\definecolor{accentamber}{HTML}{B45309}
+\definecolor{panelbg}{HTML}{FAF9F5}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\dia}{diam}
+\DeclareMathOperator{\ecc}{ecc}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\Lap}{\mathcal{L}}
+
+\title{\textbf{Refutations of Six Open Spectral Graph Conjectures\\via Windmills and Weighted $P_4$-Blowups}\\[3pt]
+\large Machine-Verified Counterexamples in Lean 4.33.1 and Mathlib}
+
+\author{Drew Garman\\
+\small LIGHTHOUSE Research $\cdot$ iDirect Ships}
+
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+We disprove six open conjectures (\texttt{\#1053896}, \texttt{\#2637105}, \texttt{\#767395}, \texttt{\#767400}, \texttt{\#767422}, and \texttt{\#3580}) from the spectral graph theory corpus of Duhamel and Cazenave (\texttt{arXiv:2611.03879v1}), each listed with status \texttt{ouverte} among the $14{,}150$ unrefuted problems surviving numerical screening across $281{,}672$ connected graphs. Two structural constructions account for all six refutations and explain why standard small-order databases missed them:
+(1)~the $13$-vertex windmill graph $W(7,2)$ (two $K_7$ cliques sharing a universal apex) has $\dia = 2$, $\lambda_2 = 5$, $\lambda_1 = \frac{5+\sqrt{73}}{2} < 7$, and $\mu_2 = 7$, simultaneously violating $\lambda_2 \le \lambda_1 \ln(\dia)$ (\texttt{\#1053896}) and $\lambda_2 \le \ln(\dia)\mu_2$ (\texttt{\#2637105}) because $\ln 2 < \frac{7}{10}$; and
+(2)~the weighted $P_4$-blowup $B_t = P_4(2t, t, t, 2t)$ on $n = 6t$ vertices holds $\rk(A(B_t)) = 4$, $\rad(B_t) = 2$, and $\dia(B_t) = 3$ constant for every $t \ge 1$ while scaling $\lambda_2(B_t) = t$, refuting four polynomial/exponential upper bounds on $\lambda_2$ in terms of $(\rk(A), \rad, \dia)$ at minimal integer thresholds $t \in \{17, 65, 82, 257\}$ ($n \in \{102, 390, 492, 1542\}$). All six counterexamples are formalized and kernel-verified in \textsf{Lean}~4.33.1 with \textsf{Mathlib} directly against the canonical invariant definitions of \texttt{SpectralLean}.
+\end{abstract}
+
+\section{Introduction and Summary of Counterexamples}
+
+The spectral graph conjecture registry of Duhamel and Cazenave~\cite{duhamel2026,cazenave2026} systematically explores inequality relations among spectral and metric invariants of finite simple connected graphs on $n \ge 2$ vertices: the adjacency eigenvalues $\lambda_1 \ge \lambda_2 \ge \cdots \ge \lambda_n$, the combinatorial Laplacian eigenvalues $\mu_1 \ge \mu_2 \ge \cdots \ge \mu_n = 0$ of $\Lap = D - A$, the real adjacency rank $\rk(A)$, the radius $\rad$, the diameter $\dia$, the degrees $\Delta, \delta$, and the Randi\'c index $R$. In~\cite{cazenave2026}, automated numerical testing over all connected graphs with $n \le 9$ together with classical parametric families refuted $162{,}964$ of the $305{,}755$ conjectures, leaving $14{,}150$ open conjectures (\texttt{statut = ouverte}).
+
+Empirical survival across small graphs and classical families can, however, arise from two distinct finite-size illusions:
+\begin{enumerate}[nosep,label=(\roman*)]
+  \item \emph{Logarithmic threshold delay}: When $\dia(G) = 2$, the factor $\ln(\dia) = \ln 2 \approx 0.6931$ discounts $\lambda_1$ and $\mu_2$ by roughly $30.7\%$. On the windmill family $W(k,2)$ ($n = 2k - 1$), $\lambda_2 = k - 2$ whereas $\lambda_1(W(k,2)) = \frac{k-2 + \sqrt{(k-2)^2 + 8(k-1)}}{2} = k + O(1)$, so $\lambda_2 / \lambda_1 \to 1 > \ln 2$ as $k \to \infty$. Yet because of the Perron shift from the shared apex, both $\lambda_2 \le \lambda_1 \ln 2$ and $\lambda_2 \le \mu_2 \ln 2$ hold for every $k \le 5$ ($n \le 9$), escaping the exhaustive $n \le 9$ database before failing simultaneously at $k = 7$ ($n = 13$).
+  \item \emph{Bounded-rank twin inflation}: Complete bipartite graphs $K_{a,b}$ have $\rk(A) = 2$ and $\lambda_2 = 0$, so blowing up $K_2$ cannot make $\lambda_2$ positive. By contrast, $P_4$ has two positive eigenvalues; blowing up its four vertices into independent sets of sizes $(2t, t, t, 2t)$ preserves $\rk(A) = 4$, $\rad = 2$, and $\dia = 3$ identically while scaling $\lambda_2(B_t) = t \to \infty$, eventually defeating arbitrarily large towers such as $\rk(A)^{\rk(A)} = 256$ only once $n > 1{,}500$.
+\end{enumerate}
+
+Table~\ref{tab:summary} summarizes the six refuted open conjectures, their counterexamples, and the exact certificates verified in \textsf{Lean}~4.33.1 + \textsf{Mathlib}.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}lllrll@{}}
+\toprule
+ID & Open Conjecture & Graph $G$ & $n$ & Exact Refutation Certificate & Lean Theorem \\
+\midrule
+\texttt{\#1053896} & $\lambda_2 \le \lambda_1 \ln(\dia)$ & $W(7,2)$ & $13$ & $\lambda_2 \ge 5 > \frac{49}{10} > \lambda_1 \ln 2$ & \texttt{refute\_1053896} \\
+\texttt{\#2637105} & $\lambda_2 \le \ln(\dia)\mu_2$ & $W(7,2)$ & $13$ & $\lambda_2 \ge 5 > \frac{49}{10} > \mu_2 \ln 2$ & \texttt{refute\_2637105} \\
+\texttt{\#767395}  & $\lambda_2 \le \rk(A)^{\rad}$ & $B_{17}$ & $102$ & $\lambda_2 \ge 17 > 16 = 4^2$ & \texttt{refute\_767395} \\
+\texttt{\#767400}  & $\lambda_2 \le \rk(A)^{\dia}$ & $B_{65}$ & $390$ & $\lambda_2 \ge 65 > 64 = 4^3$ & \texttt{refute\_767400} \\
+\texttt{\#767422}  & $\lambda_2 \le \dia^{\rk(A)}$ & $B_{82}$ & $492$ & $\lambda_2 \ge 82 > 81 = 3^4$ & \texttt{refute\_767422} \\
+\texttt{\#3580}    & $\lambda_2 \le \rk(A)^{\rk(A)}$ & $B_{257}$ & $1542$ & $\lambda_2 \ge 257 > 256 = 4^4$ & \texttt{refute\_3580} \\
+\bottomrule
+\end{tabular}
+\caption{Six open conjectures from \texttt{index\_conjectures.csv}~\cite{cazenave2026} disproved in \textsf{Lean}~4 + \textsf{Mathlib}.}
+\label{tab:summary}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[every node/.style={font=\small}]
+  % Panel A: Windmill W(7,2)
+  \draw[rounded corners=6pt, fill=panelbg, draw=black!18] (-0.3,-1.65) rectangle (7.45,2.08);
+  \node[anchor=west, font=\bfseries\small, text=ink] at (-0.05,1.72) {A. Windmill $W(7,2)$ ($n=13$, $\dia=2$)};
+
+  % Hub at (3.58, 0.25)
+  \coordinate (H) at (3.58,0.25);
+  \foreach \ang [count=\i] in {60,120,180,240,300,0} {
+    \coordinate (L\i) at ({1.65 + 0.84*cos(\ang)}, {0.25 + 0.84*sin(\ang)});
+    \coordinate (R\i) at ({5.51 + 0.84*cos(\ang)}, {0.25 + 0.84*sin(\ang)});
+  }
+  \foreach \i in {1,...,6} {
+    \draw[black!35, line width=0.5pt] (H) -- (L\i);
+    \draw[black!35, line width=0.5pt] (H) -- (R\i);
+    \foreach \j in {\i,...,6} {
+      \ifnum\i<\j
+        \draw[accentblue!55, line width=0.55pt] (L\i) -- (L\j);
+        \draw[accentcrimson!55, line width=0.55pt] (R\i) -- (R\j);
+      \fi
+    }
+  }
+  \foreach \i in {1,...,6} {
+    \filldraw[accentblue] (L\i) circle (2.4pt);
+    \filldraw[accentcrimson] (R\i) circle (2.4pt);
+  }
+  \filldraw[accentamber] (H) circle (3.3pt);
+  \node[above=3pt, font=\scriptsize\bfseries, text=accentamber] at (H) {$v_0$};
+  \node[font=\scriptsize\bfseries, text=accentblue] at (1.65,1.32) {$K_6$ ($+1$)};
+  \node[font=\scriptsize\bfseries, text=accentcrimson] at (5.51,1.32) {$K_6$ ($-1$)};
+  \node[font=\scriptsize, text=black!75] at (3.58,-1.02) {$\lambda_2 = 5,\ \lambda_1 = \frac{5+\sqrt{73}}{2} < 7,\ \mu_2 = 7$};
+  \node[font=\scriptsize\bfseries, text=accentcrimson] at (3.58,-1.38) {$\lambda_1 \ln 2 < \mu_2 \ln 2 < 4.9 < 5 = \lambda_2$};
+
+  % Panel B: Weighted P4-Blowup B_t
+  \draw[rounded corners=6pt, fill=panelbg, draw=black!18] (7.85,-1.65) rectangle (16.95,2.08);
+  \node[anchor=west, font=\bfseries\small, text=ink] at (8.10,1.72) {B. Weighted $P_4$-Blowup $B_t = P_4(2t, t, t, 2t)$};
+
+  \foreach \x/\nm/\sz/\sgn/\col in {
+    9.00/V_0/2t/+1/accentblue,
+    11.25/V_1/t/+1/accentblue,
+    13.50/V_2/t/-1/accentcrimson,
+    15.75/V_3/2t/-1/accentcrimson%
+  } {
+    \draw[rounded corners=5pt, thick, draw=\col, fill=white] (\x-0.70,-0.55) rectangle (\x+0.70,0.95);
+    \node[font=\footnotesize\bfseries] at (\x,0.54) {$\nm$};
+    \node[font=\scriptsize, text=black!70] at (\x,0.12) {$|\nm|=\sz$};
+    \node[font=\scriptsize\bfseries, text=\col] at (\x,-0.32) {$f_2=\sgn$};
+  }
+  \foreach \xa/\xb in {9.70/10.55, 11.95/12.80, 14.20/15.05} {
+    \foreach \ya in {-0.25, 0.20, 0.65} {
+      \foreach \yb in {-0.25, 0.20, 0.65} {
+        \draw[black!35, line width=0.45pt] (\xa,\ya) -- (\xb,\yb);
+      }
+    }
+  }
+  \node[font=\scriptsize, text=black!75] at (12.40,-1.02) {$\rk(A) = 4,\ \rad = 2,\ \dia = 3\ \text{(constant for all } t \ge 1\text{)}$};
+  \node[font=\scriptsize\bfseries, text=accentblue] at (12.40,-1.38) {$\operatorname{spec}(A(B_t)) = \{2t, t, 0^{6t-4}, -t, -2t\} \implies \lambda_2(B_t) = t$};
+\end{tikzpicture}%
+}
+\caption{The two counterexample constructions: (A)~the $13$-vertex windmill $W(7,2)$ with antisymmetric blade eigenmode $\lambda_2 = 5$, and (B)~the twin-expanded blowup $B_t$ whose block-constant mode $f_2 = (1,1,-1,-1)$ drives $\lambda_2(B_t) = t$ at fixed rank~$4$.}
+\label{fig:constructions}
+\end{figure}
+
+\section{Canonical Invariants and Variational Spectral Certificates}
+
+To guarantee zero semantic drift between our formal disproofs and the corpus of~\cite{cazenave2026}, our \textsf{Lean}~4 development copies the invariant definitions of \texttt{SpectralLean/Invariants.lean} verbatim: for \texttt{G : SimpleGraph (Fin n)} with $n \ge 2$, \texttt{adjEig G i} and \texttt{lapEig G i} denote the descending eigenvalues \texttt{eigenvalues\textsubscript{0} i} of \texttt{G.adjMatrix R} and \texttt{G.lapMatrix R} (indexed from \texttt{0}, so $\lambda_1, \lambda_2$ and $\mu_1, \mu_2$ are indices \texttt{0} and \texttt{1}), \texttt{(G.adjMatrix R).rank} is the real matrix rank, \texttt{ecc G v}, \texttt{rad G}, and \texttt{dia G} are the shortest-path eccentricity, radius, and diameter, and \texttt{log} is the natural logarithm \texttt{Real.log} (matching \texttt{np.log} in \texttt{prouveur/evalnum.py}).
+
+Rather than factoring degree-$13$ or degree-$1542$ characteristic polynomials inside \textsf{Lean}, we certify all required eigenvalue bounds directly from symmetric quadratic forms via three elementary variational lemmas.
+
+\begin{lemma}[Variational Spectral Certificates]\label{lem:var}
+Let $M \in \mathbb{R}^{n \times n}$ be real symmetric with $n \ge 2$ and eigenvalues $\nu_1 \ge \nu_2 \ge \cdots \ge \nu_n$.
+\begin{enumerate}[nosep,label=(\alph*)]
+  \item \emph{(Strict Rayleigh ceiling)} If $z^\top M z < c \|z\|_2^2$ for every $z \in \mathbb{R}^n \setminus \{0\}$, then $\nu_1 < c$.
+  \item \emph{(Two-dimensional Courant--Fischer floor)} If $f_1, f_2 \in \mathbb{R}^n \setminus \{0\}$ satisfy $f_1^\top f_2 = 0$ and $(af_1 + bf_2)^\top M (af_1 + bf_2) \ge c \|af_1 + bf_2\|_2^2$ for all $a, b \in \mathbb{R}$, then $\nu_2 \ge c$.
+  \item \emph{(Hyperplane Courant--Fischer ceiling)} If $w \in \mathbb{R}^n$ satisfies $z^\top M z \le c \|z\|_2^2$ whenever $z^\top w = 0$, then $\nu_2 \le c$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Let $e_1, \dots, e_n$ be an orthonormal eigenbasis of $M$ with $M e_i = \nu_i e_i$.
+Part~(a) follows by evaluating at $z = e_1 \ne 0$.
+For~(b), Parseval's identity gives $z^\top M z = \sum_{i=1}^n \nu_i (e_i^\top z)^2 \le \nu_2 \|z\|_2^2$ whenever $z^\top e_1 = 0$. If $f_1^\top e_1 = 0$, set $(a,b) = (1,0)$ so $z = f_1 \ne 0$; otherwise set $a = f_2^\top e_1$ and $b = -f_1^\top e_1 \ne 0$, so $z = af_1 + bf_2$ satisfies $z^\top e_1 = 0$ and $\|z\|_2^2 = a^2\|f_1\|_2^2 + b^2\|f_2\|_2^2 > 0$. In either case $c\|z\|_2^2 \le z^\top M z \le \nu_2 \|z\|_2^2$, giving $\nu_2 \ge c$.
+For~(c), choose $(a,b)$ not both zero so $z = ae_1 + be_2 \in w^\perp$; then $\nu_2(a^2+b^2) \le \nu_1 a^2 + \nu_2 b^2 = z^\top M z \le c(a^2+b^2)$.
+\end{proof}
+
+\section{Bundle 1: The Windmill Graph $W(7,2)$ (\texttt{\#1053896} and \texttt{\#2637105})}
+
+Define $W(7,2)$ on $V = \{0, 1, \dots, 12\}$ by joining the apex $0$ to all $12$ vertices $\{1,\dots,12\}$ and forming cliques on $A = \{1,\dots,6\}$ and $B = \{7,\dots,12\}$. Thus $W(7,2)$ is connected with $n = 13$ vertices, $m = 12 + \binom{6}{2} + \binom{6}{2} = 42$ edges, $d_0 = 12$, and $d_i = 6$ for $1 \le i \le 12$. Every two distinct vertices walk to one another in at most $2$ steps through $0$, while $\operatorname{dist}(1, 7) = 2$ since $1 \nsim 7$; hence $\dia(W(7,2)) = 2$ (and $\rad(W(7,2)) = 1$).
+
+For any $x \in \mathbb{R}^{13}$, write $s_A = \sum_{i=1}^6 x_i$, $s_B = \sum_{j=7}^{12} x_j$, $q_A = \sum_{i=1}^6 x_i^2$, and $q_B = \sum_{j=7}^{12} x_j^2$. Direct expansion gives $\|x\|_2^2 = x_0^2 + q_A + q_B$ and
+\begin{equation}\label{eq:w-quad}
+  x^\top A(W(7,2)) x = 2 x_0 (s_A + s_B) + (s_A^2 - q_A) + (s_B^2 - q_B).
+\end{equation}
+
+\begin{proposition}[Spectral Bounds for $W(7,2)$]\label{prop:w72}
+For the windmill $G = W(7,2)$, one has $\lambda_2(G) \ge 5$, $\lambda_1(G) < 7$, and $\mu_2(G) \le 7$.
+\end{proposition}
+\begin{proof}
+\emph{1.~Lower bound $\lambda_2 \ge 5$.}
+Take $u_1 = (2, \mathbf{1}_6, \mathbf{1}_6)$ and $v_2 = (0, \mathbf{1}_6, -\mathbf{1}_6)$ in $\mathbb{R}^{13}$. Then $\|u_1\|_2^2 = 16$, $\|v_2\|_2^2 = 12$, and $u_1^\top v_2 = 0$. For $z = a u_1 + b v_2$, we have $\|z\|_2^2 = 16a^2 + 12b^2$, $z_0 = 2a$, $s_A = 6(a+b)$, $s_B = 6(a-b)$, $q_A = 6(a+b)^2$, and $q_B = 6(a-b)^2$. Substituting into~\eqref{eq:w-quad} yields
+\[
+  z^\top A(W(7,2)) z = 48a^2 + 30(a+b)^2 + 30(a-b)^2 = 108a^2 + 60b^2 \ge 5(16a^2 + 12b^2) = 5\|z\|_2^2,
+\]
+with difference $28a^2 \ge 0$. Lemma~\ref{lem:var}(b) gives $\lambda_2(W(7,2)) \ge 5$.
+
+\smallskip\noindent
+\emph{2.~Strict upper bound $\lambda_1 < 7$.}
+By Lagrange's identity, $6q_A - s_A^2 = \sum_{1 \le i < j \le 6} (x_i - x_j)^2 \ge 0$ and similarly $6q_B - s_B^2 \ge 0$. Using~\eqref{eq:w-quad}, one checks the exact sum-of-squares identity
+\[
+  6\bigl(7\|x\|_2^2 - x^\top A(W(7,2)) x\bigr)
+  = 6x_0^2 + 2(s_A - 3x_0)^2 + 2(s_B - 3x_0)^2 + 8(6q_A - s_A^2) + 8(6q_B - s_B^2) \ge 0.
+\]
+If the right-hand side vanishes, then $x_0 = 0$, whence $s_A = s_B = 0$, and then $6q_A - s_A^2 = 6q_B - s_B^2 = 0$ forces $q_A = q_B = 0$, so $x = 0$. Thus $x^\top A(W(7,2))x < 7\|x\|_2^2$ for all $x \ne 0$, and Lemma~\ref{lem:var}(a) gives $\lambda_1(W(7,2)) < 7$.
+
+\smallskip\noindent
+\emph{3.~Upper bound $\mu_2 \le 7$.}
+Let $w_1 = (12, -\mathbf{1}_{12}) \in \mathbb{R}^{13}$. Whenever $x^\top w_1 = 0$, we have $s_A + s_B = 12 x_0$. Using $x^\top \Lap x = (12 x_0^2 + 6q_A + 6q_B) - x^\top A x$ and~\eqref{eq:w-quad}, substituting $s_A + s_B = 12x_0$ yields the exact identity
+\[
+  7\|x\|_2^2 - x^\top \Lap(W(7,2)) x = 19x_0^2 + s_A^2 + s_B^2 \ge 0.
+\]
+Hence $x^\top \Lap(W(7,2))x \le 7\|x\|_2^2$ on $w_1^\perp$, and Lemma~\ref{lem:var}(c) gives $\mu_2(W(7,2)) \le 7$.
+\end{proof}
+
+Exact symbolic diagonalization confirms $\chi_A(x) = (x+1)^{10}(x-5)(x^2-5x-12)$, so $\lambda_1 = \frac{5+\sqrt{73}}{2} \approx 6.7720 < 7$ and $\lambda_2 = 5$, while $\chi_{\Lap}(x) = x(x-1)(x-7)^{10}(x-13)$, so $\mu_2 = 7$.
+
+\begin{theorem}[Refutation of Conjectures \texttt{\#1053896} and \texttt{\#2637105}]\label{thm:bundle1}
+The graph $G = W(7,2)$ ($n = 13$) is connected and satisfies both
+\[
+  \lambda_2(G) > \lambda_1(G) \ln(\dia(G)) \qquad \text{and} \qquad \lambda_2(G) > \ln(\dia(G))\,\mu_2(G).
+\]
+\end{theorem}
+\begin{proof}
+First note that $0 < \ln 2 < \frac{7}{10}$: elementarily, $e > \sum_{k=0}^4 \frac{1}{k!} = \frac{65}{24} > \frac{27}{10}$, so $e^7 > \bigl(\frac{27}{10}\bigr)^7 = 10{,}460{,}353{,}203 / 10^7 > 1024 = 2^{10}$, giving $10\ln 2 < 7$ (proved in \textsf{Mathlib} via \texttt{Real.log\_two\_lt\_d9}). Since $\dia(W(7,2)) = 2$, Proposition~\ref{prop:w72} yields
+\[
+  \lambda_1(W(7,2))\ln(\dia(W(7,2))) < 7 \cdot \frac{7}{10} = \frac{49}{10} < 5 \le \lambda_2(W(7,2))
+\]
+and $\ln(\dia(W(7,2)))\,\mu_2(W(7,2)) < \frac{7}{10} \cdot 7 = \frac{49}{10} < 5 \le \lambda_2(W(7,2))$.
+\end{proof}
+
+\section{Bundle 2: Weighted $P_4$-Blowups $B_t$ (\texttt{\#767395}, \texttt{\#767400}, \texttt{\#767422}, \texttt{\#3580})}
+
+For each integer $t \ge 1$, partition $V = \{0, 1, \dots, 6t - 1\}$ into four consecutive blocks of sizes $(2t, t, t, 2t)$:
+\[
+  V_0 = [0, 2t),\quad V_1 = [2t, 3t),\quad V_2 = [3t, 4t),\quad V_3 = [4t, 6t),
+\]
+and write $b(u) \in \{0,1,2,3\}$ for the block index of $u \in V$. Define the simple graph $B_t = P_4(2t, t, t, 2t)$ by $u \sim v \iff |b(u) - b(v)| = 1$. Thus $B_t$ has $n = 6t$ vertices and $m = 2t^2 + t^2 + 2t^2 = 5t^2$ edges.
+
+\begin{proposition}[Invariants of $B_t$]\label{prop:bt}
+For every integer $t \ge 1$, the graph $B_t$ is connected and satisfies:
+\[
+  \rad(B_t) = 2, \qquad \dia(B_t) = 3, \qquad \rk(A(B_t)) = 4, \qquad \lambda_2(B_t) \ge t.
+\]
+\end{proposition}
+\begin{proof}
+Fix block representatives $r_0 = 0 \in V_0$, $r_1 = 2t \in V_1$, $r_2 = 3t \in V_2$, and $r_3 = 4t \in V_3$.
+
+\smallskip\noindent
+\emph{1.~Connectivity, diameter, and radius.}
+Vertices in adjacent blocks have distance~$1$; vertices in the same block $V_k$ share a common neighbor in an adjacent block (distance~$2$ for $u \ne v$); vertices in $V_0, V_2$ share $r_1$ (distance~$2$), vertices in $V_1, V_3$ share $r_2$ (distance~$2$), and any $u \in V_0, v \in V_3$ are joined by the $3$-step walk $u - r_1 - r_2 - v$. Hence $B_t$ is connected with $\dia(B_t) \le 3$. Conversely, every step of a walk changes $b(\cdot)$ by at most~$1$, so $\operatorname{dist}(r_0, r_3) \ge b(r_3) - b(r_0) = 3$, giving $\dia(B_t) = 3$. For the radius, $\ecc(r_1) \le 2$ (since $r_1$ is at distance $1$ from $V_0 \cup V_2$ and distance $2$ from $V_1 \cup V_3$), while every $u \in V_0 \cup V_1$ satisfies $u \nsim r_3$ ($\ecc(u) \ge 2$) and every $u \in V_2 \cup V_3$ satisfies $u \nsim r_0$ ($\ecc(u) \ge 2$). Thus $\rad(B_t) = 2$.
+
+\smallskip\noindent
+\emph{2.~Rank $\rk(A(B_t)) = 4$.}
+Define $P \in \mathbb{R}^{6t \times 4}$ by $P_{u,k} = \mathbf{1}_{b(u)=k}$ and $Q \in \mathbb{R}^{4 \times 6t}$ by $Q_{k,v} = \mathbf{1}_{|k - b(v)| = 1}$. For all $u, v \in V$, $(PQ)_{u,v} = \sum_{k=0}^3 \mathbf{1}_{b(u)=k}\mathbf{1}_{|k-b(v)|=1} = \mathbf{1}_{|b(u)-b(v)|=1} = A(B_t)_{u,v}$, so $\rk(A(B_t)) = \rk(PQ) \le \rk(P) \le 4$. Conversely, the $4 \times 4$ principal submatrix of $A(B_t)$ on $(r_0, r_1, r_2, r_3)$ is $A(P_4)$, which is invertible over $\mathbb{Z}$ with explicit inverse
+\[
+  \begin{pmatrix} 0 & 1 & 0 & 0 \\ 1 & 0 & 1 & 0 \\ 0 & 1 & 0 & 1 \\ 0 & 0 & 1 & 0 \end{pmatrix}
+  \begin{pmatrix} 0 & 1 & 0 & -1 \\ 1 & 0 & 0 & 0 \\ 0 & 0 & 0 & 1 \\ -1 & 0 & 1 & 0 \end{pmatrix} = I_4,
+\]
+so $\rk(A(B_t)) \ge \rk(A(P_4)) = 4$.
+
+\smallskip\noindent
+\emph{3.~Spectral floor $\lambda_2(B_t) \ge t$.}
+For $(c_0, c_1, c_2, c_3) \in \mathbb{R}^4$, let $\beta(c_0,c_1,c_2,c_3) \in \mathbb{R}^{6t}$ assign $c_{b(u)}$ to vertex $u$. Since $|V_0|=|V_3|=2t$ and $|V_1|=|V_2|=t$, direct summation gives
+\[
+  A(B_t)\,\beta(c_0, c_1, c_2, c_3) = \beta\bigl(t c_1,\ 2t c_0 + t c_2,\ t c_1 + 2t c_3,\ t c_2\bigr),
+\]
+and $\beta(p)^\top \beta(q) = 2t p_0 q_0 + t p_1 q_1 + t p_2 q_2 + 2t p_3 q_3$. Choose $f_1 = \beta(1, 2, 2, 1)$ and $f_2 = \beta(1, 1, -1, -1)$ (exact quotient eigenvectors for $2t$ and $t$). Then $\|f_1\|_2^2 = 12t > 0$, $\|f_2\|_2^2 = 6t > 0$, and $f_1^\top f_2 = (2t)(1) + t(2) - t(2) - (2t)(1) = 0$. For $z = af_1 + bf_2 = \beta(a+b, 2a+b, 2a-b, a-b)$, polynomial expansion yields
+\[
+  z^\top A(B_t) z - t \|z\|_2^2 = (24 t^2 a^2 + 6 t^2 b^2) - t(12 t a^2 + 6 t b^2) = 12 t^2 a^2 \ge 0.
+\]
+Lemma~\ref{lem:var}(b) therefore gives $\lambda_2(B_t) \ge t$ (indeed $\operatorname{spec}(A(B_t)) = \{2t, t, 0^{6t-4}, -t, -2t\}$).
+\end{proof}
+
+\begin{theorem}[Refutation of \texttt{\#767395}, \texttt{\#767400}, \texttt{\#767422}, and \texttt{\#3580}]\label{thm:bundle2}
+Evaluating Proposition~\ref{prop:bt} at $t \in \{17, 65, 82, 257\}$ yields connected graphs refuting all four bounds:
+\begin{itemize}[nosep]
+  \item $B_{17}$ ($n = 102$): $\lambda_2(B_{17}) \ge 17 > 16 = 4^2 = \rk(A)^{\rad}$, refuting \texttt{\#767395};
+  \item $B_{65}$ ($n = 390$): $\lambda_2(B_{65}) \ge 65 > 64 = 4^3 = \rk(A)^{\dia}$, refuting \texttt{\#767400};
+  \item $B_{82}$ ($n = 492$): $\lambda_2(B_{82}) \ge 82 > 81 = 3^4 = \dia^{\rk(A)}$, refuting \texttt{\#767422};
+  \item $B_{257}$ ($n = 1542$): $\lambda_2(B_{257}) \ge 257 > 256 = 4^4 = \rk(A)^{\rk(A)}$, refuting \texttt{\#3580}.
+\end{itemize}
+More generally, no function $F(\rk(A), \rad, \dia)$ can upper-bound $\lambda_2(G)$ over connected graphs once $\rk(A) \ge 4$.
+\end{theorem}
+
+\section{Formal Verification in Lean 4 and Exact Symbolic Audit}
+
+All six refutations are proved end to end in \textsf{Lean}~4.33.1 + \textsf{Mathlib} in \texttt{Proof.lean} ($818$ lines). Each theorem exhibits an explicit existential witness \texttt{(n, G, \_, h2)} proving \texttt{G.Connected} and negating the conjectured inequality, e.g.:
+
+\begin{footnotesize}
+\begin{verbatim}
+theorem refute_1053896 :
+    exists (n : N) (G : SimpleGraph (Fin n)) (_ : DecidableRel G.Adj) (h2 : 2 <= n),
+      G.Connected /\
+      ~(adjEig G <1, by simp; omega> <= adjEig G <0, by simp; omega> * Real.log (dia G))
+
+theorem refute_3580 :
+    exists (n : N) (G : SimpleGraph (Fin n)) (_ : DecidableRel G.Adj) (h2 : 2 <= n),
+      G.Connected /\
+      ~(adjEig G <1, by simp; omega> <= ((G.adjMatrix R).rank : R) ^ (G.adjMatrix R).rank)
+\end{verbatim}
+\end{footnotesize}
+
+Compiling under \texttt{lake env lean -DwarningAsError=true} exits with code~\texttt{0} (zero warnings, zero \texttt{sorry}). Querying \texttt{\#print axioms} across all six refutation theorems listed in Table~\ref{tab:summary} outputs solely the three standard axioms (\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}), with no native boolean-reflection axioms. Independently, \texttt{verify.py} confirms all characteristic polynomials, spectra, BFS distances, matrix ranks, and rational inequalities via \textsf{SymPy} and \texttt{Fraction} with zero floating-point operations.
+
+\begin{thebibliography}{9}
+
+\bibitem{brouwer2012}
+A.~E. Brouwer and W.~H. Haemers,
+\emph{Spectra of Graphs},
+Universitext, Springer, New York, 2012.
+
+\bibitem{cazenave2026}
+T.~Cazenave,
+Lemmas and conjectures in spectral graph theory,
+preprint (2026), \texttt{arXiv:2611.03879v1}.
+
+\bibitem{duhamel2026}
+E.~Duhamel and T.~Cazenave,
+Spectral graph theory conjecture generation,
+\emph{AAAI 2026 Workshop on AI for Research} (2026).
+
+\bibitem{godsil2001}
+C.~Godsil and G.~Royle,
+\emph{Algebraic Graph Theory},
+Graduate Texts in Mathematics, vol.~207, Springer, New York, 2001.
+
+\bibitem{mathlib2020}
+The \textsf{mathlib} Community,
+The \textsf{Lean} mathematical library,
+\emph{Proc.\ 9th ACM SIGPLAN Int.\ Conf.\ on Certified Programs and Proofs (CPP 2020)}, 367--381.
+
+\end{thebibliography}
+
+\end{document}

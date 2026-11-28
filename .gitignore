@@ -1,0 +1,25 @@
+# macOS / OS metadata
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# LaTeX build intermediates (paper.pdf is intentionally tracked)
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+*.xdv
+
+# Lean / Lake build cache
+.lake/
+*.olean
+*.ilean
+*.c
