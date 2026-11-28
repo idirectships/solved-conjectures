@@ -1,0 +1,80 @@
+Four-gate verification record
+28 November 2026
+
+Gate 1 — Statement audit
+Source: Alan Lew, “Sums of Laplacian eigenvalues and sums of degrees,”
+arXiv:2508.04209v1, Conjecture 1.5. The r-faces have r+1 vertices.
+The boundary acts from r-faces to (r-1)-faces. The audited operator is
+the upper Laplacian on the latter. Eigenvalues are ordered decreasingly.
+The signed boundary uses the position of the removed vertex, counted from zero.
+The face count on the right is the number of selected r-faces. Orientability,
+purity and connectedness are unnecessary. Missing lower-face coordinates add
+only zero eigenvalues by referee_face_spectrum. The padded sum includes the
+empty-family case and indices beyond the operator dimension.
+
+Exact source-declaration SHA-256, matched in Proof.lean and LewAllDimensions.lean
+KSub                  e94be8e32dbbf0b9c24bd2618c4002cb0b29e91f38aca5ed1ce6c644f332016a
+posIn                 1dfffe56912db86a8b799d317a62cabfa77c1adbd70957cb4074ce21a2d57697
+Bmat                  e77f641bdf80ed0eda1903f4bfaaf805c2152cb682927e37b3f3589d94072ab8
+lapSimp               7046fbb138adc171dba5283e90a990f111d6a26ce44652d70efd577a1e32311d
+sumTopEigs            11c61f28174e6f658752bd8edfc1b342cdab88acd41ef6a2b2550120b8640bb7
+lapSimp_isHermitian   ec9c8df041ccf5168d90b679b3c61cdd54a991380a456cdb7cfb9788d3a3b75b
+
+Gate 2 — Lean kernel
+Compiler: Lean 4.33.1, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+Mathlib: 0df444a360eaa60ab8c11dca51a86af692955474
+Command: lake env lean -DwarningAsError=true Proof.lean
+Exit: 0. Compiler and linter warnings: 0.
+Standalone source scan: 0 sorry, admit, unsafe, native_decide or axiom declarations.
+
+Gate 3 — Complete axiom output
+'LewAllDimensions.referee_face_charpoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LewAllDimensions.sorted_pad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LewAllDimensions.referee_face_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LewAllDimensions.rotated_plane_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LewAllDimensions.ridge_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LewAllDimensions.lew_index_one_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LewAllDimensions.lew_ridge_moment_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LewAllDimensions.lew_from_ridge_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LewAllDimensions.lew_from_ridge_density_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LewAllDimensions.sum_support_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LewAllDimensions.second_of_half_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LewAllDimensions.surface_from_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LewAllDimensions.lew_pseudomanifold_all_indices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LewAllDimensions.lew_second_index_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LewAllDimensions.sharp_cone_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LewAllDimensions.diamond_cone_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Gate 4 — Exact independent computation
+Command: python3 -u verify.py
+Environment: Python 3.9.6, SymPy 1.14.0. Exit: 0.
+The census counts labeled equality cases with orbit weights. Surface and
+terminal columns count nonempty isomorphism classes at that parameter pair.
+Rotation identity, single-ridge blocks, zero padding, 24 sharp joins and five surface families passed.
+r=2 n=4: 5 orbits, 16 labeled, 4 sharp; 0 terminal and 4 surface orbits
+r=2 n=5: 34 orbits, 1024 labeled, 110 sharp; 1 terminal and 13 surface orbits
+r=2 n=6: 2136 orbits, 1048576 labeled, 1200 sharp; 2 terminal and 105 surface orbits
+r=3 n=5: 6 orbits, 32 labeled, 10 sharp; 0 terminal and 0 surface orbits
+r=3 n=6: 156 orbits, 32768 labeled, 330 sharp; 1 terminal and 0 surface orbits
+r=4 n=6: 7 orbits, 64 labeled, 20 sharp; 0 terminal and 0 surface orbits
+r=4 n=7: 1044 orbits, 2097152 labeled, 770 sharp; 1 terminal and 0 surface orbits
+r=5 n=7: 8 orbits, 128 labeled, 35 sharp; 0 terminal and 0 surface orbits
+All exact checks passed.
+
+Manuscript and figures
+Tectonic 0.17.0. Exit: 0. No TeX warnings.
+note: Running TeX ...
+note: Rerunning TeX because "paper.out" changed ...
+note: Running xdvipdfmx ...
+note: Writing `paper.pdf` (72.0283203125 KiB)
+note: Skipped writing 2 intermediate files (use --keep-intermediates to keep them)
+All five PDF pages and both rendered SVG variants were visually checked.
+
+Artifact SHA-256
+bd074346918fd9c682153de6a9c0d468e6a8af9d97c026288d6c8f50644d5bb7  Proof.lean
+5b0f1957aac65d9ede0b4aa4cd1f825d2ac871e8f9b9a2cfacb80ccaad5404ee  verify.py
+722497b946c0bcbc034b4cd1ed26a8733094c45a52b111d87a520006d407fb8a  paper.tex
+3d18a0ee0fa9ffe85309702be50f0b1ec8ebe15b988d76aaba37bd326f81d8cb  paper.pdf
+992ea03f785a54330d85e1ef63a9c578def195c952d8237b5f8250cddd455807  README.md
+e101232e870e40acd6f6b46b7194ea652013c5a52ab75d5af2c1d9e3b66380ea  lew-k2-surfaces-light.svg
+f0d31fba87cdc50d1e835875a83d60555c452e0e5aff6af9696ce958e2bbe375  lew-k2-surfaces-dark.svg

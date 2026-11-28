@@ -1,6 +1,6 @@
-# Specification audit of the five Lean proofs
+# Specification audit of the six Lean proofs
 
-November 28, 2026. The release contains seven Lew inequalities, four operator-specific refutations answering the three parts of Question 7.5, the inequality for registry entry #239534, and six graph refutations. This audit records the domains, the translation from the published operators, and the proof of each claim.
+November 28, 2026. The release contains seven high-index Lew inequalities, six universal low-index and surface Lew theorems (`k = 1`, universal `k = 2` across all `r >= 2`, ridge-variance bounds, and all indices for `2`-complexes with maximum edge degree `<= 2`), four operator-specific refutations answering the three parts of Question 7.5, the inequality for registry entry #239534, and six graph refutations. This audit records the domains, the translation from the published operators, and the proof of each claim.
 
 ## 1. Statements, domains and spectral indices
 
@@ -17,6 +17,7 @@ The five files contain 61 definitions, five abbreviations, one structure and one
 | Source | Definitions, abbreviations and types | Interpretation checked |
 |---|---|---|
 | [General Lew proof](solves/lew-simplicial-high-indices/LewAllDimensions.lean) | `KSub`, `Rdim`, `posIn`, `Cmat`, `Bmat`, `lapSimp`, `sumTopEigs`, `Wmat`, `threshA`, `threshB` | One increasing orientation per subset. Signed deletion columns define the upper Laplacian. Unsigned incidences enter the estimate. Top sums extend by zero. Threshold coefficients use real subtraction. |
+| [Second-index & surface Lew proof](solves/lew-second-index-and-surfaces/Proof.lean) | `KSub`, `posIn`, `Bmat`, `lapSimp`, `sumTopEigs` (byte-identical SHA-256 to `LewAllDimensions.lean`), `twiceRidgePairs` | Proves universal $S_2 \le m + 2r + 1$ ($\forall\,r \ge 2$), $k \ge 1 + e/m$, and all-index resolution for max-edge-degree $\le 2$ triangle complexes; includes `referee_face_spectrum` and sharp cone witnesses (`sharp_cone_sum`, `diamond_cone_sharp`). |
 | [Triangle proof](solves/lew-simplicial-high-indices/Proof.lean) | `Edge`, `Triple`, `triE0`, `triE1`, `triE2`, `Dmat`, `Bmat`, `Dabs`, `Babs`, `lapTri`, `sumTopEigs`, `Wmat`, `Rdim` | The boundary of $abc$ is $bc-ac+ab$. The complete projector has rank $(n-1)(n-2)/2$. |
 | [Weighted operators](solves/generically-weighted-eigenvector-coordinates/Proof.lean) | `PosWeights`, `adjW`, `degW`, `normLapSym`, `normLapRW`, `IsEigenvector`, `IsNonconstant`, `HasNoZeroCoord`, `OrthogonalToTrivialSym`, `HasSimpleRealSpectrum`, `IsSeparatingHermitian`, `IsWeaklySeparatingHermitian`, `IsWeaklySeparatingGeneral` | Only weights on support enter the matrices. Connectedness, positive weights and order at least two give positive degrees. General simplicity asks for an independent real eigenbasis with distinct values. |
 | [Weighted supports](solves/generically-weighted-eigenvector-coordinates/Proof.lean) | `K13`, `P5`, `K23`, `K23PlusEdge`, `IsTwoVertexConnected`, `Digraph`, `DirReachable`, `HasSpanningDivergingTree`, `PosDirWeights`, `dirLapIn`, `dirLapOut`, `S3Plus`, `S3Minus` | Deleting each vertex tests two-connectivity. A diverging tree requires reachability from its root along its arcs. For $A_{uv}=w(u\to v)$ the directed operators are $D_{\rm in}-A^\mathsf T$ and $D_{\rm out}-A$, both with zero row sum. |

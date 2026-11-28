@@ -1,0 +1,148 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\tr}{\operatorname{tr}}
+\title[Two largest simplicial Laplacian eigenvalues]{The two largest eigenvalues of a simplicial upper Laplacian}
+\author{Drew Garman}
+\address{Beacon Light $\cdot$ iDirect Ships}
+\date{}
+\begin{document}
+\begin{abstract}
+For a family of $m$ distinct $r$-simplices, the two largest eigenvalues of the upper Laplacian on the ridges sum to at most $m+2r+1$. The estimate is sharp in every dimension $r\ge2$. A deletion argument uses the trace on a two-dimensional subspace. Counting incidences forces the facet adjacency graph of a minimal counterexample to be regular of degree $m/2$, where a second-moment estimate gives a contradiction. The same estimate proves Lew's inequality at every index $k\ge1+e/m$, where $e$ counts adjacent facet pairs. Together the results give every index for triangle families with edge degrees at most two.
+\end{abstract}
+\maketitle
+\section{The upper Laplacian}
+Fix an ordering of the vertices. Let $F$ be a family of $m$ distinct $(r+1)$-element sets, and form its signed boundary matrix $B$. Removing the vertex in position $j$, starting at zero, gives the entry $(-1)^j$. Rows run over $r$-element sets. For $L=BB^T$, write $S_k(L)$ for the sum of its $k$ largest eigenvalues, extended by zeros. A complex can contain additional lower faces. Every row outside its ridge set vanishes, so including these coordinates appends zero eigenvalues. Faces of dimension greater than $r$ do not enter this upper Laplacian.
+
+\begin{theorem}\label{main}
+If $r\ge1$, then $S_1(L)\le m+r$. If $r\ge2$, then $S_2(L)\le m+2r+1$.
+\end{theorem}
+These are the first two indices of Lew's Conjecture~1.5 \cite{lew}. Lew gives the first-index result in his concluding discussion and describes sharp examples by joining graph edges to a common simplex. For a symmetric matrix with negative eigenvalues we use $S_k$ only within its dimension and count its actual eigenvalues. The nonzero spectra of $L$ and $G=B^TB$ agree with multiplicities, by the singular value decomposition. Write $G=(r+1)I+A=rI+H$. Here $A$ has zero diagonal. A pair of distinct facets shares at most one ridge, giving an entry of magnitude one precisely when the pair is adjacent. A change of facet orientations conjugates $A$ by a diagonal sign matrix. The absolute row sum bound on $G$ gives the first assertion. The empty family has zero Laplacian.
+
+We also use $G\preceq nI$, where $n$ counts the vertices occurring in $F$. For the full simplex on those vertices let $D$ be the boundary from $(r+1)$-simplices to $r$-simplices and $B_*$ the boundary on all $r$-simplices. Then $DD^T+B_*^TB_*=nI$. The diagonal counts $n-r-1$ cofaces and $r+1$ ridges. Two distinct adjacent facets have one common coface and one common ridge. Their two products of incidence signs cancel because deleting two vertices in opposite orders changes the sign. All other off-diagonal terms vanish. Restricting the identity to coordinates in $F$ gives the cap.
+
+\section{The second moment}
+Let $d_\rho$ count the facets on ridge $\rho$, and let $e$ be the number of unordered adjacent facet pairs. Thus $2e=\sum_\rho d_\rho(d_\rho-1)=\tr A^2$.
+\begin{lemma}\label{moment}
+For $1\le k\le m$,
+\[
+       S_k(A)^2\le 2e\,k(m-k)/m .
+\]
+Consequently $S_k(L)\le m+\binom{k}{2}+rk$ whenever
+\[
+       2e\,k(m-k)\le m\bigl(m-k+\tbinom{k}{2}\bigr)^2 .
+\]
+For $m>0$ the latter spectral bound holds at every $k\ge1+e/m$.
+\end{lemma}
+\begin{proof}
+Let $P$ project onto $k$ leading eigenvectors of $A$. Since $\tr A=0$, the Frobenius inner product of $A$ and $P-(k/m)I$ equals $S_k(A)$. The squared norm of the second factor is $k-k^2/m$. Cauchy--Schwarz gives the first statement. Subtract $k(r+1)$ from the desired bound to obtain the integer test. The arithmetic--geometric mean inequality gives
+\[
+ \sqrt{2ek(m-k)/m}\le (m-k)+ek/(2m).
+\]
+The density hypothesis gives $ek/(2m)\le\binom{k}{2}$. For $k\ge m$ we have $S_k(L)=m(r+1)\le m+rk$.
+\end{proof}
+
+\section{Reinserting one facet}
+For $m\ge3$ write the new $m$-facet matrix and the old $(m-1)$-facet matrix as
+\[
+ H'=\begin{pmatrix}1&a^T\\a&H_0\end{pmatrix},\qquad d=a^Ta.
+\]
+\begin{lemma}\label{rotation}
+If $S_2(H_0)\le m$ and $H_0-aa^T\preceq(m-d)I$, then $S_2(H')\le m+1$.
+\end{lemma}
+\begin{proof}
+On any two-plane choose a unit vector $v=(0,y)$ in the kernel of the first-coordinate functional. A perpendicular unit vector on the plane has the form $u=(c,sw)$, with $c^2+s^2=1$ and $w,y$ orthonormal. If $s=0$, any unit $w\perp y$ works since $m-1\ge2$. Set
+\[
+ W=\ip{w}{H_0w},\quad Y=\ip{y}{H_0y},\quad p=\ip{a}{w},\quad q=\ip{a}{y}.
+\]
+The trace on the plane is $Q=c^2+2csp+s^2W+Y$. Its deficit has the identity
+\begin{align*}
+ m+1-Q={}&s^2(m-W-Y)+c^2(m-d+q^2-Y)\\
+ &+c^2(d-p^2-q^2)+(s-cp)^2 .
+\end{align*}
+The first term is nonnegative because the trace on any old two-plane is at most $S_2(H_0)$. Indeed, in an eigenbasis that trace is a weighted sum of eigenvalues with weights in $[0,1]$ summing to two. The next two terms use the rank-one hypothesis on $y$ and Bessel's inequality. Apply the identity to a plane spanned by the leading two eigenvectors of $H'$.
+\end{proof}
+
+\begin{lemma}\label{leaf}
+If every neighbor of the new facet meets it along the same ridge, then $H_0-aa^T\preceq(m-d)I$.
+\end{lemma}
+\begin{proof}
+If $d=0$, absolute row sums bound $H_0$ by $(m-1)I$. Otherwise write $R$ for the shared ridge. Orient all $d$ old facets through $R$, called pages, so the signed adjacencies in $a$ are $+1$. There are $t=m-1-d$ other old facets. In these coordinates
+\[
+ H_0-aa^T=\begin{pmatrix}0&C\\C^T&I+A_T\end{pmatrix}.
+\]
+The assertion holds directly for $t=0$. For $t>0$, completing a square in the page coordinates reduces it to $A_T+C^TC/(t+1)\preceq tI$.
+
+Enlarge $C$ to $\widehat C$ by including every possible page $R\cup\{x\}$ on the support, under the same orientation convention. This adds a positive semidefinite matrix to $C^TC$. A column indexed by $U$ is nonzero precisely when $U=(R\setminus\{i\})\cup\{x,y\}$ with $x,y\notin R$. Its entries on the pages for $x,y$ have magnitude one. Distinct exterior pairs have at most one common page. If $U,V$ use the same exterior pair, they omit different elements of $R$. Each common page forms with $U,V$ three facets of the simplex on $R\cup\{x,y\}$. Under its boundary orientations each pair meets with opposite induced signs. The triple product is therefore $-1$, invariant under switching. Each common page contributes $-(A_T)_{UV}$ to the column inner product.
+
+For an active column let $b$ count the other columns on its exterior pair. Its diagonal plus absolute off-diagonal row sum in $A_T+\widehat C^T\widehat C/(t+1)$ is at most
+\[
+ \frac2{t+1}+(t-1-b)\left(1+\frac1{t+1}\right)
+       +b\left(1-\frac2{t+1}\right)=t-\frac{3b}{t+1}.
+\]
+An inactive column has row bound $t-1$. The row bounds prove the required quadratic-form inequality.
+\end{proof}
+
+\section{Counting outside a facet}
+\begin{proof}[Proof of Theorem~\ref{main}, second assertion]
+For $m\le2$ the trace gives the claim. For $m\ge3$ it suffices to show $S_2(H)\le m+1$. Choose a violating family with the fewest facets in its dimension. Every vertex of its support occurs at least twice. Otherwise its unique facet can meet neighbors only along the ridge opposite the private vertex, and Lemmas~\ref{rotation} and~\ref{leaf} apply to its deletion.
+
+Let $\delta,\Delta$ be the minimum and maximum degrees of the unsigned facet adjacency graph. Delete a minimum-degree facet. On the remaining facets $H_0\preceq(1+\Delta)I$ by row sums and $H_0\preceq(n-r)I$ by the support cap. If either cap were at most $m-\delta$, Lemma~\ref{rotation} would close the induction. Integrality gives
+\[
+       \delta+\Delta\ge m,\qquad \delta>m-n+r.
+\]
+Fix a maximum-degree facet $R$. Put $v=n-r-1$ and $t=m-1-\Delta$. A nonneighbor $U\ne R$ and $R$ have at least two common neighbors, since their degrees sum to at least $m$ and their neighborhoods avoid both facets. Two ridge steps exchange at most two vertices. Thus $U$ has exactly two vertices outside $R$, and each neighbor has exactly one. Also $m+2r+1<S_2(L)\le2n$ implies $m\le2v$.
+
+For $y\notin R$ put $h_y=\deg_F(y)-2\ge0$. Counting occurrences outside $R$ yields
+\[
+ 0\le\sum_y h_y=\Delta+2t-2v=m-1+t-2v\le t-1.
+\]
+In particular $t\ge1$. Choose one nonneighbor $U$ with exterior vertices $y,z$. Every neighbor of $U$ contains $y$ or $z$, whence
+\[
+ t+1=m-\Delta\le\delta\le\deg(U)\le 2+h_y+h_z
+        \le2+\sum_w h_w\le t+1 .
+\]
+Equality forces both $m=2v$ and $\delta+\Delta=m$. The strict support inequality now gives $\delta>v-1$. Since $\delta\le\Delta$, necessarily $\delta=\Delta=v$. Hence $2e=m^2/2$. Lemma~\ref{moment} at $k=2$ gives
+\[
+  S_2(A)^2\le m(m-2)=(m-1)^2-1 ,
+\]
+contradicting $S_2(A)>m-1$.
+\end{proof}
+
+\begin{corollary}
+For a triangle family in which every edge lies in at most two triangles, $S_k(L)\le m+\binom{k}{2}+2k$ for every $k\ge1$.
+\end{corollary}
+\begin{proof}
+The edge degrees give $2e=\sum d_\rho(d_\rho-1)\le\sum d_\rho=3m$. For $m>0$, Lemma~\ref{moment} covers $k\ge3$ and Theorem~\ref{main} covers $k=1,2$. The empty family is immediate.
+\end{proof}
+
+\section{Examples and verification}
+The tetrahedron boundary has four triangles and edge degrees two. The Gram spectrum is $4,4,4,0$ by the full simplex identity. For sharpness adjoin the same $r-1$ vertices to each of the edges of the graph on four vertices obtained by omitting one edge from $K_4$. Its graph Laplacian has eigenvalues $4,4,2,0$: on the orthogonal complement of the constants the complete graph has Laplacian $4I$, and deleting an edge subtracts a rank-one matrix of trace two. In the joined boundary, deleting a core vertex gives a row supported on just one facet. The other rows give the ordinary oriented graph incidence matrix $D$ up to signs. Thus the Gram matrix is $(r-1)I+D^TD$ up to switching, and its two largest eigenvalues sum to $2r+6=m+2r+1$.
+
+The formal development proves Theorem~\ref{main}, Lemma~\ref{moment}, the all-index surface corollary, the lower-face spectrum comparison, and sharp equality for the cones over $K_3$ and $K_4$ minus an edge. Its surface proof also gives an independent check at the second index. Write $b$ for the number of boundary edges. Edge degrees give $2e=3m-b$. For $m\ge6$, this gives $e\le m^2/4$. For $m\le5$ and $b\ge3$, use $2e\le\min\{m(m-1),3m-3\}$ in the moment test. A nonempty boundary has at least three edges: at each vertex, incident triangles each contribute two incidences with edges at that vertex, so its boundary degree is even. If $b=0$, every supporting vertex belongs to at least three triangles. Indeed, the two edges of a triangle at that vertex must have distinct second triangles. Hence $n\le m$, and $S_2(L)\le2n\le m+5$ when $m\le5$.
+
+A separate exact calculation enumerates the labeled families at the dimensions and support limits in the table. Vertex permutations partition the families into orbits. For each representative, rational isolating intervals for the roots of the integer Gram characteristic polynomial certify the inequalities. The sharp column counts labeled families attaining the second-index bound.
+\begin{center}
+\begin{tabular}{rrrrr}
+$r$ & Ambient vertices & Orbits & Labeled families & Sharp\\
+\hline
+2 & 4 & 5 & 16 & 4\\
+2 & 5 & 34 & 1,024 & 110\\
+2 & 6 & 2,136 & 1,048,576 & 1,200\\
+3 & 5 & 6 & 32 & 10\\
+3 & 6 & 156 & 32,768 & 330\\
+4 & 6 & 7 & 64 & 20\\
+4 & 7 & 1,044 & 2,097,152 & 770\\
+5 & 7 & 8 & 128 & 35
+\end{tabular}
+\end{center}
+The universal proof uses the two-plane calculation and the terminal degree count independently of this census. The general inequality at higher indices outside the stated sufficient conditions is beyond the scope of this paper.
+\begin{thebibliography}{1}
+\bibitem{lew} A. Lew, \emph{Sums of Laplacian eigenvalues and sums of degrees}, 2025, \href{https://arxiv.org/abs/2508.04209}{arXiv:2508.04209}.
+\end{thebibliography}
+\end{document}

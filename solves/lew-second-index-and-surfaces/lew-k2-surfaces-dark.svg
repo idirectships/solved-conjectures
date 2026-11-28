@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" viewBox="0 0 760 343">
+  <title id="title">Two triangle families and their second eigenvalue sums</title>
+  <desc id="desc">Left, coning the five edges of a diamond graph gives five triangles and a sharp sum of ten. Right, the four triangles of the tetrahedron boundary give a sum of eight with upper bound nine.</desc>
+  <rect width="760" height="343" rx="12" fill="#132329"/>
+  <g font-family="Arial, sans-serif" fill="#e4efec">
+    <text x="33" y="40" font-size="24" font-weight="bold">Two triangle families</text>
+    <path d="M33 57H727M380 77V309" fill="none" stroke="#41595d"/>
+    <text x="33" y="88" font-size="18">Cone over a five-edge graph</text>
+    <text x="407" y="88" font-size="18">Tetrahedron boundary</text>
+    <path d="M553 113 462 226 645 226Z" fill="#253c3d"/>
+    <path d="M 104 166 L 198 117" fill="none" stroke="#75d1bc" stroke-width="3" stroke-dasharray=""/><path d="M 198 117 L 292 166" fill="none" stroke="#75d1bc" stroke-width="3" stroke-dasharray=""/><path d="M 104 166 L 198 234" fill="none" stroke="#75d1bc" stroke-width="3" stroke-dasharray=""/><path d="M 198 234 L 292 166" fill="none" stroke="#75d1bc" stroke-width="3" stroke-dasharray=""/><path d="M 104 166 L 292 166" fill="none" stroke="#75d1bc" stroke-width="3" stroke-dasharray=""/>
+    <circle cx="104" cy="166" r="6" fill="#e4efec" stroke="#132329" stroke-width="2"/><circle cx="292" cy="166" r="6" fill="#e4efec" stroke="#132329" stroke-width="2"/><circle cx="198" cy="117" r="6" fill="#e4efec" stroke="#132329" stroke-width="2"/><circle cx="198" cy="234" r="6" fill="#e4efec" stroke="#132329" stroke-width="2"/>
+    <path d="M 553 113 L 462 226" fill="none" stroke="#75d1bc" stroke-width="3" stroke-dasharray=""/><path d="M 553 113 L 645 226" fill="none" stroke="#75d1bc" stroke-width="3" stroke-dasharray=""/><path d="M 462 226 L 645 226" fill="none" stroke="#75d1bc" stroke-width="3" stroke-dasharray=""/><path d="M 553 113 L 553 185" fill="none" stroke="#75d1bc" stroke-width="3" stroke-dasharray=""/><path d="M 553 185 L 645 226" fill="none" stroke="#75d1bc" stroke-width="3" stroke-dasharray=""/><path d="M 553 185 L 462 226" fill="none" stroke="#75d1bc" stroke-width="3" stroke-dasharray=""/>
+    <circle cx="553" cy="113" r="6" fill="#e4efec" stroke="#132329" stroke-width="2"/><circle cx="462" cy="226" r="6" fill="#e4efec" stroke="#132329" stroke-width="2"/><circle cx="645" cy="226" r="6" fill="#e4efec" stroke="#132329" stroke-width="2"/><circle cx="553" cy="185" r="6" fill="#e4efec" stroke="#132329" stroke-width="2"/>
+    <g fill="#b1c5c4" font-size="14">
+      <text x="33" y="266">Join each drawn edge to one new apex.</text>
+      <text x="407" y="266">Each edge belongs to two triangles.</text>
+    </g>
+    <text x="33" y="300" font-size="19" font-weight="bold">S₂ = 10 = 5 + 5</text>
+    <text x="407" y="300" font-size="19" font-weight="bold">S₂ = 8 &lt; 4 + 5</text>
+  </g>
+</svg>
