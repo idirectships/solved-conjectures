@@ -1,0 +1,66 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="460" viewBox="0 0 860 460" role="img" aria-labelledby="title desc">
+  <title id="title">Two path decompositions of the same nine-vertex tree</title>
+  <desc id="desc">The spine is 1, 2, 4, 5, 6, 7, 9. Side arms attach vertex 3 to 4 and vertex 8 to 5. The original decomposition cuts 4–5. The parity construction cuts 4–5 and 6–7.</desc>
+  <rect x="0" y="0" width="860" height="460" fill="#102128" />
+  <text x="32" y="42" fill="#f2f2e9" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="bold" text-anchor="start">Two decompositions of the same tree</text>
+  <line x1="34" y1="70" x2="76" y2="70" stroke="#ffac86" stroke-width="3" stroke-dasharray="6 5" />
+  <text x="86" y="75" fill="#b0c4c5" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" text-anchor="start">Cut edge</text>
+  <rect x="24" y="95" width="812" height="154" rx="10" fill="#1b3139" />
+  <text x="42" y="123" fill="#f2f2e9" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="bold" text-anchor="start">Original two factors</text>
+  <line x1="86" y1="160" x2="197" y2="160" stroke="#b0c4c5" stroke-width="3" stroke-dasharray="none" />
+  <line x1="197" y1="160" x2="308" y2="160" stroke="#b0c4c5" stroke-width="3" stroke-dasharray="none" />
+  <line x1="308" y1="160" x2="419" y2="160" stroke="#ffac86" stroke-width="3" stroke-dasharray="6 5" />
+  <line x1="419" y1="160" x2="530" y2="160" stroke="#b0c4c5" stroke-width="3" stroke-dasharray="none" />
+  <line x1="530" y1="160" x2="641" y2="160" stroke="#b0c4c5" stroke-width="3" stroke-dasharray="none" />
+  <line x1="641" y1="160" x2="752" y2="160" stroke="#b0c4c5" stroke-width="3" stroke-dasharray="none" />
+  <line x1="308" y1="160" x2="308" y2="221" stroke="#b0c4c5" stroke-width="3" stroke-dasharray="none" />
+  <line x1="419" y1="160" x2="419" y2="221" stroke="#b0c4c5" stroke-width="3" stroke-dasharray="none" />
+  <circle cx="86" cy="160" r="16" stroke="#f2f2e9" stroke-width="2" fill="#102128" />
+  <text x="86" y="165" fill="#f2f2e9" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" text-anchor="middle">1</text>
+  <circle cx="197" cy="160" r="16" stroke="#f2f2e9" stroke-width="2" fill="#102128" />
+  <text x="197" y="165" fill="#f2f2e9" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" text-anchor="middle">2</text>
+  <circle cx="308" cy="160" r="16" stroke="#f2f2e9" stroke-width="2" fill="#102128" />
+  <text x="308" y="165" fill="#f2f2e9" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" text-anchor="middle">4</text>
+  <circle cx="419" cy="160" r="16" stroke="#f2f2e9" stroke-width="2" fill="#102128" />
+  <text x="419" y="165" fill="#f2f2e9" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" text-anchor="middle">5</text>
+  <circle cx="530" cy="160" r="16" stroke="#f2f2e9" stroke-width="2" fill="#102128" />
+  <text x="530" y="165" fill="#f2f2e9" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" text-anchor="middle">6</text>
+  <circle cx="641" cy="160" r="16" stroke="#f2f2e9" stroke-width="2" fill="#102128" />
+  <text x="641" y="165" fill="#f2f2e9" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" text-anchor="middle">7</text>
+  <circle cx="752" cy="160" r="16" stroke="#f2f2e9" stroke-width="2" fill="#102128" />
+  <text x="752" y="165" fill="#f2f2e9" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" text-anchor="middle">9</text>
+  <circle cx="308" cy="221" r="16" stroke="#f2f2e9" stroke-width="2" fill="#102128" />
+  <text x="308" y="226" fill="#f2f2e9" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" text-anchor="middle">3</text>
+  <circle cx="419" cy="221" r="16" stroke="#f2f2e9" stroke-width="2" fill="#102128" />
+  <text x="419" y="226" fill="#f2f2e9" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" text-anchor="middle">8</text>
+  <rect x="24" y="273" width="812" height="154" rx="10" fill="#1b3139" />
+  <text x="42" y="301" fill="#f2f2e9" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="bold" text-anchor="start">Three factors from the parity test</text>
+  <line x1="86" y1="338" x2="197" y2="338" stroke="#b0c4c5" stroke-width="3" stroke-dasharray="none" />
+  <line x1="197" y1="338" x2="308" y2="338" stroke="#b0c4c5" stroke-width="3" stroke-dasharray="none" />
+  <line x1="308" y1="338" x2="419" y2="338" stroke="#ffac86" stroke-width="3" stroke-dasharray="6 5" />
+  <line x1="419" y1="338" x2="530" y2="338" stroke="#b0c4c5" stroke-width="3" stroke-dasharray="none" />
+  <line x1="530" y1="338" x2="641" y2="338" stroke="#ffac86" stroke-width="3" stroke-dasharray="6 5" />
+  <line x1="641" y1="338" x2="752" y2="338" stroke="#b0c4c5" stroke-width="3" stroke-dasharray="none" />
+  <line x1="308" y1="338" x2="308" y2="399" stroke="#b0c4c5" stroke-width="3" stroke-dasharray="none" />
+  <line x1="419" y1="338" x2="419" y2="399" stroke="#b0c4c5" stroke-width="3" stroke-dasharray="none" />
+  <circle cx="86" cy="338" r="16" stroke="#f2f2e9" stroke-width="2" fill="#102128" />
+  <text x="86" y="343" fill="#f2f2e9" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" text-anchor="middle">1</text>
+  <circle cx="197" cy="338" r="16" stroke="#f2f2e9" stroke-width="2" fill="#102128" />
+  <text x="197" y="343" fill="#f2f2e9" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" text-anchor="middle">2</text>
+  <circle cx="308" cy="338" r="16" stroke="#f2f2e9" stroke-width="2" fill="#102128" />
+  <text x="308" y="343" fill="#f2f2e9" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" text-anchor="middle">4</text>
+  <circle cx="419" cy="338" r="16" stroke="#f2f2e9" stroke-width="2" fill="#102128" />
+  <text x="419" y="343" fill="#f2f2e9" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" text-anchor="middle">5</text>
+  <circle cx="530" cy="338" r="16" stroke="#f2f2e9" stroke-width="2" fill="#102128" />
+  <text x="530" y="343" fill="#f2f2e9" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" text-anchor="middle">6</text>
+  <circle cx="641" cy="338" r="16" stroke="#f2f2e9" stroke-width="2" fill="#102128" />
+  <text x="641" y="343" fill="#f2f2e9" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" text-anchor="middle">7</text>
+  <circle cx="752" cy="338" r="16" stroke="#f2f2e9" stroke-width="2" fill="#102128" />
+  <text x="752" y="343" fill="#f2f2e9" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" text-anchor="middle">9</text>
+  <circle cx="308" cy="399" r="16" stroke="#f2f2e9" stroke-width="2" fill="#102128" />
+  <text x="308" y="404" fill="#f2f2e9" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" text-anchor="middle">3</text>
+  <circle cx="419" cy="399" r="16" stroke="#f2f2e9" stroke-width="2" fill="#102128" />
+  <text x="419" y="404" fill="#f2f2e9" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" text-anchor="middle">8</text>
+  <text x="32" y="451" fill="#b0c4c5" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="normal" text-anchor="start">The spine has seven vertices. Vertex 2 is bare at index 1.</text>
+</svg>

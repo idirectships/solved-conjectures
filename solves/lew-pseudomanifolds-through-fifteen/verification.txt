@@ -1,0 +1,122 @@
+Four-Gate verification record
+Lew's inequality for pseudomanifolds through dimension fifteen
+28 November 2026
+
+Gate 1 — Statement and operator identity
+
+The main theorem quantifies over ambient size, every family of (r+1)-element
+sets, every dimension 2 <= r <= 15 and every positive index. It assumes
+ridge degree at most two. The four- and five-dimensional declarations are
+specializations with no connectivity, orientability or support assumptions.
+The row-restriction theorem identifies the spectrum on actual lower faces
+after padding by zeros. The signed matrix uses alternating boundary entries.
+
+Eight declarations were compared byte for byte against LewAllDimensions.lean
+both in the reference showcase and in the pinned build workspace. SHA-256:
+
+KSub e94be8e32dbbf0b9c24bd2618c4002cb0b29e91f38aca5ed1ce6c644f332016a
+posIn 1dfffe56912db86a8b799d317a62cabfa77c1adbd70957cb4074ce21a2d57697
+Cmat abb82cb6c8f5923d37c2ab3959d1da529942283ebc86634a3a9c5994f74b6282
+Bmat e77f641bdf80ed0eda1903f4bfaaf805c2152cb682927e37b3f3589d94072ab8
+lapSimp 7046fbb138adc171dba5283e90a990f111d6a26ce44652d70efd577a1e32311d
+lapSimp_isHermitian ec9c8df041ccf5168d90b679b3c61cdd54a991380a456cdb7cfb9788d3a3b75b
+lapSimp_posSemidef 1a218f81030de8c0ef97b8387500e02cbd4ab1fec06c118e4b9b9ac49160eb78
+sumTopEigs 11c61f28174e6f658752bd8edfc1b342cdab88acd41ef6a2b2550120b8640bb7
+
+Gate 2 — Standalone kernel build
+
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+0df444a360eaa60ab8c11dca51a86af692955474
+Command from the pinned Lake workspace:
+  lake env lean -DwarningAsError=true "$PROOF_FILE"
+Elapsed seconds 11.42; exit status 0
+Compiler and linter warnings: 0. Direct imports: Mathlib alone.
+The static scan found no placeholders, new axioms, opaque or unsafe
+declarations, foreign implementations or native decision procedures.
+The finite scalar table is a closed proposition evaluated by kernel reduction.
+
+Gate 3 — Axiom dependencies
+
+All 23 exported theorems were queried and matched against their declarations.
+A separate run checked all 138 named source declarations, including private
+helpers. Every dependency set in the expanded run was a subset of the
+three standard axioms. The arithmetic table itself depended only on propext.
+Standalone build output:
+
+'LewAllDimensions.referee_face_charpoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LewAllDimensions.sorted_pad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LewAllDimensions.referee_face_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LewAllDimensions.rotated_plane_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LewAllDimensions.ridge_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LewAllDimensions.lew_ridge_moment_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LewAllDimensions.lew_from_ridge_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LewAllDimensions.lew_index_one_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LewAllDimensions.sum_support_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LewAllDimensions.second_of_half_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LewAllDimensions.lew_second_index_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LewAllDimensions.lew_pseudomanifold_high_indices_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LewAllDimensions.sphere_clique_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LewAllDimensions.sphere_clique_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LewAllDimensions.two_common_neighbors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LewAllDimensions.clique_path_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LewAllDimensions.simplex_peel_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LewAllDimensions.simplex_least_mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LewAllDimensions.lew_pseudomanifold_all_indices_through_fifteen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LewAllDimensions.lew_four_pseudomanifold_all_indices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LewAllDimensions.lew_five_pseudomanifold_all_indices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LewAllDimensions.glued_four_balls_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LewAllDimensions.four_sphere_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Gate 4 — Independent arithmetic and witnesses
+
+Python 3, standard library only. The verifier independently solves the
+walk-count quadratic by integer square root and propagates edge upper
+bounds through clique removals. Lean works backwards from the first edge
+count that could violate both moment tests. Neither algorithm generates
+facet families. The geometric scan enumerates partitions of facet counts.
+The run with each reference source and a detached run gave identical output.
+Command: python3 verify.py [reference/LewAllDimensions.lean]
+
+4D facet counts 6..10, minimum required edges [13, 15, 18, 21, 24]
+Geometric partition test r=4: 0 residual patterns []
+Geometric partition test r=5: 0 residual patterns []
+Geometric partition test r=6: 2 residual patterns [(3, 10, (7,), 3), (3, 11, (7,), 4)]
+Signed two-peel test r=4: 74 scalar triples, 0 gaps
+Signed two-peel test r=5: 106 scalar triples, 0 gaps
+Signed two-peel test r=6: 344 scalar triples, 0 gaps
+Signed two-peel test r=7: 445 scalar triples, 0 gaps
+Signed two-peel test r=8: 977 scalar triples, 0 gaps
+Signed two-peel test r=9: 1196 scalar triples, 0 gaps
+Signed two-peel test r=10: 2188 scalar triples, 0 gaps
+Signed two-peel test r=11: 2586 scalar triples, 0 gaps
+Signed two-peel test r=12: 4240 scalar triples, 0 gaps
+Signed two-peel test r=13: 4890 scalar triples, 0 gaps
+Signed two-peel test r=14: 7444 scalar triples, 0 gaps
+Signed two-peel test r=15: 8431 scalar triples, 0 gaps
+0 clique removals: first residual dimension 10; (k,m,c,E) = (4, 23, 10, 252)
+1 clique removals: first residual dimension 14; (k,m,c,E) = (5, 36, 14, 534)
+2 clique removals: first residual dimension 16; (k,m,c,E) = (6, 48, 16, 816)
+Two-peel checks for dimensions 4..15: 32921 triples
+Boundary of the 5-simplex: verified integer Gram matrix; ridge degree counts {2: 15}
+Glued 4-balls: verified integer Gram matrix; ridge degree counts {1: 8, 2: 1}
+Spectra: (6,6,6,6,6,0) and (6,4). Glued first-index equality: 6 = 2 + 4.
+
+Packaging
+
+Tectonic 0.17.0 built the four-page manuscript. Extracting the standalone
+paper.tex from the source archive and rebuilding it gave identical extracted
+page text. The source archive contains one relative entry, paper.tex, with
+anonymous owner fields. Both themed SVGs were parsed and rendered.
+
+SHA-256 of bundle files other than this receipt:
+
+18b6c8fc7f2b00dfb8cbba5f4e2867365eba04b478945deafc4695f5d718de2d  Proof.lean
+2c04d7f8b551f9b13220068f1aec407e44e5269f5d52d19cab49b854be07f13c  README.md
+80bfd5762266d8675f28a393942aac6e481a407e55085ff95f76eb410c58a4e1  arxiv-lew-four-dimensional-manifolds-math-CO-submission.tar.gz
+13b7fc4a2dd486e96ee07b818259c4519aa45b8595e76cc1e5001dd729b38654  lew-four-dimensional-manifolds-dark.svg
+bfded178016e6c5eccf792128188b6ca59206e354b5e9a2ef12110c340121948  lew-four-dimensional-manifolds-light.svg
+bb960c1c82643fc3e51f22df999e565ac079981c6dd7d99830ac4aff0f75d1bb  paper.pdf
+f9e5fe8c931a4ca701c276b717670cd777baebd7d091dfa6e7fc19151fee9ad4  paper.tex
+5cea3b6b941687f858064b723743479388c5dc797b84f5d2ea47330e78dcc637  verify.py

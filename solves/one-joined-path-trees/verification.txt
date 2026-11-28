@@ -1,0 +1,73 @@
+Verification record · 2026-11-28 UTC
+
+1. Source and statement
+Official v1 packages re-fetched and matched to their harvest-card SHA-256 values.
+Every extracted file was compared byte-for-byte with its tar member.
+2611.34794v1  18f6f7963757cd2678e03f8a4f3b21fd721f006b8654aa4f18042b7513d31010
+2611.33804v1  46dc0c74119f51f742e22c41bac0d5f51dd2e697a868586277b1787a63c9ab90
+Selected statement: 2611.34794v1, main.tex line 708.
+See README.md for the line-by-line correspondence, singleton convention and source errata.
+The two Lean source examples and the independent determinant control passed.
+
+2–3. Kernel and axioms
+Linux x86_64; cached Mathlib workspace. The following header records Lean version,
+Mathlib revision and SHA-256 of the checked file, respectively.
+Command: lake env lean -DwarningAsError=true Proof.lean
+Exit: 0. No warnings. All ten public theorem names matched the axiom audit.
+The source scan found no placeholders, added axioms, unsafe code or native_decide.
+
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+0df444a360eaa60ab8c11dca51a86af692955474
+c25339113d33f2fb5d233b92f8d5d43b1fbc4ad79057fccf798146747108ac8e  Proof.lean
+'OneJoin.join_label_offsets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneJoin.chain_labels' depends on axioms: [propext, Quot.sound]
+'OneJoin.labels_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneJoin.generated_iff_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneJoin.generated_iff_spine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneJoin.singleton_extended_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneJoin.ofSimple_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneJoin.finite_graph_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneJoin.paper_path_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneJoin.paper_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+4. Exact verifier
+Command: python3 verify.py
+Exit: 0 on Python 3.9.6 and 3.14.4, both with NetworkX 3.2.1.
+Outputs matched byte for byte. The verifier uses integer cutoffs and exact division.
+All positive spine certificates were reconstructed with numeric labels and replayed.
+The extended forbidden-subtree comparison also passed on the full enumeration.
+
+Author join on nine vertices: phi = [[0,1],[0,0]]
+order  trees  strict  singleton-extended
+1 1 0 1
+2 1 1 1
+3 1 1 1
+4 2 1 2
+5 3 2 2
+6 6 4 4
+7 11 5 6
+8 23 10 11
+9 47 17 18
+10 106 34 36
+11 235 61 64
+12 551 122 127
+13 1301 233 241
+14 3159 467 480
+Trees checked under both conventions: 5447
+
+Manuscript and package
+Tectonic 0.17.0 / amsart. PDF: 3 pages. Overfull boxes: 0.
+Fresh compilation of the extracted submission TeX exited 0 with zero overfull boxes.
+Its extracted layout text matched the delivered PDF. All five archive members
+matched the bundle byte for byte. Archive owner names are empty, numeric IDs zero.
+Both SVGs parsed and rendered successfully.
+
+SHA-256 of deliverables (excluding this receipt)
+c25339113d33f2fb5d233b92f8d5d43b1fbc4ad79057fccf798146747108ac8e  Proof.lean
+9110dcd6ff6a5280fe689a28de7d3320b4735730effdb6165f3dd6973dbd8bf4  README.md
+f70eec0ce6ff6506b4b20023b57cfb845adb7f4bacb0fa9203ffdd8ec99ca5db  arxiv-one-joined-paths-submission.tar.gz
+b88ce133914c6aae55d4f043e74ff772bdb011c27033559d9f16dcded1b55f90  paper.pdf
+d9557ae801411531deb6d59c2d3d2fbf0a6a7544a7db3bea2429f54e08510144  paper.tex
+e94117c19551a481f893bd24dfb373499faa65a4a207fae96443abba221a59d4  spine-dark.svg
+794d6e6b47bfff5162861c24c40ddf557a4fd9a7443a5df49f7dd737dee95672  spine-light.svg
+39ec1b28791b8dbd3c2e3a40957f9df178461c1a382c305dd18818103f5dcf06  verify.py

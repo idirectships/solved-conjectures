@@ -1,0 +1,200 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage{amssymb,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\PP}{\mathcal P}
+\title[Chains of one-joined paths]{Which trees are chains of one-joined paths?}
+\author{Drew Garman}
+\address{Beacon Light $\cdot$ iDirect Ships}
+\date{November 28, 2026}
+\subjclass[2020]{05C05, 05C75}
+
+\begin{document}
+\begin{abstract}
+We answer a question of Pinzon, Pragel, Roberts, Marshall, and Strain
+by classifying the underlying trees of chains of one-joined labeled paths.
+The test uses a simple path containing every branch vertex. When the path
+has odd order, the position of a vertex without a side arm decides whether
+the factors can all have order at least two. Allowing singleton factors
+removes this parity condition. The proof recovers labels and cut edges,
+and has been checked in Lean. Three exact procedures agree on all
+5,447 unlabeled trees of orders one through fourteen.
+\end{abstract}
+\maketitle
+
+\section{The classification}
+
+For a labeled graph on $\{1,\ldots,m\}$, its entry and exit are the
+vertices carrying labels $1$ and $m$. To one-join it to a graph on
+$\{1,\ldots,n\}$, increase every label of the second graph by $m$ and
+add the edge $\{m,m+1\}$. Within each path factor the labels can be
+permuted arbitrarily. We ask which finite trees, up to isomorphism, occur
+as nonempty chains of such factors. This is the question in the final
+section of~\cite{P}. We use \emph{strict} for the convention in which
+each factor has order at least two. The degenerate-cases section of~\cite{P}
+also considers $P_1$ as an operand; we call this the \emph{extended}
+convention. A path of an admissible order may occur as a single factor.
+
+A \emph{spine} in this paper is a simple path $v_0,\ldots,v_{q-1}$
+such that the whole tree consists of this path and at most one pendant
+path at each $v_i$. Each pendant path, called its \emph{arm}, attaches
+by one end. The arm may be empty. The spine can consist of one vertex.
+Call $v_i$ \emph{bare} if its arm is empty. This definition permits arms of
+arbitrary length.
+
+\begin{theorem}\label{main}
+For a finite tree $T$, the following conditions are equivalent.
+\begin{enumerate}
+\item $T$ is a strict chain of one-joined paths after assigning labels.
+\item A set of edges can be cut so that the components are paths of
+order at least two, the component adjacency graph is a path, and the
+two cut edges at each internal component meet distinct vertices of it.
+\item $T$ admits a spine of even order, or a spine of odd order with
+a bare vertex at an odd zero-based index.
+\end{enumerate}
+In the extended convention the component paths may also be singletons;
+their two incident cut edges may use the same vertex. The corresponding
+spine condition is simply that $T$ admits a spine.
+\end{theorem}
+
+The strict condition at odd order is unchanged on reversing the spine.
+It matters even for the claw $K_{1,3}$. A spine for the claw must run
+from leaf to leaf through the center, whose arm is occupied. The tree
+occurs in the extended convention as $P_3$ joined at its center to $P_1$.
+It cannot be obtained strictly: a single factor would be a path, and
+two factors on four vertices would both be $P_2$, giving $P_4$.
+
+\section{Proof and reconstruction}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+In a labeled chain, cut its added edges. The resulting paths are ordered
+by the factors. The ports of a nonsingleton path carry different labels.
+Conversely, orient the path of components and use the cut incidences to
+specify each entry and exit. At the first and last components choose any
+unused port distinct from the specified port if the order exceeds one.
+For a lone nonsingleton component choose any two distinct ports. Assign
+local labels $1$ and $n$ at these ports and biject the remaining labels
+with the remaining vertices. A singleton uses its only label for both
+ports. Concatenating the local label orders reconstructs every edge of $T$.
+
+In each component follow the path from its entry to its exit. These
+segments concatenate along the cut edges to give a spine. In a
+nonsingleton segment all interior vertices are bare; unused vertices of
+the component form arms at its two ends. A singleton segment is bare.
+Conversely, partition a spine into consecutive segments of order at
+least two with bare interiors, allowing bare singletons in the extended
+case. Each segment, together with its endpoint arms, is a path. The edges
+between segments give the required cuts. Thus it remains to eliminate
+the segment partition from the test.
+
+Suppose first that all segments have order at least two. If $q$ is
+odd, take the first segment of odd order. An even number of vertices
+precede it, and its order is at least three. Its second vertex therefore
+has an odd index and is bare. For the converse, if $q$ is even, group
+the spine vertices in pairs. For odd $q$, let $v_i$ be a bare vertex
+with $i$ odd. Group $v_{i-1},v_i,v_{i+1}$ together. The prefix and
+suffix have even order, so both can be paired. Each group has bare
+interior, as required.
+
+For the extended case, start with any spine of odd order. If $v_0$ is
+bare, take it as a singleton and pair the rest. Otherwise prepend the first
+vertex of its arm to the spine. The rest of that arm stays at the new
+first vertex, and $v_0$ becomes bare. The new spine has even order and
+uses the same tree. This also covers a one-vertex spine. The even-order
+construction and the necessity of a spine were proved above.
+\end{proof}
+
+\paragraph{Recognition.}
+Enumerate the simple paths of a tree, including the one-vertex paths.
+For each candidate, check that each spine vertex has at most one
+neighbor outside it and that each outside vertex has degree at most
+two. In a tree these tests give exactly the permitted arms: each outside
+component is a path with a unique attachment, and its attachment vertex
+is an endpoint of that component. The parity test and the groupings in
+the proof then recover a chain. There are $O(n^2)$ endpoint pairs and
+the work per pair is $O(n)$ using adjacency lists.
+
+\paragraph{Forbidden subtrees.}
+The extended class consists of the subdivisions of subcubic caterpillars.
+Equivalently, its forbidden topological subtrees are $K_{1,4}$ and the
+tree $B$ obtained from $K_{1,3}$ by attaching two leaves to each of its
+three leaves. Indeed, a spine permits neither a vertex of degree four
+nor a vertex with branches in three directions each containing a further
+degree-three vertex. Conversely, in a subcubic tree take the minimal
+subtree containing all degree-three vertices. If this subtree branches,
+each of the three directions from a branch point leads to a degree-three
+vertex. Stop at the first such vertex in each direction and take two
+further edges there. This gives a subdivision of $B$. If the minimal
+subtree is a path, extend it to leaves at both ends to obtain a spine;
+with at most one degree-three vertex a spine follows directly. The
+strict class has no description by forbidden subtrees alone: it omits
+the claw while containing trees that have a claw as a subtree, including
+the example below.
+
+\section{Source example and verification}
+
+The introductory join in~\cite{P} has path orders $1,2,4,3$ and
+$8,5,6,7,9$ after the label shift; its joining edge is $\{4,5\}$.
+One spine reads
+\[
+  1,\ 2,\ 4,\ 5,\ 6,\ 7,\ 9,
+\]
+with arms $4$--$3$ and $5$--$8$. The bare vertex $2$ has index one.
+The reconstruction gives the triple $(1,2,4)$ and the pairs $(5,6)$
+and $(7,9)$. With their arms these are three path factors. Cutting
+only the edge $\{4,5\}$ instead recovers the source's two factors.
+The two decompositions illustrate the freedom to change the labels
+when recognizing the underlying tree.
+
+The accompanying Lean file proves both equivalences in
+Theorem~\ref{main}, including the extended simplification. It models
+the label order explicitly and checks the shift by the left order,
+the two ports, and the vertex multiset. Equality to the vertex
+\emph{set} of the input tree forces a spanning partition without
+repetition. Equality of unordered edge multisets records every internal
+edge and every cut incidence. An adapter for a finite Mathlib simple
+graph preserves adjacency. The forbidden-subtree reformulation above
+is a graph-theoretic consequence proved here in prose.
+
+\begin{table}[ht]
+\caption{Unlabeled trees accepted in the two conventions.}
+\centering\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Order & 1 & 2 & 3 & 4 & 5 & 6 & 7\\
+\midrule
+All trees & 1 & 1 & 1 & 2 & 3 & 6 & 11\\
+Strict & 0 & 1 & 1 & 1 & 2 & 4 & 5\\
+Extended & 1 & 1 & 1 & 2 & 2 & 4 & 6\\
+\midrule
+Order & 8 & 9 & 10 & 11 & 12 & 13 & 14\\
+\midrule
+All trees & 23 & 47 & 106 & 235 & 551 & 1301 & 3159\\
+Strict & 10 & 17 & 34 & 61 & 122 & 233 & 467\\
+Extended & 11 & 18 & 36 & 64 & 127 & 241 & 480\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The Python verifier generates chains while retaining the exit as a
+distinguished root. Rooted trees are identified by sorted tuples of
+child codes. Forgetting the root takes the minimum code over all
+rootings. Independently, for every unlabeled tree through order
+fourteen it tries terminal path cuts and tests every possible spine.
+All three answers agree for every tree under both conventions. At
+order fourteen, the strict class has $467$ members among $3159$
+trees. Each positive spine certificate is relabeled numerically and its joins
+are replayed against the input edge set. The extended test also agrees
+with direct detection of the two forbidden topological subtrees.
+The finite checks reproduce the four determinant minors
+of the introductory join by fraction-free elimination.
+
+\begin{thebibliography}{1}
+\bibitem{P}
+D. Pinzon, D. Pragel, J. Roberts, Z. Marshall, and O. Strain,
+\emph{Monoid Representation of the Determinants of the Adjacency Matrices
+of 1-joined Path Graphs}, arXiv:2611.34794v1, November 25, 2026.
+\url{https://arxiv.org/abs/2611.34794v1}.
+\end{thebibliography}
+\end{document}
