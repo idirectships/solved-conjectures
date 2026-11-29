@@ -8,189 +8,53 @@
 # Solved Conjectures — Machine-Verified Mathematics
 
 > **Beacon Light · iDirect Ships** ([`idirectships.com/beacon-light`](https://idirectships.com/beacon-light))  
-> End-to-end formal proofs, structural classifications, and exact counterexamples for open mathematical conjectures and questions in **Lean 4.33.1 + Mathlib**, paired with standalone manuscripts and zero-float symbolic verifiers.
+> Unconditional formal proofs, exact classifications, and explicit counterexamples settling open mathematical conjectures and questions in **Lean 4.33.1 + Mathlib**, paired with standalone manuscripts and zero-float symbolic verifiers.
 
 <p align="center">
-  <a href="#progress-at-a-glance"><strong>Progress Overview</strong></a> ·
-  <a href="#campaign-i--closing-in-on-lews-conjecture-15"><strong>Lew Conjecture Map</strong></a> ·
-  <a href="#catalog-of-verified-proof-bundles"><strong>8 Proof Bundles</strong></a> ·
-  <a href="#how-formalization-simplified-the-mathematics"><strong>Key Proof Ideas</strong></a> ·
+  <a href="#completely-resolved-conjectures--questions"><strong>11 Closed Open Problems</strong></a> ·
+  <a href="#complete-resolution-summaries"><strong>Detailed Proofs &amp; Refutations</strong></a> ·
+  <a href="#four-gate-verification-standard--specification-audit"><strong>Four-Gate Standard</strong></a> ·
   <a href="./SPECIFICATION_AUDIT.md"><strong>Specification Audit</strong></a> ·
-  <a href="#reproduction"><strong>Reproduce</strong></a>
+  <a href="#reproduction"><strong>Reproduce</strong></a> ·
+  <a href="#appendix--unfinished-open-target-partial-lemmas-not-counted-as-solved"><strong>Unfinished Target (Lew 1.5)</strong></a>
 </p>
 
 ---
 
-## Progress at a Glance
+## Standard of Resolution
 
-Every bundle in [`solves/`](./solves/) clears a **four-gate release bar**: (1) statement-level semantic audit against the primary paper or conjecture archive, (2) clean `Lean 4.33.1 + Mathlib` compilation under `-DwarningAsError=true` with zero `sorry`, (3) foundational axiom verification (`[propext, Classical.choice, Quot.sound]` only), and (4) an independent zero-float Python symbolic verifier (`SymPy`, `Fraction`, exact Krylov/Sturm certificates).
+> [!IMPORTANT]
+> **Full-Resolution Accounting Policy:**  
+> Only conjectures and open questions resolved **100% unconditionally across their full published domain**—with zero restricted degree, vertex-count, dimension, or index caveats—are counted as solved in this repository. Partial-regime lemmas toward still-open problems are archived strictly in the [Unfinished Target Appendix](#appendix--unfinished-open-target-partial-lemmas-not-counted-as-solved) until the full conjecture falls unconditionally.
 
 | Metric | Verified Repository State |
 |---|---|
-| **Proof Bundles** | **8** self-contained directories in [`solves/`](./solves/), each with `.lean` source, `paper.tex` + `paper.pdf`, `verify*.py`, and `verification.txt` |
-| **Formal Proof Volume** | **16,770 lines** across **9** Lean `4.33.1` files (`0 sorry`, `0 admit`, `0` compiler or linter warnings) |
+| **Completely Closed Open Problems** | **11** open conjectures & questions settled unconditionally across **4** complete-resolution bundles (`4,263` LOC Lean 4) |
+| **Breakdown of Complete Resolutions** | **1** universal proof + equality classification (`#239534`), **1** exact structural classification (`arXiv:2611.34794v1`), **3** open sub-questions resolved negatively $\forall\,w > 0$ (`arXiv:2611.21979v1` Q7.5), **6** open registry conjectures disproved (`#1053896`–`#3580`) |
+| **Total Kernel-Verified Lean 4** | **16,770 lines** across **9** files (`Lean 4.33.1 + Mathlib`, `-DwarningAsError=true`, `0 sorry`, `0` compiler warnings; includes `12,507` LOC of scaffolding lemmas on active target `arXiv:2508.04209v1`) |
 | **Kernel Axiom Footprint** | `[propext, Classical.choice, Quot.sound]` — zero custom axioms, zero `sorryAx`, zero `native_decide` / `ofReduceBool` |
-| **Problems Completely Closed** | **11** standalone open problems & sub-questions (**1** proved conjecture `#239534`, **1** structural tree classification, **3** parts of Open Question `7.5` refuted $\forall w > 0$, **6** registry conjectures disproved) |
-| **Active Frontier Campaign** | **4** progressive Lean bundles (**12,507 LOC**) sieging **Lew's Simplicial Laplacian Conjecture 1.5** (`arXiv:2508.04209v1`) across high indices, universal $k = 2$, branching triple junctions, suspensions, and all manifolds/pseudomanifolds through dimension **15** |
-
-### Three Research Campaigns
-
-1. **Campaign I — Simplicial Hodge Laplacians (`Bundles #1–#4`, `12,507` LOC Lean 4):** A systematic four-paper advance on Alan Lew's higher-dimensional generalization of Brouwer's conjecture (`arXiv:2508.04209v1`, Conjecture 1.5), narrowing the open problem from all $(r, k, X)$ down to intermediate indices on high-branching non-suspension complexes.
-2. **Campaign II — Spectral Graph Theory & Generically Weighted Operators (`Bundles #5–#7`, `3,652` LOC Lean 4):** Complete negative resolution of Parts 1–3 of Pineda Montoya et al. Open Question 7.5 (`arXiv:2611.21979v1`) across *every* positive edge weighting $w > 0$; universal proof and equality classification of Cazenave's Featured Open Conjecture `#239534` (`arXiv:2611.03879v1`); and explicit counterexamples refuting six open spectral graph conjectures (`#1053896`, `#2637105`, `#767395`, `#767400`, `#767422`, `#3580`).
-3. **Campaign III — Structural Graph Decompositions (`Bundle #8`, `611` LOC Lean 4):** Necessary and sufficient spine-parity and bridge-cut classifications answering the open question of Pinzon, Pragel, Roberts, Marshall, and Strain (`arXiv:2611.34794v1`) on finite trees generated by chains of one-joined labeled paths.
 
 ---
 
-## Campaign I — Closing In on Lew's Conjecture 1.5
+## Completely Resolved Conjectures & Questions
 
-For a finite simplicial complex $X$ on $n$ vertices with $f_r(X)$ facets of dimension $r$ (size $r + 1$) and $(r-1)$-dimensional upper Laplacian $L_{r-1}^+(X) = \partial_r \partial_r^{\mathsf{T}}$ with eigenvalues $\lambda_1 \ge \lambda_2 \ge \cdots \ge 0$, **Lew's Conjecture 1.5** (`arXiv:2508.04209v1`; cited open in Zhang–Song–Fan `arXiv:2607.20910v1`) asserts that for every dimension $r \ge 2$ and every $k \ge 1$:
+Every problem in this table is **100% closed across its entire original statement**:
 
-$$\sum_{i=1}^{k} \lambda_i\!\left(L_{r-1}^{+}(X)\right) \;\le\; f_r(X) + rk + \binom{k}{2}.$$
-
-At $r = 1$, this reduces to **Brouwer's Conjecture** for graph Laplacians ($S_k(L(G)) \le |E| + \binom{k+1}{2}$, proved for graphs in 2026 by Kothari and Tudose, `arXiv:2606.12197`). In dimensions $r \ge 2$, the facet Gram matrix $B^{\mathsf{T}}B = (r+1)I + A$ acquires signed ridge-sharing interactions of unbounded degree, breaking graph-level threshold routing. Across **Bundles `#1`–`#4`**, we establish an interlocking set of machine-verified theorems that close the conjecture across progressively broader geometric, topological, and spectral regimes:
-
-### Territory Map: Prior Baseline vs. Machine-Verified Regimes in This Repository
-
-| Regime / Family of $r$-Complexes $X$ | Dimension $r$ | Spectral Indices $k$ Settled | Status & Formal Source |
-|---|---|---|---|
-| **Graph Laplacians** (Brouwer's Conjecture) | $r = 1$ | All $k \ge 1$ | Literature baseline (`arXiv:2606.12197`) |
-| **First spectral index** ($\lambda_1 \le f_r(X) + r$) & single-apex cones over graphs | All $r \ge 2$ | $k = 1$ (and all $k$ for $1$-cones at $r=2$) | Literature baseline (`arXiv:2508.04209v1`); reproved in Lean |
-| **Universal second index** ($S_2 \le f_r(X) + 2r + 1$) on **arbitrary** complexes | **All $r \ge 2$** | **$k = 2$** | **PROVED** — [`lew-second-index-and-surfaces`](./solves/lew-second-index-and-surfaces/Proof.lean) (`lew_second_index_general`) |
-| **Linear high-index threshold** on **arbitrary** complexes on $n$ vertices | **All $r \ge 2$** | **$k \ge k_0(n, r) = \frac{2(r-1)}{r}n + O_r(1)$**<br>*(crosses at $k = n - 2$ for $r = 2$, improving $\Omega(n^r) \to O_r(n)$)* | **PROVED** — [`lew-simplicial-high-indices`](./solves/lew-simplicial-high-indices/LewAllDimensions.lean) (`lew_high_index_general`, `lew_triangles_k_ge_n_sub_two`) |
-| **Universal ridge-density regime** ($e$ adjacent facet pairs, $m = f_r(X)$) | **All $r \ge 2$** | **$k \ge 1 + e / m$** | **PROVED** — [`lew-second-index-and-surfaces`](./solves/lew-second-index-and-surfaces/Proof.lean) (`lew_from_ridge_density_ratio`) |
-| **All triangulated surfaces & $2$-pseudomanifolds** (max edge degree $d_e \le 2$) | $r = 2$ | **All $k \ge 1$** | **PROVED** — [`lew-second-index-and-surfaces`](./solves/lew-second-index-and-surfaces/Proof.lean) (`lew_pseudomanifold_all_indices`) |
-| **Branching triple-junction $2$-complexes** (max edge degree $d_e \le 3$, e.g. Plateau soap films) | $r = 2$ | **All $k \ge 1$** | **PROVED** — [`lew-triple-junctions-and-suspensions`](./solves/lew-triple-junctions-and-suspensions/Proof.lean) (`lew_edge_degree_three_all_indices`) |
-| **Small-support $2$-complexes** ($|\bigcup F| \le 6$, covering $2^{20}$ labeled families at $n = 6$) | $r = 2$ | **All $k \ge 1$** | **PROVED** — [`lew-triple-junctions-and-suspensions`](./solves/lew-triple-junctions-and-suspensions/Proof.lean) (`lew_six_vertices_all_indices`) |
-| **Multi-apex equal-link suspensions** ($I_h \otimes D^{\mathsf{T}}D + J_h \otimes I_s$, arbitrary $h \ge 1$) | **All $r \ge 1$** | **All $k \ge 1$** | **PROVED** — [`lew-triple-junctions-and-suspensions`](./solves/lew-triple-junctions-and-suspensions/Proof.lean) (`lew_equal_link_suspension`) |
-| **General $r$-pseudomanifolds** (ridge degree $d_\tau \le 2$ in arbitrary dimension) | **All $r \ge 2$** | **$k \in \{1, 2\}$ and all $k \ge \lceil (r+3)/2 \rceil$** | **PROVED** — [`lew-triple-junctions-and-suspensions`](./solves/lew-triple-junctions-and-suspensions/Proof.lean) (`lew_pseudomanifold_high_indices_general`) |
-| **All finite manifolds & pseudomanifolds through dimension $15$** ($d_\tau \le 2$, with or without boundary) | **$2 \le r \le 15$** | **All $k \ge 1$** | **PROVED** — [`lew-pseudomanifolds-through-fifteen`](./solves/lew-pseudomanifolds-through-fifteen/Proof.lean) (`lew_pseudomanifold_all_indices_through_fifteen`) |
-
-> [!NOTE]
-> **Exact Remaining Open Frontier on Lew's Conjecture 1.5:**  
-> Across all dimensions $r \ge 2$, the conjecture is now machine-verified for $k \in \{1, 2\}$, for $k \ge \min\!\big(k_0(n, r),\, 1 + e/f_r(X)\big)$, for equal-link multi-apex suspensions, for branching $2$-complexes up to triple junctions ($d_e \le 3$), and for **every** triangulated manifold or pseudomanifold of dimension $2 \le r \le 15$ at **every** index $k \ge 1$. What remains open in Lean is:
-> 1. **Intermediate indices $3 \le k < \min\!\big(k_0(n, r),\, 1 + e/f_r(X)\big)$** on complexes with higher ridge branching ($d_e \ge 4$ at $r = 2$, or $d_\tau \ge 3$ at $r \ge 3$) outside equal-link suspension families; and
-> 2. **Low-to-middle indices $3 \le k < (r + 3)/2$** on pseudomanifolds of dimension $r \ge 16$.
-
----
-
-## Catalog of Verified Proof Bundles
-
-| # | Problem / Registry ID | Source Reference | Verdict & Scope | Lean 4 + Mathlib | Exact Checker | Manuscript & Audit |
+| # | Open Problem / Registry ID | Source Reference | Complete Resolution | Lean 4 + Mathlib | Exact Checker | Manuscript & Audit |
 |---:|---|---|---|---|---|---|
-| **1** | **Lew's Conjecture 1.5** *(High Indices, All $r \ge 2$)*<br>*Universal rational moment bound & $O_r(n)$ high-index resolution* | Alan Lew (`arXiv:2508.04209v1`, Conj. 1.5); cited open in `arXiv:2607.20910v1` | **PROVED**<br>All $r \ge 2$, $k \ge k_0(n,r) = O_r(n)$; crosses at $k = n - 2$ for $r = 2$ with unique cone extremizer $v_0 * K_{n-1}$ | [`LewAllDimensions.lean`](./solves/lew-simplicial-high-indices/LewAllDimensions.lean) · [`Proof.lean`](./solves/lew-simplicial-high-indices/Proof.lean)<br>*(3,329 LOC)* | [`verify.py`](./solves/lew-simplicial-high-indices/verify.py) · [`verify_lew_general_r.py`](./solves/lew-simplicial-high-indices/verify_lew_general_r.py) | [`paper.pdf`](./solves/lew-simplicial-high-indices/paper.pdf) ([`tex`](./solves/lew-simplicial-high-indices/paper.tex)) · [`Receipt`](./solves/lew-simplicial-high-indices/verification.txt) |
-| **2** | **Lew's Conjecture 1.5** *(Universal $k = 2$ & Surfaces)*<br>*Universal $S_2 \le m + 2r + 1$, ridge-density bound, and all-$k$ surface theorem* | Alan Lew (`arXiv:2508.04209v1`, Conj. 1.5) | **PROVED**<br>Universal $k = 2$ $\forall\,r \ge 2$; $k \ge 1 + e/m$ $\forall\,r \ge 2$; all $k \ge 1$ for $2$-complexes with $d_e \le 2$ | [`Proof.lean`](./solves/lew-second-index-and-surfaces/Proof.lean)<br>*(2,187 LOC)* | [`verify.py`](./solves/lew-second-index-and-surfaces/verify.py) | [`paper.pdf`](./solves/lew-second-index-and-surfaces/paper.pdf) ([`tex`](./solves/lew-second-index-and-surfaces/paper.tex)) · [`Receipt`](./solves/lew-second-index-and-surfaces/verification.txt) |
-| **3** | **Lew's Conjecture 1.5** *(Triple Junctions, $3$-Manifolds & Suspensions)*<br>*Branching $d_e \le 3$ complexes, $|V| \le 6$, $3$-pseudomanifolds, and $h$-apex suspensions* | Alan Lew (`arXiv:2508.04209v1`, Conj. 1.5) | **PROVED**<br>All $k \ge 1$ for $d_e \le 3$ ($r=2$), $|\bigcup F| \le 6$ ($r=2$), all $3$-pseudomanifolds ($r=3$), $h$-apex equal-link suspensions ($\forall\,r \ge 1$), and $2k \ge r+3$ on $r$-pseudomanifolds | [`Proof.lean`](./solves/lew-triple-junctions-and-suspensions/Proof.lean)<br>*(4,457 LOC)* | [`verify.py`](./solves/lew-triple-junctions-and-suspensions/verify.py) | [`paper.pdf`](./solves/lew-triple-junctions-and-suspensions/paper.pdf) ([`tex`](./solves/lew-triple-junctions-and-suspensions/paper.tex)) · [`Receipt`](./solves/lew-triple-junctions-and-suspensions/verification.txt) |
-| **4** | **Lew's Conjecture 1.5** *(Manifolds & Pseudomanifolds, $2 \le r \le 15$)*<br>*All-index resolution for triangulated manifolds & pseudomanifolds through 15D* | Alan Lew (`arXiv:2508.04209v1`, Conj. 1.5) | **PROVED**<br>All $k \ge 1$ for every finite $r$-pseudomanifold ($d_\tau \le 2$) across **$2 \le r \le 15$** (with or without boundary) | [`Proof.lean`](./solves/lew-pseudomanifolds-through-fifteen/Proof.lean)<br>*(2,534 LOC)* | [`verify.py`](./solves/lew-pseudomanifolds-through-fifteen/verify.py) | [`paper.pdf`](./solves/lew-pseudomanifolds-through-fifteen/paper.pdf) ([`tex`](./solves/lew-pseudomanifolds-through-fifteen/paper.tex)) · [`Receipt`](./solves/lew-pseudomanifolds-through-fifteen/verification.txt) |
-| **5** | **Pineda Montoya et al. Open Question 7.5** *(Parts 1–3)*<br>*Pairwise-distinct eigenvector coordinates on generically weighted graphs & digraphs* | Pineda Montoya et al. (`arXiv:2611.21979v1`, Open Question 7.5, Nov 2026) | **RESOLVED NEGATIVELY**<br>All 3 parts fail across **every** positive weighting $w \in (0,\infty)^E$ on explicit connected graphs & diverging-tree digraphs | [`Proof.lean`](./solves/generically-weighted-eigenvector-coordinates/Proof.lean)<br>*(1,618 LOC)* | [`verify.py`](./solves/generically-weighted-eigenvector-coordinates/verify.py) | [`paper.pdf`](./solves/generically-weighted-eigenvector-coordinates/paper.pdf) ([`tex`](./solves/generically-weighted-eigenvector-coordinates/paper.tex)) · [`Receipt`](./solves/generically-weighted-eigenvector-coordinates/verification.txt) |
-| **6** | **Duhamel–Cazenave Conjecture `#239534`**<br>$\mu_2(G) + \operatorname{rk}(A(G)) \le 2m$ *for all connected simple graphs* | Tristan Cazenave (`arXiv:2611.03879v1`, Featured Open Problem, §7) | **PROVED**<br>Universal for all connected graphs on $n \ge 2$ vertices; equality classified at $\{K_2, K_3, P_4\}$ | [`Proof.lean`](./solves/laplacian-adjacency-rank-bound/Proof.lean)<br>*(1,216 LOC)* | [`verify.py`](./solves/laplacian-adjacency-rank-bound/verify.py) | [`paper.pdf`](./solves/laplacian-adjacency-rank-bound/paper.pdf) ([`tex`](./solves/laplacian-adjacency-rank-bound/paper.tex)) · [`Receipt`](./solves/laplacian-adjacency-rank-bound/verification.txt) |
-| **7** | **Six Spectral Graph Conjectures**<br>`#1053896`, `#2637105`, `#767395`, `#767400`, `#767422`, `#3580` | Duhamel–Cazenave Corpus (`arXiv:2611.03879v1`, `statut = ouverte`) | **DISPROVED**<br>6 explicit connected simple graph counterexamples escaping small-$n$ screening | [`Proof.lean`](./solves/six-spectral-graph-counterexamples/Proof.lean)<br>*(818 LOC)* | [`verify.py`](./solves/six-spectral-graph-counterexamples/verify.py) | [`paper.pdf`](./solves/six-spectral-graph-counterexamples/paper.pdf) ([`tex`](./solves/six-spectral-graph-counterexamples/paper.tex)) · [`Receipt`](./solves/six-spectral-graph-counterexamples/verification.txt) |
-| **8** | **Pinzon et al. Open Question on 1-Joined Path Trees**<br>*Structural classification of trees generated by chains of one-joined labeled paths* | Pinzon, Pragel, Roberts, Marshall & Strain (`arXiv:2611.34794v1`, Nov 25, 2026) | **CLASSIFIED**<br>Exact spine-parity & cut characterizations under both strict ($n_i \ge 2$) and singleton-extended ($P_1$) conventions | [`Proof.lean`](./solves/one-joined-path-trees/Proof.lean)<br>*(611 LOC)* | [`verify.py`](./solves/one-joined-path-trees/verify.py) | [`paper.pdf`](./solves/one-joined-path-trees/paper.pdf) ([`tex`](./solves/one-joined-path-trees/paper.tex)) · [`Receipt`](./solves/one-joined-path-trees/verification.txt) |
+| **1** | **Duhamel–Cazenave Conjecture `#239534`**<br>$\mu_2(G) + \operatorname{rk}(A(G)) \le 2m$ *for all connected simple graphs* | Tristan Cazenave (`arXiv:2611.03879v1`, Featured Open Problem, §7) | **PROVED UNCONDITIONALLY**<br>Holds for **every** finite connected simple graph on $n \ge 2$ vertices; equality classified solely at $\{K_2, K_3, P_4\}$ | [`Proof.lean`](./solves/laplacian-adjacency-rank-bound/Proof.lean)<br>*(1,216 LOC)* | [`verify.py`](./solves/laplacian-adjacency-rank-bound/verify.py) | [`paper.pdf`](./solves/laplacian-adjacency-rank-bound/paper.pdf) ([`tex`](./solves/laplacian-adjacency-rank-bound/paper.tex)) · [`Receipt`](./solves/laplacian-adjacency-rank-bound/verification.txt) |
+| **2** | **Pinzon et al. Open Question on 1-Joined Path Trees**<br>*Exact characterization of finite trees formed by chains of one-joined labeled paths* | Pinzon, Pragel, Roberts, Marshall & Strain (`arXiv:2611.34794v1`, Nov 25, 2026) | **CLASSIFIED COMPLETELY**<br>Necessary & sufficient spine-parity and bridge-cut characterizations proved for **all** finite trees under both strict ($n_i \ge 2$) and singleton-extended ($P_1$) conventions | [`Proof.lean`](./solves/one-joined-path-trees/Proof.lean)<br>*(611 LOC)* | [`verify.py`](./solves/one-joined-path-trees/verify.py) | [`paper.pdf`](./solves/one-joined-path-trees/paper.pdf) ([`tex`](./solves/one-joined-path-trees/paper.tex)) · [`Receipt`](./solves/one-joined-path-trees/verification.txt) |
+| **3** | **Pineda Montoya et al. Open Question 7.5** *(Parts 1, 2 & 3)*<br>*Pairwise-distinct eigenvector coordinates on generically weighted graphs & digraphs* | Pineda Montoya et al. (`arXiv:2611.21979v1`, Open Question 7.5, Nov 2026) | **RESOLVED NEGATIVELY (ALL 3 PARTS)**<br>Parts 1, 2, and 3 all fail identically across **every** positive weighting $w \in (0,\infty)^E$ on explicit connected graphs and diverging-tree digraphs | [`Proof.lean`](./solves/generically-weighted-eigenvector-coordinates/Proof.lean)<br>*(1,618 LOC)* | [`verify.py`](./solves/generically-weighted-eigenvector-coordinates/verify.py) | [`paper.pdf`](./solves/generically-weighted-eigenvector-coordinates/paper.pdf) ([`tex`](./solves/generically-weighted-eigenvector-coordinates/paper.tex)) · [`Receipt`](./solves/generically-weighted-eigenvector-coordinates/verification.txt) |
+| **4** | **Six Open Spectral Graph Conjectures**<br>`#1053896`, `#2637105`, `#767395`, `#767400`, `#767422`, `#3580` | Duhamel–Cazenave Corpus (`arXiv:2611.03879v1`, `statut = ouverte`) | **DISPROVED COMPLETELY (ALL 6)**<br>6 explicit connected simple graph counterexamples refuting each conjecture on its exact domain | [`Proof.lean`](./solves/six-spectral-graph-counterexamples/Proof.lean)<br>*(818 LOC)* | [`verify.py`](./solves/six-spectral-graph-counterexamples/verify.py) | [`paper.pdf`](./solves/six-spectral-graph-counterexamples/paper.pdf) ([`tex`](./solves/six-spectral-graph-counterexamples/paper.tex)) · [`Receipt`](./solves/six-spectral-graph-counterexamples/verification.txt) |
 
 ---
 
-## How Formalization Simplified the Mathematics
+## Complete Resolution Summaries
 
-Writing every step for the Lean kernel repeatedly forced cleaner algebraic invariants than standard paper-first arguments:
-
-1. **Five-Line Rotated-Plane Identity for Universal $k = 2$ ([`lew-second-index-and-surfaces`](./solves/lew-second-index-and-surfaces/Proof.lean)):** Instead of importing exterior algebra or graph degree-majorization machinery, rotating an orthonormal test $2$-frame $(u, v)$ in facet space so a maximum-row-norm facet has $v_t = 0$ reduces $S_2(\partial_r \partial_r^{\mathsf{T}}) \le f_r(X) + 2r + 1$ across *every* dimension $r \ge 2$ to Bessel's deletion identity on the $r + 1$ ridges of $t$ plus the single scalar square $(s - c p)^2 \ge 0$.
-2. **Coboundary Least-Eigenvalue Reserve Through Dimension $15$ ([`lew-pseudomanifolds-through-fifteen`](./solves/lew-pseudomanifolds-through-fifteen/Proof.lean)):** On a pseudomanifold ($d_\tau \le 2$), facets cannot share three common neighbors unless they lie inside the boundary of a single $(r+2)$-simplex $U$. Whenever $c$ facets cluster inside $\partial U$, the coboundary identity $\partial^2 U = 0$ exhibits a unit vector on which $A[C_U] = I - s s^{\mathsf{T}}$ attains eigenvalue $1 - c$ (`simplex_least_mode`). That forced negative eigenvalue absorbs $(c - 1)^2$ of Frobenius norm $\operatorname{tr}(A^2) = 2e$, starving positive eigenvalues of variance energy and extending the all-index pseudomanifold proof uninterrupted from $r = 3$ through **$r = 15$**.
-3. **All-Weight Obstructions via Kernel Bridges & Diagonal Cofactors ([`generically-weighted-eigenvector-coordinates`](./solves/generically-weighted-eigenvector-coordinates/Proof.lean)):** Rather than exhibiting isolated numerical counterexamples to Question 7.5, the identity $\ker(\mathcal{L}^{\mathrm{sym}}(w) - I) = D_w^{1/2}\ker A_w$ transfers unweighted bipartite/structural forced-zero coordinates across **all** positive weightings $w \in (0,\infty)^E$ simultaneously, accompanied by a complete exact $\mathbb{Q}$-Krylov 5-stratum partition (`102 + 11 + 1 + 11 + 16 = 141`) of connected graphs on $3 \le n \le 6$ vertices.
-4. **Constructive Perfect-Matching Pruning on Nonsingular Trees ([`laplacian-adjacency-rank-bound`](./solves/laplacian-adjacency-rank-bound/Proof.lean)):** Combining $\mu_2(G) \le |E|$ with connectivity immediately collapses Conjecture `#239534` to nonsingular trees ($\ker A = \{0\}$). Strong-induction leaf pruning extracts a fixed-point-free matching involution $p : V \to V$ inside Lean, enforcing $2(d_u + d_v) \le n + 4$ across every edge and closing all even orders $n \ge 8$ in one line via Anderson–Morley.
-
----
-
-## Detailed Bundle Summaries
-
-### 1. Universal Moment Bounds and High-Index Resolution of Lew's Higher-Dimensional Brouwer Conjecture
-- **Bundle:** [`solves/lew-simplicial-high-indices/`](./solves/lew-simplicial-high-indices/) · **Manuscript:** [`paper.pdf`](./solves/lew-simplicial-high-indices/paper.pdf) ([`paper.tex`](./solves/lew-simplicial-high-indices/paper.tex)) · **Lean:** `3,329` LOC
-- **Main Result:** Establishes the universal rational moment bound $S_k(L_{r-1}^+(X)) - f_r(X) \le \frac{nk((r-1)R+k)}{rR+k}$ for every dimension $r \ge 2$ and $1 \le k \le R = \binom{n-1}{r}$, resolving Lew's Conjecture 1.5 across all high indices $k \ge k_0(n, r) = \frac{2(r-1)}{r}n + O_r(1) = O_r(n)$ (with moment-comparison threshold $k \ge n - 2$, strictness for $k > n - 2$, and unique cone extremizer $v_0 * K_{n-1}$ at $r = 2$).
-- **Key Technique:** Exact unsigned-incidence recursion on the fourth-order boundary overlap kernel $K_{tu} = \langle b_t, b_u \rangle^2$, quadratic contact majorization, and characteristic-polynomial zero-padding bridge (`referee_face_spectrum`) from ambient $(r-1)$-subsets to actual lower faces.
-
-### 2. Universal Second-Index Bound and All-Index Surface Resolution for Lew's Conjecture
-- **Bundle:** [`solves/lew-second-index-and-surfaces/`](./solves/lew-second-index-and-surfaces/) · **Manuscript:** [`paper.pdf`](./solves/lew-second-index-and-surfaces/paper.pdf) ([`paper.tex`](./solves/lew-second-index-and-surfaces/paper.tex)) · **Lean:** `2,187` LOC
-- **Main Result:** Proves the universal second-index bound $S_2(\partial_r \partial_r^{\mathsf T}) \le f_r(X) + 2r + 1$ across **all** dimensions $r \ge 2$ and **all** finite simplicial complexes $X$, establishes the general ridge-pair variance criterion $k \ge 1 + e / f_r(X)$ in all dimensions $r \ge 2$, and resolves Lew's Conjecture 1.5 across **all** indices $k \ge 1$ for every $2$-dimensional simplicial complex whose edges each lie in at most two triangles (including every triangulated surface and $2$-pseudomanifold).
-- **Key Technique:** Rotated $2$-plane sum-of-squares + Bessel deletion identity, signed simplex frustration on single-ridge attachments, outside-vertex degree squeezing around a maximum-degree facet to $4e = m^2$, and centered eigenvalue variance.
-
-### 3. Triple Junctions, Tetrahedral 3-Manifolds, and Equal-Link Suspensions for Lew's Conjecture
-- **Bundle:** [`solves/lew-triple-junctions-and-suspensions/`](./solves/lew-triple-junctions-and-suspensions/) · **Manuscript:** [`paper.pdf`](./solves/lew-triple-junctions-and-suspensions/paper.pdf) ([`paper.tex`](./solves/lew-triple-junctions-and-suspensions/paper.tex)) · **Lean:** `4,457` LOC
-- **Main Result:** Resolves Lew's Conjecture 1.5 across **all** indices $k \ge 1$ for: (1) every $2$-complex of maximum edge degree $\le 3$ (branching triple-junction complexes of arbitrary vertex count); (2) every $2$-complex on $|\bigcup F| \le 6$ supporting vertices; and (3) every tetrahedral $3$-pseudomanifold ($r = 3$, triangle ridge degree $\le 2$, including all triangulated $3$-manifolds with or without boundary), together with $2k \ge r + 3$ for general $r$-pseudomanifolds and all-dimension preservation under $h$-fold equal-link apex suspensions ($I_h \otimes D^{\mathsf T}D + J_h \otimes I_s$).
-- **Key Technique:** Sparse-facet clipped rank-one majorization at $k = 3$, local link-defect inequality $3g + 7\ell \ge 27$ forcing a $K_4$ vertex link in the minimal $(n = 7, m \in \{9, 10, 11\})$ window, and Kronecker spectral slot allocation across shifted and unshifted suspension copies.
-
-### 4. All-Index Resolution of Lew's Conjecture for Pseudomanifolds Through Dimension Fifteen
-- **Bundle:** [`solves/lew-pseudomanifolds-through-fifteen/`](./solves/lew-pseudomanifolds-through-fifteen/) · **Manuscript:** [`paper.pdf`](./solves/lew-pseudomanifolds-through-fifteen/paper.pdf) ([`paper.tex`](./solves/lew-pseudomanifolds-through-fifteen/paper.tex)) · **Lean:** `2,534` LOC
-- **Main Result:** Proves Lew's Conjecture 1.5 across **all** positive indices $k \ge 1$ for every finite $r$-dimensional pseudomanifold (ridge degree at most two, including every finite triangulation of a manifold with or without boundary) across **$2 \le r \le 15$**.
-- **Key Technique:** Universal sphere-clique containment (`sphere_clique_triangle`, `sphere_clique_outside`), two-common-neighbors bound $|N(f) \cap N(g)| \le 2$ for nonadjacent facets in arbitrary dimension (`two_common_neighbors`), length-two walk quadratic $E^2 \le m((c-3)E + 2m(m-1))$, coboundary least-eigenvalue reserve $\lambda_{\min}(A) \le 1 - c$ (`simplex_least_mode`), and two-stage clique peeling.
-
-### 5. Negative Resolution of Open Question 7.5 on Eigenvector Coordinates of Generically Weighted Graphs
-- **Bundle:** [`solves/generically-weighted-eigenvector-coordinates/`](./solves/generically-weighted-eigenvector-coordinates/) · **Manuscript:** [`paper.pdf`](./solves/generically-weighted-eigenvector-coordinates/paper.pdf) ([`paper.tex`](./solves/generically-weighted-eigenvector-coordinates/paper.tex)) · **Lean:** `1,618` LOC
-- **Main Result:** Resolves all three parts of Open Question 7.5 of Pineda Montoya et al. (`arXiv:2611.21979v1`) in the negative, proving that generic edge-weight coordinate separation fails identically across **every** positive weighting $w \in (0,\infty)^E$ for: (1) symmetric and random-walk normalized Laplacians $\mathcal{L}_\Gamma^{\mathrm{sym}}(w)$ and $\mathcal{L}_\Gamma^{\mathrm{rw}}(w)$ (including everywhere-simple-spectrum tree $P_5$, $2$-connected bipartite $K_{2,3}$, $2$-connected non-bipartite $K_{2,3}+e$, and all connected bipartite graphs at $\lambda = 2$ for $\mathcal{L}^{\mathrm{rw}}$); (2) weighted adjacency matrices $A_\Gamma(w)$; and (3) directed Laplacians $L_{\mathcal{D}}^{\mathrm{in}}(w)$ and $L_{\mathcal{D}}^{\mathrm{out}}(w)$ on digraphs with a spanning diverging tree.
-- **Key Technique:** Unit-eigenvalue kernel bridge $\ker(\mathcal{L}^{\mathrm{sym}}(w) - I) = D_w^{1/2}\ker A_w$, diagonal cofactors at generic corank one, arborescence sink localization, and exact zero-float $\mathbb{Q}$-Krylov 5-stratum classification of all $141$ connected graphs on $3 \le n \le 6$ vertices.
-
-### 6. A Sharp Bound on the Second Laplacian Eigenvalue and Adjacency Rank of Connected Graphs
+### 1. A Sharp Bound on the Second Laplacian Eigenvalue and Adjacency Rank of Connected Graphs (`#239534`)
 - **Bundle:** [`solves/laplacian-adjacency-rank-bound/`](./solves/laplacian-adjacency-rank-bound/) · **Manuscript:** [`paper.pdf`](./solves/laplacian-adjacency-rank-bound/paper.pdf) ([`paper.tex`](./solves/laplacian-adjacency-rank-bound/paper.tex)) · **Lean:** `1,216` LOC
-- **Main Result:** Proves Cazenave's featured Open Conjecture `#239534` (`arXiv:2611.03879v1`, §7): $\mu_2(G) + \operatorname{rk}(A(G)) \le 2m$ for every finite simple connected graph $G$ on $n \ge 2$ vertices with $m$ edges, with Proposition 7 of the manuscript classifying equality solely at $K_2$, $K_3$, and $P_4$.
-- **Key Technique:** Reduction via $\mu_2(G) \le m$ to nonsingular trees ($m = n - 1$, $\ker A = \{0\}$), constructive leaf pruning to extract a perfect-matching involution, matched-tree degree-sum bounds $2d_u \le n$ and $2(d_u + d_v) \le n + 4$, Anderson–Morley closure for all even $n \ge 8$, and Courant–Fischer hyperplane witnesses for $n \in \{2, 4, 6\}$.
-
-### 7. Refutations of Six Open Spectral Graph Conjectures via Windmills and Weighted $P_4$-Blowups
-- **Bundle:** [`solves/six-spectral-graph-counterexamples/`](./solves/six-spectral-graph-counterexamples/) · **Manuscript:** [`paper.pdf`](./solves/six-spectral-graph-counterexamples/paper.pdf) ([`paper.tex`](./solves/six-spectral-graph-counterexamples/paper.tex)) · **Lean:** `818` LOC
-- **Main Result:** Disproves six `ouverte` conjectures in the Duhamel–Cazenave registry (`#1053896`: $\lambda_2 \le \lambda_1 \ln(\operatorname{diam})$; `#2637105`: $\lambda_2 \le \ln(\operatorname{diam})\mu_2$; `#767395`: $\lambda_2 \le \operatorname{rk}(A)^{\operatorname{rad}}$; `#767400`: $\lambda_2 \le \operatorname{rk}(A)^{\operatorname{diam}}$; `#767422`: $\lambda_2 \le \operatorname{diam}^{\operatorname{rk}(A)}$; `#3580`: $\lambda_2 \le \operatorname{rk}(A)^{\operatorname{rk}(A)}$).
-- **Key Technique:** Two explicit constructions escaping small-order ($n \le 9$) numerical screening: (a) the $13$-vertex windmill $W(7,2)$ with $\operatorname{diam} = 2$, $\lambda_2 = 5$, $\lambda_1 = \frac{5+\sqrt{73}}{2} < 7$, $\mu_2 = 7$, and $\ln 2 < \frac{7}{10}$; and (b) the unweighted $P_4$-blowup $B_t = P_4(2t, t, t, 2t)$ on $n = 6t$ vertices fixing $(\operatorname{rk}(A), \operatorname{rad}, \operatorname{diam}) = (4, 2, 3)$ while scaling $\lambda_2(B_t) = t$ across $t \in \{17, 65, 82, 257\}$.
-
-### 8. Classification of Finite Trees Formed by Chains of One-Joined Labeled Paths
-- **Bundle:** [`solves/one-joined-path-trees/`](./solves/one-joined-path-trees/) · **Manuscript:** [`paper.pdf`](./solves/one-joined-path-trees/paper.pdf) ([`paper.tex`](./solves/one-joined-path-trees/paper.tex)) · **Lean:** `611` LOC
-- **Main Result:** Answers the open classification question of Pinzon, Pragel, Roberts, Marshall, and Strain (`arXiv:2611.34794v1`, Nov 25, 2026) by proving necessary and sufficient spine-arm parity and bridge-cut characterizations for finite trees generated by one-joining labeled paths under both the strict ($n_i \ge 2$) and singleton-extended ($P_1$ permitted) conventions.
-- **Key Technique:** Constructive equivalence `Generated ↔ CutDecomposition ↔ SpineCriterion` on finite graphs and Mathlib `SimpleGraph`, pairing/triple grouping around odd-index bare spine vertices in the strict case, and independent exhaustive verification across all $5,447$ non-isomorphic trees on $1 \le n \le 14$ vertices.
-
----
-
-## Visual Highlights
-
-### Entry #1 — Universal Moment Bound & Unique Cone Extremizer (`Lew Conjecture 1.5`)
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/figures/lew-simplicial-high-indices-dark.svg">
-    <img alt="Lew Conjecture 1.5 — Excess Spectral Sum Bounds and Unique Cone Extremizer" src="./assets/figures/lew-simplicial-high-indices-light.svg" width="100%">
-  </picture>
-</p>
-
-### Entry #2 — Universal Second-Index Bound & All-Index Surface Theorem (`Lew Conjecture 1.5`)
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/figures/lew-k2-surfaces-dark.svg">
-    <img alt="Lew Conjecture 1.5 — Universal k=2 Bound and All-Index Surface Resolution" src="./assets/figures/lew-k2-surfaces-light.svg" width="100%">
-  </picture>
-</p>
-
-### Entry #3 — Triple Junctions ($d_e \le 3$), Tetrahedral 3-Manifolds & Equal-Link Suspensions (`Lew Conjecture 1.5`)
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/figures/lew-triple-junctions-dark.svg">
-    <img alt="Lew Conjecture 1.5 — Triple Junctions, Tetrahedral 3-Manifolds, and Equal-Link Suspensions" src="./assets/figures/lew-triple-junctions-light.svg" width="100%">
-  </picture>
-</p>
-
-### Entry #4 — All-Index Pseudomanifolds Through Dimension Fifteen (`Lew Conjecture 1.5`)
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/figures/lew-four-dimensional-manifolds-dark.svg">
-    <img alt="Lew Conjecture 1.5 — Pseudomanifolds Through Dimension Fifteen" src="./assets/figures/lew-four-dimensional-manifolds-light.svg" width="100%">
-  </picture>
-</p>
-
-### Entry #5 — Universal $\forall\,w > 0$ Obstructions & 141-Graph 5-Stratum Census (`arXiv:2611.21979v1` Question 7.5)
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/figures/q75-weighted-eigenvectors-dark.svg">
-    <img alt="Open Question 7.5 — Universal Counterexamples and 141-Graph 5-Stratum Census" src="./assets/figures/q75-weighted-eigenvectors-light.svg" width="100%">
-  </picture>
-</p>
-
-### Entry #6 — Nonsingular Tree Spectral Ceiling & Extremal Comb Structure (`#239534`)
+- **Full Resolution:** Proves Cazenave's Featured Open Conjecture `#239534` (`arXiv:2611.03879v1`, §7) unconditionally: $\mu_2(G) + \operatorname{rk}(A(G)) \le 2m$ for **every** finite simple connected graph $G$ on $n \ge 2$ vertices with $m$ edges, with Proposition 7 classifying equality up to isomorphism solely at $K_2$, $K_3$, and $P_4$.
+- **Proof Architecture:** Combines $\mu_2(G) \le m$ with connectivity to collapse all cyclic graphs and singular trees immediately, leaving nonsingular trees ($m = n - 1$, $\ker A = \{0\}$). Constructive leaf pruning extracts a fixed-point-free perfect-matching involution $p : V \to V$ inside Lean, enforcing $2(d_u + d_v) \le n + 4$ across every edge and closing all even orders $n \ge 8$ via Anderson–Morley alongside explicit Courant–Fischer hyperplane witnesses for $n \in \{2, 4, 6\}$.
 
 <p align="center">
   <picture>
@@ -199,16 +63,10 @@ Writing every step for the Lean kernel repeatedly forced cleaner algebraic invar
   </picture>
 </p>
 
-### Entry #7 — Windmill $W(7,2)$ & $P_4$-Blowup Counterexamples (`#1053896`–`#3580`)
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/figures/six-spectral-counterexamples-dark.svg">
-    <img alt="Six Spectral Graph Counterexamples — Windmill W(7,2) and P4-Blowup Bt" src="./assets/figures/six-spectral-counterexamples-light.svg" width="100%">
-  </picture>
-</p>
-
-### Entry #8 — Spine-Parity Classification of 1-Joined Path Trees (`arXiv:2611.34794v1`)
+### 2. Classification of Finite Trees Formed by Chains of One-Joined Labeled Paths (`arXiv:2611.34794v1`)
+- **Bundle:** [`solves/one-joined-path-trees/`](./solves/one-joined-path-trees/) · **Manuscript:** [`paper.pdf`](./solves/one-joined-path-trees/paper.pdf) ([`paper.tex`](./solves/one-joined-path-trees/paper.tex)) · **Lean:** `611` LOC
+- **Full Resolution:** Completely answers the open classification question of Pinzon, Pragel, Roberts, Marshall, and Strain (`arXiv:2611.34794v1`, Nov 25, 2026) by proving necessary and sufficient spine-arm parity and bridge-cut characterizations for finite trees generated by chains of one-joined labeled paths under both the strict ($n_i \ge 2$) and singleton-extended ($P_1$ permitted) conventions.
+- **Proof Architecture:** Establishes the constructive three-way equivalence `Generated ↔ CutDecomposition ↔ SpineCriterion` on finite graphs and Mathlib `SimpleGraph`, handling odd-index bare spine vertices via pairing/triple grouping in the strict convention and verifying the characterization exhaustively across all $5,447$ unlabeled trees on $1 \le n \le 14$ vertices.
 
 <p align="center">
   <picture>
@@ -217,18 +75,42 @@ Writing every step for the Lean kernel repeatedly forced cleaner algebraic invar
   </picture>
 </p>
 
+### 3. Negative Resolution of Open Question 7.5 on Eigenvector Coordinates of Generically Weighted Graphs (`arXiv:2611.21979v1`)
+- **Bundle:** [`solves/generically-weighted-eigenvector-coordinates/`](./solves/generically-weighted-eigenvector-coordinates/) · **Manuscript:** [`paper.pdf`](./solves/generically-weighted-eigenvector-coordinates/paper.pdf) ([`paper.tex`](./solves/generically-weighted-eigenvector-coordinates/paper.tex)) · **Lean:** `1,618` LOC
+- **Full Resolution:** Settles all three parts of Open Question 7.5 of Pineda Montoya et al. (`arXiv:2611.21979v1`) in the negative, proving that generic edge-weight coordinate separation fails identically across **every** positive weighting $w \in (0,\infty)^E$ for: (1) symmetric and random-walk normalized Laplacians $\mathcal{L}_\Gamma^{\mathrm{sym}}(w)$ and $\mathcal{L}_\Gamma^{\mathrm{rw}}(w)$ (including everywhere-simple-spectrum tree $P_5$, $2$-connected bipartite $K_{2,3}$, and $2$-connected non-bipartite $K_{2,3}+e$); (2) weighted adjacency matrices $A_\Gamma(w)$; and (3) directed Laplacians $L_{\mathcal{D}}^{\mathrm{in}}(w)$ and $L_{\mathcal{D}}^{\mathrm{out}}(w)$ on digraphs with a spanning diverging tree.
+- **Proof Architecture:** Uses the unit-eigenvalue kernel bridge $\ker(\mathcal{L}^{\mathrm{sym}}(w) - I) = D_w^{1/2}\ker A_w$, diagonal cofactors at generic corank one, arborescence sink localization, and an exact zero-float $\mathbb{Q}$-Krylov 5-stratum classification of all $141$ connected graphs on $3 \le n \le 6$ vertices.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/figures/q75-weighted-eigenvectors-dark.svg">
+    <img alt="Open Question 7.5 — Universal Counterexamples and 141-Graph 5-Stratum Census" src="./assets/figures/q75-weighted-eigenvectors-light.svg" width="100%">
+  </picture>
+</p>
+
+### 4. Refutations of Six Open Spectral Graph Conjectures (`#1053896`, `#2637105`, `#767395`, `#767400`, `#767422`, `#3580`)
+- **Bundle:** [`solves/six-spectral-graph-counterexamples/`](./solves/six-spectral-graph-counterexamples/) · **Manuscript:** [`paper.pdf`](./solves/six-spectral-graph-counterexamples/paper.pdf) ([`paper.tex`](./solves/six-spectral-graph-counterexamples/paper.tex)) · **Lean:** `818` LOC
+- **Full Resolution:** Disproves six `ouverte` conjectures in the Duhamel–Cazenave registry (`#1053896`: $\lambda_2 \le \lambda_1 \ln(\operatorname{diam})$; `#2637105`: $\lambda_2 \le \ln(\operatorname{diam})\mu_2$; `#767395`: $\lambda_2 \le \operatorname{rk}(A)^{\operatorname{rad}}$; `#767400`: $\lambda_2 \le \operatorname{rk}(A)^{\operatorname{diam}}$; `#767422`: $\lambda_2 \le \operatorname{diam}^{\operatorname{rk}(A)}$; `#3580`: $\lambda_2 \le \operatorname{rk}(A)^{\operatorname{rk}(A)}$).
+- **Proof Architecture:** Constructs two explicit connected graph families that escape small-order ($n \le 9$) automated screening: the $13$-vertex windmill $W(7,2)$ ($\operatorname{diam} = 2$, $\lambda_2 = 5$, $\lambda_1 = \frac{5+\sqrt{73}}{2} < 7$, $\mu_2 = 7$, $\ln 2 < \frac{7}{10}$) and the unweighted $P_4$-blowup $B_t = P_4(2t, t, t, 2t)$ on $n = 6t$ vertices fixing $(\operatorname{rk}(A), \operatorname{rad}, \operatorname{diam}) = (4, 2, 3)$ while scaling $\lambda_2(B_t) = t$ across $t \in \{17, 65, 82, 257\}$.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/figures/six-spectral-counterexamples-dark.svg">
+    <img alt="Six Spectral Graph Counterexamples — Windmill W(7,2) and P4-Blowup Bt" src="./assets/figures/six-spectral-counterexamples-light.svg" width="100%">
+  </picture>
+</p>
+
 ---
 
 ## Four-Gate Verification Standard & Specification Audit
 
-Beyond compiler success, the companion [**Eight-Point Specification Audit (`SPECIFICATION_AUDIT.md`)**](./SPECIFICATION_AUDIT.md) documents every definition, domain convention, characteristic-polynomial lower-face bridge (`referee_face_spectrum`), `rfl` definitional match against Cazenave's `SpectralLean/Invariants.lean`, and non-vacuity witness across the nine Lean files.
+The companion [**Eight-Point Specification Audit (`SPECIFICATION_AUDIT.md`)**](./SPECIFICATION_AUDIT.md) documents every definition, domain convention, `rfl` definitional match against Cazenave's `SpectralLean/Invariants.lean`, lower-face characteristic-polynomial bridge, and non-vacuity witness across the repository.
 
 | Gate | Requirement | Enforcement Criterion |
 |---|---|---|
-| **Gate 1 — Statement Audit** | Line-by-line semantic match against the primary paper or conjecture registry (`arXiv:2508.04209v1`, `arXiv:2611.21979v1`, `arXiv:2611.03879v1`, `arXiv:2611.34794v1`, `SpectralLean/Invariants.lean`), including operator conventions, boundary indexing, eigenvalue ordering, logarithm base, and degenerate edge cases. | Zero weakened hypotheses; exact quantifier and domain parity documented in [`SPECIFICATION_AUDIT.md`](./SPECIFICATION_AUDIT.md) and each bundle's `verification.txt`. |
-| **Gate 2 — Lean 4.33.1 + Mathlib Kernel Build** | End-to-end formalization compiled cleanly under `lake env lean -DwarningAsError=true` against Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. | Exit code `0`; zero `sorry`; zero `admit`; zero compiler or linter warnings across all `16,770` lines. |
+| **Gate 1 — Statement Audit** | Line-by-line semantic match against the primary paper or conjecture registry (`arXiv:2611.03879v1`, `arXiv:2611.34794v1`, `arXiv:2611.21979v1`, `arXiv:2508.04209v1`, `SpectralLean/Invariants.lean`), including operator conventions, indexing, eigenvalue ordering, logarithm base, and edge cases. | Zero weakened hypotheses; exact quantifier and domain parity documented in [`SPECIFICATION_AUDIT.md`](./SPECIFICATION_AUDIT.md) and each directory's `verification.txt`. |
+| **Gate 2 — Lean 4.33.1 + Mathlib Kernel Build** | End-to-end formalization compiled cleanly under `lake env lean -DwarningAsError=true` against Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. | Exit code `0`; zero `sorry`; zero `admit`; zero compiler or linter warnings. |
 | **Gate 3 — Axiom Check** | `#print axioms` verification enforced by [`scripts/verify_all.sh`](./scripts/verify_all.sh) on every exported theorem and audited across internal declarations. | Depends strictly on `[propext, Classical.choice, Quot.sound]` — zero `sorryAx`, zero custom axioms, zero `Lean.ofReduceBool` / `Lean.trustCompiler`. |
-| **Gate 4 — Independent Exact-Arithmetic Checker** | Standalone Python scripts (`verify*.py`) checking finite families, boundary cases, characteristic polynomials, matrix ranks, Krylov determinants, and algebraic certificates in exact integer, `Fraction`, SymPy, or Sturm-sequence arithmetic. | Exit code `0` across all `8` bundles with **zero floating-point approximations** in any proof certificate. |
+| **Gate 4 — Independent Exact-Arithmetic Checker** | Standalone Python scripts (`verify*.py`) checking finite families, boundary cases, characteristic polynomials, matrix ranks, Krylov determinants, and algebraic certificates in exact integer, `Fraction`, SymPy, or Sturm-sequence arithmetic. | Exit code `0` with **zero floating-point approximations** in any proof certificate. |
 
 ---
 
@@ -252,37 +134,19 @@ MATHLIB_PROJECT_DIR=/path/to/mathlib4-workspace ./scripts/verify_all.sh --requir
 
 ---
 
-## Repository Structure
+## Appendix — Unfinished Open Target (Partial Lemmas, Not Counted as Solved)
 
-```text
-solved-conjectures/
-├── README.md
-├── SPECIFICATION_AUDIT.md
-├── LICENSE
-├── assets/
-│   ├── hero-light.svg
-│   ├── hero-dark.svg
-│   └── figures/
-│       ├── lew-simplicial-high-indices-{light,dark}.svg
-│       ├── lew-k2-surfaces-{light,dark}.svg
-│       ├── lew-triple-junctions-{light,dark}.svg
-│       ├── lew-four-dimensional-manifolds-{light,dark}.svg
-│       ├── q75-weighted-eigenvectors-{light,dark}.svg
-│       ├── laplacian-adjacency-rank-{light,dark}.svg
-│       ├── six-spectral-counterexamples-{light,dark}.svg
-│       └── one-joined-path-trees-{light,dark}.svg
-├── scripts/
-│   └── verify_all.sh
-└── solves/
-    ├── lew-simplicial-high-indices/                # Bundle #1 — High indices ∀ r ≥ 2 (3,329 LOC)
-    ├── lew-second-index-and-surfaces/              # Bundle #2 — Universal k = 2 & surfaces (2,187 LOC)
-    ├── lew-triple-junctions-and-suspensions/       # Bundle #3 — d_e ≤ 3, 3-manifolds & suspensions (4,457 LOC)
-    ├── lew-pseudomanifolds-through-fifteen/        # Bundle #4 — All r-pseudomanifolds, 2 ≤ r ≤ 15 (2,534 LOC)
-    ├── generically-weighted-eigenvector-coordinates/# Bundle #5 — Open Question 7.5 Parts 1–3 (1,618 LOC)
-    ├── laplacian-adjacency-rank-bound/             # Bundle #6 — Conjecture #239534 (1,216 LOC)
-    ├── six-spectral-graph-counterexamples/         # Bundle #7 — Six registry refutations (818 LOC)
-    └── one-joined-path-trees/                      # Bundle #8 — 1-joined path tree classification (611 LOC)
-```
+> [!WARNING]
+> **Status: OPEN / UNSOLVED IN GENERAL.**  
+> **Alan Lew's 2025 Higher-Dimensional Brouwer Conjecture** (`arXiv:2508.04209v1`, Conjecture 1.5: $\sum_{i=1}^k \lambda_i(L_{r-1}^+(X)) \le f_r(X) + rk + \binom{k}{2}$ for all $r \ge 2$, all finite complexes $X$, and all $k \ge 1$ — distinct from Lew's 2020 spectral-gap conjecture settled by Zhan–Huang–Lin `arXiv:2407.10398`) **remains open** for intermediate indices $3 \le k < \min(k_0(n, r),\, 1 + e/f_r(X))$ on unrestricted high-branching complexes.  
+> The four kernel-verified Lean 4 modules below (`12,507` LOC) are archived strictly as **intermediate scaffolding toward an outright unconditional resolution** and are **excluded** from the solved-problem count above.
+
+| Scaffolding Module | Unconditional Sub-Lemmas Proved Toward Full Conjecture 1.5 | Lean 4 + Mathlib | Exact Checker & Notes |
+|---|---|---|---|
+| [`lew-simplicial-high-indices`](./solves/lew-simplicial-high-indices/) | Universal rational moment bound & high-index closure $k \ge k_0(n, r) = O_r(n)$ across all $r \ge 2$ ($k \ge n - 2$ at $r = 2$) | [`LewAllDimensions.lean`](./solves/lew-simplicial-high-indices/LewAllDimensions.lean) · [`Proof.lean`](./solves/lew-simplicial-high-indices/Proof.lean) *(3,329 LOC)* | [`verify.py`](./solves/lew-simplicial-high-indices/verify.py) · [`paper.pdf`](./solves/lew-simplicial-high-indices/paper.pdf) |
+| [`lew-second-index-and-surfaces`](./solves/lew-second-index-and-surfaces/) | Universal $k = 2$ bound $S_2 \le f_r(X) + 2r + 1$ ($\forall\,r \ge 2$), ridge-density bound $k \ge 1 + e/m$, and $2$-pseudomanifolds ($d_e \le 2$) | [`Proof.lean`](./solves/lew-second-index-and-surfaces/Proof.lean) *(2,187 LOC)* | [`verify.py`](./solves/lew-second-index-and-surfaces/verify.py) · [`paper.pdf`](./solves/lew-second-index-and-surfaces/paper.pdf) |
+| [`lew-triple-junctions-and-suspensions`](./solves/lew-triple-junctions-and-suspensions/) | Triple-junction $2$-complexes ($d_e \le 3$), $|\bigcup F| \le 6$, $3$-pseudomanifolds, $2k \ge r + 3$ on $r$-pseudomanifolds, and equal-link suspensions | [`Proof.lean`](./solves/lew-triple-junctions-and-suspensions/Proof.lean) *(4,457 LOC)* | [`verify.py`](./solves/lew-triple-junctions-and-suspensions/verify.py) · [`paper.pdf`](./solves/lew-triple-junctions-and-suspensions/paper.pdf) |
+| [`lew-pseudomanifolds-through-fifteen`](./solves/lew-pseudomanifolds-through-fifteen/) | All-index closure for $r$-pseudomanifolds ($d_\tau \le 2$) across $2 \le r \le 15$ via coboundary least-eigenvalue reserve $\lambda_{\min}(A) \le 1 - c$ | [`Proof.lean`](./solves/lew-pseudomanifolds-through-fifteen/Proof.lean) *(2,534 LOC)* | [`verify.py`](./solves/lew-pseudomanifolds-through-fifteen/verify.py) · [`paper.pdf`](./solves/lew-pseudomanifolds-through-fifteen/paper.pdf) |
 
 ---
 

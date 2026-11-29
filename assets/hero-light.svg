@@ -45,8 +45,8 @@
   <text x="44" y="146" font-size="12.0" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" fill="#71717A">Lean 4.33.1 + Mathlib (-DwarningAsError=true) &#183; Standard Axioms &#183; idirectships.com/beacon-light</text>
   <rect x="44" y="172" width="246" height="68" rx="8" fill="#FFFFFF" stroke="#E2E0D8" stroke-width="1.1"/>
   <rect x="44" y="184" width="3.5" height="44" rx="1.75" fill="#1D4ED8"/>
-  <text x="59" y="202" font-size="13.2" font-weight="700" fill="#18181B">8 Verified Proof Bundles</text>
-  <text x="59" y="222" font-size="10.6" fill="#52525B">11 closed problems + 4 Lew regimes</text>
+  <text x="59" y="202" font-size="13.2" font-weight="700" fill="#18181B">11 Open Problems Closed</text>
+  <text x="59" y="222" font-size="10.6" fill="#52525B">100% unconditional proofs &amp; refutations</text>
   <rect x="306" y="172" width="246" height="68" rx="8" fill="#FFFFFF" stroke="#E2E0D8" stroke-width="1.1"/>
   <rect x="306" y="184" width="3.5" height="44" rx="1.75" fill="#047857"/>
   <text x="321" y="202" font-size="13.2" font-weight="700" fill="#18181B">16,770 Lines of Lean 4</text>
