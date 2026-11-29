@@ -23,6 +23,7 @@ ENTRIES=(
   "lew-pseudomanifolds-through-fifteen"
   "generically-weighted-eigenvector-coordinates"
   "laplacian-adjacency-rank-bound"
+  "cazenave-featured-spectral-conjectures"
   "six-spectral-graph-counterexamples"
   "one-joined-path-trees"
 )

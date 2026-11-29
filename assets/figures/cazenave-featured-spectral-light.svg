@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="310" viewBox="0 0 1120 310" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <rect width="1120" height="310" fill="#FFFFFF"/>
+  <rect x="16" y="16" width="1088" height="278" rx="12" fill="#FAF9F5" stroke="#E2E0D8" stroke-width="1.2"/>
+  <text x="40" y="48" font-size="11" font-weight="700" letter-spacing="0.9" fill="#1D4ED8">FEATURED SECTION-7 SUITE &#183; arXiv:2611.03879v1 &#183; 4 COMPLETE UNCONDITIONAL RESOLUTIONS</text>
+  <text x="40" y="74" font-size="19" font-weight="800" fill="#18181B">Three Universal Randi&#263;&#8211;Spectral Theorems &amp; All-Order Diamond-Path Refutation of #20829</text>
+
+  <!-- Left panel: Two-Diamond-Path Counterexample for #20829 -->
+  <rect x="40" y="94" width="520" height="178" rx="8" fill="#FFFFFF" stroke="#E2E0D8" stroke-width="1"/>
+  <text x="58" y="118" font-size="12.5" font-weight="700" fill="#BE123C">#20829 DISPROVED AT ALL ORDERS n &#8805; 11: &#955;&#8322;(G) + 2 &gt; &#956;&#8321;(G)</text>
+  <text x="58" y="136" font-size="11" fill="#52525B">Two K&#8324;-e diamonds + path (max deg 3): &#955;&#8322; &#8805; 134/51, &#956;&#8321; &#8804; 578/125 &lt; 37/8 (gap &gt; 1/408)</text>
+
+  <line x1="86" y1="176" x2="128" y2="154" stroke="#1D4ED8" stroke-width="1.8"/>
+  <line x1="86" y1="176" x2="128" y2="198" stroke="#1D4ED8" stroke-width="1.8"/>
+  <line x1="86" y1="220" x2="128" y2="154" stroke="#1D4ED8" stroke-width="1.8"/>
+  <line x1="86" y1="220" x2="128" y2="198" stroke="#1D4ED8" stroke-width="1.8"/>
+  <line x1="128" y1="154" x2="128" y2="198" stroke="#1D4ED8" stroke-width="1.8"/>
+  <line x1="128" y1="198" x2="176" y2="198" stroke="#BE123C" stroke-width="2.1"/>
+  <line x1="176" y1="198" x2="232" y2="198" stroke="#71717A" stroke-width="1.7" stroke-dasharray="5,4"/>
+  <line x1="232" y1="198" x2="288" y2="198" stroke="#71717A" stroke-width="1.7"/>
+  <line x1="288" y1="198" x2="344" y2="198" stroke="#71717A" stroke-width="1.7" stroke-dasharray="5,4"/>
+  <line x1="344" y1="198" x2="392" y2="198" stroke="#BE123C" stroke-width="2.1"/>
+  <line x1="392" y1="154" x2="392" y2="198" stroke="#1D4ED8" stroke-width="1.8"/>
+  <line x1="392" y1="154" x2="434" y2="176" stroke="#1D4ED8" stroke-width="1.8"/>
+  <line x1="392" y1="198" x2="434" y2="176" stroke="#1D4ED8" stroke-width="1.8"/>
+  <line x1="392" y1="154" x2="434" y2="220" stroke="#1D4ED8" stroke-width="1.8"/>
+  <line x1="392" y1="198" x2="434" y2="220" stroke="#1D4ED8" stroke-width="1.8"/>
+
+  <circle cx="86" cy="176" r="5" fill="#1D4ED8"/>
+  <circle cx="86" cy="220" r="5" fill="#1D4ED8"/>
+  <circle cx="128" cy="154" r="5.5" fill="#047857"/>
+  <circle cx="128" cy="198" r="5.5" fill="#BE123C"/>
+  <circle cx="176" cy="198" r="4.8" fill="#B45309"/>
+  <circle cx="232" cy="198" r="4.2" fill="#71717A"/>
+  <circle cx="288" cy="198" r="4.2" fill="#71717A"/>
+  <circle cx="344" cy="198" r="4.8" fill="#B45309"/>
+  <circle cx="392" cy="198" r="5.5" fill="#BE123C"/>
+  <circle cx="392" cy="154" r="5.5" fill="#047857"/>
+  <circle cx="434" cy="176" r="5" fill="#1D4ED8"/>
+  <circle cx="434" cy="220" r="5" fill="#1D4ED8"/>
+
+  <text x="58" y="254" font-size="10.8" font-family="SFMono-Regular, Consolas, monospace" fill="#3F3F46">w = (3,3,4,4,1) &#8658; w&#7488;Aw / w&#7488;w = 134/51 &#183; 5&#215;5 Sylvester minors &gt; 0 &#8704; n &#8805; 11</text>
+
+  <!-- Right panel: Three Proved Universal Theorems -->
+  <rect x="580" y="94" width="500" height="178" rx="8" fill="#FFFFFF" stroke="#E2E0D8" stroke-width="1"/>
+  <text x="598" y="118" font-size="12.5" font-weight="700" fill="#047857">PROVED FOR ALL CONNECTED SIMPLE GRAPHS (n &#8805; 2)</text>
+
+  <rect x="598" y="130" width="464" height="40" rx="6" fill="#FAF9F5" stroke="#E2E0D8" stroke-width="0.9"/>
+  <text x="612" y="148" font-size="12" font-weight="700" fill="#18181B">#501193:  2 R(G) &#8804; rk(A) &#183; &#955;&#8321;(G)</text>
+  <text x="612" y="163" font-size="10.4" fill="#52525B">2R = tr(AM) &#8804; &#931;|&#955;_i| &#8804; rk(A)&#955;&#8321; &#183; Equality iff G &#8773; K_{a,b}</text>
+
+  <rect x="598" y="177" width="464" height="40" rx="6" fill="#FAF9F5" stroke="#E2E0D8" stroke-width="0.9"/>
+  <text x="612" y="195" font-size="12" font-weight="700" fill="#18181B">Mined (i):  2 R(G)&#178; &#8805; m + 1   (strict &#8704; n &#8805; 3)</text>
+  <text x="612" y="210" font-size="10.4" fill="#52525B">Improves Bollob&#225;s&#8211;Erd&#337;s on dense graphs &#183; Equality iff G &#8773; K&#8322;</text>
+
+  <rect x="598" y="224" width="464" height="40" rx="6" fill="#FAF9F5" stroke="#E2E0D8" stroke-width="0.9"/>
+  <text x="612" y="242" font-size="12" font-weight="700" fill="#18181B">#112951:  &#955;&#8321;(G) &#8804; R(G) + &#956;&#8322;(G)   (strict &#8704; n &#8805; 3)</text>
+  <text x="612" y="257" font-size="10.4" fill="#52525B">Two-vertex Li&#8211;Pan plane &#956;&#8322; &#8805; d&#8322; + Perron split &#183; Equality iff G &#8773; K&#8322;</text>
+</svg>
