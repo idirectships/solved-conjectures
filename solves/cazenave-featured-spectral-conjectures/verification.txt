@@ -1,0 +1,71 @@
+================================================================================
+FOUR-GATE VERIFICATION RECEIPT
+Entry: solves/cazenave-featured-spectral-conjectures
+Target: Four Featured Section-7 Spectral Conjectures of Duhamel & Cazenave (arXiv:2611.03879v1)
+  - #501193: 2 * R(G) <= rk(A(G)) * lambda_1(G) for all connected graphs (n >= 2)
+  - Mined (i): m + 1 <= 2 * R(G)^2 for all connected graphs (n >= 2; strict for n >= 3)
+  - #112951: lambda_1(G) <= R(G) + mu_2(G) for all connected graphs (n >= 2; strict for n >= 3)
+  - #20829: mu_1(G) >= lambda_2(G) + 2 disproved at every order n >= 11
+Date: 2026-11-28
+Organization: Beacon Light · iDirect Ships (https://idirectships.com/beacon-light)
+================================================================================
+
+[GATE 1] STATEMENT FIDELITY AUDIT
+  - Source Paper: Tristan Cazenave, "Lemmas and Conjectures in Spectral Graph Theory"
+    (arXiv:2611.03879v1, Section 7: "The most interesting unrefuted conjectures")
+  - Eigenvalue Indexing: adjEig G i and lapEig G i are rfl-equal to the definitions in
+    laplacian-adjacency-rank-bound/Proof.lean and six-spectral-graph-counterexamples/Proof.lean
+    (matching SpectralLean/Invariants.lean descending order with multiplicity).
+  - Randic Index: randic_eq_rpow and randic_eq_edgeFinset prove exact equality between
+    the ordered-pair sum (1/2) * sum_{u~v} (d_u * d_v)^{-1/2} and the unordered edgeFinset
+    sum_{e in E} 1 / sqrt(d_u * d_v).
+  - Status: PASS
+
+[GATE 2] LEAN 4.33.1 + MATHLIB KERNEL BUILD
+  - Toolchain: Lean 4.33.1 (819816b2e0a3bf405af45ae5c7af2491d8f5bee6)
+    + Mathlib (0df444a360eaa60ab8c11dca51a86af692955474)
+  - Artifact: solves/cazenave-featured-spectral-conjectures/Proof.lean (756 lines)
+  - Command: lake env lean -DwarningAsError=true Proof.lean
+  - Exit Code: 0 (0 errors, 0 warnings, 0 sorry, 0 admit)
+  - Status: PASS
+
+[GATE 3] AXIOM AUDIT (#print axioms)
+  'CazenaveFeaturedSuite.randic_eq_rpow' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'CazenaveFeaturedSuite.randic_eq_edgeFinset' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'CazenaveFeaturedSuite.conjecture_randic_squared_edges_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'CazenaveFeaturedSuite.conjecture_randic_squared_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'CazenaveFeaturedSuite.conjecture_501193' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'CazenaveFeaturedSuite.conjecture_112951' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'CazenaveFeaturedSuite.conjecture_112951_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'CazenaveFeaturedSuite.conjecture_20829_disproved_all_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+  - Custom axioms / sorryAx / native boolean reflection: NONE
+  - Status: PASS
+
+[GATE 4] INDEPENDENT EXACT-ARITHMETIC VERIFIER (verify.py)
+  - Command: python3 solves/cazenave-featured-spectral-conjectures/verify.py
+  - Exit Code: 0
+  - Verbatim Output:
+      ========================================================================
+      PART 1: Exact All-Order Refutation Certificate for #20829 (n >= 11)
+      ========================================================================
+        Exact 5x5 end-block Sylvester minors: 13/8 273/64 1373/512 6905/4096 653/32768
+        n =   11 (m =   14): #eig(A) > 21/8 is 2, #eig(L) > 37/8 is 0 [PASS]
+        n =   12 (m =   15): #eig(A) > 21/8 is 2, #eig(L) > 37/8 is 0 [PASS]
+        n =   40 (m =   43): #eig(A) > 21/8 is 2, #eig(L) > 37/8 is 0 [PASS]
+        n = 2001 (m = 2004): #eig(A) > 21/8 is 2, #eig(L) > 37/8 is 0 [PASS]
+        [PASS] #20829 refuted at orders 11, 12, 40, 2001 and algebraically for all n >= 11.
+
+      ========================================================================
+      PART 2: Exhaustive Zero-Float Atlas Check (#501193, #112951, Mined (i))
+      ========================================================================
+        Verified all 995 non-isomorphic connected graphs on 2 <= n <= 7 with ZERO floats.
+        Equality in #501193 verified iff G = K_{a,b}; equality in #112951 & Mined (i) iff G = K_2.
+
+      ALL GATE 4 EXACT-ARITHMETIC CHECKS PASSED.
+  - Status: PASS
+
+[SHA-256 ARTIFACT DIGESTS]
+  510b20ef293652bce67698b769901e9b3ac64a83bb2cdc33fdf7414550285b3a  Proof.lean
+  b48ef9653b2d36fc806d83108abdcddb3a49dd5dfd0666729f172d430344a8ab  verify.py
+  aab60e6a8ca043f0a5a2d032fcb555634c94870dc27602dddfb476ec12676784  paper.tex
+  20f4edcd43d1e9c7fd1d8c4237ccc2dcc59312cc7ab55959c112c0168c29bcf0  paper.pdf
