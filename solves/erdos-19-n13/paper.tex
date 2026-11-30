@@ -1,0 +1,330 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Edge-coloring linear hypergraphs on thirteen points:\\
+large lines and refinements of the projective plane}
+\author{Drew Garman\\BeaconLight Research / iDirectShips Consulting}
+\date{November 30, 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Every linear hypergraph on thirteen points containing an edge of size at
+least five admits a proper $13$-edge-coloring. The new computation handles
+sizes five and six. The conclusion for sizes at least seven depends on the
+earlier large-line proof reproduced in Section~3, which uses a matching argument, the
+Borodin--Kostochka--Woodall list-edge-coloring theorem, and the exceptional
+certificates in \texttt{seven.txt.gz}. Independently, all
+$6^{13}=13{,}060{,}694{,}016$ complete refinements of the labeled plane
+$\mathrm{PG}(2,3)$ admit a proper $13$-edge-coloring. This includes
+rank-four spaces whose larger lines lie in parent lines of one PG(2,3).
+The general order-thirteen case of the Erd\H{o}s--Faber--Lov\'asz
+conjecture remains open in this work.
+\end{abstract}
+
+\section{Completion and a marked line}
+A hypergraph here is a set of edges. It is linear if distinct edges meet
+in at most one point. A proper edge-coloring assigns distinct colors to
+intersecting edges. In the point formulation of the Erd\H{o}s--Faber--Lov\'asz
+problem, one seeks such a coloring with at most as many colors as points.
+
+\begin{theorem}
+Every linear hypergraph on thirteen points with an edge of size at least
+five is $13$-edge-colorable.
+\end{theorem}
+
+It suffices to color completed spaces. Adjoin a two-point edge for each
+uncovered pair, so every pair lies on exactly one line, and restrict the
+resulting coloring to the original edges. We treat lines of size at least
+two. A singleton can subsequently use a color missing at its point, since
+each nonsingleton incident line uses a different one of the twelve other
+points. An empty edge can receive any color.
+
+Fix a marked line $B$ of size $b$, and write $S$ for its complement,
+of size $s=13-b$. At each $x\in B$ the lines other than $B$ through $x$
+partition $S$ into blocks, since each pair $xy$ with $y\in S$ is covered
+exactly once. Call this partition the row of $x$. Its footprint consists
+of the pairs in its blocks. Distinct rows at different anchors have
+disjoint footprints. A row with nonempty footprint is active. Its
+nonsingleton blocks determine all its singleton blocks.
+
+Conversely, take an unordered set of $k\le b$ active rows with disjoint
+footprints and assign them injectively to anchors in $B$. Give the remaining
+anchors the all-singleton row. Remove the footprints from $K_S$ and
+decompose its remaining edges into cliques of order at least two. Each
+clique gives one outside-only line. This inverts the construction: all
+pairs within $B$, between $B$ and $S$, and within $S$ are covered exactly
+once. Outside-only lines may exceed $b$ in size.
+
+\section{Enumeration for five and six anchors}
+The program \texttt{marked\_line.cpp} generates all partitions of $S$ by
+choosing a block containing the least unused point and recursing on the
+unused points. This gives 877 partitions for $s=7$ and 4,140 for $s=8$.
+After excluding the all-singleton row, the program builds compatible sets
+in increasing rank order, using the ordering in its partition table. It
+retains the lexicographically least sorted tuple in each orbit under the
+full symmetric group on $S$. Permutations are enumerated by first
+permuting two fixed halves internally and then choosing the image of the
+first half, preserving the two resulting internal orders. If a permutation
+improves a prefix, the first entries of its sorted image of the entire
+tuple are componentwise at most the entries of the sorted prefix image.
+Thus no extension of that prefix is canonical.
+
+For each retained set the program chooses the first uncovered outside
+pair and tries every available clique containing it. Each decomposition is
+reached once since it prescribes a unique clique at every step. If the
+row set has stabilizer of order $h$, each of its completions contributes
+\[
+  \frac{s!}{h}\,\frac{b!}{(b-k)!}
+\]
+to the labeled total for fixed $B$. The first factor counts images of
+the row set. Each has the same number of decompositions. The second
+counts assignments of the distinct active rows to anchors.
+
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$b$ & Row-set orbits & Checked completions & Labeled completions\\
+\midrule
+5 & 39,809,278 & 572,363,936 & 2,685,738,498,692,614\\
+6 &  2,578,367 &   6,920,379 &    23,806,144,164,974\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two sweeps check 579,284,315 canonical representative completions.
+Canonicalization applies to the active row set. The enumeration keeps
+every outside decomposition for that set, including isomorphic ones.
+Forgetting the marked line can also produce overlap between the two sweeps.
+
+At each leaf \texttt{color13.hpp} finds a coloring. It can reuse compatible
+colors from the preceding leaf, extend a partial coloring by backtracking,
+or start a fresh search. Every successful path calls the same witness
+checker. For each line it checks the point mask and color range, tests
+disjointness from the points already occupied by that color, and records
+the pairs on the line. It checks that all 78 pairs occur exactly once.
+Only then does the enumerator count the leaf. Individual marked-line
+colorings are regenerated and checked in memory by the approximately
+seven-minute replay script \texttt{replay\_overnight.sh}. The release
+archives the count transcripts.
+
+The second program, \texttt{marked\_count.cpp}, uses the same bijection
+and a separate recurrence without the row-set orbit enumeration.
+Let $F_k(G)$ count completions of the unused outside graph $G$ for $k$
+specified active anchors in a fixed order. At $k=0$, decompose $G$ by
+summing over the clique containing its first edge and recursing after
+removing the clique's edges, with $F_0(\varnothing)=1$. For $k>0$,
+\[
+ F_k(G)=\sum_R F_{k-1}\bigl(G-E(R)\bigr),
+\]
+where $R$ ranges over nonempty collections of vertex-disjoint cliques
+of order at least two in $G$, and $E(R)$ is their union of edges. These
+are exactly the possible nonsingleton blocks at the next anchor. All
+thirteen subtotals $\binom{b}{k}F_k(K_S)$ agree with the weighted
+enumeration, including $k=0$ for each marked size.
+
+\section{The earlier proof for sizes at least seven}
+The earlier report (\texttt{ERDOS19\_REPORT.md}) established the bound for
+sizes at least seven. We reproduce its argument here. Reserve one
+color for $B$. First color the other lines containing at least two
+outside points, in decreasing order of the number of such points.
+Consider a line with $r\ge2$ outside points. At each one, earlier
+neighbors use disjoint sets of at least $r-1$ outside points off the line.
+At its anchor, if present, each earlier neighbor uses at least $r$ such
+points. Hence the number of forbidden unreserved colors is at most
+\[
+ r\left\lfloor\frac{s-r}{r-1}\right\rfloor+
+ \left\lfloor\frac{s-r}{r}\right\rfloor
+ \le 2(s-2)+\left\lfloor\frac{s-2}{2}\right\rfloor .
+\]
+Here $r/(r-1)\le2$ and $s-r\le s-2$. For $s\le6$ the bound is at
+most ten, so twelve unreserved colors suffice. For $s<2$ this step is empty.
+
+For $b\ge8$ we have $b\ge 2s-2$. All remaining edges are anchor--outside
+pairs. Process each outside point $y$ once and match the anchors needing
+a pair at $y$ to distinct available colors. At least $12-(s-1)=b$
+colors are available at $y$ when $s\ge1$, since each earlier colored
+line at $y$ contains a distinct other outside point. At each relevant
+anchor at most $s-1$ colors are forbidden, as each colored line there
+apart from $B$ uses a distinct outside point other than $y$.
+Each available color is forbidden at at most $s-1$ anchors by the same
+disjointness within its color class. Any nonempty set of at most $s-1$
+anchors sees at least $b-(s-1)\ge s-1$ colors. A larger set sees all
+available colors. Hall's theorem supplies the matching. If $s=0$, the
+marked line alone suffices.
+
+For $b=7$, call each intersection of a line with $S$ of size at least
+two a trace. It belongs either to an anchored line or to an outside-only
+line. After the greedy step the remaining pairs form a bipartite graph
+$R$ between $B$ and $S$. For $xy\in R$ with $x\in B$, let $t_x$ count
+the traces assigned to $x$, and let $a_y,u_y$ count the anchored and
+outside-only traces at $y$. The pair has at least $12-t_x-a_y-u_y$
+available colors. The traces at $x$ avoid $y$ and use at least two
+points each, so $t_x\le2$. If every $u_y\le3$, the list size is at
+least $7-a_y=d_R(y)$. Also $a_y+u_y\le5$, so it is at least
+$7-t_x\ge6-2t_x\ge d_R(x)$. The bipartite list-edge-coloring theorem
+of Borodin, Kostochka and Woodall~\cite{bkw} now colors $R$ from
+these lists.
+
+Otherwise, name an outside point on at least four outside-only lines
+$0$. The traces through it partition the other five points after
+deleting $0$. Up to renaming, the possibilities are as follows;
+digits in an entry denote points of a single trace.
+\begin{center}
+\begin{tabular}{llrr}
+\toprule
+Outside-only at $0$ & Anchored at $0$ & Orbits & Labeled total\\
+\midrule
+01, 02, 03, 04, 05 & none & 371 & 47,401,589\\
+01, 02, 03, 04 & 05 & 3,468 & 195,682,522\\
+012, 03, 04, 05 & none & 707 & 10,398,922\\
+\bottomrule
+\end{tabular}
+\end{center}
+The remaining pairs on points $1$ through $5$ decompose into cliques
+(omitting pair $12$ in the last row). Assign each clique to the outside-only
+family or to an anchor whose existing traces it avoids. Completion fixes
+the remaining anchor--outside pairs. The archive \texttt{seven.txt.gz}
+contains a coloring for each of the 4,546 representatives. The two
+verifiers expand the trace groups, check the colorings and check canonical
+form under the marking-preserving permutations. For a representative with
+$h$ distinct permuted encodings after sorting the anchors, and $z$ empty
+anchors, the orbit weight is $h\,7!/z!$. The verifiers check distinctness
+and compare the summed weights with independent counts of all assignments
+in each row. This exhausts the exceptional case and completes the proof
+of the first theorem.
+
+\section{Refining the projective plane}
+\begin{theorem}
+Every complete refinement of $\mathrm{PG}(2,3)$ on its thirteen labeled
+points admits a proper $13$-edge-coloring.
+\end{theorem}
+
+\begin{proof}
+Take the parent lines $D+i$ modulo 13, where $D=\{0,1,3,9\}$. The
+ordered differences of distinct elements of $D$ give each nonzero residue
+once, so every pair has a unique parent. Inside each parent one may keep
+the four-point line, take all six pairs, or take one of four triples and
+the three pairs joining its omitted point to that triple. These are all
+possibilities since any two triples in one parent share a pair.
+
+Let the support consist of the parents on which the triple option is used.
+The program \texttt{plane\_refinements.cpp} verifies that translation by
+one and the permutation with image list
+$(0,1,5,3,8,2,10,12,4,9,6,11,7)$ preserve the parent lines. Their
+induced actions partition the $2^{13}$ supports into 30 orbits. For
+each representative of size $t$, the program visits all $4^t2^{13-t}$
+choices and checks a proper coloring and pair coverage at every leaf.
+Transport by a point permutation carries both edges and colors to the
+corresponding refinement on each other support in the orbit. There are
+160,751,616 direct checks. At each $t$ the orbit-weighted count equals
+$\binom{13}{t}4^t2^{13-t}$. Summing gives $6^{13}$.
+\end{proof}
+
+For a partial space whose triples and four-point lines all lie in the lines
+of a single such plane, each parent can be completed by adding its unused
+pairs. Any existing pair already has a unique parent. Restricting the
+coloring proves the stated extension to partial spaces.
+
+The replay also determines the exact index when each parent stays intact
+or splits entirely into pairs. If $t$ parents split and at most $d$ split
+parents pass through any point, with equality somewhere, the index is
+\[
+ \max\left\{13-t,\ 4+2d,\
+             \left\lceil(13+2t)/3\right\rceil\right\}.
+\]
+The intact lines meet pairwise, the maximum point degree is $4+2d$, and
+a color covers at most twelve points since all edge sizes are even.
+Counting incidences gives the third bound. The archived witnesses attain
+the maximum: \texttt{verify\_plane\_indices.py} transports their
+colorings, checks disjointness, and compares with the lower bound for
+every one of the 8,192 split masks.
+
+The plane hypothesis restricts the result. For example, take all thirteen
+translates of $\{0,1,4\}$ and add $\{0,2,7\}$, then complete with
+pairs. These fourteen triples cover distinct pairs. Each parent could
+contain at most one of them, so no copy of the plane contains them all.
+The bundled verifier checks a nine-color witness for this 50-line space,
+which has maximum point degree nine. Arbitrary packings of triples and
+four-point lines beyond the plane family remain outside the enumeration.
+
+\section{Two coloring constructions}
+
+\paragraph{A sharp example with one marked line.}
+For a line $B$ of size $2\le b<n$ completed entirely by pairs, let $s=n-b$.
+The exact index is $n-1$ when $s$ is even and
+\[
+ bs\le(n-2)\,2\lfloor b/2\rfloor,
+\]
+and is $n$ otherwise. In particular, at order thirteen a single six-point
+line completed by pairs requires all thirteen colors.
+
+Every outside point has degree $n-1$. In a coloring with $n-1$ colors,
+the color of $B$ must match all outside points in pairs, forcing $s$ to be
+even. In each other color the number of cross pairs is even (the remaining
+outside points are paired) and at most $b$. Summing gives the inequality.
+For an upper bound of $n$, index the points cyclically modulo $n$, with
+$B=\{0,\ldots,b-1\}$. Color each pair by the sum of its endpoints and
+$B$ by $b-1$. The reflection $x\mapsto b-1-x$ preserves $B$, so every
+remaining pair of this color avoids $B$.
+
+For the sharper upper bound take a one-factorization of $K_s$, reserving
+one matching for the color of $B$. Distribute the other matchings among
+$k=n-2$ classes, initially one per class with empty classes as needed.
+Whenever two sizes differ by at least two, exchange their colors along
+an alternating path with one more edge of the larger class. Such a path
+exists by counting edges of the two colors in their union. The sum of
+squared sizes decreases, so the process ends with sizes differing by at
+most one. The numbers of outside points missed by these matchings are
+even, differ by at most two, and have mean $bs/k$, since each point is
+missed by exactly $b$ classes. Under the displayed inequality even the
+largest missed count is at most $2\lfloor b/2\rfloor$. Join outside
+points to the classes missing them. This bipartite incidence graph has
+maximum degree $b$ and hence decomposes into $b$ matchings (complete to
+a regular bipartite multigraph and repeatedly apply Hall's theorem).
+Name the matchings by the $b$ anchors. Each incidence now schedules one
+cross pair, with every anchor used once at every outside point and at
+most once per class. The verifier \texttt{one\_line.py} checks the
+construction for all 496 choices $2\le b\le n\le32$, including the
+single-edge case $b=n$.
+
+More generally, when every line of size at least three is an interval
+in a common cyclic order, arbitrary pair edges can be colored by their
+endpoint sums modulo $n$. Color each proper larger interval by the sum
+of its endpoints. All edges of a color $c$ are invariant under
+$x\mapsto c-x$. A singleton intersection would therefore be a fixed
+point of the reflection. Neither edge could be a pair, whose endpoints
+are exchanged. Each interval containing that point also contains a
+neighbor and hence its reflected neighbor, contradicting linearity.
+A full-set line may use any color.
+
+\paragraph{A fixed coloring on a plane subfamily.}
+Require that each parent admit the intact and all-pairs choices, and
+allow additional triple choices independently at each parent. If each
+potential edge must keep the same color throughout, the largest such
+family has $3^{13}$ refinements. Indeed, the all-pairs refinement
+partitions 78 pairs into thirteen matchings of six pairs each. A triple
+of color $c$ can coexist with every pair crossing from it to its
+complement. It therefore consists of the point missed by matching $c$
+and the endpoints of one of its pairs. Two different triples of color
+$c$ would meet in exactly that missed point. They would belong to
+different parents, since triples in the same parent share two points,
+so independence would allow a conflict. With $a_i$ additional choices
+at parent $i$, we have $\sum_i a_i\le13$. The arithmetic--geometric
+mean inequality gives $\prod_i(2+a_i)\le3^{13}$.
+
+For equality, color $D+i$ by $i$, allow the triple $\{0,1,9\}+i$ of
+color $i+7$, and give color $j$ to the translate by $j$ of the matching
+\[
+ \{(0,3),(1,9),(4,8),(5,11),(6,7),(10,12)\}.
+\]
+Its six cyclic distances are distinct, so the translates partition all
+pairs. The plane verifier checks that every pair of potential edges
+permitted to coexist and given the same color is disjoint.
+
+\begin{thebibliography}{1}
+\bibitem{bkw}
+O.~V. Borodin, A.~V. Kostochka, and D.~R. Woodall,
+List edge and list total colourings of multigraphs,
+\emph{Journal of Combinatorial Theory, Series B} \textbf{71} (1997).
+\end{thebibliography}
+\end{document}
