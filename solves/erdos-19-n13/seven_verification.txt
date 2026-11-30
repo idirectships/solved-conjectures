@@ -1,0 +1,3 @@
+seven case 0 representatives 371 labeled 47401589
+seven case 1 representatives 3468 labeled 195682522
+seven case 2 representatives 707 labeled 10398922

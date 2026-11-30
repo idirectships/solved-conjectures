@@ -1,0 +1,14 @@
+n 13 line 2 exact_index 13
+n 13 line 3 exact_index 13
+n 13 line 4 exact_index 13
+n 13 line 5 exact_index 12
+n 13 line 6 exact_index 13
+n 13 line 7 exact_index 12
+n 13 line 8 exact_index 13
+n 13 line 9 exact_index 12
+n 13 line 10 exact_index 13
+n 13 line 11 exact_index 12
+n 13 line 12 exact_index 13
+n 13 line 13 exact_index 1
+constructed_and_checked 496 largest_order 32
+circular_interval_templates_checked orders 2 through 32

@@ -1,0 +1,232 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{hidelinks,pdfauthor={Drew Garman},pdftitle={The sharp dipole gap for a charged quasi-spherical Bartnik extension}}
+\newtheorem{theorem}{Theorem}
+\title{The sharp dipole gap for a charged quasi-spherical Bartnik extension}
+\author{Drew Garman\\[3pt]\small BeaconLight Research / iDirectShips Consulting}
+\date{November 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a round sphere with positive dipolar mean curvature, we determine the sharp range of the excess of the charged quasi-spherical extension mass over the charged Hawking mass. Two angular resolvents express this excess through nonnegative radial integrals. At fixed nonzero charge the two optimal constants arise from different limits of the boundary mean curvature. Parabolic comparison identifies the extension as a mass minimizer in the diagonal quasi-spherical class with a prescribed radial electric field.
+\end{abstract}
+\section{Boundary data and the mass gap}
+\begin{theorem}
+Let a round sphere $\Sigma$ have area radius $R>0$, signed electric charge $Q$ with $|Q|\le R$, and outward mean curvature $H$ given by
+
+\begin{equation*}
+h=RH/2=a+b\cos\theta,\qquad a>|b|.
+\end{equation*}
+
+Work with three-dimensional, time-symmetric Einstein--Maxwell initial data, zero magnetic field, and the normalization $\operatorname{Scal}_g\ge 2|E|_g^2$. On the exterior prescribe the electric field $E=(Q/r^2)\nu$, where $r$ is area radius and $\nu$ the outward unit normal. This choice fixes the normal flux density on every leaf. Total charge alone allows other fields.
+
+There exists a unique positive round quasi-spherical electrovacuum extension in this areal gauge. Write $m_*$ for its ADM mass and $q=Q/R$. Its gap above the charged Hawking mass satisfies
+
+\begin{equation}
+\boxed{\quad
+\frac19\ \le\ \frac{m_*-m_H(\Sigma,Q)}{Rb^2}
+\ \le\ \frac{1}{3(3-q^2)} \quad} \qquad (b\ne0). \label{eq:gap}
+\end{equation}
+
+For every fixed $R,Q$, these endpoints are the infimum and supremum over all positive dipole data with $b\ne0$. Both inequalities are strict if $Qb\ne0$. At $Q=0$ both sides equal $1/9$ for every dipole. At $b=0$ the extension is Reissner--Nordström and its mass equals the charged Hawking and outer-minimizing charged Bartnik masses. Equations \eqref{eq:lower}--\eqref{eq:upper} below give the exact ADM mass for arbitrary dipole amplitude as two convergent integrals.
+
+\end{theorem}
+
+Define four boundary quantities, with $c_0=1-q^2$,
+
+\begin{equation}
+\begin{aligned}
+ B &= \tfrac R2(1+q^2-a^2), & m_H &= B-Rb^2/6,\\
+ L &= B-Rb^2/18, & U &= B-\frac{Rb^2 c_0}{6(c_0+2)} .
+\end{aligned} \label{eq:boundary}
+\end{equation}
+
+Then $L\le m_*\le U\le B$. The charged analogue of Miao's total-mean-curvature upper estimate is $B$. The explicit improvement $B-U$ is positive for $b\ne0$ and $|Q|<R$. At $|Q|=R$, one still has $m_*<B$ for $b\ne0$, but the best uniform coefficient of $Rb^2$ in that improvement is zero.
+
+For the outer-minimizing exterior boundary-data mass defined below,
+
+\begin{equation}
+m_H(\Sigma,Q)\le m_B^{Q,\mathrm{om}}\le m_* .
+\label{eq:bartnik}
+\end{equation}
+
+Within the diagonal quasi-spherical class with the prescribed Coulomb field and charged dominant energy condition, $m_*$ is the attained infimum. Equation \eqref{eq:gap} gives the optimal constants for this restricted mass. The value of the infimum over general extensions for $b\ne0$ remains open here. The sharpness families concern exterior boundary data and require no compact fill-in.
+
+\section{Geometry and existence}
+
+Let $\sigma$ be the unit round metric. Use its normalized measure $d\mu=d\omega/(4\pi)$, real inner product $(f,k)=\int fk\,d\mu$, mean $\bar f$, and positive Laplacian $A=-\Delta_\sigma$. Set
+
+\begin{equation*}
+g=u^2dr^2+r^2\sigma,\quad v=u^{-1},\quad
+\nu=v\partial_r,\quad c=c(r)=1-Q^2/r^2.
+\end{equation*}
+
+The leaf metric has area $4\pi r^2$ and second fundamental form $v g|_{S_r}/r$, so $H_r=2v/r$ and $v(R)=h$. The area and volume densities are $r^2d\omega$ and $ur^2dr\,d\omega$. Hence $ur^2 E^r=Q$, $\operatorname{div}_g E=0$, $|E|_g^2=Q^2/r^4$, and the flux divided by $4\pi$ is $Q$. The momentum and magnetic constraints vanish with zero extrinsic curvature and zero magnetic field.
+
+The Gauss equation and normal variation of $H_r$, or direct Ricci contraction, give
+
+\begin{equation*}
+\operatorname{Scal}_g=\frac2{r^2}\left(1-u^{-2}+2ru_r/u^3-\Delta_\sigma u/u\right).
+\end{equation*}
+
+Thus the electrovacuum constraint and its reciprocal-lapse form are
+
+\begin{equation}
+2ru_r=u^2\Delta_\sigma u+u-cu^3,\qquad
+2rv_r=(c+A)u-v. \label{eq:lapse}
+\end{equation}
+
+For charged energy excess $D=\operatorname{Scal}_g-2Q^2/r^4\ge0$, the right side of the first equation gains $r^2Du^3/2$. A smooth positive competitor with the same initial data is consequently a supersolution. Scalar parabolic comparison on each finite cylinder gives $u_{\rm comp}\ge u_*$. The ADM flux formula below then proves the restricted minimization assertion.
+
+For constant initial reciprocal lapse $d>0$, the squared reciprocal lapse is $Y_d$, where
+
+\begin{equation*}
+rY_d=Rd^2+(r-R)(1-Q^2/(Rr)),\qquad (rY_d)'=c.
+\end{equation*}
+
+In particular $Y_d=1-2m_d/r+Q^2/r^2$, with $m_d=R(1+q^2-d^2)/2$. Comparison sandwiches $v^2$ between $Y_{a-|b|}$ and $Y_{a+|b|}$. Both barriers stay positive for $r\ge R$, including the case $R=|Q|$. These barriers give upper and positive lower bounds for $u$ on finite cylinders and $u=1+O(r^{-1})$ at infinity. Local quasilinear parabolic theory and continuation give the unique smooth solution. For the asymptotic derivative estimates one can apply Lin's prescribed-curvature theorem on the round foliation after scaling $r=Rt$. The conformal foliation factor is zero, the scalar source in the scaled metric is $2q^2/t^4$, the lapse-existence obstruction from the negative part of the integrated curvature difference is zero, and the source has the required weighted decay and integrability. This gives an asymptotically flat end with integrable scalar curvature and a well-defined ADM mass. See \cite{bartnik} and \cite[Theorems 1, 7 and 9]{lin}.
+
+The range $|Q|\le R$ is maximal for existence for \emph{every} positive dipole. For $t=|Q|/R>1$, the upper radial barrier satisfies $(rY_d)|_{r=tR}=R[d^2-(t-1)^2]$. If $d=a+|b|<t-1$, comparison up to its first zero prevents a global positive solution. For example $R=1,\ Q=2,\ a=1/2,\ b=1/4$ gives $Y_{3/4}(2)=-7/32$. Individual data outside the stated range can admit an extension.
+
+\section{Two exact formulas for the ADM mass}
+
+For $c>0$ let $T_c=c(c+A)^{-1}$. Its multiplier on an $A$-eigenspace of eigenvalue $\lambda$ is $c/(c+\lambda)$. Extend $T_0$ to the projection onto constants. Write $v_\ell$ for the orthogonal degree-$\ell$ component and $\lambda_\ell=\ell(\ell+1)$. Define
+
+\begin{equation*}
+J=(u,T_1v)-1,\qquad
+ P=\sum_{\ell\ge1}\frac{\lambda_\ell}{(c+\lambda_\ell)^2}\|v_\ell\|_2^2 .
+\end{equation*}
+
+The two representations are
+
+\begin{equation}
+\boxed{\displaystyle m_*=L+\frac{Q^2}{2}\int_R^\infty\frac{J}{r^2}\,dr} \label{eq:lower}
+\end{equation}
+
+and
+
+\begin{equation}
+\boxed{\displaystyle m_*=U-Q^2\int_R^\infty\frac{P}{r^2}\,dr.} \label{eq:upper}
+\end{equation}
+
+In particular the two nonnegative corrections have an exactly known sum,
+
+\begin{equation}
+(m_*-L)+(U-m_*)=U-L=\frac{Rb^2 q^2}{9(3-q^2)}. \label{eq:width}
+\end{equation}
+
+The interaction between charge and angular variation is visible in \eqref{eq:lower}. Adding $Q^2/(2R)$ to the neutral ADM formula gives $L$, and omits the positive integral whenever $Qb\ne0$.
+
+To prove the identities, take a differentiable self-adjoint angular multiplier $S=S(r)$ fixing constants and put $M_S=r[1-(v,Sv)]/2+Q^2/(2r)$. Equation \eqref{eq:lapse} and integration by parts on the unit sphere give
+
+\begin{equation*}
+2M'_S=c-(u,(c+A)Sv)-r(v,S'v).
+\end{equation*}
+
+For $S=T_1$, $(c+A)T_1=I+(c-1)T_1$, and $(u,v)=1$. This gives $M'_{T_1}=Q^2 J/(2r^2)$. For $S=T_{c(r)}$, $(c+A)T_c=cI$. Its constant multiplier has derivative zero, and the derivative of each other multiplier with respect to $c$ is $\lambda/(c+\lambda)^2$. Since $rc'/2=Q^2/r^2$, one gets $M'_{T_c}=-Q^2 P/r^2$. All multipliers and their derivatives on mean-zero functions extend continuously to $c=0$. This proves the endpoint version at $R=|Q|$.
+
+Both masses converge to the same ADM flux. In Cartesian coordinates $g_{ij}=\delta_{ij}+(u^2-1)n_i n_j$, $n_i=X_i/r$. Contracting the ADM integrand with $n_i$ yields $2(u^2-1)/r$, so the radius-$r$ ADM flux is $r\overline{(u^2-1)}/2$. For $e=v-1=O(r^{-1})$ one has
+
+\begin{equation*}
+(v,Sv)=1+2\bar e+(e,Se),\qquad
+ u^2-1+2e=e^2(3+2e)/(1+e)^2.
+\end{equation*}
+
+Both choices of $S$ are contractions, so the flux differs from either leaf mass by $O(r^{-1})$. Finally $A\cos\theta=2\cos\theta$, $\overline{\cos\theta}=0$, and $\overline{\cos^2\theta}=1/3$. Evaluating the two masses at $R$ gives $L,U$. The definition $m_H=R[1+q^2-(h,h)]/2$ gives \eqref{eq:boundary}.
+
+Positivity of $J$ follows from the symmetric Markov kernel $K$ of $T_1$ relative to $d\mu$. Indeed $T_1=\int_0^\infty e^{-t}e^{-tA}dt$, so the heat kernel gives positive off-diagonal density and unit row integral. Symmetrizing gives
+
+\begin{equation*}
+J=\frac12\iint K(x,y)\frac{[v(x)-v(y)]^2}{v(x)v(y)}\,d\mu(x)d\mu(y).
+\end{equation*}
+
+Both $J$ and $P$ are positive on a nonconstant leaf and zero on a constant leaf. A nonzero boundary dipole remains nonconstant for a radial interval by continuity. The integrals converge by the barriers, the bounded multipliers and the integrable weight. These observations prove \eqref{eq:gap}, strictness and the two equality cases.
+
+\section{Optimality at each charge}
+
+Set $V=\overline{v^2}-\bar v^2$, $d=a-|b|$ and $e_0=a+|b|$. Subtracting the derivative of $r\bar v^2$ from that of $r\overline{v^2}$ in \eqref{eq:lapse} gives
+
+\begin{equation*}
+(rV)'=c(1-\bar v\bar u)-\overline{|\nabla\log v|^2}
+       \le -\frac{2V}{Y_{e_0}} .
+\end{equation*}
+
+Here $c\ge0$, $\bar v\bar u\ge1$, $v^2\le Y_{e_0}$, and the first positive eigenvalue of the round sphere is 2. In particular $V\le RV(R)/r$, with $V(R)=b^2/3$.
+
+For the lower endpoint, the kernel identity bounds $J$ by $[(v,v)-(v,T_1v)]/\min v^2\le V/\min v^2$. The barriers give $\min v^2\ge Rd^2/r$. From \eqref{eq:lower},
+
+\begin{equation*}
+0\le m_*-L\le\frac{Q^2b^2}{6R d^2}.
+\end{equation*}
+
+Hold $b\ne0$ fixed and let $a\to\infty$. Dividing by $Rb^2$ gives the lower constant $1/9$. This family may have negative exterior mass. The theorem imposes no fillability or positive-mass condition at a regular center.
+
+For the upper endpoint, $rY_{e_0}\le Re_0^2+r-R$. The differential inequality for $rV$ yields
+
+\begin{equation*}
+V(r)\le\frac Rr\frac{b^2}{3}
+       \left(\frac{Re_0^2}{Re_0^2+r-R}\right)^2 .
+\end{equation*}
+
+For $\lambda\ge2$ we have $\lambda/(c+\lambda)^2\le1/2$, so $P\le V/2$. The squared rational factor integrates to $Re_0^2$ on $[R,\infty)$. Using $R/r\le1$ and $1/r^2\le1/R^2$ in \eqref{eq:upper} gives
+
+\begin{equation*}
+0\le U-m_*\le\frac{Q^2 b^2 e_0^2}{6R}.
+\end{equation*}
+
+Take $a=2\varepsilon, b=\varepsilon>0$ and let $\varepsilon\downarrow0$. The normalized gap converges to $1/[3(3-q^2)]$. This proves optimality with a genuinely nonconstant boundary at each step. For every $0<|q|\le1$ the two limiting coefficients differ, ruling out a single exact quadratic dipole coefficient depending only on $q$.
+
+\section{Bartnik, Miao and horizon comparisons}
+
+Define $m_B^{Q,\mathrm{om}}$ by taking the ADM infimum over smooth, one-ended, asymptotically flat time-symmetric exteriors diffeomorphic to $S^2\times[0,\infty)$, complete up to the prescribed connected boundary, with integrable scalar curvature and the usual decay for ADM comparison under weak inverse mean curvature flow. Prescribe the boundary metric, $H$, total charge $Q$, divergence-free electric field, zero magnetic field, charged dominant energy condition, and outer-minimizing boundary. The constructed exterior remains a competitor if the constant normal flux density $Q/R^2$ is prescribed. The closed form $R^2d\omega$ pulled back by angular projection has comass $R^2/r^2\le1$ and pairs to $4\pi R^2$ with every enclosing homologous surface. This proves outer minimization, including finite-perimeter enclosures by flux. At a maximum of $r$ on a putative closed minimal surface the intrinsic Laplacian of $r$ would be $2/(ru^2)>0$, which excludes an exterior minimal surface. These facts prove the upper bound in \eqref{eq:bartnik}.
+
+For the lower bound in \eqref{eq:bartnik}, Huisken--Ilmanen's connected weak flow applies from the outer-minimizing boundary in this one-ended product topology. Flux through each enclosing leaf stays $4\pi Q$. Cauchy--Schwarz and the charged energy condition give $\int_{S_t}\operatorname{Scal}\ge2(4\pi Q)^2/|S_t|$. With area radius $r(t)=Re^{t/2}$, this contributes at least $Q^2/(4r(t))$ to the Geroch variation per unit flow time. It cancels the derivative of $Q^2/(2r(t))$. The weak Geroch inequality and the ADM comparison at infinity yield $m_H(\Sigma,Q)\le m_{\rm ADM}$ for each such exterior. Taking the infimum proves \eqref{eq:bartnik}. See \cite[Sections 5--7]{hi} and \cite[Theorem 3.1]{mc}.
+
+\paragraph{Total mean curvature.} Miao's neutral round-boundary estimate uses total mean curvature. On the charged exterior its analogue $B$ follows by taking $S$ equal to the projection onto constants in the mass derivative. The derivative is $c(1-\bar v\bar u)/2\le0$. Thus the charged comparison follows directly in the present class. Chen and McCormick previously constructed charged Shi--Tam extensions and derived quasi-local Penrose inequalities using Reissner--Nordström references. See \cite[Eq. (1.5)]{mp} and \cite[Section 4]{cm}.
+
+\paragraph{A horizon comparison.} Suppose the canonical exterior continues inward through the data sphere as a smooth time-symmetric purely electric manifold, source-free outside its compact stable outermost minimal boundary with exactly $N$ two-sided components. Assume strong asymptotic flatness and the charged dominant energy condition. Let $4\pi\rho^2$ be the area of the union of the horizons. Put $b_N=(2\sqrt N-1)/N$. To see that $2m_*\ge\rho+b_NQ^2/\rho$, first consider $|Q|\le\rho$. The charged Penrose inequality \cite{kwy} gives the claim with coefficient one. In the other case write $x=|Q|/\rho$. Stability tested against the constant function, the Gauss equation and Gauss--Bonnet give $\int_{S_i}|E|^2\le4\pi$ on each component. If $Q_i$ is its charge, Cauchy--Schwarz gives $|Q_i|\le\sqrt{|S_i|/(4\pi)}$. Summing and using conservation of flux gives $x\le\sqrt N$. The mass--charge bound $m_*\ge|Q|$ (see \cite{kwy}) suffices on this interval because the concave polynomial $2x-1-b_Nx^2$ is nonnegative at both $1$ and $\sqrt N$. Combining the resulting mass bound with \eqref{eq:upper} gives the necessary condition
+
+\begin{equation}
+a^2+\frac{c_0 b^2}{3(c_0+2)}
+ \ \le\ 1+q^2-\frac{\rho}{R}-b_N\frac{Q^2}{R\rho}. \label{eq:horizon}
+\end{equation}
+
+It is strict for $Qb\ne0$. When $|Q|\le\rho$, the Khuri--Weinstein--Yamada bound permits the stronger coefficient 1 in \eqref{eq:horizon}. Here $R$ measures the data sphere while $\rho$ measures the horizon. The comparison requires a smooth continuation. The endpoint families establish sharpness only for the exterior dipole gap.
+
+\section{An exact example}
+
+Charged extensions of minimal boundary data were studied in \cite{acc}. The present boundary is strictly mean-convex and may have nonconstant mean curvature. In the neutral limit, \eqref{eq:lower} gives the scalar-flat mass $R(1-a^2-b^2/9)/2$ directly.
+
+For $R=1, Q=1/2, a=3/4, b=1/8$, the strict extension bracket is
+
+\begin{equation*}
+m_H=\frac{131}{384},\qquad
+ \frac{395}{1152}<m_*<\frac{483}{1408}<B=\frac{11}{32}.
+\end{equation*}
+
+The gap between the two strict bounds is $1/6336$.
+
+The accompanying Python certificate checks these fractions and the algebraic identities in the proof using exact arithmetic. Parabolic existence and weak inverse mean curvature flow enter through the analytic results cited above.
+
+\begin{thebibliography}{9}
+\bibitem{acc} A. Alaee, A. J. Cabrera Pacheco and C. Cederbaum,
+\href{https://arxiv.org/abs/1903.09014}{Asymptotically flat extensions with charge}.
+\bibitem{bartnik} R. Bartnik,
+\href{https://doi.org/10.4310/jdg/1214453422}{Quasi-spherical metrics and prescribed scalar curvature},
+J. Differential Geom. 37 (1993), 31--71.
+\bibitem{cm} P.-N. Chen and S. McCormick,
+\href{https://arxiv.org/abs/2002.04557}{Quasi-local Penrose inequalities with electric charge}.
+\bibitem{hi} G. Huisken and T. Ilmanen,
+\href{https://doi.org/10.4310/jdg/1090349447}{The inverse mean curvature flow and the Riemannian Penrose inequality},
+J. Differential Geom. 59 (2001), 353--437.
+\bibitem{kwy} M. Khuri, G. Weinstein and S. Yamada,
+\href{https://arxiv.org/abs/1409.3271}{Proof of the Riemannian Penrose inequality with charge for multiple black holes},
+J. Differential Geom. 106 (2017), 451--498.
+\bibitem{lin} C.-Y. Lin,
+\href{https://arxiv.org/abs/1212.0829}{Parabolic constructions of asymptotically flat 3-metrics of prescribed scalar curvature}.
+\bibitem{mc} S. McCormick,
+\href{https://arxiv.org/abs/1907.07967}{On the charged Riemannian Penrose inequality with charged matter}.
+\bibitem{mp} P. Miao and A. Piubello,
+\href{https://arxiv.org/abs/2303.13633}{Estimates of the Bartnik mass}.
+\end{thebibliography}
+\end{document}

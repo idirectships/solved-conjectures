@@ -1,0 +1,235 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\F}{\mathcal F}
+\title{Minimum vertex counts for Duval--Reiner counterexamples}
+\author{Drew Garman\\[2pt]\small BeaconLight Research / iDirectShips Consulting}
+\date{November 30, 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+The minimum numbers of vertices supporting a violation of the
+Duval--Reiner vertex-degree inequality in dimensions two, three, and
+four are seven, seven, and eight. The witnesses are Huang's
+15-triangle family $F_{15}$ and its set complements. Zhang, Song, and
+Fan independently constructed counterexamples in every dimension
+$r\ge2$, including dimension two on seven vertices. We prove the
+lower bounds and check every proper facet subfamily of each witness
+by exact arithmetic. Among seven-vertex triangle families admitting
+two interchangeable vertices that share no triangle, $F_{15}$ is the
+unique violating family up to relabeling. Huang's other seven-vertex
+seed, $F_{16}$, lies outside this class.
+\end{abstract}
+
+\section{The vertex-degree inequality}
+Let $\F$ be a family of $m$ distinct $(r+1)$-subsets of an $n$-element
+vertex set $V$. Orient each facet by increasing label, and let $B$
+be the signed boundary matrix with facets as columns. The entry for
+the ridge obtained by deleting the vertex in position $j$ is $(-1)^j$,
+counting from zero. The ridge up-Laplacian $BB^{\mathsf T}$ and the
+facet Gram matrix $G=B^{\mathsf T}B$ have the same positive
+eigenvalues with multiplicity. Write these in decreasing order and
+pad with zeros. If $d(v)$ counts facets containing $v$, put
+\[
+ S_k=\sum_{i=1}^k\lambda_i,\qquad
+ D_k=\sum_{v\in V}\min\{k,d(v)\},\qquad
+ \Delta_k=S_k-D_k .
+\]
+Thus $D_k$ sums the first $k$ entries of the conjugate vertex-degree
+sequence. The majorization assertion of Duval and Reiner
+\cite{dr} requires $\Delta_k\le0$ at every index. For $k\ge m$ both
+sums equal $(r+1)m$. Considering all uniform families also covers the
+boundary at a given level of a nonpure complex: its faces at that
+level supply the columns, and any additional ridges give zero rows.
+
+Huang \cite{huang} obtained counterexamples by a seven-vertex search
+and transferred their defects by complementation. Independently,
+Zhang, Song, and Fan \cite{zsf} gave fifth-partial-sum counterexamples
+for every $r\ge2$ on every $n\ge r+5$ vertices. In particular, the
+seven-vertex upper bound for triangles occurs in both works.
+
+\begin{theorem}\label{thm:min}
+Let $v(r)$ denote the least size of the vertex support of a family of
+$(r+1)$-subsets with a positive defect. Then $v(2)=7$ and
+$v(r)=r+4$ for $r\ge3$. In dimensions two, three, and four the
+15-facet witnesses in Table~\ref{tab:witness} are minimal under
+facet inclusion.
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\caption{Positive defects of the three witnesses. Each listed index
+has the same excess $\delta$ defined below.}\label{tab:witness}
+\begin{tabular}{ccclc}
+\toprule
+Dimension & Vertices & Family & Indices $k$ & Bounds $D_k$ \\
+\midrule
+2 & 7 & $F_{15}$ & 8, 9 & 41, 43 \\
+3 & 7 & $F_{15}^{*}$ & 6, 7 & 40, 45 \\
+4 & 8 & $F_{15}^{*}$ & 6, 7 & 46, 52 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{The witnesses and their common defect}
+In the labels $0,\ldots,6$, Huang's $F_{15}$ consists of the following
+triangles, with each triple written in increasing order:
+\[
+\begin{array}{ccccc}
+023&025&026&035&036\\
+123&125&126&135&136\\
+234&235&236&256&345 .
+\end{array}
+\]
+The vertex degrees are $(5,5,10,10,2,7,6)$. Huang's factorization,
+also checked by the verifier, is
+\begin{align*}
+ \det(xI-G)&=x^4(x-2)(x-4)^2(x-6)^2(x-7)p(x),\\
+ p(x)&=x^5-16x^4+91x^3-224x^2+233x-84 .
+\end{align*}
+At $0,1,\ldots,7$ the values of $p$ are
+$-84,1,-10,3,16,-19,-54,175$. Its five sign changes locate all five
+roots. Write $a\in(0,1)$ and $b\in(1,2)$ for the smallest two.
+The evaluations
+\[
+ 55^5p(46/55)=1\,392\,346,\qquad 55^5p(64/55)=-14\,156
+\]
+give $a<46/55$ and $b<64/55$, hence $\delta=2-a-b>0$.
+After the largest eight eigenvalues the remaining terms are
+$2,b,a,0,0,0,0$. Subtracting their sum from the trace $45$ gives
+$S_8=41+\delta$ and $S_9=43+\delta$. The degree bounds are $41$ and
+$43$. Exact bisection gives $1/5200<\delta<1/5000$.
+
+For an ambient set $V=\{0,\ldots,n-1\}$, take the complement of
+each facet separately, writing $\F^*=\{V\setminus f:f\in\F\}$.
+Vertices absent from $\F$ belong to every facet of $\F^*$.
+We recall the defect transfer used by Huang \cite{huang}.
+\begin{lemma}
+For $0\le k\le m$, one has $\Delta_{m-k}(\F^*)=\Delta_k(\F)$,
+where the sums at zero are empty.
+\end{lemma}
+\begin{proof}
+In matching facet order let $J_{ff}=(-1)^{\sum_{v\in f}v}$ define a
+diagonal sign matrix. Then $G^*=J(nI-G)J$. Indeed, corresponding
+diagonal entries of $G$ and $G^*$ sum to $n$. Both off-diagonal
+entries vanish unless the facets exchange two labels $i<j$.
+If $t$ common labels lie between $i$ and $j$, the original sign is
+$(-1)^t$ and the complementary sign is $(-1)^{j-i-1-t}$.
+Their ratio is $-J_{ff}J_{gg}$ for the two facets $f,g$.
+
+The descending Gram eigenvalues of $\F^*$ are therefore
+$n-\lambda_m,\ldots,n-\lambda_1$. Their first $m-k$ terms sum to
+$n(m-k)-(r+1)m+S_k$. The complementary degrees are $m-d(v)$.
+Summing $\min(m-k,m-d)=m-k-d+\min(k,d)$ gives the same expression
+with $D_k$ in place of $S_k$. Subtraction proves the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:min}]
+For $r\ge3$, complement $F_{15}$ on $r+4$ vertices. The resulting
+facets have size $r+1$ and the defects at indices $6$ and $7$ are
+$\delta$. Conversely, pad any candidate on at most $r+3$ vertices
+with isolated vertices to size $r+3$. Padding preserves $G$ and each
+$D_k$. The complementary facets are edges of a simple graph, whose
+Gram matrix has the positive spectrum of its graph Laplacian. Bai's
+graph majorization theorem \cite{bai} gives nonpositive defect at
+every index for the graph. The lemma transfers these bounds back.
+
+For triangles, the exact census on six vertices in
+Table~\ref{tab:census} covers every smaller support by padding.
+All 2,136 orbits satisfy the inequalities. Together with $F_{15}$
+this proves $v(2)=7$. Finally, the deletion census below tests all
+$32{,}767$ proper subfamilies of each witness in Table~\ref{tab:witness}.
+Every partial sum passes.
+\end{proof}
+
+\section{Finite certificates}
+\begin{table}[ht]
+\centering
+\caption{The census on one fewer vertex in each dimension.}\label{tab:census}
+\begin{tabular}{rrrrr}
+\toprule
+$r$ & $n$ & Labeled families & Orbits & Violating orbits \\
+\midrule
+2 & 6 & 1,048,576 & 2,136 & 0 \\
+3 & 6 & 32,768 & 156 & 0 \\
+4 & 7 & 2,097,152 & 1,044 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+A bit mask selects facets from the lexicographically ordered
+$(r+1)$-subsets. Starting at each unseen mask, the verifier traverses
+its orbit under adjacent vertex transpositions, which generate the
+symmetric group. Relabeling permutes boundary rows and columns up to
+orientation signs, so one spectral comparison suffices for each orbit.
+For the deletion census, the bit positions instead index the fifteen
+listed facets or their complements in matching order. Each mask from
+$0$ through $2^{15}-2$ gives its own degree list and principal Gram
+submatrix. The three scans use the boundary columns of the respective
+witnesses directly.
+
+\paragraph{Exact comparisons.}
+For a leading Gram submatrix $A$ with characteristic polynomial $p_A$,
+bordering by a column $b$ and diagonal entry $d$ gives
+\[
+ p_{\rm new}(x)=p_A(x)\bigl(x-d-b^{\mathsf T}(xI-A)^{-1}b\bigr).
+\]
+Expansion at infinity computes its coefficients from the integer
+moments $b^{\mathsf T}A^jb$. The verifier removes integer roots
+with multiplicity. The remaining polynomial is monic, integral, and
+real-rooted, so no rational bisection point is a root. At a rational
+$t$, Descartes' rule is exact for the translated real-rooted
+polynomial $p(x+t)$: the variations among $p(t),p'(t),\ldots$ count
+roots above $t$ with multiplicity. The verifier checks the initial
+root count on $[0,n]$ and bisects to enclose each ordered root. It
+bounds each top sum both directly and by subtracting the opposite
+tail from the trace. An upper bound at most $D_k$ certifies the
+inequality, and a lower bound greater than $D_k$ certifies a failure.
+An unresolved comparison stops the calculation.
+
+\section{Triangle families with a pair of twins}
+Call two vertices \emph{twins} if their transposition preserves the
+family and no triangle contains both.
+\begin{theorem}
+Among triangle families on seven vertices admitting twins, the only
+violating orbit under relabeling is that of $F_{15}$.
+\end{theorem}
+\begin{proof}
+Fix the twin pair and label the other five vertices. Choose a graph
+on those five vertices for the common link: each selected edge gives
+one triangle with each twin. Independently choose the triangles
+entirely on the five vertices. These choices uniquely specify the
+family and give $2^{\binom52+\binom53}=2^{20}$ masks. The orbit
+traversal on the five labels yields $10{,}688$ representatives.
+Exact comparison gives a single violating representative, at indices
+$8$ and $9$. Testing the $5!$ core labelings identifies it with
+$F_{15}$ with twins $0,1$. Every allowable pair can be relabeled to
+the fixed pair, proving the assertion.
+\end{proof}
+
+Thus fifteen facets are necessary and sufficient for a violation in
+this class. Huang's exhaustive seven-vertex search also found the
+distinct 16-facet seed $F_{16}$, which violates at index five
+\cite{huang}. In Huang's labeling, equal degrees leave only the
+candidate pairs $\{0,4\}$ and $\{3,5\}$. Swapping $0,4$ sends the
+facet $026$ to the absent $246$, and $135$ contains both $3$ and $5$.
+The unrestricted minimum facet count remains undetermined here.
+
+\begin{thebibliography}{9}
+\bibitem{bai} H. Bai, The Grone--Merris conjecture,
+\emph{Trans. Amer. Math. Soc.} \textbf{363} (2011), 4463--4474.
+\href{https://arxiv.org/abs/0911.2172}{arXiv:0911.2172}.
+\bibitem{dr} A. M. Duval and V. Reiner, Shifted simplicial complexes
+are Laplacian integral, \emph{Trans. Amer. Math. Soc.}
+\textbf{354} (2002), 4313--4344.
+\bibitem{huang} J. Huang, The Duval--Reiner conjecture:
+Counterexamples and the second partial-sum inequality (2026).
+\href{https://arxiv.org/abs/2607.20051}{arXiv:2607.20051}.
+\bibitem{zsf} H.-Z. Zhang, Y.-M. Song, and Y.-Z. Fan,
+Degree majorization and Laplacian eigenvalue sums for simplicial
+complexes (2026).
+\href{https://arxiv.org/abs/2607.20910}{arXiv:2607.20910}.
+\end{thebibliography}
+\end{document}
