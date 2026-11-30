@@ -1,0 +1,46 @@
+attained 13 facets 91 excess 143
+attained 12 facets 78 excess 126
+attained 11 facets 66 excess 110
+attained 10 facets 55 excess 95
+attained 9 facets 45 excess 81
+attained 8 facets 36 excess 68
+attained 7 facets 28 excess 56
+attained 6 facets 21 excess 45
+attained 5 facets 15 excess 35
+attained 4 facets 10 excess 26
+aux 4 upper64 1694 cells 5256 variance rays 0 shadow 2422 joint 322
+aux 5 upper64 2292 cells 5256 variance rays 0 shadow 22 joint 64
+aux 6 upper64 2938 cells 5256 variance rays 5 shadow 81 joint 3
+near 7 upper64 3584 cells 22 variance rays 0 shadow 17 joint 0
+near 8 upper64 4352 cells 31 variance rays 0 shadow 0 joint 0
+four-spine histograms 31465 near 30748 sector cuts 717
+direct near cone rank 4 exterior through 2
+direct near cone rank 5 exterior through 4
+direct near cone rank 6 exterior through 6
+order 15 rank 4 cells 317 open 15 first 12 4
+order 15 rank 5 cells 452 open 0
+order 16 rank 5 cells 596 open 0
+order 17 rank 5 cells 762 open 0
+order 18 rank 5 cells 957 open 0
+order 19 rank 5 cells 1163 open 3 first 16 9
+order 15 rank 6 cells 581 open 0
+order 16 rank 6 cells 778 open 0
+order 17 rank 6 cells 1006 open 0
+order 18 rank 6 cells 1274 open 0
+order 19 rank 6 cells 1562 open 0
+order 20 rank 6 cells 1891 open 1 first 16 16
+row 13 upper384 54912 Z384 1636 star 30 exterior 35 angular 201 pairs 7324823 signed 0 count 0 impossible 9 refined 0
+[WHOLE r=5 k=13 RANK CLOSED] excess 143
+row 12 upper384 48384 Z384 1585 star 26 exterior 29 angular 213 pairs 4163894 signed 0 count 0 impossible 12 refined 0
+[WHOLE r=5 k=12 RANK CLOSED] excess 126
+row 11 upper384 42240 Z384 1596 star 21 exterior 24 angular 213 pairs 1888718 signed 0 count 0 impossible 12 refined 0
+[WHOLE r=5 k=11 RANK CLOSED] excess 110
+row 10 upper384 36480 Z384 1484 star 18 exterior 20 angular 224 pairs 872902 signed 0 count 0 impossible 16 refined 0
+[WHOLE r=5 k=10 RANK CLOSED] excess 95
+row 9 upper384 31104 Z384 1402 star 14 exterior 16 angular 1756 pairs 1592406 signed 51 count 0 impossible 230 refined 14
+[WHOLE r=5 k=9 RANK CLOSED] excess 81
+row 8 upper384 26112 Z384 1374 star 10 exterior 12 angular 1147 pairs 536797 signed 51 count 0 impossible 765 refined 13
+[WHOLE r=5 k=8 RANK CLOSED] excess 68
+row 7 upper384 21504 Z384 1266 star 8 exterior 9 angular 41957 pairs 5238594 signed 392 count 0 impossible 8748 refined 142
+[WHOLE r=5 k=7 RANK CLOSED] excess 56
+PASS complete Python and C++17 streams agree byte for byte
