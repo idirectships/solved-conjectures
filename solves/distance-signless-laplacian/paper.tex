@@ -1,0 +1,190 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Two sharp rank transitions for the distance signless Laplacian},
+  pdfauthor={Drew Garman}}
+\newtheorem{theorem}{Theorem}
+\title{Two sharp rank transitions for the distance signless Laplacian}
+\author{Drew Garman\\[3pt]\small BeaconLight Research\\\small iDirectShips Consulting}
+\date{November 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For connected graphs of order $n$ and diameter $n-o(n)$, the fraction of
+ranks violating the distance signless Laplacian Brouwer bound tends to
+$3-\sqrt6$ (approximately $55.05\%$). When half the vertices form a
+geodesic and the other half are adjacent to both ends of its middle edge,
+the upper transition moves to half rank and the fraction falls to
+$(9-\sqrt{69})/4$ (approximately $17.33\%$). We derive both transitions
+from a piecewise cubic profile for the eigenvalue sums of $T+\theta D$,
+uniformly for $|\theta|\le1$. The finite error estimate has optimal order.
+For a central book on 124 vertices, exact spectral enclosures identify
+$50$, $51$ and $52$ as the only violating ranks.
+\end{abstract}
+\section{The rank profile}
+Let $G$ be a finite, simple, connected graph of order $n\ge2$. Write $D=(d_{ij})$ for its distance matrix, $T=\operatorname{diag}(\sum_jd_{ij})$ for the transmission diagonal and $W=\sum_{i<j}d_{ij}$ for its Wiener index. For $-1\le\theta\le1$, let $U_r^\theta$ be the sum of the $r$ largest eigenvalues of $T+\theta D$, with multiplicity. Define the excess
+
+\begin{equation*}
+E_r^\theta=U_r^\theta-W-\binom{r+2}{3}.
+\end{equation*}
+
+The distance signless Laplacian $D^Q$ corresponds to $\theta=1$, and the distance Laplacian to $\theta=-1$. A strict violation means $E_r^\theta>0$.
+
+Choose a shortest path on $s\ge2$ vertices and write $o$ for its midpoint, allowing the midpoint of a unit edge. Let $b=s/n$ and $R=\sum_{v\text{ off the path}} d(v,o)$, with distances taken in the graph with unit-length edges. For $0\le a\le1$ define
+
+\begin{equation*}
+12F_b(a)=
+\begin{cases}
+(b-a)\big[a^2+(b+3)a+b^2-3b\big],&0\le a\le b,\\
+-(a-b)\big[2a^2+2ab-b^2\big],& b\le a\le1.
+\end{cases}
+\end{equation*}
+
+\begin{theorem} Simultaneously for $1\le r\le n$ and $-1\le\theta\le1$,
+
+\begin{equation*}
+\left|E_r^\theta-n^3F_b(r/n)\right|\le n^2+(n-1)R. \tag{1}
+\end{equation*}
+
+If $b\to\beta\in(0,1]$ and $R=o(n^2)$, the lower and upper endpoints of the strict violation interval, divided by $n$, converge respectively to $c(\beta)$ and $\beta$, where
+
+\begin{equation*}
+c(b)=\frac{\sqrt{9+18b-3b^2}-(3+b)}2 .
+\end{equation*}
+
+More precisely, the number of violating ranks is $n[b-c(b)]+O_\beta(1+R/n)$. These conclusions hold even for a sequence of parameters $\theta=\theta_n$. Both terms on the right of (1) have optimal order over the stated class. \end{theorem}
+Sharpness of the transition refers to the limiting endpoints, with no sign prescribed at a zero of the limiting profile.
+
+
+\begin{table}[htbp]
+\centering
+\caption{Limiting relative ranks of the first and last strict violations and the fraction of ranks between them.}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Geometry & First & Last & Fraction \\
+\midrule
+Diameter $n-o(n)$ & $\sqrt6-2$ & $1$ & $3-\sqrt6$ \\
+Central book, $b=1/2$ & $(\sqrt{69}-7)/4$ & $1/2$ & $(9-\sqrt{69})/4$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+For the first row write the diameter as $n-1-h$ with $h=o(n)$, and take a diametral path. Then $s=n-h$ and $R\le nh$. Smoothness of $b-c(b)$ near 1 gives a count of $(3-\sqrt6)n+O(h+1)$. For the second row take an even $s$, join each of $s$ new vertices to both endpoints of the middle edge, and optionally join one pair of new vertices. The path stays shortest, $n=2s$ and $R=3s/2$. The count is therefore $n(9-\sqrt{69})/4+O(1)$. Joining the pair gives the graph of a tetrahedron with additional triangular pages on one edge, with a path extending from each end of that edge. Varying the page count realizes every fixed $0<\beta<1$.
+
+
+\paragraph{Prior work.}
+Alhevaz, Baghipur, Ganie and Pirzada posed the signless inequality in
+Question~1 for nonpaths and $2\le r\le n$, and gave counterexamples at
+ranks 3 and 4 in their Section~4~\cite{alhevaz}. Their Conjecture~1 has a
+different right-hand side. Restricting our count to the ranks of Question~1
+changes it by at most one. Zhang, Wang and Miao established the bound
+for specified families of diameter three and four~\cite{zhang}.
+For $T-D$ on graphs of diameter $n-o(n)$, the profile $F_1$ and its
+lower transition were obtained in~\cite{path}. The midpoint mass in the
+present model produces a second branch and an interior upper transition.
+
+
+\section{Proof of Theorem 1}
+
+\subsection*{Move the off-path vertices to the midpoint}
+ For any symmetric matrix $M$, the maximum of $\operatorname{tr}(PM)$ over rank-$r$ orthogonal projections $P$ is its sum of the largest $r$ eigenvalues. In an eigenbasis, the diagonal entries of $P$ lie between zero and one and sum to $r$. Selecting the leading $r$ eigenvectors attains the maximum.
+
+For an unordered pair $i,j$, put $v_\pm=e_i\pm e_j$. Its coefficient matrix in $T+\theta D$ is
+
+\begin{equation*}
+B_{ij}=\tfrac{1+\theta}{2}v_+v_+^\top+
+       \tfrac{1-\theta}{2}v_-v_-^\top .
+\end{equation*}
+
+For every $P$, $0\le\operatorname{tr}(PB_{ij})\le2$. Subtracting $W$ leaves a coefficient in $[-1,1]$. Taking maxima for two distance tables gives
+
+\begin{equation*}
+|E_r^\theta(d)-E_r^\theta(d')|\le\sum_{i<j}|d_{ij}-d'_{ij}|. \tag{2}
+\end{equation*}
+
+Give path vertex $i$, $0\le i<s$, the line coordinate $y_i=i-(s-1)/2$. Give each off-path vertex coordinate zero. Put $d^0_{ij}=|y_i-y_j|$. All subsegments of the chosen geodesic realize graph distance, including segments ending at its midpoint. Moving each off-path vertex to $o$ consequently changes a pair distance by at most the sum of the two movement distances. Each vertex occurs in $n-1$ pairs, so (2) costs at most $(n-1)R$.
+
+\subsection*{Bound the cost of replacing the line matrix by its diagonal}
+ Let $D^0=(d^0_{ij})$ and let $H_r$ be the sum of the $r$ largest transmissions of $d^0$. A coordinate projection gives $H_r\le U_r^\theta(d^0)$. For a cut at $t$ between the two extreme coordinates, put $z_i(t)=1$ on the left and $-1$ on the right. Then
+
+\begin{equation*}
+D^0=\frac12\int_{\min y}^{\max y}
+       (\mathbf1\mathbf1^\top-z(t)z(t)^\top)\,dt.
+\end{equation*}
+
+This holds entrywise because the length separating two coordinates is their distance. Both projected rank-one traces in the integrand lie in $[0,n]$. The line has length $s-1$. The variational principle now gives
+
+\begin{equation*}
+0\le U_r^\theta(d^0)-H_r\le |\theta|n(s-1)/2. \tag{3}
+\end{equation*}
+
+\subsection*{Compute the continuous rank profile}
+ In units of $n$, the $s$ path coordinates are the centers of adjacent cells of length $1/n$ filling $[-b/2,b/2]$. Spread the mass $1/n$ at each center uniformly over its cell and keep the other $1-b$ at zero. The resulting probability measure is $\mu=\mathbf1_{[-b/2,b/2]}dx+(1-b)\delta_0$. Its transmission function and half mean transmission are
+
+\begin{equation*}
+t(x)=\int|x-y|\,d\mu(y)=x^2+(1-b)|x|+b^2/4,\qquad
+w=\tfrac12\int t\,d\mu=b^2(3-b)/12 .
+\end{equation*}
+
+Write $h(a)$ for the integral of the largest mass $a$ of transmissions, allowing fractional selection of the atom. Transmissions increase with $|x|$. For $a\le b$ the selected mass occupies the outer two intervals down to $|x|=(b-a)/2$. For $a\ge b$ it includes the whole continuous part and mass $a-b$ at zero. Integration gives
+
+\begin{equation*}
+h(a)=
+\begin{cases}
+ba/2-a^2/4+a^3/12,&a\le b,\\
+2w-(1-a)b^2/4,&a\ge b.
+\end{cases}
+\end{equation*}
+
+Subtracting $w+a^3/6$ gives the two factorizations of $F_b$ in the theorem.
+
+To bound the discretization error, couple a discrete normalized position $X=y_i/n$ with its spread position $Y$. Then $\mathbb E|X-Y|=b/(4n)$. On this joint probability space, optimize over selectors $0\le f\le1$ with $\mathbb E f=a$. For an independent copy denoted by primes, the selected transmission minus half the mean is the supremum of
+
+\begin{equation*}
+\tfrac12\mathbb E[(f+f'-1)|X-X'|] .
+\end{equation*}
+
+Conditioning $f$ on $X$ recovers the discrete optimization, whose optimum at $a=r/n$ is $(H_r-W(d^0))/n^3$. Conditioning on $Y$ gives $h(a)-w$ for the analogous expression in $Y$. Since $|f+f'-1|\le1$, the two optima differ by at most $\mathbb E|X-Y|$. The cost in original units is at most $bn^2/4$.
+
+Finally $\binom{r+2}{3}-r^3/6=r^2/2+r/3$. This correction and the spectral increment in (3) enter with opposite signs. Their combined absolute value is at most $\max\{n(s-1)/2,r^2/2+r/3\}$. Adding the discretization cost gives at most $n^2$ for $n\ge2$. Applying (2) proves (1).
+
+\subsection*{Locate the endpoints}
+ On the first branch the quadratic factor is strictly increasing for $a\ge0$, has value $b^2-3b<0$ at zero, and value $3b^2>0$ at $b$. Its positive root is $c(b)$. On the second branch the bracket is at least $3b^2$. Hence $F_b$ is strictly positive precisely on $(c(b),b)$ and strictly negative elsewhere away from its two zeros.
+
+For $b$ in a compact subinterval of $(0,1]$, the gap $b-c(b)$ is bounded below. On the first branch,
+$12|F_b|=|b-a||a-c(b)|(a+b+3+c(b))$, and the larger of the first two factors is at least half the gap. On the second branch $12|F_b|\ge3b^2|a-b|$. Thus the sign from (1) is decisive except within $O_\beta(1+R/n)$ ranks of either zero. Counting the grid points between them proves the count. Writing $\lambda_1\ge\cdots\ge\lambda_n$ for the eigenvalues of $T+\theta D$, the differences $E_{r+1}^\theta-E_r^\theta=\lambda_{r+1}-\binom{r+2}{2}$ strictly decrease, so every finite strict violation set is an integer interval, possibly empty. When $R=o(n^2)$ it contains ranks in every fixed interior subinterval for all sufficiently large $n$. This proves endpoint convergence.
+
+\subsection*{Sharpness of the error order}
+ On the path, $s=n$, $R=0$ and $F_1(1)=0$. At full rank the trace is $2W$, for every $\theta$. Using $W(P_n)=(n^3-n)/6$ gives $E_n^\theta=-n(n+1)/2$, which forces the $n^2$ term.
+
+To see the effect of $R$, take an odd spine of $s$ vertices, set $n=2s$, attach a stem of length $\ell$ to the central vertex, and attach the remaining $s-\ell$ leaves to the far end of the stem. Choose $1\ll\ell\ll s$. Then $R=\Theta(n\ell)=o(n^2)$. Each off-path vertex adds its distance from the center to the distance to \emph{every} spine vertex compared with the collapsed table. Distances among off-path vertices can only increase. Thus $W(G)-W(d^0)\ge sR$. At full rank $E_n^\theta$ changes by exactly this Wiener difference. The spectral and discretization estimates bound the collapsed error by $n^2$, so the error on $G$ is at least $sR-n^2=\Omega(nR)$. This proves the asserted order.
+
+\section{An exact certificate on 124 vertices}
+
+Take the path $0,\ldots,61$. Join each of $62,\ldots,123$ to both 30 and 31, and add edge $62\,63$. Let $S=\{0,\ldots,24\}\cup\{37,\ldots,61\}$, $C=V\setminus S$, and $M=T+D$. Summing graph distances gives $W=104996$ and $H=\sum_{i\in S}t_i=126650$, the sum of the 50 largest transmissions. The proposed upper bound at rank 50 is $127096$. Define $A=\mathbf1_S^\top M\mathbf1_S$, $B=\mathbf1_S^\top M\mathbf1_C$, $K=\mathbf1_C^\top M\mathbf1_C$. Their values are $(183300,70000,96684)$.
+
+Project onto the 49-dimensional space of zero-sum vectors supported on $S$ and the perpendicular line spanned by $3\mathbf1_S+\mathbf1_C$. This rank-50 projection has trace against $M$ equal to
+
+\begin{equation*}
+H-\frac A{50}+\frac{9A+6B+K}{9\cdot50+74}
+=\frac{16652500}{131}
+=127096+\frac{2924}{131}.
+\end{equation*}
+
+Thus the off-diagonal distances certify a strict violation where even the largest coordinate trace is short by 446. Independently, exact eigenvalue enclosures give \emph{50, 51 and 52 as the complete set of violating ranks} on this graph.
+
+For the independent spectral calculation, the accompanying verifier groups the two joined page tips and the 60 remaining tips into separate cells, keeping the 62 spine vertices as singletons. It checks the invariant cell-constant space and all 60 complementary page-difference eigenvectors directly against $M$. The 64-dimensional quotient represents the restriction of a symmetric positive semidefinite operator, so its roots are real and nonnegative. The integer Faddeev--LeVerrier recurrence gives its characteristic polynomial and checks the Cayley--Hamilton residual. For a real-rooted polynomial, Descartes' sign count after translation counts the roots strictly above the translation point exactly, with multiplicities. Indeed the variations for $p(x)$ and $p(-x)$ together are at most the degree after zero roots are removed, and the positive and negative roots already exhaust that degree. Integer bisection encloses each quotient eigenvalue to width $1/128$. Sorting the lower and upper endpoints separately bounds every ordered sum and decides all 124 signs.
+
+\begin{thebibliography}{9}
+\bibitem{alhevaz} A. Alhevaz, M. Baghipur, H. A. Ganie and S. Pirzada,
+Brouwer type conjecture for the eigenvalues of distance signless Laplacian matrix of a graph,
+\emph{Linear and Multilinear Algebra} \textbf{69} (2021), 2423--2440.
+\href{https://doi.org/10.1080/03081087.2019.1679074}{doi:10.1080/03081087.2019.1679074}.
+\bibitem{zhang} Y. Zhang, L. Wang and R. Miao,
+Brouwer-type inequality on the distance signless Laplacian eigenvalues of graphs with diameters 3 and 4,
+\emph{Journal of Combinatorial Optimization} (2026).
+\href{https://doi.org/10.1007/s10878-026-01488-3}{doi:10.1007/s10878-026-01488-3}.
+\bibitem{path} D. Garman, \emph{A sharp rank threshold for the distance-Laplacian Brouwer inequality}, research paper no.~10.
+\end{thebibliography}
+\end{document}

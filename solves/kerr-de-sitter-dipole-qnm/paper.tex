@@ -1,0 +1,206 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{hidelinks,pdfauthor={Drew Garman},pdftitle={Rotating Kerr-de Sitter Scalar Dipole Quasinormal Modes: Certified Rotational Split and Damping Enclosures}}
+\newtheorem{theorem}{Theorem}
+\title{Rotating Kerr--de Sitter Scalar Dipole Quasinormal Modes:\\ Certified Rotational Split \& Damping Enclosures}
+\author{Drew Garman\\ \small BeaconLight Research / iDirectShips Consulting}
+\date{November 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We enclose two minimally coupled massless scalar quasinormal frequencies on a closed,
+two-parameter family of slowly rotating, near-Nariai black holes.
+The modes continue a common spherical dipole in the azimuthal sectors
+\(m=\pm1\). Two successive applications of Rouch\'e's theorem isolate
+the angular eigenvalue and the radial resonance. In units of the mean
+exterior horizon radius, the real frequency split lies in
+\([4194175,4196481]\,2^{-48}\) and each damping rate lies in
+\([8388543,8389697]\,2^{-48}\). The proof compares both frequencies on
+the same metric before rounding their difference. A standalone
+integer and rational arithmetic verifier checks the uniform bounds.
+\end{abstract}
+
+\section{The dipole pair}
+Use the Killing time and azimuth of Dias, Eperon, Reall and Santos (DERS)~\cite{ders}, with field dependence \(e^{-i\omega t+im\phi}\). A change to a uniformly rotating azimuth changes the real split. Set the mean of the event and cosmological horizon radii to one, so \(r_+=1-e,\ r_c=1+e\). The independent coordinates of the closed box are
+\[
+  2^{-24}\le e\le 2^{-24}+2^{-37},\qquad
+  2^{-27}\le a\le 2^{-27}+2^{-38}.
+\]
+This choice keeps both branches at positive real frequency and resolves their separation with a low-order comparison operator. If the mean horizon radius is a length \(b_0\), the tabulated frequencies are \(b_0\omega_{\rm physical}\) and the quoted spin is \(a_{\rm physical}/b_0\).
+
+\begin{theorem}
+For every parameter pair in the stated box, each sector \(m=\pm1\)
+has one simple separated resonance on the continued dipole branch in
+the scaled frequency disk defined below. Both frequencies have positive
+real part and negative imaginary part. Their enclosures and those of
+their difference are given in Table~\ref{tab:results}.
+\end{theorem}
+
+\begin{table}[htbp]
+\centering
+\caption{Uniform frequency enclosures. Multiply each endpoint by \(2^{-48}\).
+The difference is evaluated at a common pair \((e,a)\).}
+\label{tab:results}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Observable & Lower numerator & Upper numerator\\
+\midrule
+\(\operatorname{Re}\omega_{+1}\) & 24291258 & 24295120\\
+\(\operatorname{Re}\omega_{-1}\) & 20095930 & 20099792\\
+\(-\operatorname{Im}\omega_m\), either sector & 8388543 & 8389697\\
+\(\operatorname{Re}(\omega_{+1}-\omega_{-1})\) & 4194175 & 4196481\\
+\(\operatorname{Im}(\omega_{+1}-\omega_{-1})\) & \(-129\) & 129\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Each interval has width less than \(2^{-32}\). The \(m=+1\) mode
+oscillates faster in the specified frame. Either ordering of the damping
+rates is consistent with the bounds. A global spectral gap estimate
+would require control of other branches.
+
+\section{Geometry and the separated equations}
+
+Write \(p=1-e^2,\ h=\Lambda/3,\ d=ha^2,\ \Xi=1+d\). Equating coefficients of the horizon polynomial gives
+\[
+ h=\frac{1-a^2/p}{4-p+a^2},\qquad b=-\frac{a^2}{hp},\qquad M=h(p-b),
+\]
+\[
+ \Delta_r=(r^2+a^2)(1-hr^2)-2Mr
+         =h[e^2-(r-1)^2](r^2+2r+b).
+\]
+Here \(h,p,M>0\). The last quadratic is negative at zero and positive at \(1-e\). It has one negative root and one positive inner horizon below \(r_+\). The two exterior horizons are distinct and simple throughout the target box.
+
+Let \(z=\cos\theta,\ D=1+dz^2\), and let \(\lambda\) be the common separation constant. The scalar equations are
+\[
+ \big((1-z^2)D S_\theta'\big)'
+ +\left[\lambda-\frac{\Xi^2[m-a\omega(1-z^2)]^2}{(1-z^2)D}\right]S_\theta=0,
+\]
+\[
+ (\Delta_r R')'
+ +\left[\frac{\Xi^2[(r^2+a^2)\omega-am]^2}{\Delta_r}-\lambda\right]R=0.
+\]
+Primes are taken in the respective independent variables. These are equations (4.42a,b) of Ref.~\cite{ders} with their \(\chi=az\) and \(K=\lambda\).
+
+\subsection{Angular regularity}
+
+Put \(S_\theta=\sqrt{1-z^2}\,y(z)\) for \(|m|=1\). The coefficients of \(Ay''+By'+Cy=0\) become
+\[
+\begin{aligned}
+ A&=(1-z^2)D,\\
+ B&=(1-z^2)D'-4zD,\\
+ C&=\lambda-2D-zD'
+ +(-d+\Xi m a\omega)\,[D+\Xi(1-m a\omega(1-z^2))]/D .
+\end{aligned}
+\]
+The last term follows by factoring \(D^2-\Xi^2(1-ma\omega(1-z^2))^2\) and cancelling \(1-z^2\). An analytic \(y\) at each pole selects the regular angular solution. At \(a=0\), \(y=1,\lambda=2\) gives the two \(\ell=1\) spherical harmonics after restoring the angular factors.
+
+\subsection{Radial radiation conditions}
+
+Put \(x=(r-1)/e,\ g=\Delta_r/e^2=(1-x^2)G\) and define
+\[
+\begin{aligned}
+ G&=h(3+4ex+e^2x^2)-a^2/p,\\
+ v&=\frac{\Xi}{e}[(1+a^2)\omega-am],\\
+ U&=\frac{\Xi}{e}[(r^2+a^2)\omega-am]=v+\Xi\omega(2x+ex^2).
+\end{aligned}
+\]
+The radial equation is \((gR')'+(U^2/g-\lambda)R=0\). Write \(R=\exp(f)y\) with \(g f'=ixU\). At \(x=-1\) this selects the ingoing wave at the future event horizon, and at \(x=+1\) it selects the outgoing wave at the future cosmological horizon. In inward distance at either endpoint the selected power is \(-iU(\pm1)/(2G(\pm1))\). Indeed the logarithmic derivative there uses \(-iU/g\) on the left and \(+iU/g\) on the right.
+
+The transformed coefficients are
+\[
+ A=(1-x^2)G,\qquad B=g'+2ixU,\qquad C=i(xU)'+U^2/G-\lambda .
+\]
+Their pole cancellations retain the frequency-dependent horizon shifts. The second Frobenius exponent of \(y\) is \(iU(\pm1)/G(\pm1)\). The checker bounds \(\operatorname{Re}U(\pm1)>0\) and \(G(\pm1)>0\) throughout the search disk. The exponent thus has nonzero imaginary part and the analytic branch at each end is unique.
+
+\section{Counting the two coupled eigenvalues}
+
+Use the algebra \(X=\{y=\sum c_n x^n:\sum |c_n|\,2^n<\infty\}\), also with \(z\) in place of \(x\). Its norm is submultiplicative. Use the operator domain with \(\sum(1+n^2)|c_n|2^n<\infty\). Both \(D\) and \(G\) have inverses in \(X\) because the checker bounds \(\|D-1\|,\|G-1\|<1\). The only singularities in the closed radius-two disks are the two endpoints of each ODE. A regular solution of both endpoint conditions continues holomorphically to a slightly larger disk. Indeed, continuation around either endpoint fixes the chosen solution, those loops generate the monodromy in the disk, and the remaining coefficient singularities lie strictly outside. Hence every such solution belongs to the stated domain. Conversely, a solution in that domain is analytic at both endpoints.
+
+Set \(v_0=(\sqrt7-i)/2,\ H=2^{-18},\ L=2^{-42}\). Work on \(|v-v_0|\le H,\ |\lambda-2|\le L\). The constant-row comparison functions and the diagonals for positive Taylor degrees are
+
+\[
+\begin{array}{lll}
+ & F & d_n \quad(n\ge1)\\
+\text{Angular} & \lambda-2 & -n(n+3)\\
+\text{Radial} & v^2+iv-2 & -n^2+i\sqrt7\,n .
+\end{array}
+\]
+
+For example the radial limit at \(a=e=0,\lambda=2\) has principal coefficient \(1-x^2\) and transport coefficient \((-2+2iv)x\). Its constant solution at \(v_0\) gives the positive-frequency fundamental Nariai mode. The limit uses the regular scaled coefficients. Physical black holes in the theorem all have \(e>0\).
+
+For both operators \(|d_n|\ge n^2\). Let \(Q\) drop the constant coefficient, \(P=I-Q\), and let \(T\) divide each positive-degree coefficient by \(d_n\). Suppose \(\delta_A,\delta_B\) bound the coefficient deviations from the base principal and transport terms, and \(\eta\) bounds \(\|C-F\|\). For \(\mathcal L=A\partial^2+B\partial+C\) on the full parameter disks,
+\[
+ \|(\mathcal L T-I)|_{QX}\|
+ \le q=\frac{1+\delta_A}{2^2}+\frac{\delta_B}{2}+\sup|F|+\eta .
+\]
+In the base operator the only off-diagonal column entry is \(n(n-1)x^{n-2}\), costing at most \(1/2^2\) after division by \(d_n\). The derivative bounds on each preconditioned column give the remaining terms. This estimate includes every Taylor degree and the constant row.
+
+If \(q<1\), the positive-degree block \(Q\mathcal L T\) has inverse norm at most \(1/(1-q)\). A nonzero solution must have nonzero constant coefficient, so normalize it to one. Elimination gives the scalar equation
+\[
+  s=P C-P\mathcal L T(Q\mathcal L T)^{-1}QC=0,\qquad
+  |s-F|\le\eta/(1-q).
+\]
+Here \(\|P\mathcal L T\|\le q\) on \(QX\) and \(\|QC\|\le\eta\). The inverse is holomorphic by its norm-convergent Neumann series.
+
+First hold \(v\) fixed. On the angular circle \(|\lambda-2|=L\), \(|F|=L\). Rouch\'e gives one zero counted with multiplicity. Its simplicity and uniqueness give a holomorphic choice \(\lambda_m(v)\) across the frequency disk by the implicit function theorem. Next insert this exact eigenvalue into the radial Schur equation. On \(|v-v_0|=H\) the radial comparison satisfies \(|F|\ge H(\sqrt7-H)\) by its two roots. A second application of Rouch\'e gives one simple zero \(v_m\) on this angular branch. The bounds hold for \(0\le a\le a_{\max},\ 0\le e\le e_{\max}\) in the scaled equations. Thus both branches continue to the same radial frequency at \(a=0\), where their angular equations coincide.
+
+\subsection{Arithmetic behind the contour tests}
+
+The verifier constructs the coefficient bounds directly from the displayed operators. For example, with \(s=2,\ V=3/2+H,\ u=\|U-v\|,\ u'_* \ge \|U'\|,\ k=\|G-1\|,\ k'_*\ge\|G'\|\), its radial majorants are
+\[
+\begin{aligned}
+ \delta_A&=(1+s^2)k,\\
+ \delta_B&=2sk+(1+s^2)k'_*+2s(H+u),\\
+ \eta&=u+su'_*+L+[u(2V+u)+V^2k]/(1-k).
+\end{aligned}
+\]
+For example the last quotient bounds \(\|U^2/G-v^2\|\) after subtracting \(v^2G\) in the numerator. The angular calculation uses the factored expression for \(C\) above and \(\|D^{-1}\|\le1/(1-ds^2)\). All geometric intervals use directed rounding on the \(2^{-120}\) grid. Norm majorants use exact rational arithmetic and the only square root uses integer square root with verified endpoints.
+
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Strict upper bound & Angular & Radial\\
+\midrule
+Complement error \(q\) & \(257/1024\) & \(257/1024\)\\
+Schur error / lower boundary modulus & \(11/1024\) & \(311/1024\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Finally define \(c=a/(1+a^2),\ t=e/[\Xi(1+a^2)]\). The exact frequencies are \(\omega_m=mc+t v_m\). At each parameter pair the complex split lies in the disk of radius \(2tH\) about \(2c\), since the two errors \(v_m-v_0\) each have modulus less than \(H\). Computing the difference in this order cancels the shared center before interval rounding. Table~\ref{tab:results} rounds the resulting boxes outward again to denominator \(2^{48}\).
+
+
+\section{Relation to prior work and reproducibility}
+Dias et al.~\cite{ders} studied slowly decaying Kerr--de Sitter modes,
+and Novaes et al.~\cite{novaes} developed near-extremal expansions for
+the angular eigenvalues and quasinormal frequencies. Here the signed
+interval for the exact split holds throughout a specified finite box.
+The fixed-point interval operations follow Paper~6~\cite{scc}. The
+Taylor-space complement inverse used for a radial gravitational
+quadrupole in Paper~8~\cite{nohair} is applied here first to the angular
+problem and then along its frequency-dependent eigenvalue branch.
+
+The accompanying \texttt{verify\_kerr\_ds.py} evaluates the arithmetic
+hypotheses of the proof. Its negative control changes the discriminant
+from \(7\) to \(7+2^{-16}\), which gives the perturbed disk center a
+residual of \(2^{-18}\) in the radial comparison polynomial.
+\texttt{VERIFY.md} records both runs and the release checksums.
+
+\begin{thebibliography}{9}
+\bibitem{ders} O.~J.~C. Dias, F.~C. Eperon, H.~S. Reall and J.~E. Santos,
+Strong cosmic censorship in de Sitter space,
+\emph{Phys. Rev. D} \textbf{97}, 104060 (2018).
+\url{https://doi.org/10.1103/PhysRevD.97.104060}.
+\bibitem{novaes} F. Novaes, C. Marinho, M. Lencs\'es and M. Casals,
+Kerr-de Sitter quasinormal modes via accessory parameter expansion,
+\emph{J. High Energy Phys.} \textbf{05}, 033 (2019).
+\url{https://doi.org/10.1007/JHEP05(2019)033}.
+\bibitem{scc} D. Garman, Paper~6, scalar strong cosmic censorship
+certificate for Reissner--Nordstr\"om--de Sitter, Zenodo.
+\url{https://doi.org/10.5281/zenodo.24678343}.
+\bibitem{nohair} D. Garman, Paper~8, cosmic no-hair certificate for
+the Schwarzschild--de Sitter gravitational quadrupole, Zenodo.
+\url{https://doi.org/10.5281/zenodo.24678345}.
+\end{thebibliography}
+\end{document}
