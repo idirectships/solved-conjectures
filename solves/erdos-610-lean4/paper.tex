@@ -1,0 +1,167 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\title{Clique transversals in Erd\H{o}s problem \#610\\
+\large A Lean 4.33.1 sub-portion formalization, a middle-range reduction,
+and a counterexample to the proof recipe for Lemma 7}
+\author{Drew Garman\\BeaconLight Research\\iDirectShips Consulting}
+\date{November 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+\textbf{Paper \#21. SUB-PORTION ONLY.}
+For graphs on $n\ge2$ vertices we formalize a saving of order $\sqrt n$
+in the clique transversal number, and a saving of $\sqrt{n\log n}/8$
+for triangle-free graphs. We reduce the unrestricted bound to graphs in
+a middle range of maximum degrees. The unrestricted Erd\H{o}s \#610
+bound remains open in this formalization. The problem catalogue records
+the inequality as a consequence of the clique-coloring theorem of Joret,
+Micek, Reed and Smid (JMRS) \cite{bloom,jmrs}. We formalize this implication
+with the coloring estimate as a hypothesis. A separate construction
+identifies a failure of the reverse encoding proposed for JMRS Lemma~7.
+\end{abstract}
+
+\section{Two unconditional bounds}
+Let $G$ be a finite simple graph with $n\ge2$ vertices and maximum degree
+$d$. A transversal meets every inclusion-maximal clique of size at least
+two. Isolated vertices therefore impose no constraint. On graphs without
+isolated vertices, \code{transversal_iff_of_no_isolated} proves agreement
+with the convention of meeting every maximal clique. Write $\tau(G)$ for
+the minimum transversal size and $r=\sqrt{n\log n}$, with natural
+logarithm. The target is a single $c>0$ such that $\tau(G)\le n-cr$ for
+every such graph. The Lean bounds produce a transversal $T$. The equivalence
+\code{cliqueTransversalNumber_le_iff} identifies $\tau(G)\le b$ with
+the existence of such a $T$ of size at most $b$.
+
+\begin{theorem}
+Every $G$ has $\tau(G)\le n-(\sqrt{4n+1}-1)/2$.
+If $G$ is triangle-free, then $\tau(G)\le n-r/8$.
+\end{theorem}
+\begin{proof}
+Call a set avoiding if it contains no maximal clique of size at least two.
+Its complement is a transversal. Every independent set is avoiding, as
+is every open neighborhood $N(v)$, since $v$ extends every clique therein.
+The closed neighborhoods of a maximum independent set cover the graph.
+Writing $\alpha$ for its size gives $n\le\alpha(d+1)$. The larger of that
+set and a maximum-degree neighborhood has size $a$ with $n\le a(a+1)$.
+Solving the quadratic proves the first bound (\code{Basic.lean:131}).
+
+If $G$ is triangle-free, every neighborhood is independent, so $d\le\alpha$.
+The count in \code{triangleFree_occupancy} gives
+\[
+ nk\le\alpha\bigl(k(1+2^k)+4d\bigr).
+\]
+Choose $k=1+\lfloor(\log_2\alpha)/2\rfloor$. The formal estimates give
+$k(1+2^k)\le8\alpha$ and $\log n\le4k$. Hence
+$n\log n\le48\alpha^2\le64\alpha^2$. Taking the complement of a maximum
+independent set proves the second bound (\code{TriangleFree.lean:256}).
+\end{proof}
+
+\section{The middle-range reduction}
+Put $s=r/8$. A neighborhood gives a saving of $s$ when $d\ge s$.
+The independent-set cover gives the same saving when $(d+1)s\le n$.
+After the triangle-free case, the remaining graphs contain a triangle
+and satisfy both strict inequalities
+\[
+ d<s,\qquad n<(d+1)s.
+\]
+If each such graph has an avoiding set of size at least $cr$ for a fixed
+$c>0$, every graph admits a saving of $\min(c,1/8)r$.
+This is \code{transversalBound_of_middle_range}.
+
+The refinement \code{transversalBound_of_middle_range_cliques} adds a
+restriction to the premise. Set $j=\lfloor(\log_2 n)/8\rfloor$.
+Each $W$ of size at least $n/2$ must contain a maximal clique of $G$ of
+size in $[3,2^{2(j+1)}+1]$ and one of size in $[2,\lceil\log n\rceil+1]$.
+The witnesses may coincide. If either interval lacks a witness in some
+$W$, the formal clique-size estimates supply an avoiding set directly.
+The resulting uniform saving is $\min(c,1/864)r$.
+
+\paragraph{Deduction from degree coloring.}
+Suppose there are $C>0$ and a cutoff $D_0$ such that every graph of
+maximum degree $d\ge D_0$ admits a clique coloring with $k\le Cd/\log d$
+colors. Such a coloring uses at least two colors on each nontrivial
+maximal clique. In the middle range with $d\ge\max(2,D_0)$ the proof
+obtains $n\le d^8$, so $\log n\le8\log d$. Combining this with $d<r/8$
+gives $kr\le8Cn$. A largest color class is avoiding and has size at
+least $n/k$. For $d<\max(2,D_0)$ the independent-set cover suffices
+uniformly, since $r\le n$ and $d+1\le D_0+3$. Thus
+\code{transversalBound_of_degree_coloring} derives the target from
+the eventual degree estimate of published JMRS Theorem~1. Its Lean
+statement takes the estimate as an explicit hypothesis.
+
+\section{Why the old assignment has no index}
+The staged proof of JMRS Lemma~7 \cite{jmrs} adapts a reconstruction
+log from Molloy \cite{molloy}. At a step centered at $v$, each $u\in N(v)$
+receives either Blank or an ordinary color absent from
+$N(u)\setminus N(v)$. Denote this modified list by $L_u^v$. The exterior
+colors stay fixed, so the lists survive resampling. Reconstruction also
+requires an index for the \emph{old} assignment in the proposed domain.
+
+\begin{theorem}
+For every integer $D\ge1024$ and real $0<\varepsilon\le1$, put
+\[
+ q=\left\lfloor(1+\varepsilon)D/\log D\right\rfloor,\qquad
+ L=D^{\varepsilon/2}.
+\]
+There is a graph of maximum degree exactly $D$ with a legal resampling
+from the all-blank state at a flawed hub $w$ to a partial clique coloring
+$\sigma$. At a neighbor $v$ the state $\sigma$ has flaw $B_v$, yet
+its neighborhood assignment lies outside $\prod_{u\in N(v)}L_u^v$.
+Every permitted resampling at $v$ leaves both $B_v$ and $Z_v$ false there.
+\end{theorem}
+\begin{proof}
+Take a complete graph on $D+1$ vertices with a center $v$, a hub $w$, an
+inner vertex and a guard for each color, and $D-2q-1$ padding vertices.
+Delete precisely the edges from $v$ to the guards. For these parameters
+$2q+1\le D$ and $1<L\le q+1$. In the all-blank state the hub has flaw
+$Z_w$: the sum over ordinary colors of eligible blank-neighbor counts is
+$qD>L(q+1)/10$. Resample there, assigning each inner vertex and its
+guard their shared color and leaving all other vertices blank.
+The blank universal hub belongs to every maximal clique, so the partial
+coloring is valid.
+
+Every ordinary color now occurs in $N(v)$, leaving a list of size $1<L$
+at $v$. This is $B_v$. Each neighbor of $v$ sees a guard of every color
+outside $N(v)$. Its modified list consists solely of Blank, although the
+old inner vertices carry colors. After the only allowed assignment, the
+center has $q+1$ available entries. The guards retain their colors, so
+each ordinary color contributes zero eligible blank neighbors to the
+$Z_v$ sum. These are the list and flaw facts established in
+\code{RecolorExample.missing_log_index}.
+\end{proof}
+
+The counterexample refutes the proof recipe \emph{Molloy's COLOURS log
+taken verbatim with $L_u$ replaced by $L_u^v$}. Neither the statement of
+Lemma~7 nor JMRS Theorem~1 is refuted. By inspection, the Lean predicates
+match the staged lists, resampling rule and flaws. Reading the COLOURS
+field as indexing the old assignment among the list assignments that
+exhibit the relevant flaw, both flaw subsets are empty here. That
+inference uses Molloy's log definition. Lean checks the list and flaw
+facts and forward preservation of partial clique colorings. The log
+definition and its correspondence with the model are outside the
+formalization. The audit did not verify the section locator (\S3.3)
+for Molloy's log or compare later versions of the JMRS proof.
+
+\section{Verification record}
+Kernel replay covered six project modules with zero Lean errors.
+Separately, all 19 \texttt{\#print axioms} queries in the root module
+reported exactly \code{propext}, \code{Classical.choice} and
+\code{Quot.sound}. Lean 4.33.1 has toolchain commit \code{819816b2}.
+The dependency manifest pins Mathlib at revision \code{0df444a3}
+(abbreviated). The release SHA-256 receipts identify the project sources.
+Reproduction commands and the audit's dependency-checkout note appear in
+\code{VERIFY.md}.
+
+\begin{thebibliography}{9}
+\bibitem{jmrs} G. Joret, P. Micek, B. Reed and M. Smid,
+\emph{Tight bounds on the clique chromatic number}.
+Staged proof of Lemma~7, \url{https://arxiv.org/abs/2006.11353v2}.
+\bibitem{molloy} M. Molloy, \emph{The list chromatic number of graphs
+with small clique number}. J. Combin. Theory Ser. B \textbf{134}
+(2019), 234--264.
+\bibitem{bloom} T. F. Bloom, Erd\H{o}s Problem \#610.
+\url{https://www.erdosproblems.com/610}.
+\end{thebibliography}
+\end{document}
