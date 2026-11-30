@@ -1,0 +1,11 @@
+'GR15.horizon_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GR15.q_partner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GR15.potential_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GR15.uncharged_branches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GR15.below_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GR15.above_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GR15.fundamental_hierarchy' does not depend on any axioms
+'GR15.window_inversion' does not depend on any axioms
+'GR15.slice_monotone' does not depend on any axioms
+'GR15.de_sitter_ladder' does not depend on any axioms
+'GR15.scc_slices' does not depend on any axioms

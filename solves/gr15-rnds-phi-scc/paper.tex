@@ -1,0 +1,166 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{hidelinks,pdfauthor={Drew Garman},pdftitle={Exact Coupled Gravito-Electromagnetic Purely Damped Quasinormal Modes and Strong Cosmic Censorship on Reissner-Nordstrom-de Sitter Black Holes}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{remark}{Remark}
+\title{Exact Coupled Gravito-Electromagnetic ($\Phi_\pm$) Purely Damped\\ Quasinormal Modes and Strong Cosmic Censorship on\\ Reissner--Nordstr\"om--de Sitter Black Holes}
+\author{Drew Garman\\ \small BeaconLight Research / iDirectShips Consulting}
+\date{November 30, 2026}
+\begin{document}
+\sloppy
+\maketitle
+\begin{abstract}
+On a static subextremal Reissner--Nordstr\"om--de Sitter (RNdS) black hole ($a = 0$, $Q > 0$, $\Lambda > 0$), linearized coupled gravitational and electromagnetic perturbations separate exactly into two decoupled master fields $\Phi_+$ and $\Phi_-$ governed by the Chandrasekhar--Mellor--Moss--Kodama--Ishibashi potentials with coupling roots $q_\pm = 3M \pm \sqrt{9M^2 + 4(\ell-1)(\ell+2)Q^2}$. Using an AST-gated, zero-float integer-dyadic Frobenius and Taylor-chart shooting engine on a $2^{-120}$ outward-rounded grid, we isolate and certify $36$ simple purely damped quasinormal modes across the neutral massless scalar $S$ and the coupled gravito-electromagnetic sectors $\Phi_+, \Phi_-$ for angular degrees $\ell \in \{2, 3, 4\}$ (fundamentals plus an $\ell = 2$ overtone window) on three near-extremal charge slices ($r_+ = 1$, $r_c = 30$, $r_- \in \{3/4, 13/16, 57/64\}$; box radius $2^{-40}$, independently cross-checked at radius $2^{-44}$ and higher series order). For every mode we certify a sign change and nonvanishing derivative of the exterior Wronskian $D(s)$ together with a strictly nonzero interior Wronskian $J(s)$, proving transmission of the singular Cauchy-horizon component. Across all slices and $\ell \in \{2, 3, 4\}$ we establish the strict fundamental hierarchy $\beta_S(\ell) < \beta_{\Phi_+}(\ell) < \beta_{\Phi_-}(\ell)$, strict monotonicity in charge $\beta_A < \beta_B < \beta_C$, an explicit Strong Cosmic Censorship window on slice~B where $\beta_S(\ell=2) \in [457487, 457488]/10^6 < 1/2 < \beta_{\Phi_+}(\ell=2) \in [686232, 686234]/10^6 < \beta_{\Phi_-}(\ell=2)$, an $\ell = 2$ overtone-window inversion $\beta_{\Phi_+} < \beta_S < \beta_{\Phi_-}$, and de Sitter ladder closeness $|\beta_S(\ell+1) - \beta_{\Phi_+}(\ell)| < 10^{-5}$. All algebraic identities and transcribed enclosure inequalities are additionally verified in Lean~4.33.1 (\texttt{Challenge/Basic.lean}, 11 theorems, \texttt{0 sorry}, \texttt{0 native\_decide}).
+\end{abstract}
+
+\section{Background geometry and master equations}
+
+Consider the four-dimensional static Reissner--Nordstr\"om--de Sitter metric with lapse function
+\[
+f(r) = 1 - \frac{2M}{r} + \frac{Q^2}{r^2} - \frac{\Lambda}{3} r^2 = \frac{\Delta(r)}{r^2}, \qquad h := \frac{\Lambda}{3} > 0.
+\]
+In the subextremal regime with three positive horizons $0 < r_- < r_+ < r_c$, the absence of a cubic term in $\Delta(r) = -h r^4 + r^2 - 2Mr + Q^2$ forces the fourth root to be $r_4 = -\Sigma$, where $\Sigma := r_- + r_+ + r_c$. Writing $P := r_- r_+ + r_+ r_c + r_- r_c$ and $T := r_- r_+ r_c$, the horizon factorization
+\begin{equation}
+\label{eq:quartic}
+\Delta(r) = -h (r - r_-)(r - r_+)(r - r_c)(r + \Sigma)
+\end{equation}
+uniquely determines the physical parameters in terms of the horizon radii:
+\[
+h = \frac{1}{\Sigma^2 - P}, \qquad M = \frac{h}{2}(\Sigma P - T), \qquad Q^2 = h T \Sigma,
+\]
+with positive surface gravities $\kappa_i = \frac{1}{2}|f'(r_i)| = |\Delta'(r_i)|/(2 r_i^2)$ for $i \in \{-, +, c\}$.
+
+For purely damped perturbations with time dependence $e^{-s t}$ ($s > 0$, i.e.\ $\omega = -i s$), the neutral massless scalar field satisfies
+\begin{equation}
+\label{eq:scalar}
+\frac{d}{dr}\!\left(\Delta(r)\frac{d\phi}{dr}\right) = \left(\frac{r^4 s^2}{\Delta(r)} + \ell(\ell+1)\right)\phi.
+\end{equation}
+For coupled gravitational and electromagnetic perturbations of angular degree $\ell \ge 2$, the axial (and isospectral polar) perturbations decouple into two master fields $\Phi_\pm$ satisfying~\cite{Chandra,MellorMoss,KodamaIshibashi}
+\begin{equation}
+\label{eq:master}
+\left(f(r)\frac{d}{dr}\right)^2 \Phi = \bigl(s^2 + V(r)\bigr)\Phi, \qquad
+V(r) = \frac{f(r)}{r^2}\!\left[\ell(\ell+1) - \frac{q}{r} + \frac{4Q^2}{r^2}\right],
+\end{equation}
+where $\mu^2 := (\ell-1)(\ell+2) = \ell(\ell+1) - 2$, and $q$ solves the quadratic coupling equation
+\begin{equation}
+\label{eq:qquad}
+q^2 - 6 M q - 4 \mu^2 Q^2 = 0, \qquad q_\pm = 3M \mp \sqrt{9M^2 + 4\mu^2 Q^2}.
+\end{equation}
+Here we label $\Phi_+$ by the smaller root $q_+ = 3M - \sqrt{9M^2 + 4\mu^2 Q^2} < 0$ (which reduces to the electromagnetic potential $q = 0$ as $Q \to 0$) and $\Phi_-$ by the larger root $q_- = 3M + \sqrt{9M^2 + 4\mu^2 Q^2} > 0$ (which reduces to the Regge--Wheeler gravitational potential $q = 6M$ as $Q \to 0$). The cosmological constant $\Lambda > 0$ enters~\eqref{eq:master} solely through $f(r)$.
+
+Under the inversion $u = 1/r$, the tortoise derivative becomes $f\,\frac{d}{dr} = d(u)\,\frac{d}{du}$ with the degree-$4$ polynomial
+\[
+d(u) := -u^2 f(1/u) = -Q^2(u - u_c)(u - u_+)(u - u_-)(u - u_4),
+\]
+where $u_i = 1/r_i$ and $u_4 = -1/\Sigma$. Then $V(1/u) = -d(u)\,g(u)$ with $g(u) = (\mu^2 + 2) - q u + 4Q^2 u^2$, so both~\eqref{eq:scalar} (in $r$) and~\eqref{eq:master} (in $u$) reduce to first-order Fuchsian systems with polynomial coefficients and four regular singular points at the four roots of $\Delta$.
+
+\section{Main certified theorem}
+
+Fix units $r_+ = 1$, $r_c = 30$, and define three near-extremal charge slices by $r_- = x_0$:
+\begin{align*}
+\text{Slice A: } x_0 &= \frac{3}{4} \; \Bigl(\frac{Q^2}{M^2} \approx 0.980\Bigr), &
+\text{Slice B: } x_0 &= \frac{13}{16} \; \Bigl(\frac{Q^2}{M^2} \approx 0.990\Bigr), \\
+\text{Slice C: } x_0 &= \frac{57}{64} \; \Bigl(\frac{Q^2}{M^2} \approx 0.998\Bigr).
+\end{align*}
+Around each slice, let $\mathcal{B}(x_0)$ denote the closed parameter box $|r_- - x_0| \le 2^{-40}$, $|r_c - 30| \le 2^{-40}$ (with $r_+ = 1$). Let $\beta := s/\kappa_-$ denote the per-mode Christodoulou--Strong Cosmic Censorship exponent.
+
+\begin{theorem}[Certified RNdS $\Phi_\pm$ and scalar purely damped modes]
+\label{thm:main}
+For every slice $X \in \{A, B, C\}$, every parameter pair $(r_-, r_c) \in \mathcal{B}(x_0)$, and each of the $12$ modes $\{S, \Phi_+, \Phi_-\} \times \{\ell \in \{2, 3, 4\}\text{ fundamental};\, \ell = 2\text{ overtone window}\}$ ($36$ modes in total):
+\begin{enumerate}
+  \item \emph{Existence, simplicity, and transmission.} The exterior Wronskian $D(s)$ of the regular event-horizon and cosmological-horizon Frobenius solutions is $C^1$ on an explicit dyadic bracket $[s_{\mathrm{lo}}, s_{\mathrm{hi}}]$ of width $2^{-24}$, changes sign strictly across the endpoints, and satisfies $\mathrm{d}D/\mathrm{d}s \ne 0$ uniformly on $[s_{\mathrm{lo}}, s_{\mathrm{hi}}]$. Hence $[s_{\mathrm{lo}}, s_{\mathrm{hi}}]$ contains a unique simple purely damped quasinormal mode $s$. Moreover, the interior Wronskian $J(s)$ of the event-horizon and smooth Cauchy-horizon Frobenius solutions is strictly nonzero on $[s_{\mathrm{lo}}, s_{\mathrm{hi}}]$, so the singular Cauchy-horizon component $(r - r_-)^{+s/(2\kappa_-)}$ has nonzero transmission amplitude.
+  \item \emph{Fundamental hierarchy.} For every slice $X \in \{A, B, C\}$ and every $\ell \in \{2, 3, 4\}$, the certified outward-rounded enclosures in Table~\ref{tab:beta} are strictly disjoint and satisfy
+  \[
+    \beta_S(\ell) \;<\; \beta_{\Phi_+}(\ell) \;<\; \beta_{\Phi_-}(\ell).
+  \]
+  \item \emph{Strong Cosmic Censorship $\beta = 1/2$ window.} For the $\ell = 2$ fundamentals:
+  \begin{itemize}
+    \item On Slice A, $\beta_S, \beta_{\Phi_+}, \beta_{\Phi_-} \le 439166/10^6 < 1/2$.
+    \item On Slice B, $\beta_S \in [457487, 457488]/10^6 < 1/2 < 686232/10^6 \le \beta_{\Phi_+} < \beta_{\Phi_-}$.
+    \item On Slice C, $1/2 < 941615/10^6 \le \beta_S < \beta_{\Phi_+} < \beta_{\Phi_-}$.
+  \end{itemize}
+  \item \emph{Overtone-window inversion ($\ell = 2$).} In the certified window $s \in (4.2, 4.36)\,\kappa_c$, the scalar and $\Phi_+$ order strictly inverts to $\beta_{\Phi_+} < \beta_S < \beta_{\Phi_-}$ on all three slices (Table~\ref{tab:window}).
+  \item \emph{Charge monotonicity and de Sitter ladder.} For every mode, $\beta_A < \beta_B < \beta_C$ with disjoint enclosures. On every slice and for $\ell \in \{2, 3\}$, the enclosures of $\beta_S(\ell+1)$ and $\beta_{\Phi_+}(\ell)$ lie within a total span strictly less than $10^{-5}$.
+\end{enumerate}
+All $36$ enclosures and inequalities are independently re-certified on the tighter box $|r_- - x_0|, |r_c - 30| \le 2^{-44}$ at series order $22$, chart divisor $14$, and shifted matching point $\xi = 5/8$.
+\end{theorem}
+
+\begin{table}[h]
+\centering
+\caption{Certified outward-rounded enclosures for $10^6 \beta = 10^6 s/\kappa_-$ of the fundamental modes ($\ell = 2, 3, 4$) across slices A, B, and C.}
+\label{tab:beta}
+\smallskip
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+Slice & $\ell$ & $10^6 \beta_S$ & $10^6 \beta_{\Phi_+}$ & $10^6 \beta_{\Phi_-}$ \\
+\midrule
+A ($r_-=3/4$)   & 2 & $[292544, 292545]$ & $[438818, 438820]$ & $[439165, 439166]$ \\
+A ($r_-=3/4$)   & 3 & $[438816, 438818]$ & $[585090, 585091]$ & $[585275, 585276]$ \\
+A ($r_-=3/4$)   & 4 & $[585089, 585090]$ & $[731362, 731363]$ & $[731486, 731487]$ \\
+\midrule
+B ($r_-=13/16$) & 2 & $[457487, 457488]$ & $[686232, 686234]$ & $[686814, 686816]$ \\
+B ($r_-=13/16$) & 3 & $[686231, 686232]$ & $[914976, 914977]$ & $[915286, 915288]$ \\
+B ($r_-=13/16$) & 4 & $[914975, 914976]$ & $[1143719, 1143721]$ & $[1143927, 1143929]$ \\
+\midrule
+C ($r_-=57/64$) & 2 & $[941615, 941617]$ & $[1412424, 1412425]$ & $[1413725, 1413727]$ \\
+C ($r_-=57/64$) & 3 & $[1412423, 1412425]$ & $[1883231, 1883233]$ & $[1883927, 1883929]$ \\
+C ($r_-=57/64$) & 4 & $[1883231, 1883233]$ & $[2354039, 2354041]$ & $[2354506, 2354507]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{Certified outward-rounded enclosures for $10^6 \beta$ in the $\ell = 2$ overtone window ($4.2\text{--}4.36\,\kappa_c$), showing the strict inversion $\beta_{\Phi_+} < \beta_S < \beta_{\Phi_-}$.}
+\label{tab:window}
+\smallskip
+\begin{tabular}{@{}cccc@{}}
+\toprule
+Slice & $10^6 \beta_{\Phi_+}$ & $10^6 \beta_S$ & $10^6 \beta_{\Phi_-}$ \\
+\midrule
+A ($r_-=3/4$)   & $[585282, 585283]$ & $[585370, 585371]$ & $[586199, 586201]$ \\
+B ($r_-=13/16$) & $[915292, 915294]$ & $[915444, 915445]$ & $[916831, 916833]$ \\
+C ($r_-=57/64$) & $[1883930, 1883932]$ & $[1884275, 1884277]$ & $[1887372, 1887374]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Honest scope and limits.}
+This work treats static RNdS ($a = 0$) exclusively; rotating Kerr--Newman--de Sitter ($a \ne 0$, $Q \ne 0$) has no known exact separation for coupled spin-$1$/$2$ perturbations, and no Dudley--Finley approximation is used. The exponent $\beta = s/\kappa_-$ is a per-mode quantity: $\beta > 1/2$ with $J \ne 0$ implies that the individual mode carries finite $H^1$ energy at the Cauchy horizon~\cite{CCDHJ}, whereas $\beta < 1/2$ with $J \ne 0$ indicates $H^1$ blow-up of that mode. No claim is made about the global spectral gap (absence of lower-lying zeros outside the certified brackets), nonlinear stability, or generic initial data. In particular, an additional $\ell = 2$ $\Phi_-$ zero near $s \approx 0.12306$ on slice~C lies outside the table because its interior transmission was not certified. The master potentials~\eqref{eq:master} and polar/axial isospectrality with $\Lambda > 0$ are standard literature inputs~\cite{Chandra,MellorMoss,KodamaIshibashi}, not re-derived here.
+
+\section{Zero-float Frobenius shooting and rigorous tail bounds}
+
+Each radial equation is written on the exterior interval $\xi \in [0, 1]$ (connecting $r_c$ to $r_+$) and the interior interval $\xi \in [0, 1]$ (connecting $r_+$ to $r_-$) as a polynomial first-order system
+\[
+d(\xi)\,Y'(\xi) = B(\xi)\,Y(\xi), \qquad B(\xi) = \begin{pmatrix} 0 & W\lambda \\ E_{21}(\xi) & 0 \end{pmatrix},
+\]
+where $W$ is the coordinate width and $\lambda > 0$ is a rational scaling parameter chosen to balance the two components. At each regular singular endpoint $\xi_0 \in \{0, 1\}$, we have $d(\xi_0) = 0$ and indicial exponents $e = \pm s/(2\kappa_i)$; selecting $e = -s/(2\kappa_i)$ isolates the unique Frobenius solution regular on the outgoing cosmological horizon ($r_c$), ingoing event horizon ($r_+$), or smooth Cauchy horizon ($r_-$).
+
+\paragraph{Geometric-majorant tail bounds.}
+On each chart of step $\rho$ (at most $1/12$ of the distance to the nearest singularity, dynamically halved if needed), we compute Taylor or Frobenius coefficients $v_0, \dots, v_N$ ($N = 18$ main, $N = 22$ alt) using exact integer-dyadic intervals $[a, b]/2^{120}$ with outward rounding, and first-order dual intervals (jets) enclosing $2^{-16}\mathrm{d}/\mathrm{d}s$ under the submultiplicative norm $\|x + \varepsilon x'\| = |x| + |x'|$.
+\begin{itemize}
+  \item \emph{Ordinary chart:} Writing $(1 + \sum_{j \ge 1}\tilde{d}_j t^j)Y'(t) = (\sum_{j \ge 0}\tilde{B}_j t^j)Y(t)$ and setting $d_u = \sum_{j \ge 1}\|\tilde{d}_j\|2^j$, $w_p = \sum_{j \ge 0}\|\tilde{B}_j\|2^j$, whenever $d_u < 1$ and $(N+1)(1 - d_u) \ge 2 w_p$, induction yields $\|v_m\| \le E \cdot 2^{-(m-N)}$ for all $m > N$, where $E = \max_{N-k_u < i \le N} \lceil \|v_i\| / 2^{N-i} \rceil$. Summing $\sum_{m > N} 2^{-(m-N)} = 1$ gives the rigorous remainder enclosure $[-E, E]$.
+  \item \emph{Horizon Frobenius chart:} Writing $t(1 + \sum_{j=1}^3 h_j t^j)Y'(t) = (B_0 + \sum_{j \ge 1} B_j t^j)Y(t)$ with $Y(t) = t^e \sum_{n \ge 0} v_n t^n$, let $d_u = \sum_{j=1}^3 \|h_j\| 2^j$, $b_0 = \|B_0\|_\infty$, and $b_s = \sum_{j \ge 1} \|B_j\| 2^j$. Whenever $d_u < 1$, $N+1 > |e| + b_0$, and $(N+1)(1 - d_u) \ge |e|(1 + d_u) + b_0 + b_s$, the same geometric induction bounds the infinite Frobenius tail by $[-E, E]$.
+\end{itemize}
+Because the Wronskian of two solutions of $d(\xi)Y' = B(\xi)Y$ with $\operatorname{tr} B = 0$ is independent of the matching point $\xi_* \in (0, 1)$, the verifier additionally checks overlapping enclosures of $D(s_{\mathrm{lo}})$ at two distinct matching points ($\xi_* \in \{1/2, 3/4\}$ in main; $\{3/8, 7/8\}$ in \texttt{--alt}).
+
+\section{Machine verification and negative controls}
+
+The standalone verifier \texttt{verify\_gr15\_rnds\_phi.py} runs under \texttt{python3 -I -S} (standard library only: \texttt{ast}, \texttt{sys}, \texttt{fractions}). Before importing \texttt{fractions}, an AST self-gate inspects the source file and exits with code~$3$ if any floating-point or complex literal, true/augmented division, negative exponent, \texttt{float}/\texttt{complex}/\texttt{sqrt} identifier, or non-whitelisted import appears.
+\begin{enumerate}
+  \item \texttt{python3 -I -S verify\_gr15\_rnds\_phi.py} exits $0$, certifying all $36$ modes, matching-point consistency, fundamental hierarchies, the slice~B $\beta = 1/2$ window, overtone-window inversions, charge monotonicity, and de Sitter ladder closeness.
+  \item \texttt{python3 -I -S verify\_gr15\_rnds\_phi.py --alt} exits $0$ at order $22$, divisor $14$, box radius $2^{-44}$, and matching point $5/8$, reproducing all $36$ enclosures.
+  \item \texttt{python3 -I -S verify\_gr15\_rnds\_phi.py --mutate} exits $1$, rejecting $26/26$ negative controls ($11$ AST syntax/import probes and $15$ falsified physical/mathematical claims, including swapped bracket signs, reversed hierarchies, cross-$\ell$ overreach, $10\times$ tighter ladder tolerance, vanishing $J$, shifted brackets, and mismatched $q_\pm$, $\ell$, or slice geometries).
+\end{enumerate}
+
+The companion Lean~4.33.1 file \texttt{Challenge/Basic.lean} (\texttt{Std} only, \texttt{0 sorry}, \texttt{0 native\_decide}) formally verifies the quartic horizon factorization~\eqref{eq:quartic}, the Chandrasekhar $q_\pm$ partner and potential identities, the uncharged $Q = 0$ reduction to EM ($q = 0$) and Regge--Wheeler ($q = 6M$), the $\beta \lessgtr 1/2$ threshold equivalences (using only standard axioms \texttt{[propext, Classical.choice, Quot.sound]}), and $5$ axiom-free \texttt{decide +kernel} theorems certifying all ordering, monotonicity, ladder, and slice~B window relations on the transcribed integer enclosures of Tables~\ref{tab:beta}--\ref{tab:window}.
+
+\begin{thebibliography}{9}
+\bibitem{Chandra} S.~Chandrasekhar, \emph{The Mathematical Theory of Black Holes}, Oxford University Press (1983), Ch.~5.
+\bibitem{MellorMoss} F.~Mellor and I.~Moss, \emph{Stability of black holes in de Sitter space}, Phys.\ Rev.\ D \textbf{41} (1990), 403--409.
+\bibitem{KodamaIshibashi} H.~Kodama and A.~Ishibashi, \emph{Master equations for perturbations of generalized static black holes with charge in higher dimensions}, Prog.\ Theor.\ Phys.\ \textbf{111} (2004), 29--73.
+\bibitem{CCDHJ} V.~Cardoso, J.~L.~Costa, K.~Destounis, P.~Hintz, and A.~Jansen, \emph{Quasinormal modes and Strong Cosmic Censorship}, Phys.\ Rev.\ Lett.\ \textbf{120} (2018), 031103.
+\end{thebibliography}
+\end{document}
