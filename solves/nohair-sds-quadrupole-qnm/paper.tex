@@ -1,0 +1,200 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A certified quadrupole resonance near the Schwarzschild-de Sitter Nariai limit},
+  pdfauthor={Drew Garman},pdfsubject={Einstein Pillar 5: Cosmic No-Hair}}
+\setlength{\textwidth}{6.3in}
+\setlength{\oddsidemargin}{0.1in}
+\setlength{\textheight}{8.6in}
+\setlength{\topmargin}{-0.45in}
+\newtheorem{theorem}{Theorem}
+\title{A certified quadrupole resonance near the Schwarzschild--de Sitter Nariai limit}
+\author{Drew Garman\\[3pt]\small BeaconLight Research / iDirectShips Consulting}
+\date{November 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We isolate the odd-parity gravitational quadrupole that continues the positive-frequency fundamental Nariai mode. For event and cosmological horizon radii satisfying $1<r_c/r_b\le17/15$, a degree-ten polynomial locates the dimensionless frequency with error below $2^{-32}$. A bound on the infinite Taylor tail reduces the outgoing radial problem to a scalar zero count. The resulting damping estimate gives an upper bound for the radiative gravitational spectral gap in static Killing time.
+\end{abstract}
+
+\section{Resonance and damping}
+Cardoso and Lemos identified the limiting frequency from the near-extremal gravitational potential~\cite{CL}. Maassen van den Brink examined the next-order agreement~\cite{MB}, and Novaes and collaborators derived higher-order expansions for Kerr--de Sitter frequencies~\cite{N}. Here we retain the exact radial equation over a finite interval of horizon separations and certify the displacement of the resonance from its polynomial approximation.
+
+Use the static metric with lapse $f(r)=1-2M/r-\Lambda r^2/3$, $M,\Lambda>0$, and time dependence $\exp(-i\omega T)$. Define
+\begin{equation*}
+R=(r_b+r_c)/2,\qquad e=(r_c-r_b)/(r_c+r_b),\qquad
+k=\Lambda(r_c-r_b)/2,\qquad w=i\omega/k.
+\end{equation*}
+Thus $\Re w$ is the damping rate in units of $k$ and $\Im w$ is the oscillation frequency in the same units. The scale $k$ is fixed by the geometry and this choice of static time.
+
+\begin{theorem} Let $0<e\le1/16$. In the axial $\ell=2$ radial problem there is exactly one quasinormal frequency, counted with radial algebraic multiplicity, in $|w-p(e)|<1/16$. It obeys
+\begin{equation}
+\boxed{\quad |w-p(e)|<2^{16} e^{12}\le 2^{-32}.\quad} \tag{1}
+\end{equation}
+Here $p(e)=\sum_j (a_j+b_j w_0)e^j/d_j$, where $w_0=(1+i\sqrt{15})/2$. The appendix gives all nonzero coefficients. The multiplicity refers to a fixed angular harmonic.\end{theorem}
+
+\paragraph{Damping and the spectral gap.} Write $\gamma=-\Im\omega$. Taking the real part in (1) gives a shorter bound with sharp constant and quadratic coefficients,
+\begin{equation}
+\frac{249}{500}e^4
+<\frac{\gamma}{k}-\frac12-\frac8{19}e^2
+<\frac{501}{1000}e^4. \tag{2}
+\end{equation}
+In particular the normalized damping approaches $1/2$ from above. If $\alpha_{\rm rad}$ denotes the infimum of $-\Im\omega$ over nonstationary radiative gravitational resonances, this mode witnesses
+\begin{equation*}
+\alpha_{\rm rad}< k\left(\tfrac12+\tfrac8{19}e^2+\tfrac{501}{1000}e^4\right).
+\end{equation*}
+Determining which mode realizes the infimum requires information about the rest of the spectrum. The result here concerns linear gravitational perturbations on the nonrotating family.
+
+At the outer end $r_c/r_b=17/15$, the same certificate gives the outward dyadic enclosures
+\begin{equation*}
+\frac{2154580553}{2^{32}}<\frac{\gamma}{k}<\frac{2154580556}{2^{32}},
+\qquad
+\frac{8352153263}{2^{32}}<\frac{\Re\omega}{k}<\frac{8352153266}{2^{32}}.
+\end{equation*}
+
+\section{The radial equation and the outgoing condition}
+
+The established gravitational reduction gives $u_{r_*r_*}+[\omega^2-f(6/r^2-6M/r^3)]u=0$, with $dr_*/dr=1/f$. This is the axial gravitational potential specialized to $\ell=2$. At the event horizon the required phase is $\exp(-i\omega r_*)$, and at the cosmological horizon it is $\exp(+i\omega r_*)$, each times a horizon-analytic amplitude~\cite{CL}.
+
+Put $t=(r/R-1)/e$, $\rho=r/R=1+et$, and $D=3+e^2$. The horizon equations give $\Lambda R^2=3/D$, $M/R=(1-e^2)/D$, and $k=3e/(RD)$. In particular
+\begin{equation*}
+1-9\Lambda M^2=\frac{e^2(9-e^2)^2}{D^3},\qquad
+f=\frac{e^2}{D}g,\qquad
+g=(1-t^2)\frac{\rho+2}{\rho}.
+\end{equation*}
+These identities establish subextremality and positivity of the lapse between $t=-1$ and $t=1$. Since $dr_*/dt=RD/(eg)$, the dimensionless equation is
+\begin{equation*}
+(gu')'+\left[-\frac{9w^2}{g}
+              -\frac{6(D\rho-1+e^2)}{\rho^3}\right]u=0 .
+\end{equation*}
+Primes now denote $t$ derivatives. Set $u=\exp(h)y$ with $gh'=3wt$. At $t=-1$, $h+i\omega r_*$ is analytic because the numerator of its derivative has a factor $t+1$. At $t=1$, the same holds for $h-i\omega r_*$ with factor $t-1$. Hence a solution analytic in $y$ at both endpoints satisfies the two physical conditions.
+
+Multiplication by $\rho^3(\rho+2)/9$ gives $L(w)y=Ay''+By'+Cy=0$, with
+\begin{equation}
+\begin{aligned}
+9A &= (1-t^2)\rho^2(\rho+2)^2,\\
+9B &= -2t\rho^2(\rho+2)^2-2e(1-t^2)\rho(\rho+2)
+       +6wt\rho^3(\rho+2),\\
+9C &= -6(D\rho-1+e^2)(\rho+2)+3w\rho^3(\rho+2)-9w^2\rho^4 .
+\end{aligned} \tag{3}
+\end{equation}
+The indicial roots for $y$ at either endpoint are $0$ and $3w\rho/(\rho+2)$. The certificate puts the entire isolation disk in $\Re w>0$, $\Im w>0$. Thus the second index is nonreal and the analytic solution selects precisely the outgoing branch at each end.
+
+The only other possible finite singular points of (3) are $-1/e$ and $-3/e$. With $s=7/4$ we have $es<1$. Every solution analytic at both horizons therefore extends holomorphically to a disk of radius greater than $s$ about zero. Indeed, continue from the real segment in such a disk punctured at the two horizons. Loops based on that segment around the individual horizons generate the fundamental group, and each fixes the solution by its horizon analyticity. The two singularities are removable for this solution. This continuation is what permits a single Taylor series at the midpoint to characterize the physical spectrum.
+
+\section{Polynomial approximation}
+
+At $e=0$, $w=w_0$, equation (3) has the solution $y=1$. Since $w_0^2-w_0+4=0$, its action on the $n$th monomial is
+\begin{equation*}
+L_0 t^n = n(n-1)t^{n-2}+\delta_n t^n,\qquad
+\delta_n=-n(n+1)+2nw_0,\qquad |\delta_n|^2=n^2(n^2+15).
+\end{equation*}
+The lowering term is absent for $n=0,1$. Also $\partial_w L(w_0)1=\sigma=1-2w_0$ at $e=0$.
+
+Seek $Y=1+\sum_{j=1}^{11} e^jY_j(t)$ with $Y_j(0)=0$, and determine $p$ at the same time. At order $j$, take the negative $e^j$ coefficient of the current residual $L(p)Y$. Solve its positive-degree terms in descending powers of $t$ by division by $\delta_n$, subtracting the lowering term after each division. Divide the remaining constant by $\sigma$ to obtain the frequency coefficient. This constructs the table and $Y$ over $\mathbb Q(w_0)$. The reflection $(e,t)\mapsto(-e,-t)$ preserves the equation, and the computed odd frequency coefficients vanish. Direct substitution in (3) verifies that the full residual is divisible by $e^{12}$.
+
+\section{Controlling the infinite Taylor series}
+
+Let $X_s$ be the power series with norm $\|v\|_s=\sum_{n\ge0}|v_n|s^n$. Take the domain of $L$ to have the additional weight $1+n^2$. This includes every physical solution by the continuation argument above. Conversely every kernel element in this domain is analytic at both horizons since $s>1$. Let $P$ take the constant term, $Q=I-P$, and $Jt^n=t^n/\delta_n$ for $n\ge1$. The diagonal identity makes $J$ an isomorphism from $QX_s$ onto the zero-constant part of the domain.
+
+Set $H=1/16$, $w=p(e)+h_1$ and $|h_1|\le H$. The following operator estimates hold throughout the parameter interval,
+\begin{equation}
+\|QL(w)J-I\|\le q<\tfrac78+2^{-16},\qquad
+\|PL(w)J\|\le b<\tfrac3{40},\qquad b/(1-q)\le1. \tag{4}
+\end{equation}
+Here the identity acts on $QX_s$. For reproducibility, the norm majorant of a polynomial $U=\sum u_{ij}e^it^j$ is $N(U)=\sum |u_{ij}|E^is^j$, $E=1/16$, with outward rounding of each modulus. For polynomials in $h_1$ as well, sum the majorants of the coefficients with weights $H^j$ in frequency degree $j$.
+
+For $1\le n<16$, form the entire column $L(p+h_1)t^n-\delta_nt^n$. Project onto $P$ or $Q$, take its majorant, and divide by a lower bound for $s^n|\delta_n|$. The largest weighted column sum bounds the induced operator norm on weighted $\ell^1$. For $n\ge16$ the constant projection vanishes. A single upper bound on every remaining column is
+\begin{equation*}
+s^{-2}+s^{-2}N(A-A_0)
+  +(16s)^{-1}N(B-B_{\rm lim})+16^{-2}N(C),
+\end{equation*}
+where $A_0=1-t^2$ and $B_{\rm lim}=-2t(1-w_0)$. Indeed $|\delta_n|\ge n^2$, taking one derivative contributes $n/s$, and taking two contributes $n(n-1)/s^2$. The first term bounds the unperturbed lowering term. This proves (4) without truncating the space of solutions.
+
+\section{The scalar zero count}
+
+Write $K=QL(w)J$. By (4) the Neumann series gives an analytic inverse with $\|K^{-1}\|\le(1-q)^{-1}$. The scalar functional
+\begin{equation*}
+T(w)=P-PL(w)J K^{-1}Q
+\end{equation*}
+has norm at most $\max(1,b/(1-q))=1$ since the $P$ and $Q$ norms add. It acts as the identity on constants. The normalized candidate $Y-JK^{-1}QL(w)Y$ has unit constant term and zero $Q$ residual. Its remaining equation is precisely $F(w)=T(w)L(w)Y=0$. Invertibility of $K$ rules out a nonzero solution with zero constant term. This Schur reduction uses analytic invertible block operations, so the order of the scalar zero gives the radial algebraic multiplicity.
+
+One can also see simplicity in the usual two-horizon Wronskian. Near a root, normalize the left outgoing solution to have unit value at the midpoint. This normalization is possible by invertibility of $K$. In a right horizon Frobenius basis its incoming coefficient is the outgoing Wronskian times a nonvanishing analytic factor, since the two indices are nonresonant. A double Wronskian zero would therefore make both the solution $y_*$ and its frequency derivative $\dot y$ analytic at both horizons at the root. They satisfy $L_*\dot y+L'_*y_*=0$ and $P\dot y=0$. Continuing both to the Taylor disk gives a length-two chain for the pencil, which under the block reduction would force $F'=0$. The single zero counted below excludes this possibility.
+
+Let $B_1=\partial_w B$, $C_2=-\rho^4$. Expand
+\begin{equation*}
+L(p+h_1)Y=V_0+h_1(\sigma+V_1)+h_1^2 V_2,
+\end{equation*}
+where $V_0=L(p)Y$, $V_1=B_1Y'+\partial_w C(p)Y-\sigma$, and $V_2=C_2Y$. The verifier computes the polynomial majorants
+\begin{equation*}
+N(V_0/e^{12})<72000,\qquad N(V_1)<19/8,\qquad N(V_2)<7/4.
+\end{equation*}
+In particular $G=|\sigma|-N(V_1)-H N(V_2)>11/8$ and $N(V_0/e^{12})/G<2^{16}$. Since $T(w)\sigma=\sigma$, this gives
+\begin{equation*}
+The exact coefficients appear in the appendix.
+\quad\text{for}\quad 2^{16}e^{12}\le |h_1|\le H .
+\end{equation*}
+Rouch\'e's theorem on the inner and outer circles counts one zero, with multiplicity, in each. This proves (1), isolation, and radial simplicity. As $e\downarrow0$ the enclosure shrinks to $w_0$. For (2), take the real parts of the table, retain the quartic coefficient, and bound higher terms and $2^{16}e^{12}$ after division by $e^4$. The endpoint rectangles follow from rational evaluation of the table and outward rounding of $\sqrt{15}$.
+
+
+\clearpage
+\appendix
+\section{Exact frequency polynomial}
+Each row group specifies the coefficient $(a_j+b_j w_0)/d_j$ of $e^j$.
+Odd powers vanish. The verifier constructs these integers by the recurrence and checks the resulting polynomial by exact field arithmetic.
+
+\begin{center}
+\small
+\begin{tabular}{rrr}
+\toprule
+Power $j$ & Component & Integer \\
+\midrule
+0 & $a_{0}$ & $0$ \\
+ & $b_{0}$ & $1$ \\
+ & $d_{0}$ & $1$ \\
+\addlinespace
+2 & $a_{2}$ & $-296$ \\
+ & $b_{2}$ & $2752$ \\
+ & $d_{2}$ & $2565$ \\
+\addlinespace
+4 & $a_{4}$ & $-3262856$ \\
+ & $b_{4}$ & $3872141812$ \\
+ & $d_{4}$ & $3875163525$ \\
+\addlinespace
+6 & $a_{6}$ & $-2314263440890544$ \\
+ & $b_{6}$ & $104098076955833338$ \\
+ & $d_{6}$ & $99527161743991125$ \\
+\addlinespace
+8 & $a_{8}$ & $-523921573157957103397756$ \\
+ & $b_{8}$ & $8372989869117388521659657$ \\
+ & $d_{8}$ & $8077561764935853339389475$ \\
+\addlinespace
+10 & $a_{10}$ & $-1048635373907148144124506428492404532$ \\
+ & $b_{10}$ & $19300732624890847013660114983500598189$ \\
+ & $d_{10}$ & $18847632485821586137201978500873543750$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Reproduction.}
+Run \texttt{python3 -I verify\_nohair.py} with the Python standard library.
+The computation represents $a+bw_0$ by rational pairs and encloses square roots by integer square roots on a dyadic grid of spacing $2^{-80}$.
+It checks the equation, the series coefficients, the inverse and residual estimates, and the observable bounds.
+
+\begin{thebibliography}{1}
+\bibitem{CL}
+V. Cardoso and J. P. S. Lemos,
+Quasinormal modes of the near extremal Schwarzschild--de Sitter black hole,
+\emph{Phys. Rev. D} \textbf{67}, 084020 (2003).
+\href{https://arxiv.org/abs/gr-qc/0301078}{arXiv:gr-qc/0301078}.
+\bibitem{MB}
+A. Maassen van den Brink, Approach to the extremal limit of the Schwarzschild--de Sitter black hole,
+\emph{Phys. Rev. D} \textbf{68}, 047501 (2003).
+\href{https://arxiv.org/abs/gr-qc/0304092}{arXiv:gr-qc/0304092}.
+\bibitem{N}
+F. Novaes, C. Marinho, M. Lencs\'es and M. Casals,
+Kerr--de Sitter quasinormal modes via accessory parameter expansion,
+\emph{J. High Energy Phys.} \textbf{05}, 033 (2019).
+\href{https://arxiv.org/abs/1811.11912}{arXiv:1811.11912}.
+\end{thebibliography}
+\end{document}

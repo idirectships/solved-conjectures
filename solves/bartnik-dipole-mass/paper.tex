@@ -1,0 +1,199 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={An exact boundary formula for the mass of a round quasi-spherical extension},pdfauthor={Drew Garman}}
+\newtheorem{theorem}{Theorem}
+\title{An exact boundary formula for the mass of a round quasi-spherical extension}
+\author{Drew Garman\\[3pt]\small BeaconLight Research / iDirectShips Consulting}
+\date{November 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We evaluate the ADM mass of the Shi--Tam quasi-spherical extension used by Miao--Piubello for round boundary data. The inverse of $1-\Delta_\sigma$ converts the scalar-flat equation into a conservation law. For a compact region with nonnegative scalar curvature and round dipole data $RH/2=a+b\cos\theta$, $a>|b|$, in the range $a^2+b^2/9<1$, the matching exterior has mass $R(1-a^2-b^2/9)/2$. This gives an upper bound in the region formulation admitting matching corners. The Hawking lower bound pertains to the outer-minimizing class. For exterior data alone the same evaluation holds throughout $a>|b|$, including cases of negative mass.
+\end{abstract}
+\section{Round data and the extension infimum}
+
+Let $\sigma$ be the unit round metric on $S^2$, set $\gamma=R^2\sigma$ with $R>0$, and let $H>0$ be smooth. Mean curvature is the sum of principal curvatures, taken towards infinity. Write $h=RH/2$, and use the normalized pairing
+
+\[
+(f,k)=\frac{1}{4\pi}\int_{S^2} fk\,d\omega,\qquad
+ L=1-\Delta_\sigma,\qquad T=L^{-1}.
+\]
+
+The Laplacian has nonpositive spectrum. The inverse $T$ acts on the whole sphere, including constants.
+
+Denote the \emph{exterior-only outer-minimizing boundary-data mass} by $m_B^{\mathrm{ext,om}}$. Take the infimum of ADM mass over smooth, complete-up-to-boundary, one-ended asymptotically flat Riemannian exteriors of a ball with integrable nonnegative scalar curvature, prescribed induced metric and mean curvature, and outer-minimizing boundary. Here the exterior has the topology of $S^2\times[0,\infty)$, and one can use the classical asymptotic decay of Huisken--Ilmanen, in particular $g-\delta=O_2(r^{-1})$. Outer-minimizing means every enclosing surface has at least the boundary area. These choices specify the topology and admissibility used in the Hawking lower bound. A compact interior is optional in this definition.
+
+\begin{theorem} The outer-minimizing Bartnik mass satisfies
+
+\begin{equation}\label{eq:sandwich}
+\boxed{\quad
+ \frac R2\big[1-(h,h)\big]=m_H
+ \ \le\ m_B^{\mathrm{ext,om}}
+ \le\ \frac R2\big[1-(h,Th)\big]=m_{\rm ext}.
+ \quad}
+\end{equation}
+
+The upper endpoint is the exact ADM mass of the scalar-flat extension $g_0=u^2dr^2+r^2\sigma$ on $r\ge R$ with $u(R,\cdot)=1/h$. It is the attained minimum among all admissible metrics of this diagonal form in the standard areal chart, with $u-1=O_2(r^{-1})$ at infinity. Equality in this restricted minimization characterizes the scalar-flat solution in that chart. For constant $H$, \eqref{eq:sandwich} determines $m_B^{\mathrm{ext,om}}$ itself.
+
+\end{theorem}
+
+\paragraph{Dipole data.} With $x=\cos\theta$, take $h=a+bx$, $a>|b|$. Then
+
+\begin{equation}\label{eq:dipole}
+\boxed{\qquad
+ \frac R2\left(1-a^2-\frac{b^2}{3}\right)
+ \le m_B^{\mathrm{ext,om}} \le
+ \frac R2\left(1-a^2-\frac{b^2}{9}\right).
+ \qquad}
+\end{equation}
+
+The interval has width $Rb^2/9$. For data realized on a compact region in the stated positive-endpoint range, the upper endpoint lies $Rb^2/18$ below the total-mean-curvature bound in Miao's Theorem 4.1. Strictness for nonconstant $H$ was already known. Equality of the two endpoints for constant $H$ and minimization within the round diagonal class leave open the full infimum for nonconstant $H$~\cite{m07}.
+
+The inequality $a^2+b^2/9<1$ is a restriction on the region statement. Fillability is a separate hypothesis. Shi--Tam's boundary inequality gives $8\pi Ra=\int H\,dA\le8\pi R$ for a compact orientable nonnegative-scalar-curvature fill-in with this sole boundary. Equality implies a Euclidean ball, hence $b=0$. Gluing such a fill-in would also force the competitor mass to be nonnegative by corner positive mass. For $a\ge1$ only the flat data $(1,0)$ can arise on such a fill-in. For example $(a,b)=(1.2,0.3)$ gives $m_B^{\mathrm{ext,om}}\le-0.225R$~\cite{st,m02}.
+
+\section{Proof}
+
+\subsection*{Boundary geometry and admissibility}
+
+Write $S_g=\mathrm{Scal}(g)$, $v=u^{-1}$ and $g=u^2dr^2+r^2\sigma$. The leaves have outward unit normal $u^{-1}\partial_r$, second fundamental form $(ru)^{-1}g|_{S_r}$, and mean curvature $2v/r$. Their area is $4\pi r^2$. Thus the initial lapse $u(R)=1/h$ gives the required data. For $h>0$, Shi and Tam's exterior initial-value theorem applied to a Euclidean sphere gives a unique smooth positive scalar-flat solution for all $r\ge R$, asymptotically flat with $u=1+O(r^{-1})$ and the required derivative decay. This is the single global existence input in the construction~\cite{st,mp}.
+
+For the projection $\pi(r,\omega)=\omega$, the closed form $\alpha=R^2\pi^*d\omega$ has comass $R^2/r^2\le 1$. Its integral on the boundary equals $4\pi R^2$. By homology it has the same integral on every oriented enclosing surface, so each has area at least $4\pi R^2$. The inequality also holds for boundaries of finite-perimeter enclosing regions by the same flux argument. If a closed smooth minimal surface existed in the exterior, then at a maximum of $r$ on it the tangent plane is the leaf plane, and the intrinsic Laplacian of $r$ would be the tangential trace of its ambient Hessian, $2/(ru^2)>0$, contradicting the maximum principle. This argument applies to any smooth positive lapse in the displayed metric class.
+
+\subsection*{A mass balance law on each leaf}
+
+The scalar curvature with arbitrary $u(r,\omega)>0$ is
+
+\begin{equation}\label{eq:scalar}
+S_g=\frac{2}{r^2}\left(1-\frac1{u^2}
+       +\frac{2r u_r}{u^3}-\frac{\Delta_\sigma u}{u}\right).
+\end{equation}
+
+For instance, the normal variation identity
+$\partial_r H=-\Delta_{S_r}u-u(|A|^2+\mathrm{Ric}(\nu,\nu))$
+and the Gauss equation give \eqref{eq:scalar} from the leaf geometry above. In reciprocal lapse, \eqref{eq:scalar} reads
+
+\begin{equation}\label{eq:evolution}
+2r\,v_r=Lu-v-\frac{r^2}{2}S_g u.
+\end{equation}
+
+The leading angular operator in \eqref{eq:evolution} is independent of $r$. This permits the same inverse $T$ to be used on every leaf.
+
+Set $w=Tv$ and $\mathcal M(r)=r[1-(v,w)]/2$. Self-adjointness gives $\partial_r(v,w)=2(v_r,w)$. Using $Lw=v$ gives $(Lu,w)=(u,v)=1$. Substitution in \eqref{eq:evolution} yields the exact identity
+
+\begin{equation}\label{eq:balance}
+\boxed{\quad \mathcal M'(r)=\frac{r^2}{4}(S_g u,Tv).\quad}
+\end{equation}
+
+At a minimum of $w$, one has $w=v+\Delta_\sigma w\ge\min v>0$. Hence \eqref{eq:balance} is nonnegative for $S_g\ge0$, and vanishes identically for the scalar-flat solution. If the integral of the right side over the exterior vanishes for a smooth metric with $S_g\ge0$, positivity of both factors $u,Tv$ forces $S_g=0$ everywhere.
+
+\subsection*{Identifying the conserved value with ADM mass}
+
+In asymptotically Cartesian coordinates let $n_i=X_i/r$ and $f=u^2-1$. Then $g_{ij}=\delta_{ij}+fn_i n_j$. Using $\partial_j n_i=(\delta_{ij}-n_i n_j)/r$ gives the pointwise contraction
+
+\[
+n_i(\partial_j g_{ij}-\partial_i g_{jj})=\frac{2f}{r}.
+\]
+
+The angular derivatives of the lapse cancel even before integration. The ADM surface integral is therefore $F_{\rm ADM}(r)=r(f,1)/2$.
+
+To compare this with $\mathcal M$, put $e=v-1$. Since $T1=1$,
+
+\[
+\mathcal M(r)=-r(e,1)-\frac r2(e,Te),\qquad
+ f+2e=\frac{e^2(3+2e)}{(1+e)^2}.
+\]
+
+The eigenvalues of $T$ lie in $(0,1]$, so $0\le(e,Te)\le(e,e)$. The asymptotic bound $e=O(r^{-1})$ gives $F_{\rm ADM}(r)-\mathcal M(r)=O(r^{-1})$. Thus $\lim_{r\to\infty}\mathcal M(r)=m_{\rm ADM}(g)$. Integrating \eqref{eq:balance} now gives
+
+\begin{equation}\label{eq:integral}
+m_{\rm ADM}(g)-\frac R2[1-(h,Th)]
+ =\frac14\int_R^\infty r^2(S_g u,Tv)\,dr.
+\end{equation}
+
+For the scalar-flat solution this proves the claimed exact mass. For every competitor in the displayed diagonal class it proves the asserted lower bound on ADM mass, with equality precisely in the scalar-flat case. Uniqueness of the scalar-flat initial-value problem completes the restricted minimization argument. The calibration above then gives the upper bound on the full outer-minimizing infimum in \eqref{eq:sandwich}.
+
+\subsection*{Hawking lower bound and angular coefficients}
+
+The Hawking formula is
+
+\[
+m_H=\sqrt{\frac{|\Sigma|}{16\pi}}
+       \left(1-\frac1{16\pi}\int_\Sigma H^2\,dA\right)
+     =\frac R2[1-(h,h)].
+\]
+
+For every competitor in the stated Bartnik class, connected weak inverse mean curvature flow from the outer-minimizing sphere and the ADM comparison at infinity give $m_H\le m_{\rm ADM}$. The topology specified above ensures the connected-flow hypothesis. Taking the infimum proves the other side of \eqref{eq:sandwich}. The treatment of jumps comes from the weak-flow theorem~\cite{hi}.
+
+Write $h_\ell$ for the orthogonal projection to spherical harmonics of degree $\ell$, using the normalized pairing. Then the improvement over the total-mean-curvature bound is exactly
+
+\begin{equation}\label{eq:modes}
+\frac R2[1-(h,1)^2]-m_{\rm ext}
+   =\frac R2\sum_{\ell\ge1}
+        \frac{\|h_\ell\|_2^2}{1+\ell(\ell+1)}.
+\end{equation}
+
+Indeed $L$ multiplies that eigenspace by $1+\ell(\ell+1)$. All summands are positive for nonzero projections. For the dipole one has $Lx=3x$, $(x,1)=0$, and $(x,x)=1/3$. Thus $Th=a+bx/3$, giving \eqref{eq:dipole}. When $b=0$ the scalar-flat lapse is radial, with $v^2=1-2m/r$ and $m=R(1-a^2)/2$. Both endpoints then equal the Schwarzschild mass, including the flat member $a=1$.
+
+\section{A compact region realizing the rational example}
+
+Take $a=3/4,\ b=1/8$. In Euclidean coordinates $y$ on the closed unit ball, write $z=y_3$, $\rho=|y|$ and put
+
+\[
+g_{\rm in}=R^2\psi^4\delta,\qquad
+ \psi=1+\frac{(1-\rho^2)(2-z)}{32}.
+\]
+
+Here $\psi\ge1$, and $-16\Delta_{\delta}\psi=6-5z\ge1$. The three-dimensional conformal change formula gives
+
+\[
+S_{g_{\rm in}}=\frac{6-5z}{2R^2\psi^5}>0 .
+\]
+
+On the unit sphere $\psi=1$, the induced metric is $R^2\sigma$. Writing $x=\cos\theta$, the radial derivative there is $-(2-x)/16$. The physical boundary mean curvature is $R^{-1}(2+4\partial_\rho\psi)=(3/2+x/4)/R$, as prescribed. The example therefore gives a positive interval for realizable data at every scale, given by
+
+\[
+\frac{249}{1152}R=\frac{83}{384}R
+ \ \le\ m_B^{\mathrm{ext,om}}\ \le\
+ \frac{251}{1152}R
+ \ <\ \frac{252}{1152}R=\frac7{32}R .
+\]
+
+The middle upper endpoint is the mass of the scalar-flat exterior. The last term is the total-mean-curvature bound.
+
+To obtain a region competitor, identify the boundary of the compact ball $\Omega$ with the initial leaf of the scalar-flat exterior. The induced metrics agree, and both mean curvatures, computed towards infinity, equal $H$. The interface term in the distributional scalar curvature is proportional to $H_{\rm in}-H_{\rm out}=0$. The glued metric therefore satisfies the corner condition in the Shi--Tam construction and Miao's positive mass and smoothing theorem. Its ADM mass is unchanged by attaching the interior. This gives $m_B(\Omega)\le251R/1152$ in the region formulation admitting matching corners and excluding exterior horizons. A formulation demanding smooth extensions fixing $\Omega$ also requires smoothing that preserves its admissibility condition. For this example the polynomial metric extends across the sphere with positive scalar curvature, and the calibration is strict off the initial leaf. Jauregui's Theorem 5 thus also gives the upper bound for smooth strictly outward-minimizing extensions of this extendable region. The Hawking endpoint above is asserted for the outer-minimizing class~\cite{m02,st,j}.
+
+
+\section{Relation to previous estimates}
+Bartnik introduced quasi-spherical metrics with prescribed scalar curvature
+\cite{bartnik}. Shi and Tam established the exterior existence theory
+\cite{st}. Miao--Piubello use this extension in Lemma~2.1 and discuss
+the round estimate (1.5) and its equality case \cite{mp}.
+Our calculation evaluates the ADM mass of that extension via
+$(1-\Delta_\sigma)^{-1}$. Equation \eqref{eq:modes} measures the contribution of each
+nonconstant mode. Independent priority for the exact evaluation remains unverified.
+
+\begin{thebibliography}{9}
+\bibitem{bartnik} R. Bartnik,
+\href{https://doi.org/10.4310/jdg/1214453422}{Quasi-spherical metrics and prescribed scalar curvature},
+J. Differential Geom. \textbf{37} (1993), 31--71.
+\bibitem{hi} G. Huisken and T. Ilmanen,
+\href{https://math.jhu.edu/~js/Math646/huisken-ilmanen.pdf}{The inverse mean curvature flow and the Riemannian Penrose inequality},
+J. Differential Geom. \textbf{59} (2001), 353--437.
+\bibitem{j} J. L. Jauregui,
+\href{https://arxiv.org/abs/1806.08348}{Smoothing the Bartnik boundary conditions and other results on Bartnik's quasi-local mass},
+arXiv:1806.08348.
+\bibitem{m02} P. Miao,
+\href{https://arxiv.org/abs/math-ph/0212025}{Positive mass theorem on manifolds admitting corners along a hypersurface},
+Adv. Theor. Math. Phys. \textbf{6} (2002), 1163--1182.
+\bibitem{m07} P. Miao,
+\href{https://www.math.miami.edu/~pengzim/Bartnik_mass_2007.pdf}{Some recent developments of the Bartnik mass},
+ICCM 2007, vol.~III, 331--340.
+\bibitem{mp} P. Miao and A. Piubello,
+\href{https://arxiv.org/abs/2303.13633}{Estimates of the Bartnik mass},
+arXiv:2303.13633.
+\bibitem{st} Y. Shi and L.-F. Tam,
+\href{https://arxiv.org/abs/math/0301047}{Positive mass theorem and the boundary behaviors of compact manifolds with nonnegative scalar curvature},
+J. Differential Geom. \textbf{62} (2002), 79--125.
+\end{thebibliography}
+\end{document}

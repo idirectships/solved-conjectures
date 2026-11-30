@@ -1,0 +1,138 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{hidelinks,pdftitle={The sharp Sorce-Wald cost of changing the Kerr-Newman horizon-area ratio},pdfauthor={Drew Garman}}
+\newtheorem{theorem}{Theorem}
+\newcommand{\SW}{\mathcal Q_{\mathrm{SW}}}
+\newcommand{\Et}{\mathcal E_2}
+\title{The sharp Sorce--Wald cost of changing the Kerr--Newman horizon-area ratio}
+\author{Drew Garman\\{\small BeaconLight Research / iDirectShips Consulting}}
+\date{November 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a first-order optimal perturbation of a subextremal Kerr--Newman black hole, we minimize the Sorce--Wald comparison form at prescribed variation of the stationary horizon-area ratio \(t=A_-/A_+\). In units of the outer area radius \(R\), the sharp uniform lower bound is \(\sqrt{81+21\sqrt{21}}\,|\delta t|^2/320\). At each \(0<t<1\) the least costly spin--charge composition is the unique interior root of an explicit quintic. The uniform infimum is approached at extremality with \(Q^2/R^2\to(\sqrt{21}-3)/6\). Both pure Kerr and pure Reissner--Nordstr\"om have strictly larger limiting coefficients. Dynamical attainment by infalling matter remains open.
+\end{abstract}
+
+\section{Comparison theorem}
+Work in four-dimensional asymptotically flat Einstein--Maxwell theory with electric charge and \(G=c=1\). Write \(M,J,Q\) for the stationary ADM parameters with \(M>0\), and \(R=\sqrt{A_+/(4\pi)}\). Define
+\[
+ t=\frac{4J^2+Q^4}{R^4},\qquad z=\frac{Q^2}{R^2},\qquad
+ \Et=\delta^2M-\Omega_H\delta^2J-\Phi_H\delta^2Q .
+\]
+Here \(\delta,\delta^2\) are the first and second derivatives with respect to a common family parameter. The horizon potential is measured relative to infinity. We compute \(\delta t\) from the stationary parameter map applied to the first-order ADM data. This gives an exterior prescription even when the perturbed interior is dynamical.
+
+The physical input is Eq.~(115) of Sorce and Wald~\cite{sw}. For a first-order optimal process, \(\delta M=\Omega_H\delta J+\Phi_H\delta Q\), it gives \(\Et\ge\SW\), where \(\SW=-\kappa\,\delta^2 A_{\rm comp}/(8\pi)\) on their affine stationary comparison family. Their hypotheses include a smooth perturbation initially vanishing near the bifurcation surface, non-electromagnetic matter satisfying the null energy condition, source flux through the future horizon and a late-time source-free exterior settling to linearized Kerr--Newman. We use their inequality whenever its hypotheses hold.
+
+\begin{theorem}
+On the subextremal branch the comparison form obeys
+\begin{equation}
+ \SW\ge R C_*|\delta t|^2,\qquad C_*=\frac{\sqrt{81+21\sqrt{21}}}{320}.
+ \label{eq:uniform}
+\end{equation}
+This is the greatest uniform coefficient for that form and hence supplies a lower bound on \(\Et\) under the physical hypotheses above. For \(0<t<1\), put
+\[
+ d=1+z,\qquad k=1+2z+t,\qquad s=\sqrt{k},
+\]
+\[
+ N=(t-z^2)kd+2z(t+z)^2,\quad B=\frac{sN}{d^3}.
+\]
+The sharper bounds at fixed background composition and at fixed background area ratio are
+\begin{equation}
+ \frac{\SW}{R}\ge\frac{|\delta t|^2}{8B(t,z)}
+ \ge\frac{|\delta t|^2}{8B(t,z_t)} ,
+ \label{eq:fixed}
+\end{equation}
+where \(z_t\) is the unique root in \((0,\sqrt t)\) of
+\(D=d(N+k\partial_z N)-3kN=0\) with \(t\) held fixed.
+Both coefficients are exact for the comparison form at finite subextremality.
+\end{theorem}
+A positive \(\delta t\) closes the gap \(1-t\) and a negative one widens it. The cost bound is the same for either sign.
+
+\section{Proof}
+\subsection{The fixed-area Hessian}
+Set \(y=2J/R^2,\ q=Q/R\), so that \(t=y^2+q^4\), \(z=q^2\), and \(0\le z\le\sqrt t\).
+The stationary mass formula~\cite{cr} reads
+\[
+ M=\frac{\sqrt{(R^2+Q^2)^2+4J^2}}{2R}=\frac{Rs}{2}.
+\]
+The area coordinate \(X=A/(4\pi R^2)\) satisfies
+\[
+ (X+q^2)^2+y^2-4(M/R)^2X=(X-1)(X-t)=0 .
+\]
+Thus \(t=A_-/A_+\) for \(0<t<1\), with the continuous value zero at Schwarzschild. Equivalently \(4M\kappa=1-t\), and the ADM discriminant is
+\(M^2-Q^2-J^2/M^2=R^4(1-t)^2/(16M^2)\).
+
+Along the stationary comparison family \(M,J,Q\) are affine. The first law and optimality give \(\delta R_{\rm comp}=0\) since \(\kappa>0\). In the second derivative of \(M(R,J,Q)\), the only radial term that survives is \(M_R\delta^2R_{\rm comp}=\kappa R\delta^2R_{\rm comp}\). The fixed-\(R\) Hessian on \((\delta J,\delta Q)\) thus equals \(-\kappa R\delta^2R_{\rm comp}=\SW\). Define
+\(v=2\delta J/R^2,\ w=\delta Q/R,\ U=dv-2qyw\).
+Differentiating the mass and area ratio gives
+\begin{equation}
+ H:=2\SW/R=U^2/s^3+2dw^2/s,\qquad h:=\delta t/2=yv+2q^3w .
+ \label{eq:hessian}
+\end{equation}
+Since \(d>0\), the change to \((U,w)\) is invertible and the Hessian is positive definite.
+
+\subsection{Minimum at prescribed rate}
+With \(p=s^{-3},\ r=2d/s,\ b=y/d,\ c=2q(t+z)/d\) we have
+\(H=pU^2+rw^2,\ h=bU+cw,\ B=b^2/p+c^2/r\). The remainder is
+\[
+ BH-h^2=(pcU-rbw)^2/(pr).
+\]
+For \(t>0\) the covector \((b,c)\) is nonzero. At each prescribed signed \(h\) the unique minimizer is
+\begin{equation}
+ U=\frac{hb}{Bp},\qquad w=\frac{hc}{Br},\qquad
+ v=\frac{U+2qyw}{d}.
+ \label{eq:direction}
+\end{equation}
+This proves the first inequality of \eqref{eq:fixed}. A stationary fixed-\(R\) curve with \(y,q\) affine in this direction realizes the Hessian value. Equality for a matter process additionally requires saturation of the physical-process inequality.
+
+\subsection{Optimization over backgrounds}
+At fixed \(t\), \(sd^4\partial_z B=D\), with
+\begin{align*}
+ D={}&t(1+t)+(-6t^3+2t^2+6t-2)z-(17t^2-6t+7)z^2\\
+    &-(20t+14)z^3-(3t+21)z^4-6z^5 .
+\end{align*}
+The constant term is positive and the coefficients of degrees two through five are negative, since \(17t^2-6t+7=((17t-3)^2+110)/17\). For either sign of the linear term, including its vanishing, Descartes' rule gives at most one positive root. With \(e=\sqrt t\),
+\[
+ D(e^2,e)=-2e(1+e)^3(3e^3+e^2+1)<0 .
+\]
+Continuity gives one interior root. The derivative changes from positive to negative there. This proves the second inequality of \eqref{eq:fixed} and uniqueness of the minimizing composition at nonzero rate.
+
+At fixed \(z\), \(2sd^3\partial_t B=N+2k\partial_t N\), where
+\(\partial_t N=kd+(t-z^2)d+4z(t+z)>0\) and \(N\ge0\) throughout \(z^2\le t\le1\). Hence the maximum on the closed domain occurs at \(t=1\). There,
+\[
+ D=-2(1+z)^3(3z^2+3z-1),\qquad
+ B=\frac{2\sqrt{2}(1+z-z^2)}{\sqrt{1+z}}.
+\]
+The derivative changes sign once, at \(z_*=(\sqrt{21}-3)/6\). Substitution gives \(1/[8B(1,z_*)]=C_*\). Uniqueness and compactness imply that every maximizing sequence converges to \((1,z_*)\) in these coordinates.
+
+For sharpness, fix \(R\) and \(q=\sqrt{z_*}\), set \(t_n=1-(1-z_*^2)/n\) for \(n\ge2\), and take \(y_n=\sqrt{t_n-z_*^2}\). At \(\delta t=1\), direction \eqref{eq:direction} gives \(\SW/R=1/[8B(t_n,z_*)]\to C_*\). Each comparison is made at a strictly subextremal background. At Schwarzschild, \(\delta t=0\) in every direction and \eqref{eq:hessian} directly gives \eqref{eq:uniform}. \hfill\(\square\)
+
+\section{Boundary cases and scope}
+For the two pure families, Eq.~\eqref{eq:direction} and the limiting coefficient specialize as follows.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Background & \(B(t,z)\) & Minimizer & \(\lim_{t\uparrow1}(8B)^{-1}\)\\
+\midrule
+Kerr & \(t(1+t)^{3/2}\) & \(w=0\) & \(1/(16\sqrt2)\)\\
+Reissner--Nordstr\"om & \(2t^{3/2}\) & \(v=0\) & \(1/16\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both limiting values exceed \(C_*\). A nonzero direction tangent to a level set of \(t\) has strictly positive Hessian cost even though the scalar rate vanishes. Reversing either spin or charge together with its variation preserves the rate and cost.
+
+The weak cosmic censorship application inherits the physical hypotheses of Sorce and Wald~\cite{sw}. The coefficient depends on the chosen rate and area-radius normalization. The analysis establishes sharpness for the comparison form. Whether physical infall realizes the same infimum and whether this optimization has appeared previously remain open here.
+
+\paragraph{Reproducibility.}
+The accompanying SymPy verifier checks the algebraic identities, polynomial coefficients, endpoint signs and sharpness limit. It also compares the printed expressions in Eqs.~(113), (114) and (116) of Ref.~\cite{sw} at three rational subextremal backgrounds with symbolic first variations. The root count, the uniqueness of the extremal maximum and the compactness inference are analytic arguments given above.
+
+\begin{thebibliography}{9}
+\bibitem{cr} D. Christodoulou and R. Ruffini,
+Reversible transformations of a charged black hole,
+\href{https://doi.org/10.1103/PhysRevD.4.3552}{Phys. Rev. D \textbf{4}, 3552 (1971)}.
+\bibitem{sw} J. Sorce and R. M. Wald,
+Gedanken experiments to destroy a black hole. II. Kerr--Newman black holes cannot be overcharged or overspun,
+\href{https://doi.org/10.1103/PhysRevD.96.104014}{Phys. Rev. D \textbf{96}, 104014 (2017)},
+\href{https://arxiv.org/abs/1707.05862}{arXiv:1707.05862}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,5 @@
+'ChargedPenrose.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChargedPenrose.coefficient_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChargedPenrose.optimal_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChargedPenrose.witness_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChargedPenrose.witness_mass' depends on axioms: [propext, Classical.choice, Quot.sound]

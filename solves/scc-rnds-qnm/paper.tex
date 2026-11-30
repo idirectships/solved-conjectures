@@ -1,0 +1,208 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{A certified scalar quasinormal mode on a two-parameter family of
+Reissner--Nordstr\"om--de Sitter exteriors}
+\author{Drew Garman\\ \small BeaconLight Research\\ \small iDirectShips Consulting}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We enclose a purely imaginary degree-one quasinormal frequency of the
+neutral massless scalar field throughout a closed rectangle of
+Reissner--Nordstr\"om--de Sitter horizon parameters. The mode bounds the
+spectral gap divided by the Cauchy-horizon surface gravity by
+\(0.3321049<1/3\). On the same rectangle the photon-sphere damping
+ratio exceeds \(1/2\). We prove existence by a sign change of a real
+matching determinant. Its evaluation uses 178 Frobenius and ordinary
+charts, degree-18 truncation, a Neumann-series remainder estimate and
+outward rounding on a \(2^{-120}\) grid. At the central metric the
+frequency bracket has width \(10^{-13}\) in the chosen length units.
+\end{abstract}
+
+\section{A finite-angular-mode bound}
+In static coordinates let
+\[
+ g=-f(r)\,dt^2+f(r)^{-1}dr^2+r^2d\Omega^2,\qquad
+ f(r)=1-\frac{2M}{r}+\frac{Q^2}{r^2}-\frac{\Lambda r^2}{3}.
+\]
+Denote the inner, event and cosmological radii by \(r_-<r_+<r_c\)
+and their surface gravities by \(\kappa_h=|f'(h)|/2\).
+For the neutral, minimally coupled equation \(\Box_g\Phi=0\) use the
+time dependence \(e^{-i\omega t}\). Define the exterior scalar gap
+\(\alpha=\inf_{\omega\ne0}(-\operatorname{Im}\omega)\) over all angular
+degrees and overtones, excluding the stationary constant field. Put
+\(\beta=\alpha/\kappa_-\). Cardoso et al.\ identified several families
+contributing to this gap numerically \cite{CCDHJ}. An upper bound
+requires certification of just one frequency.
+
+\begin{theorem}\label{thm:main}
+Fix units by \(r_c-r_+=29\). On the closed parameter rectangle
+\[
+ |a-17/20|\le1/500,\qquad |d|\le1/500,\qquad
+ (r_-,r_+,r_c)=(a+d,1+d,30+d)
+\]
+every metric admits an \(\ell=1\) quasinormal mode \(\omega=-is\) with
+\[
+ \frac{159}{5000}<s<\frac{67}{2000},\qquad
+ \beta\le \frac{s}{\kappa_-}<\frac{3321049}{10^7}<\frac13 .
+\]
+At the central metric there is such a mode with
+\(323072840151<10^{13}s<323072840152\).
+\end{theorem}
+
+Under a common rescaling of the three radii, \(s\) and \(\kappa_-\)
+both scale as inverse length. The comparison with \(1/2\) concerns the
+local energy of a transmitted mode at the Cauchy horizon \cite{HV}.
+Inferring generic energy blow-up would also require interior
+transmission and information about the initial data. The theorem
+leaves open which exterior mode realizes the gap.
+
+\section{Horizon solutions and the matching determinant}
+Write \(P=r^2 f\) and \(r_o=-(r_-+r_++r_c)\). The roots
+\(r_-,r_+,r_c,r_o\) determine \(P\), since its \(r^2\) coefficient
+is one. Its leading coefficient is \(-1/K\), where
+\(K=r_-^2+r_+^2+r_c^2+r_-r_++r_-r_c+r_+r_c\).
+Separation with a degree-one spherical harmonic gives, for \(\omega=-is\),
+\begin{equation}\label{eq:ode}
+ (Py')'=\left(2+\frac{s^2r^4}{P}\right)y.
+\end{equation}
+Near each \(h=r_+,r_c\) use \(r=h+\Delta z\), with positive \(z\)
+pointing into the static region. The solution normalized by
+\(y=z^e(1+O(z))\) with analytic factor and \(e=-s/(2\kappa_h)\)
+is ingoing at the event horizon and outgoing at the cosmological
+horizon. Indeed \(dr_*/dr=f^{-1}\) selects \(e^{-i\omega r_*}\)
+at \(r_+\) and \(e^{i\omega r_*}\) at \(r_c\). The checker verifies
+\(0<s/\kappa_+<1\) and \(1<s/\kappa_c<2\) on the full frequency
+interval and parameter rectangle. The indicial roots differ by a
+noninteger, so the Frobenius normalizations define real solutions
+continuous in \(s\). Ordinary continuation preserves this dependence.
+
+At the matching radius \(b_*=8+d\) form a column
+\(Y_h=(y_h,Py_h'/b_*)^{\mathsf T}\) for each horizon solution. Put \(D(s)=\det(Y_+,Y_c)\) at fixed parameters.
+Each column is nonzero by ODE uniqueness. Thus \(D(s)=0\) gives a
+single radial solution satisfying both quasinormal boundary
+conditions.
+
+\section{A bound on the entire omitted series}
+On a chart \(r=b+\Delta z\) set \(Y=(y,Py'/b)^{\mathsf T}\). With
+\(P=P(b+\Delta z)\), equation~\eqref{eq:ode} gives
+\[
+ P\,\partial_z Y=A(z)Y,\qquad
+ A(z)=\begin{pmatrix}0&\Delta b\\
+ \Delta(s^2r^4+2P)/b&0\end{pmatrix}.
+\]
+At a horizon put \((H,B)=(P/z,A)/(\Delta P'(b))\). At an ordinary
+point put \((H,B)=(P,zA)/P(b)\). In both cases \(H(0)=1\) and
+\(zH\partial_zY=BY\). Expand \(Y=z^e\sum_{n\ge0}v_n z^n\).
+At a horizon \(v_0=(1,eP'(b)/b)^{\mathsf T}\). At an ordinary
+point \(e=0\) and the two coordinate vectors give the two initial
+columns. If \(k\) bounds both polynomial degrees, comparison gives
+\begin{equation}\label{eq:rec}
+ ((n+e)I-B_0)v_n
+ =\sum_{j=1}^{\min(k,n)}
+       [B_j-(n-j+e)H_j I]v_{n-j}\qquad(n\ge1).
+\end{equation}
+Here the subscripts of \(H,B\) denote polynomial coefficients.
+
+\begin{lemma}\label{lem:tail}
+Use the infinity vector norm and its induced matrix norm. Define
+\(S=\sum_{j=1}^k2^j|H_j|\), \(T=\sum_{j=1}^k2^j\|B_j\|\).
+Suppose \(1\le k\le N\), \(S<1\), \(N+1>|e|+\|B_0\|\), and
+\[
+ (N+1)(1-S)\ge |e|(1+S)+\|B_0\|+T.
+\]
+With \(C=\max_{N-k<i\le N}2^i\|v_i\|\), we have
+\(\|v_n\|\le C2^{-n}\) for \(n>N\), and
+\(\|\sum_{n>N}v_n\|\le C2^{-N}\).
+\end{lemma}
+\begin{proof}
+For \(n>N\), write the matrix on the left of \eqref{eq:rec} as
+\(n[I-(B_0-eI)/n]\). The Neumann series bounds its inverse norm by
+\(1/(n-|e|-\|B_0\|)\). Since \(1-S>0\), the last hypothesis holds
+with \(n\) replacing \(N+1\), or equivalently
+\[
+ (n+|e|)S+T\le n-|e|-\|B_0\|.
+\]
+For the induction step, each index \(n-j\) in \eqref{eq:rec} lies in
+the seed window or has already been bounded. Substitution and the
+triangle inequality give \(C2^{-n}[(n+|e|)S+T]\) as a bound for
+the right side. The inverse bound completes the induction.
+Summing from \(N+1\) gives absolute convergence and the stated tail.
+The coefficient bound also gives convergence of the analytic factor
+and its derivative on compact subsets of \(|z|<2\), justifying
+evaluation of the series solution at \(z=1\).
+\end{proof}
+
+\section{Interval certificate and sign test}
+The chart partition uses \(x=r-d\) and nominal roots
+\(17/20,1,30,-31-17/20\). Start at \(x=1\) or \(30\) and step toward
+\(8\). Take the largest step magnitude of the form \(2^{-j}\),
+\(j\ge0\), bounded by the remaining distance and one twelfth of the
+distance to the nearest distinct nominal root. This fixes 119 steps
+from the event horizon and 59 from the cosmological horizon.
+The polynomial evaluations use the \emph{actual} translated roots
+\(a,1,30,-31-a-4d\) over their full intervals.
+
+In each chart the verifier computes \(v_0,\ldots,v_{18}\) from
+\eqref{eq:rec}, checks that each denominator excludes zero, and
+applies Lemma~\ref{lem:tail} with \(N=18\). At \(z=1\) it adds
+\([-C2^{-18},C2^{-18}]\) to each component of the partial sum.
+Ordinary charts act by interval matrix multiplication. At every
+chart boundary the second component is multiplied by \(b/(b+\Delta)\)
+to reset the reference radius. Both columns therefore reach the
+determinant in the same coordinates.
+
+Intervals have integer endpoints in units of \(2^{-120}\). Addition
+is exact on this grid. Multiplication takes the minimum and maximum
+of the four integer products and divides by \(2^{120}\), rounding
+down and up respectively. Division encloses the reciprocal before
+multiplication. Rational inputs and the displayed bounds are rounded
+outward. The independent parameters range over their full intervals
+in each evaluation.
+
+\begin{center}
+\begin{tabular}{lcc}
+\hline
+Parameter set & \(D(s_{\rm lo})\) & \(D(s_{\rm hi})\)\\
+\hline
+Full rectangle & \((89,311)\) & \((-297,-114)\)\\
+Central metric & \(10^{-12}[1246,1247]\) & \(10^{-12}[-25067,-25065]\)\\
+\hline
+\end{tabular}
+\end{center}
+The two rows use the respective frequency brackets of
+Theorem~\ref{thm:main}. For each fixed metric the determinant changes
+sign, so continuity gives a zero in the open interval. The interval
+upper bound for \((67/2000)/\kappa_-\) is \(3321049/10^7\).
+The strict upper frequency endpoint then yields the strict inequality
+in Theorem~\ref{thm:main}.
+
+\paragraph{Comparison with the photon sphere.}
+The larger root \(\rho\) of \(r^2-3Mr+2Q^2=0\) lies between \(9/5\)
+and \(39/20\), by opposite endpoint signs. The curvature of the null
+effective potential \(f/r^2\) gives the static-time Lyapunov exponent
+\(\lambda_{\rm ph}^2=f(\rho)(1-2Q^2/\rho^2)/\rho^2\).
+Over the rectangle the verifier encloses \(10^4\lambda_{\rm ph}^2\)
+in \([243,556]\) and \(10^4\kappa_-^2\) in \([101,112]\).
+Thus \(\lambda_{\rm ph}/(2\kappa_-)>1/2\), while the certified
+finite-angular mode puts the scalar gap below \(1/3\).
+
+\paragraph{Reproducibility.}
+The accompanying \texttt{verify.py} uses integer and rational
+arithmetic from the Python standard library. Its complete endpoint
+enclosures appear in \texttt{verification.txt}.
+
+\begin{thebibliography}{9}
+\bibitem{CCDHJ} V. Cardoso, J. L. Costa, K. Destounis, P. Hintz and
+A. Jansen, Quasinormal modes and strong cosmic censorship,
+\emph{Phys. Rev. Lett.} \textbf{120} (2018), 031103.
+\href{https://arxiv.org/abs/1711.10502}{arXiv:1711.10502}.
+\bibitem{HV} P. Hintz and A. Vasy, Analysis of linear waves near the
+Cauchy horizon of cosmological black holes,
+\href{https://arxiv.org/abs/1512.08004}{arXiv:1512.08004}.
+\end{thebibliography}
+\end{document}
