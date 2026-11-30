@@ -1,0 +1,366 @@
+\documentclass[10pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage[margin=1in]{geometry}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=green!45!black,
+  urlcolor=blue!70!black
+}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Qup}[1]{Q_{#1}^{+}}
+\newcommand{\Lup}[1]{L_{#1}^{+}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\tr}{\operatorname{tr}}
+
+\title[Disproof of Lew's Suggested Signless Higher-Dimensional Brouwer Bound]{%
+  A Ten-Facet Counterexample to the Signless Higher-Dimensional\\
+  Brouwer Bound in Every Dimension $r \ge 2$}
+
+\author{Drew Garman}
+\date{November 29, 2026}
+
+\subjclass[2020]{Primary 05C50, 05E45; Secondary 15A42}
+\keywords{Simplicial complex, signless up-Laplacian, eigenvalue partial sums, Brouwer conjecture, Lew Conjecture 1.5, counterexample}
+
+\begin{document}
+
+\begin{abstract}
+Let $X$ be a finite simplicial complex with $f_r(X)$ facets of dimension $r \ge 1$, and let $\Qup{r-1}(X) = N N^{\top}$ be its $(r-1)$-dimensional signless up-Laplacian, where $N$ is the unsigned $(r-1)$-to-$r$ incidence matrix. Denote by $S_k(\Qup{r-1}(X))$ the sum of the $k$ largest eigenvalues of $\Qup{r-1}(X)$. While Conjecture~1.5 of Lew (\texttt{arXiv:2508.04209v1}) concerns the \emph{oriented} up-Laplacian $\Lup{r-1}(X)$, Section~7.2 of that paper suggests that a signless higher-dimensional analogue
+\[
+  S_k(\Qup{r-1}(X)) \le f_r(X) + r k + \binom{k}{2}
+\]
+may hold as well. In sharp contrast to the graph case $r = 1$---recently resolved affirmatively for all ranks by Yuan and Zhang (\texttt{arXiv:2609.31355})---we disprove this suggested signless analogue in \emph{every} dimension $r \ge 2$, already at rank $k = 2$. At $r = 2$, taking the boundary of a tetrahedron together with six additional triangles sharing one of its edges yields a complex on $10$ vertices with $10$ triangles satisfying
+\[
+  S_2(\Qup{1}) \ge \frac{646}{43} = 15 + \frac{1}{43} > 10 + 2 \cdot 2 + \binom{2}{2} = 15,
+\]
+with a self-contained rational proof. Repeated coning preserves the strict excess in every dimension $r \ge 2$. Furthermore, via independent exact-arithmetic Python and UBSan C++17 certificates (producing byte-identical transcripts), we prove that for $r = 2$ (triangle complexes), $10$ facets is minimal over all ranks and all vertex counts, and $10$ vertices is minimal at rank $k = 2$ regardless of the number of facets.
+\end{abstract}
+
+\maketitle
+
+% ============================================================================
+\section{Introduction and Main Results}
+\label{sec:intro}
+% ============================================================================
+
+For a finite simplicial complex $X$ and an integer $r \ge 1$, let $f_r(X)$ denote the number of $r$-simplices (facets of dimension $r$) in $X$, and let $f_{r-1}(X)$ denote the number of $(r-1)$-simplices (ridges). Let $N \in \{0,1\}^{f_{r-1}(X) \times f_r(X)}$ be the unsigned ridge--facet incidence matrix, with $N_{\tau,\sigma} = 1$ if $\tau \subset \sigma$ and $0$ otherwise. The $(r-1)$-dimensional \emph{signless up-Laplacian} is the symmetric positive semidefinite matrix
+\[
+  \Qup{r-1}(X) = N N^{\top}.
+\]
+Ordering its eigenvalues as $\lambda_1 \ge \lambda_2 \ge \dots \ge \lambda_{f_{r-1}(X)} \ge 0$, we write
+\[
+  S_k(\Qup{r-1}(X)) = \sum_{i=1}^{k} \lambda_i
+\]
+for the $k$-th partial eigenvalue sum (padding with zeros if $k > f_{r-1}(X)$).
+
+For graphs ($r = 1$), $\Qup{0}(G) = D(G) + A(G)$ is the classical signless Laplacian. Ashraf, Omidi, and Tayfeh-Rezaie~\cite{Ashraf2013} proposed the signless analogue of Brouwer's conjecture~\cite{BrouwerHaemers2012}:
+\[
+  S_k(\Qup{0}(G)) \le e(G) + \binom{k+1}{2} = f_1(G) + 1 \cdot k + \binom{k}{2}
+  \qquad (1 \le k \le n).
+\]
+In September 2026, Yuan and Zhang~\cite{YuanZhang2026} proved this graph inequality ($r = 1$) for all ranks $k$.
+
+For higher-dimensional simplicial complexes ($r \ge 2$), Alan Lew~\cite{Lew2025} proposed Conjecture~1.5 for the \emph{oriented} up-Laplacian $\Lup{r-1}(X) = \partial_r \partial_r^{\top}$:
+\begin{equation}
+\label{eq:lew-bound}
+  S_k(\Lup{r-1}(X)) \le f_r(X) + r k + \binom{k}{2}
+  \qquad (1 \le k \le f_{r-1}(X)).
+\end{equation}
+In Section~7.2 of~\cite{Lew2025}, Lew proves a ridge-degree bound for $\Qup{r-1}(X)$ (Theorem~7.5) and, without stating a numbered conjecture, remarks at the end of the section:
+\begin{quote}
+\emph{``It is plausible that a signless version of Conjecture~1.5 may hold as well.''}
+\end{quote}
+That suggested signless higher-dimensional analogue asks whether
+\begin{equation}
+\label{eq:signless-bound}
+  S_k(\Qup{r-1}(X)) \le f_r(X) + r k + \binom{k}{2}
+\end{equation}
+holds for every finite simplicial complex $X$, every dimension $r \ge 2$, and every rank $k \ge 1$.
+
+The purpose of this note is to show that~\eqref{eq:signless-bound} fails in \emph{every} dimension $r \ge 2$, already at rank $k = 2$, and to certify the exact minimality of our ten-facet witness in dimension $r = 2$.
+
+\begin{theorem}[Disproof in every dimension $r \ge 2$]
+\label{thm:disproof}
+For every integer $r \ge 2$, there exists a pure $r$-dimensional simplicial complex $X_{r,6}$ on $r + 8$ vertices with $f_r(X_{r,6}) = 10$ facets such that
+\[
+  S_2\!\left(\Qup{r-1}(X_{r,6})\right)
+  \ge 15 + 2(r-2) + \frac{1}{43}
+  > 10 + 2r + \binom{2}{2}
+  = f_r(X_{r,6}) + 2r + \binom{2}{2}.
+\]
+In particular, the signless higher-dimensional analogue of Conjecture~1.5 suggested in Lew~\textup{\cite[Section~7.2]{Lew2025}} is false in every dimension $r \ge 2$.
+\end{theorem}
+
+The base witness $X_{2,6}$ is the boundary of a tetrahedron augmented by six triangles sharing one of its edges, each using a fresh third vertex. Its strict violation has a five-line rational proof (Section~\ref{sec:witness}). By contrast, our second theorem certifies that at $r = 2$ (triangle complexes) this witness cannot be made smaller in facet count at any rank, nor smaller in vertex count at rank two.
+
+\begin{theorem}[Certified minimality for $r = 2$]
+\label{thm:minimality}
+Let $X$ be a finite $2$-dimensional simplicial complex (a family of triangles) on $n$ vertices with $m = f_2(X)$ triangles.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item \textbf{Rank $k = 1$:} Inequality~\eqref{eq:signless-bound} holds for all $X$ at $k = 1$.
+  \item \textbf{Facet minimality across all ranks:} If $m \le 9$, then~\eqref{eq:signless-bound} holds for all $k \ge 1$ and all $n$. At $m = 10$, the overlap graph of $X_{2,6}$ is the unique violating overlap graph (up to isomorphism), and it violates~\eqref{eq:signless-bound} only at $k = 2$. Every realization of this overlap graph requires $n \ge 10$ vertices.
+  \item \textbf{Vertex minimality at rank $k = 2$:} If $n \le 9$, then~\eqref{eq:signless-bound} holds at $k = 2$ for every $m \ge 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Scope of minimality]
+Theorem~\ref{thm:minimality} establishes minimality strictly for $r = 2$ (triangle complexes); minimality of $10$ facets or $r+8$ vertices for $r \ge 3$ is not claimed. Moreover, for $r = 2$ when minimizing vertices ahead of facets across \emph{all} ranks, our compression and moment bounds (Section~\ref{sec:minimality}) exclude all $n \le 6$ and all $k \notin \{3,4,5\}$ for $7 \le n \le 9$, leaving only $7 \le n \le 9$, $m \ge 11$, and $k \in \{3,4,5\}$ unexcluded.
+\end{remark}
+
+% ============================================================================
+\section{The Counterexample Family and Short Rational Proof}
+\label{sec:witness}
+% ============================================================================
+
+For an integer $t \ge 1$, define a $2$-dimensional simplicial complex $X_{2,t}$ on $n = t + 4$ vertices $\{1, 2, \dots, t+4\}$ with $m = t + 4$ triangles partitioned into three groups:
+\[
+  E = \bigl\{\{1,2,j\} : 5 \le j \le t+4\bigr\},
+  \qquad
+  C = \bigl\{\{1,2,3\},\, \{1,2,4\}\bigr\},
+  \qquad
+  T = \bigl\{\{1,3,4\},\, \{2,3,4\}\bigr\}.
+\]
+Thus $C \cup T$ is the boundary of the tetrahedron on $\{1,2,3,4\}$, and $E$ consists of $t$ additional pages attached along the edge $\{1,2\}$.
+
+Let $N$ be the unsigned edge--triangle incidence matrix of $X_{2,t}$. The nonzero eigenvalues of $\Qup{1}(X_{2,t}) = N N^{\top}$ agree (with multiplicity) with those of the $m \times m$ facet Gram matrix $G = N^{\top} N$, and adding unused edges only appends zero eigenvalues. Two distinct triangles share at most one edge, so
+\[
+  G = N^{\top} N = 3I + A = 2I + B, \qquad B = I + A,
+\]
+where $A$ is the adjacency matrix of the \emph{overlap graph} of $X_{2,t}$ (triangles adjacent when they share an edge). In this overlap graph, $E \cup C$ is a clique of size $t + 2$, $C \cup T$ is a clique of size $4$, and there are no edges between $E$ and $T$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:disproof}]
+Let $U \subset \R^m$ be the $3$-dimensional subspace of vectors constant on each of the three blocks $E, C, T$ (of sizes $t, 2, 2$). Because the partition $(E, C, T)$ is equitable for $A$, the subspace $U$ is invariant under $B$ and $G$, and on $U^{\perp}$ we have $B|_{U^{\perp}} = 0$ (hence $G|_{U^{\perp}} = 2I$). On $U$, in the basis of indicator vectors $(\mathbf{1}_E, \mathbf{1}_C, \mathbf{1}_T)$, the action of $B$ is given by the quotient matrix
+\[
+  D_t = \begin{pmatrix}
+    t & 2 & 0 \\
+    t & 2 & 2 \\
+    0 & 2 & 2
+  \end{pmatrix},
+\]
+and the action of $G = 2I + B$ is given by $M_t = 2I + D_t$.
+
+Set $t = 6$, so $m = 10$, $n = 10$, and
+\[
+  M_6 = \begin{pmatrix}
+    8 & 2 & 0 \\
+    6 & 4 & 2 \\
+    0 & 2 & 4
+  \end{pmatrix},
+  \qquad
+  \tr(G|_U) = \tr(M_6) = 16.
+\]
+Consider the vector $x \in U$ taking values $-2, 7, -5$ on the blocks $E, C, T$, respectively. Using the block sizes $(6, 2, 2)$ in the standard inner product on $\R^{10}$, we compute directly:
+\begin{align*}
+  x^{\top} x &= 6(-2)^2 + 2(7)^2 + 2(-5)^2 = 24 + 98 + 50 = 172, \\
+  (G - I)x &= (M_6 - I)\begin{pmatrix}-2 \\ 7 \\ -5\end{pmatrix}
+            = \begin{pmatrix}7 & 2 & 0 \\ 6 & 3 & 2 \\ 0 & 2 & 3\end{pmatrix}
+              \begin{pmatrix}-2 \\ 7 \\ -5\end{pmatrix}
+            = \begin{pmatrix}0 \\ -1 \\ -1\end{pmatrix}
+            \quad\text{(in block coordinates)}, \\
+  x^{\top}(G - I)x &= 6(-2)(0) + 2(7)(-1) + 2(-5)(-1) = -14 + 10 = -4.
+\end{align*}
+Hence the Rayleigh quotient of $x$ is
+\[
+  \frac{x^{\top} G x}{x^{\top} x}
+  = 1 + \frac{x^{\top}(G - I)x}{x^{\top} x}
+  = 1 - \frac{4}{172}
+  = \frac{42}{43}.
+\]
+Therefore, the $2$-dimensional subspace $W = U \cap x^{\perp}$ has compression trace
+\[
+  \tr(G|_W) = \tr(G|_U) - \frac{x^{\top} G x}{x^{\top} x} = 16 - \frac{42}{43} = \frac{646}{43} = 15 + \frac{1}{43}.
+\]
+By Ky Fan's variational principle, the two largest eigenvalues of $G$ (which are positive, hence eigenvalues of $\Qup{1}(X_{2,6})$) satisfy
+\[
+  S_2(\Qup{1}(X_{2,6})) = S_2(G) \ge \tr(G|_W) = \frac{646}{43} = 15 + \frac{1}{43} > 15 = 10 + 2 \cdot 2 + \binom{2}{2}.
+\]
+This proves the theorem for $r = 2$.
+
+For any $r \ge 3$, form $X_{r,6}$ by repeated coning: introduce $r - 2$ new apex vertices $v_1, \dots, v_{r-2}$ and replace each triangle $\sigma \in X_{2,6}$ by the $r$-simplex $\sigma \cup \{v_1, \dots, v_{r-2}\}$. This complex has $n = 10 + (r - 2) = r + 8$ vertices and $f_r(X_{r,6}) = 10$ facets. Two distinct enlarged facets share an $(r-1)$-face if and only if the underlying triangles in $X_{2,6}$ share an edge, and each enlarged facet contains $r + 1$ ridges. Consequently, the facet Gram matrix of $X_{r,6}$ is
+\[
+  G_r = (r + 1)I + A = G + (r - 2)I.
+\]
+Its eigenvalues are obtained from those of $G$ by adding $r - 2$. In particular, its two largest eigenvalues are positive and satisfy
+\[
+  S_2(\Qup{r-1}(X_{r,6})) = S_2(G_r) = S_2(G) + 2(r - 2) \ge 15 + 2(r - 2) + \frac{1}{43},
+\]
+whereas the right-hand side of~\eqref{eq:signless-bound} at $k = 2$ is
+\[
+  f_r(X_{r,6}) + 2r + \binom{2}{2} = 10 + 2r + 1 = 15 + 2(r - 2).
+\]
+Thus the strict violation of at least $1/43$ persists in every dimension $r \ge 2$.
+\end{proof}
+
+\begin{proposition}[Exact threshold in the family $X_{2,t}$]
+\label{prop:threshold}
+For every $t \ge 1$, the matrix $D_t$ has two positive eigenvalues and one negative eigenvalue $\mu(t)$. Moreover, $S_2(\Qup{1}(X_{2,t})) = (t + 4) + 4 - \mu(t)$, so $X_{2,t}$ satisfies~\eqref{eq:signless-bound} at $k = 2$ for $1 \le t \le 4$, achieves equality at $t = 5$, and violates~\eqref{eq:signless-bound} for all $t \ge 6$.
+\end{proposition}
+
+\begin{proof}
+Conjugating $D_t$ by $\operatorname{diag}(\sqrt{t}, \sqrt{2}, \sqrt{2})$ shows that $D_t$ is similar to a real symmetric matrix. In this inner product, its $2 \times 2$ principal submatrix on the coordinates $(E, T)$ is $\operatorname{diag}(t, 2) \succ 0$, while $\det(D_t) = -4t < 0$. By Cauchy interlacing, $D_t$ has exactly two positive eigenvalues $\lambda_1, \lambda_2 > 0$ and one negative eigenvalue $\mu(t) < 0$. Because $G|_{U^{\perp}} = 2I$ and $G|_U = 2I + D_t$, the two largest eigenvalues of $G$ are $2 + \lambda_1$ and $2 + \lambda_2$, whose sum is
+\[
+  S_2(G) = 4 + (\lambda_1 + \lambda_2) = 4 + \tr(D_t) - \mu(t) = (t + 4) + 4 - \mu(t).
+\]
+Comparing with the right-hand side $(t + 4) + 2 \cdot 2 + \binom{2}{2} = (t + 4) + 5$, we have a violation if and only if $\mu(t) < -1$. Since $\lambda_1, \lambda_2 > 0$, the cubic $p(\lambda) = \det(\lambda I - D_t)$ satisfies $p(-1) = -\det(I + D_t) = t - 5$, so $\mu(t) < -1$ if and only if $t > 5$, with $\mu(5) = -1$ giving exact equality at $t = 5$. (At $t = 6$, $\det(M_6 - I) = \det(I + D_6) = -1 < 0$ already gives a one-line determinant proof of $S_2(M_6) > 15$.)
+\end{proof}
+
+% ============================================================================
+\section{Certified Minimality for \texorpdfstring{$r = 2$}{r = 2} (Triangle Complexes)}
+\label{sec:minimality}
+% ============================================================================
+
+Fix $r = 2$, and let $X$ be a triangle complex with $m = f_2(X)$ facets and overlap adjacency matrix $A \in \{0,1\}^{m \times m}$, so $G = 3I + A$. Since $G$ and $\Qup{1}(X)$ have the same positive eigenvalues with multiplicity, for $1 \le k \le m$ inequality~\eqref{eq:signless-bound} is equivalent to
+\begin{equation}
+\label{eq:adj-target}
+  S_k(A) \le T(m, k), \qquad T(m, k) := m - k + \binom{k}{2}.
+\end{equation}
+Three boundary regimes are immediate:
+\begin{itemize}[leftmargin=1.8em]
+  \item \emph{Empty complex ($m = 0$):} $S_k = 0 \le 2k + \binom{k}{2}$.
+  \item \emph{Rank $k = 1$:} Every row sum of $A$ is at most $m - 1$, so $S_1(A) \le m - 1 = T(m, 1)$. This proves Theorem~\ref{thm:minimality}(i).
+  \item \emph{High rank ($k \ge m$):} $S_k(\Qup{1}) \le \tr(G) = 3m \le m + 2k + \binom{k}{2}$ since $k \ge m$ implies $2k + \binom{k}{2} \ge 2m$.
+\end{itemize}
+Thus it suffices to test $2 \le k \le m - 1$. Our minimality proofs for $r = 2$ rely on four exact integer-arithmetic ingredients, implemented independently in Python and C++17 (Section~\ref{sec:verification}).
+
+\subsection{Frobenius--moment pruning}
+For any overlap graph on $m$ vertices with $e$ edges and any rational shift $c \in \{j/16 : 0 \le j \le 16\}$, write $A = c(J - I) + R$, where $J$ is the all-ones matrix. Then $\tr(R) = 0$ and
+\[
+  \|R\|_F^2 = 2e(1 - 2c) + m(m - 1)c^2.
+\]
+For any rank-$k$ orthogonal projector $P$, we have $\tr(P(J-I)) \le m - k$ (since $J-I$ has eigenvalues $m-1$ once and $-1$ with multiplicity $m-1$) and $\tr(PR) = \langle P - \frac{k}{m}I, R \rangle$, with $\|P - \frac{k}{m}I\|_F^2 = k(m - k)/m$. Cauchy--Schwarz yields
+\begin{equation}
+\label{eq:moment}
+  S_k(A) \le c(m - k) + \sqrt{\frac{k(m - k)}{m} \|R\|_F^2}.
+\end{equation}
+If~\eqref{eq:moment} gives a value $\le T(m, k)$ for at least one $c = j/16$, then~\eqref{eq:adj-target} holds for \emph{every} graph with parameters $(m, e)$. Clearing denominators and squaring nonnegative margins makes this test purely integer.
+
+\subsection{Hereditary realizability constraints and clique cap}
+Not every graph is the overlap graph of a triangle complex. Consider two triangles $u, v$:
+\begin{enumerate}[label=(\alph*), leftmargin=2em]
+  \item If $u = \{a,b,c\}$ and $v = \{a,b,d\}$ are adjacent, their common neighbors partition into the pages $\{a,b,x\}$ ($x \notin \{a,b,c,d\}$) and the at most two triangles $\{a,c,d\}, \{b,c,d\}$. These form two cliques with no edges between them.
+  \item If $u, v$ are nonadjacent with one shared vertex, their at most four common neighbors induce a subgraph of $C_4$.
+  \item If $u, v$ are vertex-disjoint, they have no common neighbors.
+\end{enumerate}
+Hence in any realizable overlap graph, every adjacent pair has a common neighborhood that is a disjoint union of at most two cliques (at least one of size $\le 2$), and every nonadjacent pair has a common neighborhood inducing a subgraph of $C_4$. Furthermore, if the ground set has $n \le 9$ vertices, every clique in the overlap graph has size at most $7$: fixing two triangles $\{a,b,c\}, \{a,b,d\}$ of the clique forces all other members either into the page clique $\{a,b,x\}$ (at most $n - 2 \le 7$ triangles in total) or into the tetrahedron clique on $\{a,b,c,d\}$ (size at most $4$).
+
+\subsection{Complete backwards--forwards generation}
+Deleting a minimum-degree vertex from an $m$-vertex, $e$-edge graph leaves an $(m-1)$-vertex graph with at least $e - \lfloor 2e/m \rfloor$ edges, a quantity nondecreasing in $e$ for $m \ge 2$. Propagating the minimum unresolved edge count $e_{\min}(m)$ backwards from a target size $M$ yields exact necessary lower bounds on parent edge counts. Generating all extensions forwards that satisfy the hereditary neighborhood constraints (and, when $n \le 9$, the clique cap $\omega \le 7$), while deduplicating isomorphism classes via partition refinement, individualization, and canonical labeling (skipping only twin branches related by a graph-preserving transposition), produces a provable superset of all potentially violating realizable overlap graphs.
+
+\subsection{Exact additive-compound spectral decision}
+On the exterior power $\bigwedge^k \R^m$, the $k$-th additive compound $A^{[k]}$ acts on wedges by $A^{[k]}(v_1 \wedge \dots \wedge v_k) = \sum_{i=1}^k v_1 \wedge \dots \wedge Av_i \wedge \dots \wedge v_k$. Its eigenvalues are all $k$-element sums of eigenvalues of $A$, so its largest eigenvalue is $S_k(A)$. Thus~\eqref{eq:adj-target} holds if and only if the integer symmetric matrix
+\[
+  T(m, k) I - A^{[k]}
+\]
+is positive semidefinite. Both verifiers decide this exactly using fraction-free symmetric Gaussian elimination (Bareiss-style updates with exact-division assertions, checking the remaining row whenever a zero pivot occurs), which detects equality with zero floating-point error.
+
+\subsection{Proof of Theorem~\ref{thm:minimality}(ii)--(iii)}
+Running the census for $1 \le m \le 10$ with no vertex cap and testing every $2 \le k \le m - 1$ yields the candidate counts in Table~\ref{tab:census}. Every candidate for $m \le 9$ passes at all ranks. At $m = 10$, among $160$ candidate overlap graphs, the unique violation is the overlap graph of $X_{2,6}$, and it fails only at $k = 2$. Since this overlap graph contains an $8$-clique $E \cup C$, which cannot sit inside a tetrahedron ($4$ triangles), all $8$ triangles in the clique must share a single edge $\{1,2\}$ and use $8$ distinct third vertices; thus any realization of this $10$-facet obstruction requires at least $10$ ground vertices. This establishes Theorem~\ref{thm:minimality}(ii).
+
+\begin{table}[ht]
+\centering
+\caption{Exact candidate counts of realizable overlap-graph classes surviving moment pruning and hereditary filters ($r = 2$). For $m \le 10$, $n$ is unrestricted and all ranks $k$ are tested; for $11 \le m \le 16$, $n \le 9$ (clique cap $\omega \le 7$) and $k = 2$ is tested.}
+\label{tab:census}
+\small
+\begin{tabular}{@{}rrrrrrrrrrrrrrrrr@{}}
+\toprule
+$m$ & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 & 13 & 14 & 15 & 16 \\
+\midrule
+Candidates & 1 & 1 & 1 & 2 & 5 & 12 & 32 & 55 & 118 & 160 & 169 & 62 & 37 & 16 & 4 & 1 \\
+Violating & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & \textbf{1} & 0 & 0 & 0 & 0 & 0 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For Theorem~\ref{thm:minimality}(iii), fix $n \le 9$ (padding to $9$ vertices with isolated vertices) and $k = 2$. The number of edges in the overlap graph is $e = \sum_{p} \binom{d_p}{2}$, summed over all $\binom{9}{2}$ pairs $p$. Under an $i \leftarrow j$ compression shift ($i < j$) replacing any triangle containing $j$ but not $i$ by its $i$-shifted image whenever absent, for each $v \notin \{i,j\}$ the pair $(d_{iv}, d_{jv})$ preserves its sum while $\max(d_{iv}, d_{jv})$ can only increase, and all other pair degrees are unchanged. Hence $e$ is nondecreasing while the sum of vertex labels strictly decreases. Consequently, the maximum overlap edge count $e_{\max}(9, m)$ is attained by a shifted down-set of triples in componentwise order. Enumerating all shifted down-sets on $9$ vertices determines $e_{\max}(9, m)$ exactly for every $m \le \binom{9}{3} = 84$. Plugging $e_{\max}(9, m)$ into the moment inequality~\eqref{eq:moment} at $k = 2$ certifies all $m \ge 17$. For $11 \le m \le 16$, the census with the $9$-vertex clique cap $\omega \le 7$ leaves $169, 62, 37, 16, 4, 1$ candidate classes (Table~\ref{tab:census}), all of which pass. Combined with $m \le 10$ from part~(ii), this proves Theorem~\ref{thm:minimality}(iii).
+
+Finally, for $n \le 9$ and higher ranks $k \ge 6$, let $G_*$ be the facet Gram matrix of the complete complex $K_9^{(3)}$, whose eigenvalues are $21$ (multiplicity $1$), $12$ (multiplicity $8$), $5$ (multiplicity $27$), and $0$ (multiplicity $48$). For any $t \ge 0$, $G_* \preceq tI + (G_* - tI)_+$, and permutation symmetry makes the diagonal of $(G_* - tI)_+$ constant. Compressing to any $m$-facet subcomplex gives
+\[
+  S_k(G) \le kt + \frac{m}{\binom{n}{3}} \tr(G_* - tI)_+.
+\]
+At $n = 9$ and $t = 5$, $\tr(G_* - 5I)_+ = 16 + 8 \cdot 7 = 72$, so $S_k(G) \le 5k + \frac{6}{7}m$. This is at most $m + 2k + \binom{k}{2}$ for all $k \ge 7$, and for $k = 6$ whenever $m \ge 21$. The moment test~\eqref{eq:moment} certifies $k = 6$ for $m \le 20$. Exhaustive orbit enumeration (Section~\ref{sec:verification}) also certifies all $n \le 6$ at all ranks. Hence any $r = 2$ counterexample on $n \le 9$ vertices would require $7 \le n \le 9$, $m \ge 11$, and $k \in \{3, 4, 5\}$.
+
+% ============================================================================
+\section{Structured Families and Dual-Language Exact Verification}
+\label{sec:verification}
+% ============================================================================
+
+To contextualize why $X_{2,6}$ is subtle, we also verified four classical families of triangle complexes on $4 \le n \le 12$ vertices via exact annihilating-polynomial and trace-multiplicity checks:
+\begin{itemize}[leftmargin=1.8em]
+  \item \textbf{Complete complex $K_n^{(3)}$:} $\Qup{1} = (n-4)I + CC^{\top}$ (where $C$ is the edge--vertex incidence matrix of $K_n$), with eigenvalues $3(n-2)$, $2(n-3)$, $n-4$ of multiplicities $1$, $n-1$, $\binom{n}{2} - n$ (compare the oriented $\Lup{1}$, whose sole nonzero eigenvalue is $n$ with multiplicity $\binom{n-1}{2}$).
+  \item \textbf{Vertex-star} (all triples through one vertex): facet Gram matrix $I + D^{\top} D$, where $D$ is the vertex--edge incidence of $K_{n-1}$, with nonzero eigenvalues $2n-3$, $n-2$ (mult.\ $n-2$), $1$ (mult.\ $\binom{n-1}{2} - n + 1$).
+  \item \textbf{Book} (all triples through one edge): facet Gram matrix $2I + J$, with eigenvalues $n$ (mult.\ $1$) and $2$ (mult.\ $n-3$); achieves equality at $k = 1$.
+  \item \textbf{Steiner triple systems} ($n \in \{7, 9\}$, Fano plane and $\mathrm{AG}(2,3)$): facet Gram matrix $3I$, since distinct blocks share at most one vertex.
+\end{itemize}
+Every instance in Table~\ref{tab:families} satisfies~\eqref{eq:signless-bound} at all ranks. In addition, all labeled triangle complexes on $n = 4, 5, 6$ vertices ($16$, $1{,}024$, and $1{,}048{,}576$ complexes in $5$, $34$, and $2{,}136$ vertex-permutation orbits, respectively) and $32$ reproducible mixed-density complexes per $n \in \{7, \dots, 12\}$ were verified across all ranks with zero violations.
+
+\begin{table}[ht]
+\centering
+\caption{Minimum slack $f_2(X) + 2k + \binom{k}{2} - S_k(\Qup{1}(X))$ over all ranks $1 \le k \le \binom{n}{2}$ for structured triangle complexes ($r = 2$).}
+\label{tab:families}
+\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$n$ & Complete $K_n^{(3)}$ & Vertex-star & Book & Steiner triple system \\
+\midrule
+4  &  0 & 0 & 0 & --- \\
+5  &  2 & 1 & 0 & --- \\
+6  &  4 & 2 & 0 & --- \\
+7  &  7 & 3 & 0 &  6 \\
+8  & 12 & 4 & 0 & --- \\
+9  & 21 & 5 & 0 & 11 \\
+10 & 35 & 6 & 0 & --- \\
+11 & 55 & 7 & 0 & --- \\
+12 & 82 & 8 & 0 & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Reproducibility}
+The ancillary directory \texttt{anc/} contains two completely independent integer-arithmetic implementations---a Python~3.10+ suite (\texttt{verify.py}, \texttt{census.py}, \texttt{spectral.py}) and a standalone C++17 implementation (\texttt{verify.cpp}) using Boost.Multiprecision---together with the build-and-compare script \texttt{verify.sh}. Running \texttt{./verify.sh} compiles \texttt{verify.cpp} with \texttt{-O2} \texttt{-Wall} \texttt{-Wextra} \texttt{-Wpedantic} \texttt{-fsanitize=undefined} \texttt{-fno-sanitize-recover=all}, executes both programs, checks byte-for-byte stdout equality via \texttt{cmp}, and prints the $67$-line ($2{,}812$-byte) verified transcript with SHA-256 digest
+\[
+  \texttt{\small f47cd090137984a32885c9b3a8a05da4725f549fccd444207aac0dd3b6c52b2f}.
+\]
+
+\begin{thebibliography}{9}
+
+\bibitem{Ashraf2013}
+F.~Ashraf, G.~R.~Omidi, and B.~Tayfeh-Rezaie,
+\emph{On the sum of signless Laplacian eigenvalues of a graph},
+Linear Algebra Appl.\ \textbf{438} (2013), no.~11, 4539--4546.
+
+\bibitem{BrouwerHaemers2012}
+A.~E.~Brouwer and W.~H.~Haemers,
+\emph{Spectra of Graphs},
+Universitext, Springer, New York, 2012.
+
+\bibitem{Lew2025}
+A.~Lew,
+\emph{Partial sums of eigenvalues of higher-dimensional Laplacians},
+preprint, \href{https://arxiv.org/abs/2508.04209}{arXiv:2508.04209v1} (2025).
+
+\bibitem{YuanZhang2026}
+W.~Yuan and X.~Zhang,
+\emph{Proof of the signless Laplacian Brouwer conjecture},
+preprint, \href{https://arxiv.org/abs/2609.31355}{arXiv:2609.31355} (September 2026).
+
+\end{thebibliography}
+
+\end{document}
