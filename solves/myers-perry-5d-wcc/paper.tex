@@ -1,0 +1,194 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A sharp two-spin Sorce--Wald comparison bound in five dimensions},
+  pdfauthor={Drew Garman}}
+\newtheorem{theorem}{Theorem}
+\title{A sharp two-spin Sorce--Wald comparison bound in five dimensions}
+\author{Drew Garman\\[3pt]\small BeaconLight Research / iDirectShips Consulting}
+\date{November 30, 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+For subextremal five-dimensional Myers--Perry black holes with independent
+angular-momentum increments, we determine the sharp lower bound on the
+stationary term in the optimal second-order comparison inequality.
+In background horizon-area units the lower endpoint is
+$-(4-\sqrt{15})/6$. It is approached at a fixed unequal spin ratio of
+approximately $0.241678$. A rational subextremal example already lies
+below the minima accessible along either the equal-spin or the
+single-spin family. The upper endpoint is $2/3$. In ADM spin units
+the lower endpoint changes to $-2/9$ and the quotient is unbounded above.
+\end{abstract}
+
+\section{The comparison term}
+Consider a regular asymptotically flat vacuum Myers--Perry black hole
+in five spacetime dimensions \cite{MP}. Write $M$ for its ADM mass,
+$J=(J_1,J_2)$ for its angular momenta, $A$ for its horizon area, and
+$K=A/(8\pi G_5)$. The stationary first law is
+$dM=\kappa\,dK+\Omega\cdot dJ$, with surface gravity $\kappa>0$.
+Sorce and Wald developed the second-order comparison method for
+Kerr--Newman black holes \cite{SW}. We use the five-dimensional
+application by An, Shan, Zhang and Zhao \cite{ASZZ}.
+Under the physical-process hypotheses, including the null energy
+condition and late-time settling, a first-order optimal perturbation
+with $q=\delta J$ and $\delta M=\Omega\cdot q$ obeys
+\begin{equation}
+ \delta^2 M-\Omega\cdot\delta^2J\ge B,\qquad
+ B=-\kappa K_{\rm ref}''(0).
+ \label{eq:comparison}
+\end{equation}
+Here the stationary reference family has affine charges
+$(M+\lambda\delta M,J+\lambda q)$ and $\delta^2$ denotes a second
+derivative. The first law gives $K_{\rm ref}'(0)=0$. Differentiating
+$M(K_{\rm ref}(\lambda),J+\lambda q)$ twice gives
+$0=\kappa K_{\rm ref}''(0)+q^{\mathsf T}(D_J^2M)_K q$.
+Thus $B$ is a fixed-area Hessian evaluated on freely chosen $q$.
+
+\begin{theorem}\label{thm:main}
+Over regular subextremal backgrounds and nonzero $q\in\mathbb R^2$, the
+area-normalized quotient satisfies
+\begin{equation}
+ -\frac{4-\sqrt{15}}{6}
+ < R_K:=\frac{K^2B}{M(q_1^2+q_2^2)}\le\frac23 .
+ \label{eq:range}
+\end{equation}
+Both endpoints are sharp. The lower endpoint is approached at a fixed
+ratio $\rho=|J_{\rm small}/J_{\rm large}|$, uniquely determined in
+$(0,1)$ by $\rho/(1+\rho)^2=(9-2\sqrt{15})/8$.
+\end{theorem}
+
+The lower bound transfers through \eqref{eq:comparison} to the physical
+second variation. The upper bound and both sharpness statements concern
+the stationary term $B$. Attainability by an infalling matter flux
+requires additional physical information.
+
+\section{Fixed-area mass law and spectral reduction}
+Let $r$ denote the outer horizon radius and $a_1,a_2$ the rotation
+parameters. In the conventions of \cite{MP,ASZZ},
+\begin{align*}
+ (r^2+a_1^2)(r^2+a_2^2)&=\mu r^2, & M&=\frac{3\pi\mu}{8G_5},\\
+ J_i&=\frac{\pi\mu a_i}{4G_5}, & A&=2\pi^2\mu r .
+\end{align*}
+Set $x=J_1/K=a_1/r$, $y=J_2/K=a_2/r$, $u=x^2$, $v=y^2$ and
+$F=(1+u)(1+v)$. The product of the roots of the horizon polynomial in
+$r^2$ is $a_1^2a_2^2$. Hence $|xy|<1$ selects the subextremal outer
+root. Conversely, such $x,y$ and any $r>0$ give a regular solution
+with $a_1=rx$, $a_2=ry$, $\mu=r^2F$. Eliminating $\mu$ and $r$ gives
+\[
+ M^3=\frac{27\pi}{32G_5}K^2 F .
+\]
+At fixed $K$ the mass is proportional to $F^{1/3}$. Two derivatives give
+\begin{equation}
+ \frac{K^2}{M}(D_J^2M)_K=\frac29H,\qquad
+ H=\begin{pmatrix} d(u)&2xy/F\\2xy/F&d(v)\end{pmatrix},
+ \quad d(t)=\frac{3-t}{(1+t)^2}.
+ \label{eq:H}
+\end{equation}
+Thus the extremal directions of $R_K$ are the eigenvectors of $H$.
+A spin reversal conjugates $H$ by a diagonal sign matrix, and exchanging
+the spins permutes its coordinates. It suffices to take $x\ge y\ge0$.
+
+\section{Proof of the sharp bounds}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+If $x\le1$, both diagonal entries are positive and
+$F^2\det H=3(3-u-v-uv)\ge0$. In this region $H$ is positive
+semidefinite. For $x\ge1$, fix $x$ and increase $y$ to $1/x$.
+The entry $d(v)$ decreases since $d'(v)=(v-7)/(1+v)^3$,
+and $2xy/F$ increases since $y/(1+y^2)$ increases for $0\le y\le1$.
+A minimizing unit vector may be chosen with opposite component signs
+(or a zero component). Its Rayleigh quotient can only decrease as $y$
+increases. Continuity therefore reduces the lower-bound problem to the
+limiting curve $xy=1$.
+
+On this curve put $w=u/(1+u)^2\in(0,1/4]$. Substitution in
+\eqref{eq:H} gives $\operatorname{tr}H=3-8w$ and
+$\det H=-3w(1-4w)$. Completing the square in $w$ gives
+\[
+ 48\det(H-\ell I)=(24w+8\ell-3)^2-(16\ell^2+96\ell+9).
+\]
+For $L=3(\sqrt{15}-4)/4$ the last parenthesis vanishes. The square
+vanishes precisely at $w_*=(9-2\sqrt{15})/8\in(0,1/4)$.
+The larger eigenvalue is positive since the trace is at least one.
+Consequently $\lambda_{\min}(H)\ge L$, with equality on the boundary
+precisely at $w_*$. At that point $H_{12}>0$, so its minimizing
+eigenvector has two nonzero components. Equality at an interior point
+would require its minimizing vector also to minimize on the boundary;
+for that vector the decrease in $d(v)$ is strict. This excludes
+interior equality.
+
+The function $\rho\mapsto\rho/(1+\rho)^2$ increases strictly from zero
+to $1/4$ on $[0,1]$. Take its inverse at $w_*$ and set
+$(x_*,y_*)=(1/\sqrt\rho,\sqrt\rho)$. At this point write
+$a=H_{11}$, $b=H_{12}$. The nonzero vector $(b,L-a)$ belongs to
+the $L$ eigenspace. Fix this increment direction and scale the
+background to $(t x_*,t y_*)$ with $0<t<1$. As $t\uparrow1$, the spin
+ratio stays fixed and $R_K\to2L/9=(\sqrt{15}-4)/6$.
+
+For the upper endpoint, both diagonal entries of $3I-H$ are
+nonnegative since $3-d(u)=u(7+3u)/(1+u)^2$. Moreover,
+\[
+ F^2\det(3I-H)=uv\big[(7+3u)(7+3v)-4\big]\ge0 .
+\]
+Hence $H\le3I$. On $y=0$ a transverse increment $(0,1)$ realizes
+the eigenvalue $3$, giving $R_K=2/3$.
+\end{proof}
+
+\section{Subfamilies and a regular witness}
+The following infima allow both increment components to vary freely,
+even when the background lies in a one-parameter spin family.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Background & $\inf R_K$ & Background at sharpness \\
+\midrule
+Equal spin magnitudes & $0$ & $u=v\uparrow1$ \\
+Single spin & $-1/72$ & $u=7$, $v=0$ \\
+Independent spins & $(\sqrt{15}-4)/6$ & $xy\uparrow1$, $y/x=\rho$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+For $x=y$ the smaller eigenvalue is $d(u)-2u/(1+u)^2
+=3(1-u)/(1+u)^2$. For $y=0$ the eigenvalues are $3$ and $d(u)$,
+where $d(u)+1/16=(u-7)^2/[16(1+u)^2]$.
+
+The unequal-spin improvement already occurs at $(x,y)=(2,1/3)$,
+where $xy=2/3$ and $J_2/J_1=1/6$. Here
+\[
+ H=\begin{pmatrix}-1/25&6/25\\6/25&117/50\end{pmatrix},
+ \qquad R_K\big|_{q=(9,-1)}=-\frac{29}{2050}<-\frac1{72}.
+\]
+The off-diagonal term lowers the quotient when the two spin increments
+have opposite signs.
+
+\section{Normalization by ADM mass}
+Set $J_0^2=32G_5M^3/(27\pi)=K^2F$. With this background spin scale
+the quotient becomes $R_0=J_0^2B/(M\lVert q\rVert^2)=F R_K$.
+Write $p=uv<1$ and $s=u+v$. The leading diagonal entry of $I+FH$ is
+$(4+3v-p)/(1+u)>0$ and
+\[
+ F\det(I+FH)=10+5s+(1-p)(6+3p+7s)>0 .
+\]
+Thus $FH>-I$. Along $y=0$ its longitudinal entry is
+$-1+4/(1+u)$ and its transverse entry is $3(1+u)$. Sending
+$u\to\infty$ gives $\inf R_0=-2/9$ and $\sup R_0=+\infty$.
+The change of scale therefore changes both the optimal constant and
+the backgrounds needed to approach it. Equivalence with the
+four-dimensional optimization in Paper~7 remains open pending a
+comparison of its norm and perturbation class.
+
+\begin{thebibliography}{9}
+\bibitem{MP} R.~C. Myers and M.~J. Perry,
+Black holes in higher dimensional space-times,
+\href{https://doi.org/10.1016/0003-4916(86)90186-7}{Ann. Phys. \textbf{172}, 304--347 (1986)}.
+\bibitem{SW} J. Sorce and R.~M. Wald, Gedanken experiments to destroy a
+black hole II: Kerr--Newman black holes cannot be overcharged or overspun,
+Phys. Rev. D \textbf{96}, 104014 (2017),
+\href{https://arxiv.org/abs/1707.05862}{arXiv:1707.05862}.
+\bibitem{ASZZ} J. An, J. Shan, H. Zhang and S. Zhao,
+5-dimensional Myers--Perry black holes cannot be over-spun by gedanken
+experiments, Phys. Rev. D \textbf{97}, 104007 (2018),
+\href{https://arxiv.org/abs/1711.04310}{arXiv:1711.04310}.
+\end{thebibliography}
+\end{document}
