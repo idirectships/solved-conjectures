@@ -1,0 +1,478 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{hidelinks,pdfauthor={Drew Garman},pdftitle={Higher-Dimensional Multi-Horizon Charged Penrose Inequality: Exact Sharp Constant b_{N,n} = (2s - 1)/s^2 and Rational Counterexample Witnesses in Five and Six Dimensions}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{remark}{Remark}
+\title{Higher-Dimensional Multi-Horizon Charged Penrose Inequality:\\ Exact Sharp Constant \(b_{N,n} = (2s - 1)/s^2\) and Rational Counterexample Witnesses in Five and Six Dimensions}
+\author{Drew Garman\\ \small BeaconLight Research}
+\date{November 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We extend the sharp multi-horizon charged Penrose inequality from three spatial
+dimensions to arbitrary spatial dimension \(n \ge 3\) (spacetime dimension
+\(n + 1 \ge 4\)) for time-symmetric, purely electric Einstein--Maxwell initial
+data with \(N\) outermost horizon components. Writing the area radius
+\(\rho = (A/\omega_{n-1})^{1/(n-1)}\) and the Schwarzschild--Tangherlini mass
+scale \(\mathcal{R} = \rho^{n-2} = (A/\omega_{n-1})^{(n-2)/(n-1)}\), horizon
+areas add as \(\mathcal{R}^p = \sum_{i=1}^N \mathcal{R}_i^p\) with
+\(p = (n-1)/(n-2)\). Under explicit higher-dimensional geometric hypotheses---a
+per-component area--charge bound \(Q_i \le \mathcal{R}_i\), the single-horizon
+charged Penrose and positive mass bounds, and finite-separation area
+continuity---H\"older's inequality yields the sharp charge-to-area ceiling
+\(Q/\mathcal{R} \le s := N^{1/(n-1)}\), and the exact largest universal
+coefficient \(b\) in \(2m \ge \mathcal{R} + b\,Q^2/\mathcal{R}\) is
+\[
+  b_{N,n} \;=\; \frac{2s - 1}{s^2}
+  \;=\; \frac{2N^{1/(n-1)} - 1}{N^{2/(n-1)}}.
+\]
+For \(n = 3\) this recovers the exact three-dimensional constant
+\(b_{N,3} = (2\sqrt{N} - 1)/N\). For every \(N \ge 2\) and \(n \ge 3\),
+\(b_{N,n} < 1\), so the naive single-horizon coefficient \(b = 1\) fails in
+every dimension; moreover \(b_{N,n}\) is strictly decreasing in \(N\), strictly
+increasing in \(n\), and tends to \(1\) as \(n \to \infty\). Using
+\(n\)-dimensional conformally flat Brill--Lindquist / Majumdar--Papapetrou
+data---whose reduced conformal ODE \(\psi'' = -k\psi^{-3}\) is independent of
+\(n\)---we prove that equal-weight separated data approach the sharp bound with
+exact gap \((s - 1)(1 - h^2) \to 0\), and we construct exact rational \(N = 2\)
+counterexample witnesses to the naive inequality in \(n = 3\)
+(\(Q = 5/4\), \(m = 181/144\)), \(n = 4\) (\(Q = 23/20\),
+\(m = 17503/15200\), margin \(37/3800\)), and \(n = 5\) (\(Q = 11/10\),
+\(m = 8371/7600\), margin \(27/7600\)). The algebraic classification,
+monotonicity, saturation gap, and rational witnesses are verified
+unconditionally by an AST-gated zero-float Python verifier
+(\texttt{verify\_nd\_charged\_penrose.py}, 11 check groups, 9/9 mutants
+rejected) and 13 theorems in Lean~4.33.1 (\texttt{Challenge/Basic.lean},
+\texttt{0 sorry}, \texttt{0 native\_decide}, standard axioms only).
+\end{abstract}
+
+\section{Introduction and honest scope}
+
+In three spatial dimensions (\(n = 3\), four-dimensional spacetime), the
+single-horizon charged Penrose inequality for time-symmetric Einstein--Maxwell
+initial data with total ADM mass \(m\), electric charge \(Q\), and outermost
+horizon area \(A = 4\pi \rho^2\) reads
+\(2m \ge \rho + Q^2/\rho\) (Khuri--Weinstein--Yamada~\cite{KWY}). When the
+outermost minimal surface has \(N \ge 2\) connected components, the naive
+inequality \(2m \ge \rho + Q^2/\rho\) fails: Weinstein--Yamada~\cite{WY}
+constructed counterexamples for \(N = 2\), and the exact sharp universal
+multi-horizon coefficient was established in~\cite{GarmanP2} as
+\[
+  b_{N,3} \;=\; \frac{2\sqrt{N} - 1}{N}.
+\]
+The purpose of this paper is to determine how this sharp multi-horizon
+threshold depends on the spatial dimension \(n \ge 3\), and to exhibit explicit
+exact rational counterexample witnesses in five- and six-dimensional spacetimes
+(\(n = 4\) and \(n = 5\)).
+
+\paragraph{Conventions.}
+Fix a spatial dimension \(n \ge 3\) (spacetime dimension \(n + 1 \ge 4\)) and
+write \(k = n - 1 \ge 2\) for the dimension of a horizon sphere \(S^{n-1}\) of
+unit area \(\omega_{n-1} = |S^{n-1}|\). For a horizon of total area \(A\), let
+\(\rho = (A/\omega_{n-1})^{1/(n-1)}\) be its area radius and define the
+Schwarzschild--Tangherlini mass scale
+\[
+  \mathcal{R} \;:=\; \rho^{n-2}
+  \;=\; \left(\frac{A}{\omega_{n-1}}\right)^{\frac{n-2}{n-1}},
+  \qquad p \;:=\; \frac{n-1}{n-2},
+\]
+so that \(A = \omega_{n-1}\mathcal{R}^p\) and a vacuum
+Schwarzschild--Tangherlini black hole satisfies \(2m = \mathcal{R}\). We
+consider purely electric time-symmetric initial data, normalizing the electric
+charge \(Q\) so that extremal Reissner--Nordstr\"om--Tangherlini initial data
+satisfy \(Q = m\) and subextremal single-horizon data satisfy
+\(2m = \mathcal{R} + Q^2/\mathcal{R}\). (Magnetic charge in \(n \ge 4\)
+requires \((n-2)\)-form fluxes and is not treated here; the dimension-dependent
+constant relating \(Q\) to the Maxwell flux integral is absorbed into the
+extremality normalization \(Q = m\).)
+
+\paragraph{Explicit separation of unconditional proofs and geometric hypotheses.}
+We maintain a strict boundary between what is proved unconditionally in this
+work and which higher-dimensional geometric inputs are assumed as hypotheses
+for \(n \ge 4\):
+\begin{itemize}
+  \item \textbf{Unconditionally proved and machine-checked here:}
+    \begin{enumerate}
+      \item The \(n\)-dimensional Brill--Lindquist / Majumdar--Papapetrou
+        conformal reduction, including \(n\)-independence of the Maxwell
+        constraint and Hamiltonian ODE \(\psi'' = -k\psi^{-3}\), the exact
+        single-center throat radius, mass, charge, and Reissner--Nordstr\"om
+        identity \(2m = \mathcal{R} + Q^2/\mathcal{R}\).
+      \item The exact H\"older ceiling \(Q \le s\mathcal{R}\) with
+        \(s = N^{1/(n-1)}\) from componentwise bounds \(Q_i \le \mathcal{R}_i\)
+        and area additivity \(\mathcal{R}^p = \sum_{i=1}^N \mathcal{R}_i^p\).
+      \item The complete algebraic classification of affine minorants
+        \(a + b x^2 \le F(x)\) on \([0, s]\), the exact optimal constant
+        \(b_{N,n} = (2s - 1)/s^2\), recovery of \(b_{N,3} = (2\sqrt{N}-1)/N\),
+        strict monotonicity in \(N\) and \(n\), failure of \(b = 1\) for all
+        \(N \ge 2\), the violation identity, the saturation gap
+        \((s-1)(1-h^2)\), and the exact rational \(N = 2\) separated-limit
+        witnesses in \(n = 3, 4, 5\) (all 13 theorems formalized in Lean~4.33.1
+        and checked in zero-float Python).
+    \end{enumerate}
+  \item \textbf{Higher-dimensional geometric hypotheses for \(n \ge 4\):}
+    The geometric interpretation of \(b_{N,n}\) as the sharp universal constant
+    over all admissible \(n\)-dimensional \(N\)-horizon Einstein--Maxwell
+    initial data is conditional on:
+    \begin{enumerate}
+      \item[\textup{(H1)}] \emph{Per-component area--charge bound:} every
+        connected component \(\Sigma_i\) of the outermost minimal hypersurface
+        satisfies \(|Q_i| \le \mathcal{R}_i\) (the \(n = 3\) case is
+        Dain--Jaramillo--Reiris~\cite{DJR}).
+      \item[\textup{(H2)}] \emph{Single-horizon charged Penrose and positive
+        mass bounds:} \(2m \ge \mathcal{R} + Q^2/\mathcal{R}\) holds whenever
+        \(|Q| \le \mathcal{R}\) (or \(N = 1\)), and the charged positive mass
+        inequality \(m \ge |Q|\) holds in dimension \(n\) (for \(n = 3\),
+        see~\cite{KWY}; for \(n \ge 4\), spin/non-spin hypotheses for the
+        charged PMT are not re-verified here).
+      \item[\textup{(H3)}] \emph{Finite-separation geometric attainment:}
+        localization of outermost minimal hypersurfaces and an
+        \(n\)-dimensional area-continuity lemma realizing the separated-limit
+        ratios \((m, Q, \mathcal{R})\) of the \(N\)-center
+        Brill--Lindquist family at finite center separation \(L < \infty\)
+        (proved for \(n = 3\) in~\cite{GarmanP2}, open here for \(n \ge 4\)).
+    \end{enumerate}
+\end{itemize}
+Accordingly, our rational witnesses in \(n = 4\) and \(n = 5\) are exact
+algebraic outputs of the separated-limit (\(L \to \infty\)) data family; their
+realization by finite-separation initial data depends on~\textup{(H3)}.
+
+\section{\(n\)-dimensional Brill--Lindquist / Majumdar--Papapetrou data}
+
+Consider time-symmetric, purely electric initial data \((M, g, E)\) on
+\(\mathbb{R}^n \setminus \{x_1, \dots, x_N\}\) in conformally flat form
+\[
+  g \;=\; \psi^{\frac{4}{n-2}}\,\delta, \qquad E \;=\; d\Phi,
+\]
+where \(\delta\) is the Euclidean metric on \(\mathbb{R}^n\) and \(\psi > 0\).
+
+\begin{proposition}[Dimension-independence of the reduced constraint ODE]
+For \(g = \psi^{4/(n-2)}\delta\) and \(E = d\Phi\) in any spatial dimension
+\(n \ge 3\):
+\begin{enumerate}
+  \item The divergence-free Maxwell constraint \(\operatorname{div}_g E = 0\)
+    is equivalent to \(\partial_i(\psi^2 \partial_i \Phi) = 0\), independent
+    of \(n\).
+  \item The time-symmetric Hamiltonian constraint \(R_g = \kappa |E|_g^2\)
+    reduces to \(\Delta \psi = -(\kappa / c)\,\psi\,|\nabla \Phi|^2\) with
+    \(c = 4(n-1)/(n-2)\).
+  \item Taking \(\psi^2 d\Phi = \lambda\,dH\) for a Euclidean-harmonic
+    potential \(H\) (\(\Delta H = 0\)) and \(\psi = \psi(H)\) yields the
+    \(n\)-independent ordinary differential equation
+    \[
+      \psi''(H) \;=\; -k\,\psi(H)^{-3}, \qquad k \;=\; \frac{\kappa \lambda^2}{c}.
+    \]
+    For any parameter \(e \in [0, 1]\), the function
+    \(\psi(H) = \sqrt{U V}\) with \(U = 1 + H\) and \(V = 1 + e^2 H\) solves
+    this equation with \(k = (1 - e^2)^2 / 4\).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Since \(\sqrt{\det g} = \psi^{2n/(n-2)}\) and
+\(g^{ij} = \psi^{-4/(n-2)}\delta^{ij}\), the exponents of \(\psi\) cancel to
+\(\sqrt{\det g}\,g^{ij} = \psi^2\delta^{ij}\) for every \(n \ge 3\), giving
+(1). The conformal scalar curvature formula
+\(R_g = -c\,\psi^{-(n+2)/(n-2)}\Delta\psi\) together with
+\(|E|_g^2 = \psi^{-4/(n-2)}|\nabla\Phi|^2\) cancels
+\((n+2)/(n-2) - 4/(n-2) = 1\), giving (2). Substituting
+\(|\nabla\Phi|^2 = \lambda^2\psi^{-4}|\nabla H|^2\) and
+\(\Delta\psi = \psi''(H)|\nabla H|^2\) yields \(\psi'' = -k\psi^{-3}\).
+Setting \(P = UV = 1 + (1+e^2)H + e^2 H^2\) gives \(P' = (1+e^2) + 2e^2 H\),
+\(P'' = 2e^2\), and
+\[
+  2PP'' - (P')^2 \;=\; 4e^2 - (1 + e^2)^2 \;=\; -(1 - e^2)^2,
+\]
+so \(\psi'' = (2PP'' - (P')^2)/(4P^{3/2}) = -\frac{(1-e^2)^2}{4}\psi^{-3}\).
+\end{proof}
+
+Thus the metric takes the form \(g = (UV)^{2/(n-2)}\delta\) with harmonic
+potential
+\[
+  H(x) \;=\; \sum_{i=1}^N \frac{w_i}{|x - x_i|^{n-2}}, \qquad w_i > 0,
+\]
+since for \(f(r) = r^{-j}\) in \(\mathbb{R}^n\),
+\(f'' + \frac{n-1}{r}f' = j(j + 2 - n)r^{-j-2}\) vanishes precisely at
+\(j = n - 2\). Here \(e = 1\) gives vacuum Schwarzschild--Tangherlini data and
+\(e = 0\) gives extremal Majumdar--Papapetrou data.
+
+\paragraph{Mass, charge, and isolated throat.}
+As \(r = |x| \to \infty\),
+\(\psi = 1 + \frac{(1+e^2)W}{2r^{n-2}} + O(r^{-2(n-2)})\) where
+\(W = \sum_{i=1}^N w_i\). With the Tangherlini normalization
+\(\psi = 1 + m/(2r^{n-2}) + \cdots\) and extremality normalization \(Q = m\) at
+\(e = 0\), we have
+\[
+  m \;=\; (1 + e^2)W, \qquad Q \;=\; (1 - e^2)W.
+\]
+For a single center (\(N = 1\), weight \(w\)) at coordinate radius \(R > 0\),
+put \(y = R^{n-2}\). The sphere of radius \(R\) has area radius
+\(\rho_A = (UV)^{1/(n-2)}R\), so
+\[
+  \rho_A^{n-2} \;=\; \frac{(y + w)(y + e^2 w)}{y} \;=:\; \Phi(y)
+  \;=\; y + (1 + e^2)w + \frac{e^2 w^2}{y}.
+\]
+The exact identity
+\(y\bigl(\Phi(y) - w(1+e)^2\bigr) = (y - ew)^2 \ge 0\) shows that \(\Phi(y)\)
+achieves its unique global minimum at the minimal-surface throat \(y = ew\),
+where
+\[
+  \mathcal{R} \;=\; w(1 + e)^2,
+  \qquad \frac{Q}{\mathcal{R}} \;=\; \frac{1 - e}{1 + e} \;=:\; h \in [0, 1],
+  \qquad \frac{m}{Q} \;=\; \frac{1 + e^2}{1 - e^2} \;=\; \frac{1}{2}\!\left(h + \frac{1}{h}\right),
+\]
+and the isolated Reissner--Nordstr\"om--Tangherlini identity holds identically:
+\[
+  \mathcal{R} + \frac{Q^2}{\mathcal{R}}
+  \;=\; w(1+e)^2 + w(1-e)^2 \;=\; 2w(1+e^2) \;=\; 2m.
+\]
+
+\section{The H\"older charge ceiling and sharp constant \(b_{N,n}\)}
+
+Suppose an outermost horizon has \(N \ge 1\) disjoint connected components
+\(\Sigma_1, \dots, \Sigma_N\) with areas \(A_i = \omega_{n-1}\mathcal{R}_i^p\),
+total area \(A = \sum_{i=1}^N A_i = \omega_{n-1}\mathcal{R}^p\), and total
+charge \(Q = \sum_{i=1}^N Q_i\). Under~\textup{(H1)}
+(\(|Q_i| \le \mathcal{R}_i\) for each \(i\)), H\"older's inequality with
+conjugate exponents \(p = (n-1)/(n-2)\) and \(q = n-1\) gives
+\[
+  |Q| \;\le\; \sum_{i=1}^N \mathcal{R}_i
+  \;\le\; \left(\sum_{i=1}^N 1^{n-1}\right)^{\frac{1}{n-1}}
+          \left(\sum_{i=1}^N \mathcal{R}_i^{\frac{n-1}{n-2}}\right)^{\frac{n-2}{n-1}}
+  \;=\; N^{\frac{1}{n-1}}\,\mathcal{R}.
+\]
+Equivalently, in integer-exponent form for the area radii
+\(\rho_i = \mathcal{R}_i^{1/(n-2)}\),
+\[
+  \left(\sum_{i=1}^N \rho_i^{n-2}\right)^{n-1}
+  \;\le\; N \left(\sum_{i=1}^N \rho_i^{n-1}\right)^{n-2},
+\]
+with equality if and only if \(\rho_1 = \cdots = \rho_N\). We set
+\[
+  s \;:=\; N^{\frac{1}{n-1}}, \qquad x \;:=\; \frac{|Q|}{\mathcal{R}} \in [0, s].
+\]
+Under~\textup{(H2)}, the dimensionless mass ratio \(2m/\mathcal{R}\) is bounded
+below by the piecewise profile
+\[
+  F(x) \;:=\; \begin{cases}
+    1 + x^2, & 0 \le x \le 1,\\
+    2x, & 1 < x \le s.
+  \end{cases}
+\]
+Note that for \(N \ge 2\) we have \(s > 1\), and on \((1, s]\) the linear
+branch \(2x\) lies strictly below the naive quadratic \(1 + x^2\).
+
+\begin{theorem}[Classification of minorants and sharp constant \(b_{N,n}\)]
+\label{thm:main}
+Let \(s \ge 1\) and define \(F(x) = 1 + x^2\) for \(x \le 1\) and
+\(F(x) = 2x\) for \(x > 1\).
+\begin{enumerate}
+  \item \emph{(Affine minorant classification.)} Real numbers \(a, b\) satisfy
+    \(a + b x^2 \le F(x)\) for all \(x \in [0, s]\) if and only if
+    \[
+      a \;\le\; 1 \qquad\text{and}\qquad a + b s^2 \;\le\; 2s.
+    \]
+  \item \emph{(Sharp universal coefficient.)} For \(n \ge 3\) and \(N \ge 1\),
+    setting \(s = N^{1/(n-1)}\), the largest real number \(b\) satisfying
+    \(1 + b x^2 \le F(x)\) for all \(x \in [0, s]\) is
+    \[
+      b_{N,n} \;=\; \frac{2s - 1}{s^2}
+      \;=\; \frac{2 N^{1/(n-1)} - 1}{N^{2/(n-1)}}.
+    \]
+    Consequently, under hypotheses~\textup{(H1)}--\textup{(H2)},
+    \[
+      2m \;\ge\; \mathcal{R} + b_{N,n}\,\frac{Q^2}{\mathcal{R}},
+    \]
+    and under~\textup{(H3)} no strictly larger coefficient \(b > b_{N,n}\) can
+    hold universally.
+  \item \emph{(Dimension-3 recovery.)} At \(n = 3\), \(s = \sqrt{N}\) and
+    \(b_{N,3} = (2\sqrt{N} - 1)/N\).
+  \item \emph{(Failure of the naive bound and strict monotonicity.)}
+    For all \(n \ge 3\), \(b_{1,n} = 1\); for all \(N \ge 2\),
+    \(b_{N,n} < 1\) (so the naive bound \(a = b = 1\) is never admissible on
+    \([0, s]\)). Moreover:
+    \begin{itemize}
+      \item for fixed \(n \ge 3\) and \(1 \le N < M\), \(b_{M,n} < b_{N,n}\)
+        (strictly decreasing in \(N\));
+      \item for fixed \(N \ge 2\) and \(3 \le n < n'\), \(b_{N,n} < b_{N,n'}\)
+        (strictly increasing in \(n\)), with \(\lim_{n\to\infty} b_{N,n} = 1\).
+    \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (1), necessity follows by evaluating \(a + b x^2 \le F(x)\) at \(x = 0\)
+and \(x = s\). Conversely, assume \(a \le 1\) and \(a + b s^2 \le 2s\), and let
+\(c = (2s - 1)/s^2\). For every \(x \in [0, s]\),
+\[
+  s^2\bigl(1 + c x^2 - a - b x^2\bigr)
+  \;=\; (s^2 - x^2)(1 - a) + x^2(2s - a - b s^2) \;\ge\; 0,
+\]
+so \(a + b x^2 \le 1 + c x^2\). Furthermore,
+\[
+  s^2\bigl(F(x) - 1 - c x^2\bigr) \;=\;
+  \begin{cases}
+    (s - 1)^2 x^2, & 0 \le x \le 1,\\
+    (s - x)\bigl[(s - 1) + (2s - 1)(x - 1)\bigr], & 1 < x \le s,
+  \end{cases}
+\]
+which is nonnegative on \([0, s]\) and vanishes only at \(x = 0\) and
+\(x = s\). This proves (1) and (2). Statement (3) is immediate from
+\(n - 1 = 2\). For (4), \(1 - (2s-1)/s^2 = (s-1)^2/s^2 > 0\) for \(s > 1\).
+For \(1 \le s < t\),
+\[
+  \frac{2s-1}{s^2} - \frac{2t-1}{t^2}
+  \;=\; \frac{(t - s)\bigl(t(s - 1) + s(t - 1)\bigr)}{s^2 t^2} \;>\; 0,
+\]
+so \(s \mapsto (2s-1)/s^2\) is strictly decreasing on \([1, \infty)\). Since
+\(s = N^{1/(n-1)}\) is strictly increasing in \(N\) and (for \(N \ge 2\))
+strictly decreasing in \(n\) with \(\lim_{n\to\infty} N^{1/(n-1)} = 1\), the
+monotonicity assertions follow immediately.
+\end{proof}
+
+\begin{remark}[Notable exact values]
+The constant \(b_{N,n}\) takes simple rational values whenever \(N\) is an
+\((n-1)\)-th power: for instance \(b_{4,3} = b_{8,4} = b_{16,5} = 3/4\). For
+\(N = 2\) horizons, \(b_{2,3} = (2\sqrt{2} - 1)/2 \approx 0.9142\),
+\(b_{2,4} = (2\cdot 2^{1/3} - 1)/2^{2/3} \approx 0.9575\), and
+\(b_{2,5} = (2\cdot 2^{1/4} - 1)/2^{1/2} \approx 0.9746\): higher dimensions
+compress the multi-horizon violation window toward \(1\), because the H\"older
+ceiling \(s = 2^{1/(n-1)}\) shrinks toward \(1\).
+\end{remark}
+
+\section{Separated-limit saturation and exact rational witnesses in \(n = 3, 4, 5\)}
+
+Consider \(N\) widely separated Brill--Lindquist centers with common charge
+parameter \(e \in (0, 1)\), so \(h = (1-e)/(1+e) \in (0, 1)\) and each isolated
+throat has \(Q_i / \mathcal{R}_i = h\) and
+\(m_i / Q_i = (1+e^2)/(1-e^2) = (h + 1/h)/2\). In the separated limit
+(\(L \to \infty\)), the total mass, charge, and area scale satisfy
+\[
+  \frac{2m}{\mathcal{R}} \;=\; x\!\left(h + \frac{1}{h}\right),
+  \qquad x \;=\; \frac{Q}{\mathcal{R}}.
+\]
+
+\begin{proposition}[Violation criterion and exact saturation gap]
+\label{prop:gap}
+For separated-limit data with common \(h \in (0, 1)\) and charge ratio
+\(x = Q/\mathcal{R}\):
+\begin{enumerate}
+  \item \emph{(Violation of the naive bound.)}
+    \[
+      1 + x^2 - x\!\left(h + \frac{1}{h}\right)
+      \;=\; \frac{(x - h)(xh - 1)}{h},
+    \]
+    which is strictly positive if and only if \(x > h\) and \(xh > 1\).
+  \item \emph{(Approach to the sharp constant \(b_{N,n}\)).}
+    For \(N\) equal-weight centers, \(x = h s\) with \(s = N^{1/(n-1)}\), and
+    the gap to the sharp bound \(1 + b_{N,n} x^2\) is identically
+    \[
+      h s\!\left(h + \frac{1}{h}\right) - \left(1 + \frac{2s - 1}{s^2}(hs)^2\right)
+      \;=\; (s - 1)(1 - h^2) \;\longrightarrow\; 0 \quad \text{as } e \to 0^+\ (h \to 1^-).
+    \]
+\end{enumerate}
+\end{proposition}
+
+\paragraph{Two-horizon (\(N = 2\)) separated-limit profile.}
+For \(N = 2\) centers with area-radius ratio \(\tau = \rho_2/\rho_1 \in [0, 1]\)
+(so \(\mathcal{R}_2/\mathcal{R}_1 = \tau^{n-2}\)), we obtain
+\(x = h S(\tau)\) where
+\[
+  S(\tau)^{n-1} \;=\; \frac{(1 + \tau^{n-2})^{n-1}}{(1 + \tau^{n-1})^{n-2}},
+\]
+with \(S(0)^{n-1} = 1\) and \(S(1)^{n-1} = 2\). By continuity of \(S\) on
+\([0, 1]\), any target charge ratio \(x\) satisfying
+\(S(\tau_0)^{n-1} < (x/h)^{n-1} < 2\) for some rational \(\tau_0 \in (0, 1)\)
+is attained at some \(\tau \in (\tau_0, 1)\) in the separated limit; a
+violation window exists whenever \(h^2 s > 1\).
+
+\begin{theorem}[Exact rational \(N = 2\) counterexample witnesses in \(n = 3, 4, 5\)]
+\label{thm:witnesses}
+Normalized to \(\mathcal{R} = 1\), the separated-limit \(N = 2\) family attains
+the exact rational parameters in Table~\ref{tab:witnesses}, each satisfying
+\(S(\tau_0)^{n-1} < (x/h)^{n-1} < 2\), \(m \ge Q\), and the strict violation
+\(m < (1 + Q^2)/2\) of the naive single-horizon charged Penrose inequality,
+while obeying the sharp bound \(2m \ge 1 + b_{2,n} Q^2\).
+\end{theorem}
+
+\begin{table}[h]
+\centering
+\caption{Exact rational \(N = 2\) separated-limit witnesses (\(\mathcal{R} = 1\)) violating \(2m \ge \mathcal{R} + Q^2/\mathcal{R}\).}
+\label{tab:witnesses}
+\smallskip
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+\(n\) (spacetime) & \(h\) (\(e\)) & \(Q = x\) & \(\tau_0\) & \(S(\tau_0)^{n-1} < (x/h)^{n-1} < 2\) & \(m\) & \(\frac{1+Q^2}{2} - m\) \\
+\midrule
+\(3\) (4D) & \(\tfrac{9}{10}\) (\(\tfrac{1}{19}\)) & \(\tfrac{5}{4}\) & \(\tfrac{1}{4}\) & \(\tfrac{25}{17} < \tfrac{625}{324} < 2\) & \(\tfrac{181}{144}\) & \(\tfrac{7}{288}\) \\[4pt]
+\(4\) (5D) & \(\tfrac{19}{20}\) (\(\tfrac{1}{39}\)) & \(\tfrac{23}{20}\) & \(\tfrac{1}{2}\) & \(\tfrac{125}{81} < \tfrac{12167}{6859} < 2\) & \(\tfrac{17503}{15200}\) & \(\tfrac{37}{3800}\) \\[4pt]
+\(5\) (6D) & \(\tfrac{19}{20}\) (\(\tfrac{1}{39}\)) & \(\tfrac{11}{10}\) & \(\tfrac{1}{2}\) & \(\tfrac{6561}{4913} < \tfrac{234256}{130321} < 2\) & \(\tfrac{8371}{7600}\) & \(\tfrac{27}{7600}\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The \(n = 3\) row reproduces the exact witness of~\cite{GarmanP2}. As
+predicted by Theorem~\ref{thm:main}(4), the required extremality parameter
+\(e\) decreases and the maximum naive violation margin shrinks as the spatial
+dimension \(n\) increases.
+
+\section{Formal and computational verification}
+
+All algebraic claims, rational witnesses, and exact identities are certified by
+two independent machine-checked artifacts included with this paper:
+{\sloppy
+\begin{enumerate}
+  \item \textbf{AST-gated zero-float Python verifier}
+    (\texttt{verify\_nd\_charged\_penrose.py}, standard library only, executed
+    under \texttt{python3 -I -S}): runs a self-inspecting AST gate rejecting
+    float/complex literals, division and power operators, and numeric libraries,
+    then verifies 11 exact rational check groups (negative gate controls,
+    harmonic exponent \(n-2\), \(\psi\) ODE, isolated RN throat, H\"older test
+    points for \(n = 3,\dots,8\), \(2^{-64}\)-certified brackets for \(s\) and
+    \(b_{N,n}\), \(n=3\) recovery for \(N \le 60\), sharpness/classification,
+    strict monotonicity, separated-limit profile grid, \(N=2\) witnesses for
+    \(n = 3, 4, 5\), and saturation gap). Running with \texttt{--mutate}
+    corrupts 9 claims (6 mathematical mutants plus 3 injected
+    float/division/\texttt{math} sources) and rejects all 9 (exit status~1).
+  \item \textbf{Lean~4.33.1 formalization} (\texttt{Challenge/Basic.lean},
+    compiled with \texttt{-DwarningAsError=true}, \texttt{0 sorry},
+    \texttt{0 native\_decide}): formally proves 13 theorems
+    (\texttt{classification}, \texttt{sND\_pow}, \texttt{coefficient\_iff\_nd},
+    \texttt{optimal\_coefficient\_nd}, \texttt{bND\_three},
+    \texttt{naive\_fails}, \texttt{bND\_strictAnti\_N},
+    \texttt{bND\_strictMono\_dim}, \texttt{violates\_naive},
+    \texttt{saturation\_gap}, \texttt{witness\_n3}, \texttt{witness\_n4}, and
+    \texttt{witness\_n5}) depending solely on the standard axioms
+    \texttt{[propext, Classical.choice, Quot.sound]} (recorded in
+    \texttt{LEAN\_AXIOMS.txt}).
+\end{enumerate}
+}
+
+\begin{thebibliography}{9}
+\bibitem{DJR}
+S.~Dain, J.~L.~Jaramillo, and M.~Reiris,
+\emph{Area--charge inequality for black holes},
+Class.\ Quantum Grav.\ \textbf{29} (2012), 035013.
+
+\bibitem{GarmanP2}
+D.~Garman,
+\emph{Sharp Multi-Horizon Charged Penrose Inequality: Exact Constant
+\(b_N = (2\sqrt{N}-1)/N\) and Rational Two-Horizon Counterexample},
+Zenodo (2026), \url{https://doi.org/10.5281/zenodo.24678340}.
+
+\bibitem{KWY}
+M.~Khuri, G.~Weinstein, and S.~Yamada,
+\emph{Proof of the Riemannian Penrose inequality with charge for multiple
+black holes},
+J.\ Differential Geom.\ \textbf{106} (2017), 451--498.
+
+\bibitem{WY}
+G.~Weinstein and S.~Yamada,
+\emph{On a Penrose inequality with charge},
+Comm.\ Math.\ Phys.\ \textbf{257} (2005), 703--723.
+\end{thebibliography}
+
+\end{document}
