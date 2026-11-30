@@ -1,0 +1,67 @@
+family n=4 name=complete m=4 perron=6 min_slack=0
+family n=4 name=star m=3 perron=5 min_slack=0
+family n=4 name=book m=2 perron=4 min_slack=0
+family n=5 name=complete m=10 perron=9 min_slack=2
+family n=5 name=star m=6 perron=7 min_slack=1
+family n=5 name=book m=3 perron=5 min_slack=0
+family n=6 name=complete m=20 perron=12 min_slack=4
+family n=6 name=star m=10 perron=9 min_slack=2
+family n=6 name=book m=4 perron=6 min_slack=0
+family n=7 name=complete m=35 perron=15 min_slack=7
+family n=7 name=star m=15 perron=11 min_slack=3
+family n=7 name=book m=5 perron=7 min_slack=0
+family n=7 name=STS m=7 perron=3 min_slack=6
+family n=8 name=complete m=56 perron=18 min_slack=12
+family n=8 name=star m=21 perron=13 min_slack=4
+family n=8 name=book m=6 perron=8 min_slack=0
+family n=9 name=complete m=84 perron=21 min_slack=21
+family n=9 name=star m=28 perron=15 min_slack=5
+family n=9 name=book m=7 perron=9 min_slack=0
+family n=9 name=STS m=12 perron=3 min_slack=11
+family n=10 name=complete m=120 perron=24 min_slack=35
+family n=10 name=star m=36 perron=17 min_slack=6
+family n=10 name=book m=8 perron=10 min_slack=0
+family n=11 name=complete m=165 perron=27 min_slack=55
+family n=11 name=star m=45 perron=19 min_slack=7
+family n=11 name=book m=9 perron=11 min_slack=0
+family n=12 name=complete m=220 perron=30 min_slack=82
+family n=12 name=star m=55 perron=21 min_slack=8
+family n=12 name=book m=10 perron=12 min_slack=0
+tetra_pages n=4 m=4 k=2 outcome=pass
+tetra_pages n=5 m=5 k=2 outcome=pass
+tetra_pages n=6 m=6 k=2 outcome=pass
+tetra_pages n=7 m=7 k=2 outcome=pass
+tetra_pages n=8 m=8 k=2 outcome=pass
+tetra_pages n=9 m=9 k=2 outcome=pass
+tetra_pages n=10 m=10 k=2 outcome=violation
+tetra_pages n=11 m=11 k=2 outcome=violation
+tetra_pages n=12 m=12 k=2 outcome=violation
+witness k=2 S2>=646/43 bound=15
+census m=1 candidates=1 violating=0
+census m=2 candidates=1 violating=0
+census m=3 candidates=1 violating=0
+census m=4 candidates=2 violating=0
+census m=5 candidates=5 violating=0
+census m=6 candidates=12 violating=0
+census m=7 candidates=32 violating=0
+census m=8 candidates=55 violating=0
+census m=9 candidates=118 violating=0
+census m=10 candidates=160 violating=1
+census m=11 candidates=169 violating=0
+census m=12 candidates=62 violating=0
+census m=13 candidates=37 violating=0
+census m=14 candidates=16 violating=0
+census m=15 candidates=4 violating=0
+census m=16 candidates=1 violating=0
+rank2 n<=9 last_unresolved_size_before_census=16
+exhaustive n=4 labeled=16 orbits=5
+exhaustive n=5 labeled=1024 orbits=34
+exhaustive n=6 labeled=1048576 orbits=2136
+sample n=7 cases=32
+sample n=8 cases=32
+sample n=9 cases=32
+sample n=10 cases=32
+sample n=11 cases=32
+sample n=12 cases=32
+n<=9 k>=6 certified by full Gram compression and small trace bounds
+[WHOLE PROBLEM SOLVED] literal universal bound is false
