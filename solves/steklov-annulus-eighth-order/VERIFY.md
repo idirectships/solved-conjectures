@@ -61,17 +61,15 @@ Lean checked the scalar ring identities of §3, including factorization of the e
 
 Python evaluates the pivots, endpoint signs, base-point derivatives and enclosures using integer endpoints on a $2^{-128}$ grid with outward rounding. The manuscript proves the Fourier-tail form bound that justifies the inverse-tail enclosure, the Schur reductions and inertia count, analytic dependence and factorization, and the monotonicity identity $F_z=-\langle p,Bp\rangle<0$. The interval derivative check for $F_z$ applies at the exceptional base point only. [Manuscript](paper.tex) · [Verifier](verify_pde.py) · [Scalar identities](AnnulusGap.lean)
 
-The independent audit reports a separate Fourier-pencil calculation using 110-digit mpmath arithmetic. The transcripts above record the publication reruns. [Audit](CLAUDE_AUDIT_59.md)
+The independent audit reports a separate Fourier-pencil calculation using 110-digit mpmath arithmetic. The transcripts above record the publication reruns.
 
 ## SHA-256 receipts
 
-Run `sha256sum paper.tex README.md OPEN_PDE_REPORT.md verify_pde.py AnnulusGap.lean CLAUDE_AUDIT_59.md` and compare the output below.
+Run `sha256sum paper.tex README.md verify_pde.py AnnulusGap.lean` and compare the output below.
 
 ```text
 d130bd9dcc0ae67a55e982759c6e8b9da77afd13efb766636ae75c83bcf37190  paper.tex
 ee1fa05edd45eda2f4ae021d3217fc8a9b517c7f44044b65e24530def30850cc  README.md
-532a6ccc548dfa5221f5a457a9a43c48903157b5ce4f76f305a48ab2e6c426af  OPEN_PDE_REPORT.md
 b317f7fb55e61eaf2a64463ef0b47b052dd41604bfc67ec09c1aed9a5caaa042  verify_pde.py
 288e0d037699319065862938c00fee79a8b33d95e65d9dfde371184edc18da8b  AnnulusGap.lean
-7c9b5a52b04c5a96110b76bb5e6fbb3ed36ac75f38a1ce01184e77406252d9ff  CLAUDE_AUDIT_59.md
 ```
