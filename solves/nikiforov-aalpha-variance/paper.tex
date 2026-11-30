@@ -1,0 +1,125 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{hidelinks,pdftitle={A sharp degree-variance bound for complementary graph spectra},pdfauthor={Drew Garman}}
+\newtheorem{theorem}{Theorem}
+\title{A sharp degree-variance bound for complementary graph spectra}
+\author{Drew Garman\\[3pt]\small BeaconLight Research\\\small iDirectShips Consulting}
+\date{November 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For Nikiforov's $A_\alpha$-matrix, we bound the sum of the spectral radii of a graph and its complement from below in terms of the degree variance. The four-vertex path attains the bound for every parameter. A local identity in the degrees and neighbor degrees determines the full equality set. It is empty, a rational singleton, or the entire unit interval, and every possibility occurs for a connected graph with connected complement.
+\end{abstract}
+\section{The bound and its equality set}
+Let $G$ be any finite simple undirected graph on $n\ge2$ vertices, including graphs with isolated vertices. Write $A$ for its adjacency matrix, $D$ for its diagonal matrix of degrees, and $\rho_\alpha(G)$ for the spectral radius of $M=\alpha D+(1-\alpha)A$, where $0\le\alpha\le1$. Let $d_i$ be the degree of vertex $i$, $d$ the average degree, $w_i=d_i-d$, and $V=n^{-1}\sum_i w_i^2$. Define the excess above the regular-graph value by
+\[
+S=\rho_\alpha(G)+\rho_\alpha(\bar G)-(n-1),\qquad K=(1-\alpha)n.
+\]
+
+\begin{theorem} For every such graph and parameter,
+\[
+\boxed{S(S+K)\ \ge\ 4V},\qquad
+S\ \ge\ \frac{\sqrt{K^2+16V}-K}{2}.
+\]
+The coefficient $4$ is best possible even for each fixed $\alpha$ and with both graphs connected. The same four-vertex path attains equality throughout the parameter interval.
+
+\end{theorem}
+
+\begin{theorem} For a fixed graph, the set of parameters attaining equality is empty, a singleton consisting of a rational number, or all of $[0,1]$. Every one of these sets occurs with both $G$ and $\bar G$ connected. In particular, each rational number in $[0,1]$ occurs as the unique equality parameter of such a pair. Among irregular graphs, equality for the whole interval is equivalent to having two equally numerous degree classes with exactly $n/4$ neighbors across the partition at each vertex.
+
+\end{theorem}
+
+The bound gives an explicit cost for degree irregularity above $n-1$. Huang, Lin and Xue~\cite{HLX} study Nordhaus--Gaddum inequalities for the same matrix. Section~\ref{sec:comparison} compares the two increments under an explicit assumption.
+
+\section{Proof of the bound}
+
+The constant vector $\mathbf{1}$ has Rayleigh quotient $d$ for $M$, because $M\mathbf{1}=d\mathbf{1}+w$. The matrix is symmetric and entrywise nonnegative. Taking coordinatewise absolute values in a Rayleigh quotient shows that its largest eigenvalue is its spectral radius and has a nonnegative eigenvector. This also applies to disconnected graphs and to diagonal matrices at $\alpha=1$.
+
+Put $x=\rho_\alpha(G)-d$ and $y=\rho_\alpha(\bar G)-(n-1-d)$. Both are nonnegative and $x+y=S$. If $V=0$, both matrices have constant row sums. Their spectral radii equal their row sums, and both sides of the inequality vanish. Assume $V>0$. Then $x>0$ because equality in the Rayleigh maximum would make $\mathbf{1}$ an eigenvector, contrary to $w\ne0$. The complement has centered degree vector $-w$, so $y>0$ as well.
+
+Let $h=w^TMw/(nV)$ and $g=d-h$. Here $J$ is the all-ones matrix, and bars on matrices and scalars refer to the complement. Since
+\[
+M+\bar M=(\alpha n-1)I+(1-\alpha)J,\qquad Jw=0,
+\]
+we have $h+\bar h=\alpha n-1$ and $g+\bar g=K$.
+
+The matrix $B=\rho_\alpha(G)I-M$ is positive semidefinite. For any real $t$, expanding its quadratic form gives
+\[
+\frac1n(t\mathbf{1}+w)^TB(t\mathbf{1}+w)=xt^2-2Vt+V(x+g).
+\]
+Here $\mathbf{1}^Tw=0$, $w^Tw=nV$, and $B\mathbf{1}=x\mathbf{1}-w$. At $t=V/x$ nonnegativity gives $P=x(x+g)-V\ge0$. Applying the same calculation to the complement gives $Q=y(y+K-g)-V\ge0$. The exact identity
+\begin{equation}
+xy\,[S(S+K)-4V]
+   = S(yP+xQ)+V(x-y)^2\label{eq:1}
+\end{equation}
+proves the polynomial bound. Solving the quadratic for $S\ge0$ gives the radical form.
+
+\section{A rational equality test}
+
+Let $L=D-A$. The equality criterion is the following identity at every vertex.
+\begin{equation}
+w_i^2-V=(1-\alpha)\left( (Lw)_i-\frac n2w_i\right),
+\qquad (Lw)_i=\sum_{j\sim i}(w_i-w_j).\label{eq:2}
+\end{equation}
+
+For necessity, the regular case is immediate. For an irregular graph attaining equality, \eqref{eq:1} forces $x=y$ and $P=Q=0$. Subtracting the two determinant equations gives $g=K/2$. The vector $w+(V/x)\mathbf{1}$ has zero quadratic form for $B$, hence lies in its kernel by the spectral theorem. Substituting $B\mathbf{1}=x\mathbf{1}-w$ and $V/x=x+g$ yields
+\begin{equation}
+Mw=V\mathbf{1}+(d-K/2)w.\label{eq:3}
+\end{equation}
+As $M=D-(1-\alpha)L$ and $d_i=d+w_i$, this is \eqref{eq:2}.
+
+Conversely assume \eqref{eq:2} and $V>0$. Equation \eqref{eq:3} makes $U=\operatorname{span}\{\mathbf{1},w\}$ invariant for $M$. It is invariant for $\bar M$ by the complement identity. Each restriction contains the top eigenvalue of the full matrix. Indeed, a nonnegative top eigenvector has positive inner product with $\mathbf{1}$, so its orthogonal projection onto $U$ is nonzero. The projection commutes with the matrix by symmetry and invariance. In the orthonormal basis $\mathbf{1}/\sqrt n,w/\sqrt{nV}$ the restriction is
+\[
+\begin{pmatrix} d & \sqrt V \\ \sqrt V & d-K/2\end{pmatrix}.
+\]
+For the complement, replace $d,w$ by $n-1-d,-w$. Its second diagonal entry follows from $h+\bar h=\alpha n-1$. Both excesses are therefore the unique positive root of $z(z+K/2)=V$. Thus $x=y$, $S=2x$, and $S(S+K)=4V$. This proves sufficiency.
+
+\section{Parameter classification and constructions}
+
+The data $U_i=w_i^2-V$ and $T_i=(Lw)_i-nw_i/2$ are rational. Each equation in \eqref{eq:2} reads $U_i=(1-\alpha)T_i$. If any $T_i\ne0$, it determines the only candidate $\alpha=1-U_i/T_i$, which must belong to $[0,1]$ and satisfy every remaining equation. If every $T_i$ vanishes, equality holds throughout the interval exactly when every $U_i$ also vanishes. This proves the trichotomy and gives a test using degrees and neighbor degrees alone.
+
+\paragraph{Equality for every parameter.} Regular graphs qualify. For an irregular graph, vanishing of $U$ gives $w_i=\pm\sqrt V$. The two classes have equal sizes because $\sum_i w_i=0$. At a vertex with $j$ neighbors of the opposite degree, $(Lw)_i=2jw_i$. Thus $T_i=0$ exactly when $j=n/4$. Conversely these conditions imply \eqref{eq:2} throughout. For example, partition $P_4$ into its two end vertices and two internal vertices. Each vertex has one neighbor in the opposite class. Its complement is also a path and $V=1/4>0$. This proves sharpness at every parameter. For examples at every order $4m$, take a clique and an independent set of size $2m$ each and join them by an $m$-regular bipartite graph. Such a cut is obtained by connecting index $i$ on one side to $i,\ldots,i+m-1$ modulo $2m$ on the other. The clique and its cross edges connect $G$, and the other clique and complementary cross edges connect $\bar G$.
+
+\paragraph{Equality only at a prescribed rational $p/q<1$.} Take $q\ge1$, $0\le p<q$, and $r=q-p$. Use a high class $H=\mathbb{Z}/(12q)$ and a low class $C=\mathbb{Z}/(4q)$. Within $H$ join cyclic distances $1,\ldots,q+4r$ in both directions. These neighbors are distinct since $6q-(q+4r)=5p+r>0$. Within $C$ add no edges. Join each $i\in H$ to the $q$ low indices $i,\ldots,i+q-1$ modulo $4q$. Each low vertex gets $3q$ high neighbors because every residue has three high representatives. The high cycle and cross edges connect $G$. In the complement $C$ is a clique and every high vertex has $3q$ neighbors in it.
+
+The high and low degrees are $3q+8r$ and $3q$. Their multiplicities give $w_H=2r$, $w_C=-6r$, $V=12r^2$, and $n=16q$. The two rows of \eqref{eq:2} are determined by the following table.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Class & $w_i^2-V$ & $(Lw)_i$ & $(Lw)_i-nw_i/2$ \\
+\midrule
+$H$ & $-8r^2$ & $8qr$ & $-8qr$ \\
+$C$ & $24r^2$ & $-24qr$ & $24qr$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Both equations give $1-\alpha=r/q$, hence equality exactly at $p/q$.
+
+\paragraph{Equality only at $1$.} Take a clique of size four, an independent set of size four, and a perfect matching across them. The two degree classes have equal sizes and $w_i=\pm3/2$, so $U_i=0$. The cross degree is one and $n/4=2$, so every $T_i\ne0$. Both graphs are connected.
+
+\paragraph{Empty equality set.} In the path $P_5$, vertices 2 and 3 in path order have the same degree two. Their values of $Lw$ differ by one, because vertex 2 has one neighbor of degree one and vertex 3 has none. Subtracting their equations forces $\alpha=1$. At that parameter the centered degrees $-3/5$ and $2/5$ have different squares. The complement is connected, for example along the path $2,4,1,3,5$. This completes the proof of Theorem 2.
+
+\section{Conditional comparison with a degree-deviation bound}\label{sec:comparison}
+
+Write $b=1-\alpha$ and $m_1=n^{-1}\sum_i |w_i|$. For $0\le\alpha<1$, suppose the Huang--Lin--Xue bound takes the transcribed form $S\ge 2m_1^2/R$ with $R^2=\alpha^2 n(n-1)^2+2b^2 n(n-1)$. We have verified the bibliographic record. The comparison below is conditional on the displayed transcription and on the hypotheses of the cited result.
+
+Under this assumption, for every irregular graph in its scope the explicit lower bound in Theorem 1 exceeds that increment by at least a factor $2/\sqrt3$. To see this, let $F$ be the positive root of $F(F+K)=4V$. Then $F\le2\sqrt V$. Among constants, the mean degree minimizes the mean squared distance to the vertex degrees. Taking the constant midway between the extreme degrees gives $2\sqrt V\le\Delta-\delta\le n-2$. The last inequality holds because a vertex of degree $n-1$ would be adjacent to any putative isolated vertex. Consequently
+\[
+\begin{aligned}
+K+F&\le bn+n-2\le(n-1)(\alpha+2b)\\
+&\le \sqrt3(n-1)\sqrt{\alpha^2+2b^2}\le\sqrt3 R .
+\end{aligned}
+\]
+The Cauchy--Schwarz step has squared remainder $2(\alpha-b)^2$. Using $V\ge m_1^2$ by Cauchy--Schwarz gives $F=4V/(K+F)\ge (2/\sqrt3)(2m_1^2/R)$. The sharpness claim concerns the coefficient $4$ in Theorem 1.
+
+The sources reviewed do not establish historical priority for the sharp variance bound or its equality classification.
+
+\begin{thebibliography}{1}
+\bibitem{HLX} X. Huang, H. Lin and J. Xue,
+The Nordhaus--Gaddum type inequalities of $A_\alpha$-matrix,
+\emph{Appl. Math. Comput.} \textbf{365} (2020), article 124716.
+\href{https://doi.org/10.1016/j.amc.2019.124716}{doi:10.1016/j.amc.2019.124716}.
+\end{thebibliography}
+\end{document}
