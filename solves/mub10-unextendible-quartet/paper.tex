@@ -1,0 +1,514 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,hyperref}
+\emergencystretch=1.5em
+\hypersetup{hidelinks,pdfauthor={Drew Garman},pdftitle={A Certified Unextendible Partial Third Basis (Four-Ray Quartet) for a One-Parameter Non-Fourier Hadamard Family in C^10}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\title{A Certified Unextendible Partial Third Basis (Four-Ray Quartet)\\ for a One-Parameter Non-Fourier Hadamard Family in \(\mathbb{C}^{10}\)}
+\author{Drew Garman\\ \small BeaconLight Research}
+\date{November 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct an explicit one-parameter family of non-Fourier complex Hadamard
+pairs \((E, H(t)/\sqrt{10})\) in \(\mathbb{C}^{10}\), parametrized by the unit
+circle \(|t|=1\), together with an orthonormal four-ray partial third basis
+\(S(t)/\sqrt{10}\) that is uniformly mutually unbiased to both \(E\) and
+\(H(t)/\sqrt{10}\) yet admits no fifth common unbiased ray. Our primary proof is
+an exact \(33\)-matrix positive-definiteness (PD) certificate in Gaussian
+integer arithmetic, verified by fraction-free Hermitian elimination: for every
+\(|t|=1\) and every unit vector \(x \in \mathbb{C}^{10}\) orthogonal to the
+four rays of \(S(t)/\sqrt{10}\), at least one of sixteen fixed measurement
+outcomes from \(E\) and \(H(t)/\sqrt{10}\) has probability differing from
+\(1/10\) by strictly more than \(1/3200\). This quantitative gap excludes a
+fifth common unbiased ray both at the exact quartet and throughout an
+independent perturbation neighborhood of radius \(1/10000\) in phase-aligned
+Euclidean distance around every prescribed normalized ray. An independent
+algebraic cross-check via a \(576 \times 441\) Gaussian integer Macaulay matrix
+of full rank~\(441\) modulo~\(101\) confirms exact non-extendability over
+\(\mathbb{C}\). At \(t=1\), the same Hadamard pair \((E, H(1)/\sqrt{10})\)
+admits a complete third mutually unbiased basis through a different choice of
+ten rays (all ten exhibited and verified); hence the obstruction is specific to
+the four-ray quartet, and the existence of eleven unrestricted mutually unbiased
+bases in \(\mathbb{C}^{10}\) remains open. We also record two exact low-order
+symmetric relaxation feasibility witnesses for eleven hypothetical bases in
+\(\mathbb{C}^{10}\) (a mixed projector Gram and a \(91\)-character \(S_{10}\)-symmetric
+phase moment model), noting the exact scope of each truncation. All certificates
+are replayed offline by a zero-dependency Python verifier
+(\texttt{verify\_mub10.py}) using exact integer and rational arithmetic only;
+\texttt{Challenge/Basic.lean} provides a standalone Lean~4 / Mathlib statement
+file with three open \texttt{sorry} proof obligations.
+\end{abstract}
+
+\section{Main theorem and scope}\label{sec:intro}
+
+Two orthonormal bases \(B_1, B_2\) of \(\mathbb{C}^d\) are \emph{mutually
+unbiased} (MUB) if \(|\langle u, v \rangle|^2 = 1/d\) for every \(u \in B_1\)
+and \(v \in B_2\). While complete sets of \(d+1\) MUBs are known whenever \(d\)
+is a prime power, the maximum number of MUBs in composite non-prime-power
+dimensions—starting with \(d = 6\) and \(d = 10\)—remains open
+(see~\cite{mub10-frontier} for the current dimension-ten frontier). A recurring
+theme in dimension~\(10\) is understanding unextendible partial MUB
+configurations beyond the Fourier and Kronecker-product families.
+
+In this paper we construct an explicit one-parameter conference-type family of
+non-Fourier complex Hadamard matrices \(H(t)\) (\(|t|=1\)) in \(\mathbb{C}^{10}\)
+together with four orthonormal columns \(S(t)/\sqrt{10}\) mutually unbiased to
+both the coordinate basis \(E\) and \(H(t)/\sqrt{10}\), and certify a uniform
+quantitative obstruction to extending this quartet.
+
+\begin{theorem}[Unextendible quartet, uniform gap, and perturbation radius]\label{thm:main}
+Let \(E = (e_0,\ldots,e_9)\) be the standard coordinate basis of
+\(\mathbb{C}^{10}\), and let \(H(t) = U(t) H U(t)^*\) and
+\(S(t) = U(t) S\) be the explicit \(10\times 10\) and \(10\times 4\) matrices
+defined in Section~\ref{sec:construction} for \(t \in \mathbb{C}\) with
+\(|t|=1\). Then:
+\begin{enumerate}
+\item For every \(|t|=1\), the normalized columns of \(H(t)/\sqrt{10}\) form an
+  orthonormal basis mutually unbiased to \(E\), and the four normalized columns
+  of \(S(t)/\sqrt{10}\) form an orthonormal quartet mutually unbiased to both
+  \(E\) and \(H(t)/\sqrt{10}\). Moreover, \(H(t)\) is inequivalent to the
+  Fourier matrix \(F_{10}\) and to any direct \(2 \times 5\) Kronecker product,
+  contains no \(5 \times 5\) complex Hadamard submatrix, and varies through
+  infinitely many inequivalent complex Hadamard matrices as \(t\) traverses the
+  unit circle.
+\item \emph{(Uniform probability gap.)} For every \(|t|=1\) and every unit
+  vector \(x \in \mathbb{C}^{10}\) orthogonal to the four columns of \(S(t)\),
+  at least one of the sixteen fixed measurement rays
+  \(\{e_k, H(t)_k/\sqrt{10} : k \in \{2,\ldots,9\}\}\) satisfies
+  \[
+    \Big|\,|\langle v, x\rangle|^2 - \frac{1}{10}\,\Big| > \frac{1}{3200}.
+  \]
+  In particular, the four-ray partial third basis \(S(t)/\sqrt{10}\) cannot be
+  extended by any fifth unit vector \(x \in \mathbb{C}^{10}\) mutually unbiased
+  to \(E\) and \(H(t)/\sqrt{10}\).
+\item \emph{(Perturbation stability.)} Suppose each of the four normalized
+  anchor rays of \(S(t)/\sqrt{10}\) and each of the sixteen normalized
+  measurement rays above is independently replaced by a unit vector within
+  phase-aligned Euclidean distance \(\epsilon = 1/10000\) (meaning
+  \(\min_{|u|=1} \|v' - u v\|_2 \le \epsilon\)). Then no unit vector
+  \(x \in \mathbb{C}^{10}\) is orthogonal to the four perturbed anchor rays and
+  simultaneously has measurement probability \(1/10\) on all sixteen perturbed
+  measurement rays.
+\end{enumerate}
+\end{theorem}
+
+\paragraph{Scope and honesty.}
+Theorem~\ref{thm:main} establishes an \emph{unextendible partial third basis
+(four-ray quartet)} for the pair \((E, H(t)/\sqrt{10})\), not the
+non-existence of a third basis for that pair. Indeed, at \(t=1\), the same pair
+\((E, H(1)/\sqrt{10})\) admits a complete third mutually unbiased basis through
+a different choice of ten rays; \texttt{verify\_mub10.py} exhibits and verifies
+all ten columns of this full third basis. The existence of eleven unrestricted
+MUBs in \(\mathbb{C}^{10}\) remains open. Parametrizing order-ten complex
+Hadamard matrices of conference-matrix type~\cite{szollosi2006} and searching
+quaternary orthogonality cliques~\cite{quat2025} both have precedents in the
+literature; our result concerns all complex extension vectors along the full
+unit circle and in a quantified neighborhood. Equivalence to Sz\"oll\H{o}si's
+family and priority for the four-ray obstruction remain unverified, as does a
+block-structure comparison against every pair in the product-triple normal form
+of~\cite{mub10-frontier}.
+
+\section{Construction and non-Fourier separation}\label{sec:construction}
+
+Use zero-based indices \(0,1,\ldots,9\). Define the seed matrices
+\(H \in \mathbb{C}^{10\times 10}\) and \(S \in \mathbb{C}^{10\times 4}\) from
+Table~\ref{tab:seed}, where each digit \(a \in \{0,1,2,3\}\) represents the
+fourth root of unity \(i^a\), read down each column from row~\(0\) to row~\(9\).
+
+\begin{table}[htbp]
+\centering
+\caption{Seed phase exponents \(a \in \{0,1,2,3\}\) encoding entries \(i^a\), read down each column from row~\(0\) to row~\(9\).}
+\label{tab:seed}
+\begin{tabular}{@{}rll@{}}
+\toprule
+Column & \(H\) (rows \(0\text{--}9\)) & \(S\) (rows \(0\text{--}9\))\\
+\midrule
+0 & \texttt{0111331331} & \texttt{0000002231}\\
+1 & \texttt{1013133131} & \texttt{0010323023}\\
+2 & \texttt{1103313311} & \texttt{0212011122}\\
+3 & \texttt{1330111331} & \texttt{0221202320}\\
+4 & \texttt{3131013131} & \\
+5 & \texttt{3311103311} & \\
+6 & \texttt{1331330111} & \\
+7 & \texttt{3133131011} & \\
+8 & \texttt{3313311101} & \\
+9 & \texttt{1111111110} & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For \(t \in \mathbb{C}\) with \(|t|=1\), let \(U(t)\) be the unitary operator
+fixing coordinates \(2,\ldots,9\) and acting on coordinates \((0,1)\) by
+\[
+  U(t)_{[0,1]} = \frac{1}{2}\begin{pmatrix} 1+t & 1-t \\ 1-t & 1+t \end{pmatrix},
+  \qquad
+  H(t) = U(t) H U(t)^*,
+  \qquad
+  S(t) = U(t) S.
+\]
+On the \((0,1)\)-plane, \(U(t)_{[0,1]}\) has eigenvalue~\(1\) on the symmetric
+line \(\mathrm{span}\{(1,1)^T\}\) and eigenvalue~\(t\) on the antisymmetric
+line \(\mathrm{span}\{(1,-1)^T\}\).
+
+\begin{proposition}[Circle family and MUB properties]\label{prop:family}
+For every \(|t|=1\):
+\begin{enumerate}
+\item Every entry of \(H(t)\) equals the corresponding entry of \(H\) multiplied
+  by \(1\), \(t\), or \(\bar t\), and \(H(t)^* H(t) = 10 I_{10}\).
+\item Every entry of \(S(t)\) and of \(H(t)^* S(t)\) equals the corresponding
+  entry of \(S\) or \(H^* S\) multiplied by \(1\) or \(t\). Consequently,
+  \(S(t)^* S(t) = 10 I_4\), every entry of \(S(t)\) has modulus~\(1\), and
+  \(|(H(t)^* S(t))_{jk}|^2 = 10\) for all \(j \in \{0,\ldots,9\}\),
+  \(k \in \{0,1,2,3\}\).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Direct Gaussian integer verification at the seed (\(t=1\)) confirms
+\(H^* H = 10 I_{10}\), \(S^* S = 10 I_4\), and \(|(H^* S)_{jk}|^2 = 10\) for
+all \(40\) pairs \((j,k)\). The leading \(2\times 2\) block of \(H\) has
+\(H_{00} = H_{11} = 1\) and \(H_{01} = H_{10} = i\), so it commutes with
+\(U(t)_{[0,1]}\). For every fixed index \(j \in \{2,\ldots,9\}\), both the
+two-entry column margin \((H_{0j}, H_{1j})^T\) and the two-entry row margin
+\((H_{j0}, H_{j1})\) satisfy \(a = \pm b\), hence lie on an eigenline of
+\(U(t)_{[0,1]}\). Applying \(U(t)\) on the left and \(U(t)^*\) on the right
+therefore scales each entry of \(H\) by \(1\), \(t\), or \(\bar t\) while
+preserving unitarity of \(H(t)/\sqrt{10}\). Similarly, the first two entries of
+every column of \(S\) and of every column of \(H^* S\) satisfy \(a = \pm b\), so
+\(S(t) = U(t) S\) and \(H(t)^* S(t) = U(t) H^* S\) have entrywise moduli
+identical to those of \(S\) and \(H^* S\), and \(S(t)^* S(t) = S^* S = 10 I_4\).
+\end{proof}
+
+\begin{proposition}[Separation from Fourier and product families]\label{prop:sep}
+Write \(K = H(t)\) for any \(|t|=1\). Then:
+\begin{enumerate}
+\item For every pair of distinct rows \(a, b \in \{0,\ldots,9\}\), there exist
+  columns \(c, d\) such that the cross ratio
+  \(K_{ac} K_{bd} \overline{K_{ad} K_{bc}} = \pm i\), independent of \(t\).
+  Consequently, \(H(t)\) is inequivalent (under row/column permutations and
+  diagonal unitary rephasings) to the Fourier matrix \(F_{10}\) and to any
+  direct \(2 \times 5\) Kronecker product of complex Hadamard matrices.
+\item The cross ratio on rows \((0,2)\) and columns \((3,5)\) equals \(t\).
+  Since any fixed matrix has a finite set of cross ratios, \(H(t)\) realizes
+  infinitely many inequivalent complex Hadamard matrices as \(|t|=1\) varies.
+\item \(H(t)\) contains no \(5 \times 5\) complex Hadamard submatrix.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+The set of cross ratios \(K_{ac} K_{bd} \overline{K_{ad} K_{bc}}\) of a row pair
+is invariant under row/column permutations and rephasings. By Proposition~\ref{prop:family},
+each entry has \(K_{rc} = i^{a_{rc}} t^{p_{rc}}\) with \(p_{rc} \in \{-1,0,1\}\).
+Exhaustive verification over all \(\binom{10}{2} = 45\) row pairs \((a,b)\) in
+\texttt{verify\_mub10.py} finds columns \((c,d)\) with exponent sum
+\(p_{ac}+p_{bd}-p_{ad}-p_{bc} = 0\) and phase sum
+\(a_{ac}+a_{bd}-a_{ad}-a_{bc} \equiv \pm 1 \pmod 4\), yielding \(\pm i\).
+All cross ratios of \(F_{10}\) are tenth roots of unity (never \(\pm i\)), while
+a direct \(2\times 5\) Kronecker product has a pair of rows (sharing the
+order-five factor) whose cross ratios are all \(\pm 1\) (real). This rules out
+both equivalences. Evaluating rows \((0,2)\) and columns \((3,5)\) gives phase
+\(0 \pmod 4\) and \(t\)-exponent~\(1\), i.e., cross ratio~\(t\).
+
+For~(3), exhaustive verification over all \(\binom{10}{5} = 252\) five-row
+subsets confirms that every five-row subset contains two rows \(a \ne b\) with
+identical \(t\)-exponent vectors \(p_{a,\cdot} = p_{b,\cdot}\). On any five
+columns, the restricted inner product of rows \(a\) and \(b\) is therefore a
+sum of five fourth roots of unity \(\{\pm 1, \pm i\}\). Because \(1\) and \(i\)
+are linearly independent over \(\mathbb{R}\), a zero sum requires equally many
+\(+1\) and \(-1\) terms and equally many \(+i\) and \(-i\) terms, forcing an
+even number of terms—impossible for five columns.
+\end{proof}
+
+\section{Exact 33-matrix PD certificate and perturbation bound}\label{sec:pd}
+
+We now prove parts~(2) and~(3) of Theorem~\ref{thm:main} via an exact
+sum-of-squares / positive-definiteness certificate over the Gaussian integers
+\(\mathbb{Z}[i]\).
+
+\paragraph{Step 1: Parameter removal.}
+Let \(x \in \mathbb{C}^{10}\) be any unit vector orthogonal to the four columns
+of \(S(t) = U(t) S\), and set \(y = U(t)^* x\). Then \(\|y\|_2 = 1\) and
+\(S^* y = 0\). Because \(U(t)\) fixes coordinates \(k \in \{2,\ldots,9\}\), we
+have \(U(t)^* e_k = e_k\) and \(U(t)^* H(t)_k = H U(t)^* e_k = H_k\) for every
+\(k \in \{2,\ldots,9\}\). Thus the sixteen measurement probabilities
+\(|\langle e_k, x\rangle|^2 = |y_k|^2\) and
+\(|\langle H(t)_k/\sqrt{10}, x\rangle|^2 = |h_k^* y|^2 / 10\)
+(\(k = 2,\ldots,9\), where \(h_k\) is column \(k\) of \(H\)) are completely
+independent of \(t\).
+
+\paragraph{Step 2: Complement parametrization and centered forms.}
+Form the Hermitian Gaussian integer matrix \(Q = 10 I_{10} - S S^*\), whose
+columns lie in \(\ker S^*\) (of complex dimension~\(6\)). Select columns
+\((2,3,4,5,6,8)\) of \(Q\) to form the \(10\times 6\) matrix \(B\). The
+verifier checks that \(B\) has full rank~\(6\) by exhibiting a nonzero
+\(6\times 6\) minor modulo~\(101\) under the ring homomorphism
+\(\mathbb{Z}[i] \to \mathbb{F}_{101}\), \(i \mapsto 10\) (since
+\(10^2 + 1 = 101 \equiv 0\)). Hence every \(y \in \ker S^*\) is uniquely
+\(y = B z\) for \(z \in \mathbb{C}^6\). Set \(G = B^* B\) and
+\(g(z) = z^* G z = \|y\|_2^2\).
+
+Define the sixteen Hermitian \(6\times 6\) Gaussian integer matrices \(F_j\)
+(\(j = 1,\ldots,16\)) and quadratic forms \(f_j(z) = z^* F_j z\) by
+\[
+  f_j(z) = 10 |(Bz)_k|^2 - g(z) \quad (j=1,\ldots,8,\ k=j+1),
+\]
+\[
+  f_j(z) = |h_k^* B z|^2 - g(z) \quad (j=9,\ldots,16,\ k=j-7).
+\]
+For any nonzero \(z \in \mathbb{C}^6\), the normalized measurement probability
+deviation from \(1/10\) on outcome \(j\) is exactly \(|f_j(z)| / (10 g(z))\).
+
+\paragraph{Step 3: Holomorphic monomial lift and 33 PD matrices.}
+Order the \(21\) pairs \((a,b)\) with \(0 \le a \le b \le 5\)
+lexicographically, and form the holomorphic degree-2 monomial vector
+\(w(z) = (z_a z_b)_{0 \le a \le b \le 5} \in \mathbb{C}^{21}\). For any two
+\(6\times 6\) Hermitian matrices \(A, B'\), define the \(21\times 21\) Hermitian
+matrix \(L(A, B')\) by
+\[
+  (z^* A z)(z^* B' z) = w(z)^* L(A, B') w(z)
+\]
+with no square-root scaling factors (accumulating \(A_{ab} B'_{cd}\) into entry
+\(((a,c)_{\mathrm{sorted}}, (b,d)_{\mathrm{sorted}})\)).
+
+The verifier stores sixteen Hermitian \(6\times 6\) Gaussian integer matrices
+\(C_1,\ldots,C_{16}\) together with positive integer bounds
+\begin{align*}
+  (k_1,\ldots,k_{16}) &= (13, 19, 15, 15, 13, 16, 19, 16,\\
+  &\qquad 14, 16, 13, 13, 14, 14, 16, 14),
+  \qquad \sum_{j=1}^{16} k_j = 240.
+\end{align*}
+Using exact fraction-free Hermitian Bareiss elimination (Sylvester's criterion,
+checking strict positivity and zero imaginary part of every leading principal
+minor with exact divisibility at every step), \texttt{verify\_mub10.py} proves
+that all \(33\) Hermitian matrices
+\begin{equation}\label{eq:33pd}
+\begin{gathered}
+  k_j G + C_j \succ 0, \qquad
+  k_j G - C_j \succ 0 \quad (j=1,\ldots,16), \\
+  4 \sum_{j=1}^{16} L(F_j, C_j) - 3 L(G, G) \succ 0
+\end{gathered}
+\end{equation}
+are strictly positive definite. (The integer entries of \(C_j\) were discovered
+by least-squares fitting and rounding; only exact positive definiteness
+in~\eqref{eq:33pd} enters the proof.)
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(2)--(3)]
+For any nonzero \(z \in \mathbb{C}^6\), the first \(32\) inequalities
+in~\eqref{eq:33pd} give \(|z^* C_j z| < k_j g(z)\) for every \(j\), while the
+\(33\)rd inequality evaluated on \(w(z) \ne 0\) gives
+\begin{align*}
+  \frac{3}{4} g(z)^2
+  &< \sum_{j=1}^{16} f_j(z)\,(z^* C_j z) \\
+  &\le \Big(\sum_{j=1}^{16} k_j\Big) g(z) \max_{1 \le j \le 16} |f_j(z)|
+  = 240\, g(z) \max_{1 \le j \le 16} |f_j(z)|.
+\end{align*}
+Dividing by \(2400\,g(z)^2\) yields
+\[
+  \max_{1 \le j \le 16} \frac{|f_j(z)|}{10\,g(z)}
+  > \frac{3}{4 \cdot 240 \cdot 10} = \frac{1}{3200},
+\]
+proving part~(2).
+
+For part~(3), set \(\epsilon = 1/10000\). Suppose a unit vector \(x\) is
+orthogonal to the four perturbed anchor rays \(a_0,\ldots,a_3\) and has
+probability \(1/10\) on all sixteen perturbed measurement rays \(v'_j\). Let
+\(P\) be the orthogonal projector onto the span of the four original normalized
+anchor rays \(s_0(t),\ldots,s_3(t)\). For each \(k \in \{0,1,2,3\}\), choose a
+unit phase \(u_k\) with \(\|a_k - u_k s_k(t)\|_2 \le \epsilon\); since
+\(\langle a_k, x\rangle = 0\), we have
+\(|\langle s_k(t), x\rangle| = |\langle u_k s_k(t) - a_k, x\rangle| \le \epsilon\).
+Because the four \(s_k(t)\) are orthonormal,
+\(s = \|Px\|_2 = \big(\sum_{k=0}^3 |\langle s_k(t), x\rangle|^2\big)^{1/2} \le 2\epsilon < 1\).
+Define the unit vector \(y = (I - P)x / \|(I - P)x\|_2 \in (\ker S(t)^*)\).
+Diagonalizing on \(\mathrm{span}\{x, y\}\) shows that the operator norm of the
+difference of the rank-1 projectors satisfies
+\(\|xx^* - yy^*\|_{\mathrm{op}} = \sqrt{1 - |\langle x, y\rangle|^2} = s\).
+Similarly, for any original measurement ray \(v_j\) and perturbed ray \(v'_j\)
+with \(\|v'_j - u v_j\|_2 \le \epsilon\) (\(|u|=1\)), we have
+\(\|v'_j (v'_j)^* - v_j v_j^*\|_{\mathrm{op}} = \sqrt{1 - |\langle v'_j, v_j\rangle|^2} \le \|v'_j - u v_j\|_2 \le \epsilon\).
+Therefore, for each of the sixteen fixed tests \(j\),
+\begin{align*}
+  \big|\,|\langle v_j, y\rangle|^2 - |\langle v'_j, x\rangle|^2\,\big|
+  &\le \big|\langle v_j, (yy^* - xx^*) v_j\rangle\big|
+      + \big|\langle x, (v_j v_j^* - v'_j (v'_j)^*) x\rangle\big| \\
+  &\le s + \epsilon \le 3\epsilon = \frac{3}{10000}.
+\end{align*}
+Since \(|\langle v'_j, x\rangle|^2 = 1/10\) for all \(j\), every original test
+probability on \(y\) differs from \(1/10\) by at most
+\(3/10000 < 1/3200\), contradicting part~(2). (Orthogonality or unbiasedness
+among the perturbed rays themselves is not required for this implication.)
+\end{proof}
+
+\section{Independent algebraic cross-check (Macaulay rank)}\label{sec:macaulay}
+
+As an independent exact algebraic verification of non-extendability over
+\(\mathbb{C}\) (without using the \(33\)-matrix PD certificate), select columns
+\((0,1,2,3,4,5)\) of \(Q = 10 I_{10} - S S^*\), verified to have full rank~\(6\)
+modulo~\(101\), and form the same sixteen centered measurement forms
+\(f_1(z),\ldots,f_{16}(z)\) in this chart.
+
+Any common unbiased extension \(y = B z \ne 0\) satisfies \(f_j(z) = 0\) for all
+\(j = 1,\ldots,16\). Multiplying each \(f_j(z)\) by each of the \(36\)
+bidegree-\((1,1)\) monomials \(\bar z_u z_v\) (\(0 \le u, v \le 5\)) produces
+\(16 \times 36 = 576\) homogeneous bidegree-\((2,2)\) equations in the
+\(21 \times 21 = 441\) independent monomials \(\bar z_a \bar z_b z_c z_d\)
+(\(0 \le a \le b \le 5\), \(0 \le c \le d \le 5\)). Collecting the Gaussian
+integer coefficients yields a \(576 \times 441\) matrix \(M\) over
+\(\mathbb{Z}[i]\).
+
+Under the homomorphism \(\mathbb{Z}[i] \to \mathbb{F}_{101}\) (\(i \mapsto 10\)),
+exact Gaussian elimination in \texttt{verify\_mub10.py} confirms that \(M\) has
+full column rank~\(441\) modulo~\(101\). A \(441 \times 441\) submatrix with
+nonzero determinant modulo~\(101\) necessarily has nonzero determinant over
+\(\mathbb{C}\). Consequently, the only common complex zero of the system forces
+all \(441\) bidegree-\((2,2)\) monomials—including \(|z_a|^4\) for every
+\(a \in \{0,\ldots,5\}\)—to vanish, forcing \(z = 0\) and contradicting
+\(\|y\|_2 = 1\). Note that only the polynomial coefficients are reduced
+modulo~\(101\); the extension vector \(z\) ranges over all of \(\mathbb{C}^6\).
+
+\section{Low-order symmetric relaxations for eleven bases}\label{sec:relaxations}
+
+To clarify why low-order symmetry-reduced semidefinite relaxations do not by
+themselves refute the existence of eleven MUBs in \(\mathbb{C}^{10}\), we
+record two exact feasible points verified by \texttt{verify\_mub10.py}. These
+results establish feasibility of the two tested truncations only; whether
+eleven actual bases realize these moments remains open.
+
+\paragraph{Mixed projector Gram.}
+A complete set of \(d+1\) MUBs in \(\mathbb{C}^d\) forms a complex projective
+\(2\)-design obeying \(\sum_v P_v^{\otimes 2} = 2 \Pi_{\mathrm{sym}}\), where
+\(P_v = v v^*\) and \(\Pi_{\mathrm{sym}} = (I + \mathrm{swap})/2\) projects
+onto \(\mathrm{Sym}^2(\mathbb{C}^d)\) (of dimension \(d(d+1)/2\); for
+\(d=10\), \(55\)). At degree~\(3\), however, the third frame potential of
+\(110\) MUB rays in \(\mathbb{C}^{10}\) is
+\[
+  \frac{1}{110}\Big(1 + 100 \cdot \frac{1}{10^3}\Big) = \frac{1}{100},
+\]
+whereas the projective \(3\)-design (Haar) value is
+\(6/(10 \cdot 11 \cdot 12) = 1/220\); hence imposing a \(3\)-design equality
+would discard an admissible second-moment model on an unjustified premise.
+
+On \(\mathrm{Sym}^2(\mathbb{C}^d)\), consider the centered operators
+\(L_v = \Pi_{\mathrm{sym}}[(P_v - I/d)\otimes I]\Pi_{\mathrm{sym}}\) and
+\(R_v = P_v^{\otimes 2} - I_{\mathrm{sym}} / \binom{d+1}{2}\). Expanding
+\(\Pi_{\mathrm{sym}} = (I+\mathrm{swap})/2\) shows that for two rays with
+overlap \(p = \operatorname{tr}(P_v P_w)\), the Hilbert--Schmidt inner products
+in order \((LL, LR, RR)\) are
+\[
+  \frac{d+2}{4}\Big(p - \frac{1}{d}\Big), \qquad
+  p - \frac{1}{d}, \qquad
+  p^2 - \frac{2}{d(d+1)}.
+\]
+For \(d=10\), each \(110\times 110\) block takes three orbit values
+corresponding to \(p = 1\) (identical rays), \(p = 0\) (distinct rays in one
+basis), and \(p = 1/10\) (rays in different bases). Block-diagonalizing the
+resulting \(220 \times 220\) Gram matrix yields the three invariant subspaces in
+Table~\ref{tab:gram}.
+
+\begin{table}[htbp]
+\centering
+\caption{Exact block decomposition of the \(220\times 220\) mixed projector Gram matrix for \(11\) hypothetical MUBs in \(\mathbb{C}^{10}\).}
+\label{tab:gram}
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Subspace of column labels & Multiplicity & Gram block\\
+\midrule
+Sum zero within individual bases & \(99\) & \(\bigl(\begin{smallmatrix} 3 & 1 \\ 1 & 1 \end{smallmatrix}\bigr)\)\\
+Constant in each basis, total sum zero & \(10\) & \(\operatorname{diag}(0, 9/10)\)\\
+Constant on every column & \(1\) & \(\operatorname{diag}(0, 0)\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Crucially, positive semidefiniteness of this mixed projector Gram is
+\emph{automatic for every integer \(d \ge 2\)} matching the three overlap orbit
+values \(p \in \{1, 0, 1/d\}\): the three blocks are
+\(\bigl(\begin{smallmatrix}(d+2)/4 & 1 \\ 1 & 1\end{smallmatrix}\bigr)\)
+(determinant \((d-2)/4 \ge 0\)), \(\operatorname{diag}(0, 1 - 1/d)\), and zero
+(which encodes the \(2\)-design identity). In particular, the orbit formulas
+match those of a genuine complete set of MUBs at \(d = 3\).
+
+\paragraph{Mixed phase moments (\(91\) characters).}
+Fix \(E\) as the first basis; after rescaling by \(\sqrt{10}\), the remaining
+ten hypothetical bases give \(100\) unimodular columns. For two uniformly and
+independently sampled columns \(u, v\), set \(r_k = \bar u_k v_k\) and test the
+\(91\) balanced characters \(\{1\} \cup \{r_i \bar r_j : i \ne j\}\). Their
+unconditional Gram matrix is the identity \(I_{91}\), because any off-diagonal
+entry is the squared modulus of a single-column character mean of nonzero
+balanced charge of order at most~\(2\), which vanishes by the first and second
+design identities after removing \(E\).
+
+Conditioning on identical columns (weight \(1/100\)), distinct columns from the
+same basis (weight \(9/100\)), and columns from different bases (weight
+\(90/100\)), we set the first conditional Gram to the all-ones matrix \(J\) and
+the second to the Gram \(M\) of a uniformly permuted list of the ten tenth
+roots of unity (whose entries sum to zero, modeling within-basis
+orthogonality). Solving the mixing equation gives the cross-basis Gram
+\(C = (100 I_{91} - J - 9 M)/90\). Computing all \(6\) difference-charge orbits
+by exact inclusion--exclusion sums over distinct tenth roots in
+\texttt{verify\_mub10.py} shows that \(C = [1] \oplus \frac{1}{72}\mathcal{L}\),
+where \(\mathcal{L}\) is the Laplacian of a \(72\)-regular graph on the \(90\)
+nontrivial characters (whose constant null vector enforces
+\(\sum_{i \ne j} r_i \bar r_j = 0\), i.e., \(|\sum_i r_i|^2 = 10\) at this
+order). All three conditional Gram matrices are positive semidefinite and
+satisfy the mixing identities, furnishing an exact feasible point for this
+\(S_{10}\)-symmetric truncation. Stronger tests require higher-order charges or
+consistency among three or more columns.
+
+\section{Verification, negative controls, and Lean statement}\label{sec:verify}
+
+The release includes a self-contained verifier and a standalone Lean~4 statement
+file:
+\begin{itemize}
+\item \texttt{verify\_mub10.py} (Python~3.10+ standard library only) inspects
+  its own AST on startup to reject floating-point or complex literals, calls to
+  \texttt{float}, \texttt{complex}, or \texttt{round}, and true division
+  (\texttt{/}); all arithmetic uses integer pairs for \(\mathbb{Z}[i]\) and
+  \texttt{fractions.Fraction} for \(\mathbb{Q}\). It verifies: (i)~both
+  \(11\)-basis relaxation models; (ii)~orthogonality and unbiasedness of
+  \(H\), \(S\), and the full \(10\)-column third basis at \(t=1\);
+  (iii)~the circle-family eigenline conditions, cross-ratio separation from
+  Fourier and product matrices, parameter invariant, and \(5\)-row parity
+  obstruction; (iv)~all \(33\) Hermitian PD matrices via exact fraction-free
+  Bareiss elimination, confirming the gap \(> 1/3200\) and perturbation radius
+  \(1/10000\); and (v)~the \(576 \times 441\) Macaulay matrix rank~\(441\)
+  modulo~\(101\).
+\item Running \texttt{python3 -I -S verify\_mub10.py} prints \texttt{PASS} and
+  exits~\(0\). Running the negative control
+  \texttt{python3 -I -S verify\_mub10.py --mutate} substitutes columns
+  \(0\text{--}3\) of the independently verified full third basis at \(t=1\)
+  (for which column~\(4\) supplies a known fifth ray). Both independent
+  obstruction checks reject the mutant and exit~\(1\): the Macaulay rank drops
+  to~\(434 < 441\), and the \(33\)-matrix PD check fails on a nonpositive
+  leading principal minor of order~\(5\).
+\item \texttt{Challenge/Basic.lean} is a standalone Lean~4 / Mathlib statement
+  file formalizing the definitions of \(H(t)\), \(S(t)\), the uniform gap, and
+  the perturbation radius. It contains three open \texttt{sorry} proof
+  obligations (\texttt{family\_and\_anchors}, \texttt{uniform\_gap}, and
+  \texttt{perturbation\_obstruction}); the theorem \texttt{no\_fifth\_ray} is
+  proved from the open \texttt{uniform\_gap} statement. The proofs in this
+  release rely on the exact Python verifier and the analytic arguments above.
+\end{itemize}
+
+Full replay transcripts and SHA-256 checksums are recorded in
+\texttt{VERIFY.md}.
+
+\begin{thebibliography}{9}
+\bibitem{mub10-frontier}
+Dimension-ten mutually unbiased bases frontier (v2),
+\emph{arXiv:2611.21188v2} (2026).
+\url{https://arxiv.org/abs/2611.21188v2}.
+\bibitem{szollosi2006}
+F.~Sz\"oll\H{o}si,
+Parametrizing complex Hadamard matrices,
+\emph{arXiv:math/0610297} (2006).
+\url{https://arxiv.org/abs/math/0610297}.
+\bibitem{quat2025}
+Regular quaternary complex Hadamard matrices and orthogonality clique search (\S6.2),
+University of Lethbridge Technical Report (2025).
+\url{https://www.cs.uleth.ca/~hadi/research/regular-quat-2025-f-1.pdf}.
+\end{thebibliography}
+\end{document}
