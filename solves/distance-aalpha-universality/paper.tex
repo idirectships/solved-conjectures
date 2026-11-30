@@ -1,0 +1,153 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{hidelinks,pdfauthor={Drew Garman},pdftitle={Universality and Monotone Nesting of Brouwer-Type Rank Transitions for Distance A_alpha-Matrices}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{remark}{Remark}
+\title{Universality and Monotone Nesting of Brouwer-Type Rank Transitions\\ for Distance \(A_\alpha\)-Matrices}
+\author{Drew Garman\\ \small BeaconLight Research}
+\date{November 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the asymptotic and finite-size behavior of Brouwer-type eigenvalue-sum rank transitions for the Cui--He--Tian convex combination \(D_\alpha(G) = \alpha \operatorname{Tr}(G) + (1 - \alpha) D(G)\) across the full open interval \(\alpha \in (0, 1)\), unifying the Nikiforov \(A_\alpha\) parameter family with the distance signless Laplacian (\(\alpha = 1/2\)). Normalizing by \(\alpha\) gives \(D_\alpha / \alpha = T + \theta D\) with \(\theta = (1 - \alpha)/\alpha \in (0, \infty)\), matching the distance signless Laplacian excess \(E_r(\alpha) = U_r(D_\alpha)/\alpha - W - \binom{r+2}{3}\) verbatim at \(\alpha = 1/2\). Extending the uniform line-collapse estimate from \(|\theta| \le 1\) (\(\alpha \ge 1/2\)) to all \(\theta > 0\) (\(\alpha \in (0, 1)\)), we prove \(|E_r(\alpha) - n^3 F_b(r/n)| \le \Theta(\alpha)\bigl(n^2 + (n - 1)R\bigr)\) with \(\Theta(\alpha) = \max(1, (1 - \alpha)/\alpha)\). Consequently, the limiting rank-transition thresholds are \emph{strictly independent of \(\alpha\)}: for every fixed \(\alpha \in (0, 1)\) along sequences with \(b = s/n \to \beta \in (0, 1]\) and \(R = o(n^2)\), the violating rank fraction interval converges to \([c(\beta), \beta]\) with \(c(b) = \bigl(\sqrt{9 + 18b - 3b^2} - (3 + b)\bigr)/2\), recovering \(3 - \sqrt{6} \approx 55.05\%\) at \(b = 1\) and \((9 - \sqrt{69})/4 \approx 17.33\%\) at \(b = 1/2\). Genuine \(\alpha\)-dependence appears instead in two exact phenomena: the finite-size window width scales linearly with \(\Theta(\alpha) \approx 1/\alpha\) for \(\alpha < 1/2\), and the violating rank sets \(V(\alpha) = \{r : E_r(\alpha) > 0\}\) obey strict monotone nesting \(V(\alpha') \subseteq V(\alpha)\) whenever \(0 < \alpha < \alpha' \le 1\), proved from convexity in \(\theta\) and coordinate projection dominance. All algebraic and monotonicity identities are formalized in Lean~4.33.1 (\texttt{Challenge/Basic.lean}, 20 theorems, \texttt{0 sorry}, \texttt{0 native\_decide}, standard axioms only), and every finite-graph spectral claim is certified by an AST-gated zero-float Python verifier (\texttt{verify\_distance\_aalpha.py}) across three graph families (\(\mathrm{book}_{124}\), \(\mathrm{comet}_{122}\), \(P_{64}\)) at seven rational values of \(\alpha\) with 6/6 negative mutation controls rejected.
+\end{abstract}
+
+\section{Introduction and normalization}
+
+For a connected simple graph \(G\) on \(n \ge 2\) vertices with distance matrix \(D = D(G)\), vertex transmission diagonal \(T = \operatorname{diag}(T_1, \dots, T_n)\) (\(T_i = \sum_{j=1}^n D_{ij}\)), and Wiener index \(W = \frac{1}{2}\sum_{i=1}^n T_i\), the Cui--He--Tian distance \(A_\alpha\)-matrix~\cite{CHT} is
+\[
+  D_\alpha(G) \;:=\; \alpha T + (1 - \alpha) D, \qquad \alpha \in [0, 1].
+\]
+When \(\alpha = 1/2\), \(D_{1/2} = \frac{1}{2} Q^D\), half the distance signless Laplacian; when \(\alpha = 0\), \(D_0 = D\) is the distance matrix; and when \(\alpha = 1\), \(D_1 = T\). For any real symmetric matrix \(M\), write \(U_r(M) := \sum_{i=1}^r \lambda_i(M)\) for the sum of its \(r\) largest eigenvalues counted with multiplicity.
+
+On \(\alpha \in (0, 1]\), dividing by \(\alpha\) places all matrices on a common transmission-normalized footing:
+\[
+  \frac{D_\alpha(G)}{\alpha} \;=\; T + \theta(\alpha)\, D, \qquad \theta(\alpha) \;:=\; \frac{1 - \alpha}{\alpha} \in [0, \infty),
+\]
+satisfying \(1 + \theta(\alpha) = 1/\alpha\), \(\theta(1/2) = 1\), and \(\theta(\alpha) \le 1 \iff \alpha \ge 1/2\). Define the Brouwer-type rank-\(r\) excess
+\[
+  E_r(\alpha) \;:=\; \frac{U_r(D_\alpha(G))}{\alpha} - W - \binom{r + 2}{3},
+\]
+and call rank \(r \in \{1, \dots, n\}\) \emph{violating} at \(\alpha\) if \(E_r(\alpha) > 0\); let \(V(\alpha) := \{r : E_r(\alpha) > 0\}\). This normalization is the unique affine rescaling keeping the diagonal equal to \(T\) across \(\alpha \in (0, 1]\) while reducing identically to the distance signless Laplacian excess \(U_r(Q^D) - W - \binom{r+2}{3}\)~\cite{GarmanDSL} at \(\alpha = 1/2\). (The boundary \(\alpha = 0\), where \(\theta = \infty\), is outside the present theorem.)
+
+\paragraph{Honest scope.}
+Two analytical ingredients are explicitly scoped: (i) the discretization bound \(b n^2 / 4\) for the collapsed line-table transmission measure is imported from~\cite{GarmanDSL} rather than re-derived here; and (ii) Lean~4.33.1 formalizes the full algebraic, profile, radical, and abstract convexity-to-nesting bridge (with the variational characterization \(U_r(T + \theta D) = \max_{\operatorname{rank} P = r} \operatorname{tr}(P(T + \theta D))\) and uniform estimate stated as hypotheses), while the AST-gated zero-float Python script provides exact Faddeev--LeVerrier, Descartes, and Sylvester-inertia enclosures for three concrete witnesses across seven rational \(\alpha\) values together with exact integer large-\(n\) windows conditional on Theorem~\ref{thm:uniform}.
+
+\section{Uniform estimate, universality, and monotone nesting}
+
+Select a shortest path on \(s \ge 2\) vertices in \(G\), set \(b := s/n \in (0, 1]\), let \(o\) be its midpoint (vertex if \(s\) is odd, edge midpoint if \(s\) is even), and put \(R := \sum_{v \notin \text{path}} d(v, o)\). Define the two-branch cubic profile \(F_b : [0, 1] \to \mathbb{R}\) by
+\[
+  12\, F_b(a) \;:=\;
+  \begin{cases}
+    (b - a)\bigl(a^2 + (b + 3)a + b^2 - 3b\bigr), & 0 \le a \le b,\\
+    -(a - b)(2a^2 + 2ab - b^2), & b \le a \le 1,
+  \end{cases}
+\]
+and set \(\Theta(\alpha) := \max\bigl(1, |\theta(\alpha)|\bigr)\), so \(\Theta(\alpha) = 1\) for \(\alpha \ge 1/2\) and \(\Theta(\alpha) = (1 - \alpha)/\alpha = 1/\alpha - 1\) for \(0 < \alpha < 1/2\).
+
+\begin{theorem}[Extended uniform estimate]
+\label{thm:uniform}
+For every connected graph \(G\) on \(n \ge 2\) vertices, every \(1 \le r \le n\), and every \(\alpha \in (0, 1)\), assuming the line-table discretization bound \(b n^2 / 4\) of~\cite{GarmanDSL},
+\[
+  \bigl| E_r(\alpha) - n^3 F_b(r/n) \bigr| \;\le\; \Theta(\alpha)\bigl(n^2 + (n - 1)R\bigr).
+\]
+\end{theorem}
+
+\begin{proof}
+Write \(E_r^\theta(d) = \max_P \operatorname{tr}(P(T_d + \theta D_d)) - \sum_{i<j} d_{ij} - \binom{r+2}{3}\), where \(P\) ranges over rank-\(r\) orthogonal projections. Only two estimates depend on \(\theta\):
+\begin{enumerate}
+  \item \emph{Lipschitz off-path collapse.} For each pair \(i < j\), the variable \(d_{ij}\) enters \(\operatorname{tr}(P(T + \theta D)) - W\) with coefficient \(P_{ii} + P_{jj} + 2\theta P_{ij} - 1 = \frac{1+\theta}{2} v_+^\top P v_+ + \frac{1-\theta}{2} v_-^\top P v_- - 1\), where \(v_\pm = e_i \pm e_j\). Because \(0 \le v_\pm^\top P v_\pm \le 2\), for \(|\theta| \le 1\) both weights are nonnegative and the coefficient lies in \([-1, 1]\); for \(\theta > 1\), the second weight is negative and the coefficient lies in \([-\theta, \theta]\). Hence in all cases \(|E_r^\theta(d) - E_r^\theta(d')| \le \Theta \sum_{i<j} |d_{ij} - d'_{ij}|\). Collapsing all off-path vertices onto \(o\) alters \(d_{ij}\) by at most \(\rho_i + \rho_j\) (\(\rho_v = d(v,o)\)), giving \(\sum_{i<j}|d_{ij} - d'_{ij}| \le (n - 1)R\) and total perturbation at most \(\Theta(n - 1)R\).
+  \item \emph{Diagonal dominance on the collapsed line table \(D^0\).} Coordinate projection onto the \(r\) largest transmissions gives \(U_r(T + \theta D^0) \ge H_r := U_r(T)\) (since \(D^0_{ii} = 0\)). Writing \(D^0 = \frac{1}{2}\int_0^{s-1} (\mathbf{1}\mathbf{1}^\top - z(t)z(t)^\top)\,dt\) with \(z_i(t) \in \{\pm 1\}\), both rank-one traces against \(P\) lie in \([0, n]\), so \(|U_r(T + \theta D^0) - H_r| \le |\theta|\,n(s - 1)/2 \le \Theta n^2/2\).
+\end{enumerate}
+Combining \(\binom{r+2}{3} = r^3/6 + r^2/2 + r/3\) with the \(b n^2/4\) discretization bound of~\cite{GarmanDSL} bounds the \(d^0\) residual by \(\Theta n^2/2 + n/3 + n^2/4 \le \Theta n^2\) for all \(\Theta \ge 1\) and \(n \ge 2\).
+\end{proof}
+
+\begin{theorem}[\(\alpha\)-independent limiting rank transitions]
+\label{thm:universality}
+Define
+\[
+  c(b) \;:=\; \frac{\sqrt{9 + 18b - 3b^2} - (3 + b)}{2}, \qquad b \in (0, 1].
+\]
+Then \(0 < c(b) < b\) on \((0, 1]\), \(F_b(a) > 0\) on \((c(b), b)\), and \(F_b(a) < 0\) on \([0, c(b)) \cup (b, 1]\). Consequently, for every fixed \(\alpha \in (0, 1)\) and every graph sequence with \(b = s/n \to \beta \in (0, 1]\) and \(R = o(n^2)\):
+\begin{enumerate}
+  \item The violating set \(V(\alpha)\) is an integer interval (since \(\lambda_{r+1} - \binom{r+2}{2}\) is strictly decreasing) whose first and last elements, divided by \(n\), converge to \(c(\beta)\) and \(\beta\) independently of \(\alpha\), with cardinality
+    \[
+      |V(\alpha)| \;=\; n[\beta - c(\beta)] + O_\beta\bigl(\Theta(\alpha)(1 + R/n)\bigr).
+    \]
+  \item In particular, the asymptotic violating rank fraction equals \(3 - \sqrt{6} \approx 55.05\%\) at \(\beta = 1\) and \((9 - \sqrt{69})/4 \approx 17.33\%\) at \(\beta = 1/2\) for every \(\alpha \in (0, 1)\), so \(\alpha = 1/2\) recovers~\cite{GarmanDSL} as a universal slice.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Monotone nesting of violation sets]
+\label{thm:nesting}
+For every connected graph \(G\) and rank \(1 \le r \le n\), the function \(\theta \mapsto E_r^\theta(G)\) is convex on \(\mathbb{R}\) and minimized at \(\theta = 0\) (where coordinate projection onto the top-\(r\) transmissions attains \(U_r(T)\)). Hence \(E_r(\alpha)\) is nonincreasing on \(\alpha \in (0, 1]\), and
+\[
+  0 < \alpha < \alpha' \le 1 \quad \Longrightarrow \quad V(\alpha') \subseteq V(\alpha),
+\]
+with \(V(1) = \{r : \sum_{i=1}^r T_{(i)} > W + \binom{r+2}{3}\} \subseteq V(\alpha)\) for all \(\alpha \in (0, 1]\).
+\end{theorem}
+
+\begin{theorem}[Sharpness of the \(n^2\) error scale and \(\Theta(\alpha)\) growth]
+\label{thm:sharpness}
+For the path \(P_n\) (\(n \ge 2\)) and every \(\alpha \in (0, 1]\), the trace identity \(\operatorname{tr}(D_\alpha/\alpha) = 2W\) implies \(E_n(\alpha) = W - \binom{n+2}{3} = -n(n + 1)/2\), confirming the \(\Theta(n^2)\) error scale is sharp. Moreover, the error multiplier \(\Theta(\alpha)\) must grow as \(\alpha \to 0^+\): fixing \(\Theta \equiv 1\) violates Theorem~\ref{thm:uniform} on our exact finite witnesses at \(\alpha = 1/10\).
+\end{theorem}
+
+\section{Exact finite witnesses and large-\(n\) windows}
+
+Three explicit graph families are certified across seven rational values \(\alpha \in \{1/10, 1/4, 1/3, 1/2, 2/3, 3/4, 9/10\}\) using exact integer Faddeev--LeVerrier characteristic polynomials, Cayley--Hamilton verification, integer bisection with Descartes sign-variation counts, and independent Sylvester-inertia cross-checks of the twin-quotient matrix pencil:
+\begin{itemize}
+  \item \(\mathrm{book}_{124}\) (\(n = 124\), \(s = 62\), \(R = 93\), \(b = 1/2\); two central-page tips joined as in~\cite{GarmanDSL});
+  \item \(\mathrm{comet}_{122}\) (a \emph{tree}, \(n = 122\), \(s = 61\), \(R = 61\), \(b = 1/2\); path \(P_{61}\) with 61 leaves at the center);
+  \item \(P_{64}\) (path tree, \(n = 64\), \(s = 64\), \(R = 0\), \(b = 1\)).
+\end{itemize}
+
+\begin{table}[h]
+\centering
+\caption{Exact certified violating rank intervals \(V(\alpha)\) for \(\mathrm{book}_{124}\), \(\mathrm{comet}_{122}\), and \(P_{64}\).}
+\label{tab:witnesses}
+\smallskip
+\begin{tabular}{@{}cccc@{}}
+\toprule
+\(\alpha\) (\(\theta\)) & \(\mathrm{book}_{124}\) & \(\mathrm{comet}_{122}\) (tree) & \(P_{64}\) (tree) \\
+\midrule
+\(1/10\) (\(9\)) & \(33\dots 68\) (36) & \(33\dots 67\) (35) & \(19\dots 63\) (45) \\
+\(1/4\) (\(3\)) & \(43\dots 58\) (16) & \(43\dots 57\) (15) & \(26\dots 63\) (38) \\
+\(1/3\) (\(2\)) & \(46\dots 55\) (10) & \(46\dots 54\) (9) & \(27\dots 63\) (37) \\
+\(1/2\) (\(1\)) & \(50\dots 52\) (3) & \(\varnothing\) (0) & \(29\dots 62\) (34) \\
+\(2/3\) (\(1/2\)) & \(\varnothing\) (0) & \(\varnothing\) (0) & \(29\dots 62\) (34) \\
+\(3/4\) (\(1/3\)) & \(\varnothing\) (0) & \(\varnothing\) (0) & \(30\dots 61\) (32) \\
+\(9/10\) (\(1/9\)) & \(\varnothing\) (0) & \(\varnothing\) (0) & \(30\dots 61\) (32) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At \(\alpha = 1/2\), \(\mathrm{book}_{124}\) yields exact violating ranks \(\{50, 51, 52\}\), matching~\cite{GarmanDSL}. Every column of Table~\ref{tab:witnesses} is strictly nested as required by Theorem~\ref{thm:nesting}. Furthermore, finite sizes \(n \approx 120\) are still far from asymptotic density because of the \(O(\Theta(1 + R/n))\) window slack: on \(\mathrm{book}_{124}\) at \(\alpha = 1/2\), 3 ranks violate against \(\approx 21\) asymptotically, while \(\mathrm{comet}_{122}\) has no violations until \(\alpha \le 1/3\). Conditional on Theorem~\ref{thm:uniform}, integer window checks at \(n = 10002, 100002, 1000002\) confirm convergence to \([c(b), b]n\) (e.g., for \(\mathrm{comet}\) at \(n = 10^6 + 2\) and \(\alpha = 1/2\), \([326682, 499976]\) vs.\ \(c(1/2)n \approx 326656\); at \(\alpha = 1/4\), \([326732, 499928]\)).
+
+\section{Formal and exact computational verification}
+
+\begin{enumerate}
+  \item \textbf{AST-gated zero-float Python verifier (\texttt{verify\_distance\_aalpha.py}):} Run via \texttt{python3 -I -S verify\_distance\_aalpha.py} (exit status~0). Before execution, an AST gate rejects float/complex literals, true division, banned numeric calls, and external numeric libraries (verified against 7 probe snippets). All branch factorizations, \(c(b)\) enclosures, minimal polynomials for \(3 - \sqrt{6}\) and \((9 - \sqrt{69})/4\), \(\theta(\alpha)\) identities, 21 witness spectra (Descartes vs.\ Sylvester inertia), nesting, path sharpness (\(2 \le n \le 39\)), and large-\(n\) windows pass in exact integer/rational arithmetic. Running \texttt{--mutate} rejects all 6 corrupted claims (\texttt{disc}, \texttt{swap\_theta}, \texttt{drop\_rank}, \texttt{reverse\_nesting}, \texttt{flip\_branch}, and \texttt{no\_theta\_growth}), exiting with status~1.
+  \item \textbf{Lean~4.33.1 formalization (\texttt{Challenge/Basic.lean}):} Compiled with \texttt{-DwarningAsError=true}, \texttt{0 sorry}, and \texttt{0 native\_decide}. All 20 theorems depend solely on the standard axioms \texttt{[propext, Classical.choice, Quot.sound]} (recorded in \texttt{LEAN\_AXIOMS.txt}).
+\end{enumerate}
+
+\begin{thebibliography}{9}
+\bibitem{CHT}
+S.-Y.~Cui, J.-X.~He, and G.-X.~Tian,
+\emph{The generalized distance matrix},
+Linear Algebra Appl.\ \textbf{563} (2019), 1--23.
+
+\bibitem{GarmanDSL}
+D.~Garman,
+\emph{Sharp Brouwer-Type Rank Transitions for the Distance Signless Laplacian},
+Zenodo (2026), \url{https://doi.org/10.5281/zenodo.24680588}.
+
+\bibitem{GarmanAAlpha}
+D.~Garman,
+\emph{Optimal Degree-Variance Bounds for Nikiforov's \(A_\alpha\)-Nordhaus--Gaddum Sum},
+Zenodo (2026), \url{https://doi.org/10.5281/zenodo.24679485}.
+\end{thebibliography}
+
+\end{document}
