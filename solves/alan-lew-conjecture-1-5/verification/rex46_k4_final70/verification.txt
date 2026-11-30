@@ -1,0 +1,28 @@
+thin book endpoint tests 85
+dimension 5 independent omissions 1..8 least slack 112/256
+dimension 6 independent omissions 1..8 least slack 89/256
+dimension 7 independent omissions 1..8 least slack 69/256
+dimension 8 independent omissions 1..8 least slack 28/256
+dimension 5 triple exterior book cap 3 charges 1987 1421 997 704 /256
+dimension 6 triple exterior book cap 2 charges 1963 1408 984 689 /256
+dimension 6 unrestricted triple mask-slope checks 3360
+dimension 7 unrestricted triple mask-slope checks 38112
+dimension 8 input 5 excluded 5 remaining 0
+dimension 7 input 18 excluded 18 remaining 0
+dimension 6 input 23 excluded 21 remaining 2 5/2 6/3
+dimension 6 fourth book at most 10 outside first two at most 16 size tuples 550
+dimension 6 tail 5/2 suffixes 1 4/3
+dimension 6 tail 5/2 profiles 11 8/4/4/3 9/4/4/3 10/4/4/3 11/4/4/3 12/4/4/3 13/4/4/3 14/4/4/3 15/4/4/3 16/4/4/3 17/4/4/3 18/4/4/3
+dimension 6 tail 6/3 suffixes 2 3/3 4/3
+dimension 6 tail 6/3 profiles 17 7/4/3/3 7/4/4/3 8/4/4/3 9/4/4/3 10/4/4/3 11/4/4/3 12/4/4/3 13/4/4/3 14/4/4/3 15/4/4/3 16/4/4/3 17/4/4/3 18/4/4/3 19/4/4/3 20/4/4/3 21/4/4/3 22/4/4/3
+dimension 5 input 24 excluded 17 remaining 7 4/2 4/3 5/2 5/3 6/2 6/3 7/3
+dimension 5 fourth book at most 10 outside first two at most 31 size tuples 1180
+dimension 5 tail 4/2 suffixes 7 4/3 4/4 5/3 10/2 11/2 12/2 13/2
+dimension 5 tail 4/3 suffixes 3 4/3 4/4 5/3
+dimension 5 tail 5/2 suffixes 13 4/2 4/3 4/4 5/3 11/2 12/2 13/2 13/3 14/2 14/3 15/3 16/3 18/4
+dimension 5 tail 5/3 suffixes 7 3/3 4/3 4/4 5/3 16/3 17/4 18/4
+dimension 5 tail 6/2 suffixes 1 5/2
+dimension 5 tail 6/3 suffixes 7 3/3 4/3 4/4 5/3 5/4 5/5 6/3
+dimension 5 tail 7/3 suffixes 2 4/3 5/3
+total input 70 excluded 61 remaining 9
+[SUB-PORTION ONLY]

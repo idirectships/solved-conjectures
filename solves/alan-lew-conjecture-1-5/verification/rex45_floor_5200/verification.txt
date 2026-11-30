@@ -1,0 +1,9 @@
+REX42 unresolved 95000 62739688 63222301 320980869 108315240 224028373
+REX42 singleton passes 95999 33 42249
+local sign masks 3360 2464 shift families 1024
+REX42 zero-miss purchase 618142822 148005051 148005051 scale 1000000000
+smaller-target diagnostics 75204942 15549114 scale 100000000
+tilted overlap 5200 7 15624
+uniform 5200 8299 60 1990
+coefficient 37 power bands 182 hybrid bands 69 miss intervals 1273
+PASS

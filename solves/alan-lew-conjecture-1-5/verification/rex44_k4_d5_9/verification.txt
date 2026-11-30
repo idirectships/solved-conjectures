@@ -1,0 +1,22 @@
+vertex 5 single 584 381 230 144 adjacent 1158 791 513 343
+vertex 6 single 597 401 256 167 adjacent 1190 834 565 386
+vertex 7 single 612 422 277 187 adjacent 1229 878 606 424
+vertex 8 single 627 441 301 208 adjacent 1262 916 650 465
+vertex 9 single 642 460 320 226 adjacent 1297 956 688 499
+dimension 9 certified 12 11 4 3 tail 8 next 2
+dimension 9 certified 11 9 4 3 tail 7 next 2
+conditional on tail <= 8: fourth book <= 11; outside first two <= 51; size triples 312
+unresolved dimension 8 books 11 5 5 4 tail 6 next 3 prefix 2474/64 target 2368/64
+four books plus one facet: frames 16 placements 2065 after cuts 51 prefix checks 135699 inertia 315
+common 8 12 excluded 29
+common 13 15 excluded 42
+common 16 18 excluded 51
+common 19 24 excluded 129
+common 25 39 excluded 480
+common 40 98 excluded 4071
+dimension 5 admitted 4851 excluded 4827 remaining 24 2/1 2/2 3/1 3/2 3/3 4/1 4/2 4/3 4/4 5/1 5/2 5/3 5/4 5/5 6/1 6/2 6/3 6/4 6/5 7/2 7/3 7/4 7/5 7/6
+dimension 6 admitted 4851 excluded 4828 remaining 23 2/1 2/2 3/1 3/2 3/3 4/1 4/2 4/3 4/4 5/1 5/2 5/3 5/4 5/5 6/1 6/2 6/3 6/4 6/5 7/3 7/4 7/5 8/4
+dimension 7 admitted 4851 excluded 4833 remaining 18 2/1 3/1 3/2 3/3 4/1 4/2 4/3 4/4 5/1 5/2 5/3 5/4 6/2 6/3 6/4 7/3 7/4 8/4
+dimension 8 admitted 4850 excluded 4845 remaining 5 4/2 5/2 5/3 5/4 6/3
+dimension 9 admitted 4752 excluded 4752 remaining 0
+[SUB-PORTION ONLY]
