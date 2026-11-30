@@ -1,0 +1,109 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{hidelinks,pdfauthor={Drew Garman},pdftitle={Certified Coupled Spin-Weight Quasinormal Mode Hierarchy and Zeeman Splitting on Rotating Kerr-de Sitter Black Holes}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{remark}{Remark}
+\title{Certified Coupled Spin-Weight Quasinormal Mode Hierarchy\\ and Zeeman Splitting on Rotating Kerr--de Sitter Black Holes}
+\author{Drew Garman\\ \small BeaconLight Research / iDirectShips Consulting}
+\date{November 30, 2026}
+\begin{document}
+\sloppy
+\maketitle
+\begin{abstract}
+On a rotating Kerr--de Sitter (KdS) black hole ($Q = 0$, $a > 0$, $\Lambda > 0$), linearized perturbations of spin weight $s$ separate into a coupled pair of ordinary differential equations: the radial Teukolsky equation and the five-regular-singular-point spin-weighted de Sitter spheroidal equation, whose angular separation constant $\lambda_{s,\ell,m}(a\omega, a^2\Lambda)$ depends holomorphically on the unknown quasinormal frequency $\omega$. Over the closed slow-rotation near-Nariai parameter box $2^{-24} \le \epsilon \le 2^{-24} + 2^{-37}$, $2^{-27} \le a \le 2^{-27} + 2^{-38}$ (and an independent alternating box), we establish the existence, local uniqueness, and outward-rounded $2^{-48}$ dyadic enclosures of $16$ coupled simple quasinormal resonances across spin weights $s \in \{-2, -1, 0, 1, 2\}$, angular degrees $\ell \in \{1, 2\}$ ($|s| \le \ell$), and azimuthal numbers $m = \pm 1$, treating $s = 0$ as the minimally coupled scalar field and $s \in \{\pm 1, \pm 2\}$ as electromagnetic and gravitational Teukolsky modes. A triangular-pivot weighted-$\ell^1$ Schur contraction and nested inner/outer Rouch\'e count certify a uniform rotational Zeeman split $\operatorname{Re}(\omega_+ - \omega_-) \in [4194047, 4196609]/2^{48}$ and a strict real-frequency hierarchy $\operatorname{Re}\omega(\ell=1) < \operatorname{Re}\omega(\ell=2, |s|=2) < \operatorname{Re}\omega(\ell=2, s \in \{0, \pm 1\})$ for both signs of $m$. During chart construction, we isolate and correct a sign typo in the $2m(1+\alpha)\xi$ term of the printed angular equation~(3.1) of Suzuki--Takasugi--Umetsu, verified directly against the operator form and Kerr limit. All finite arithmetic bounds and exact first-principles matching checks are verified by an AST-gated zero-float Python script (\texttt{verify\_gr14\_kds\_spin.py}, passing main, \texttt{--alt}, and rejecting 16/16 \texttt{--mutate} controls), and the finite integer comparison skeleton is formalized in Lean~4.33.1 (\texttt{Challenge/Basic.lean}, 20 theorems, \texttt{0 sorry}, \texttt{0 native\_decide}).
+\end{abstract}
+
+\section{Physical setup and theorem statement}
+
+Adopt units where the mean of the event and cosmological horizon radii equals $1$, so $r_+ = 1 - \epsilon$ and $r_c = 1 + \epsilon$ ($\epsilon > 0$). Using Boyer--Lindquist KdS time and azimuth with $e^{-i\omega t + i m \varphi}$, let $h = \Lambda/3$, $\alpha = h a^2$, $\Xi = 1 + \alpha$, $p = 1 - \epsilon^2$, $b = -a^2/(h p)$, and
+\[
+\Delta_r(r) = (r^2 + a^2)(1 - h r^2) - 2Mr = h\bigl[\epsilon^2 - (r-1)^2\bigr](r^2 + 2r + b), \qquad h = \frac{1 - a^2/p}{4 - p + a^2}.
+\]
+We certify the same closed rotating near-Nariai box analyzed for the minimally coupled dipole scalar in~\cite{KdSDipole}:
+\[
+\mathcal{B} := \bigl\{ (\epsilon, a) : 2^{-24} \le \epsilon \le 2^{-24} + 2^{-37},\; 2^{-27} \le a \le 2^{-27} + 2^{-38} \bigr\},
+\]
+together with an independent control box $\mathcal{B}_{\mathrm{alt}} := [3 \cdot 2^{-26},\, 3 \cdot 2^{-26} + 2^{-38}] \times [5 \cdot 2^{-29},\, 5 \cdot 2^{-29} + 2^{-39}]$. Let $v := (\Xi/\epsilon)\bigl[(1+a^2)\omega - am\bigr]$ denote the scaled Nariai frequency variable, so $\omega = m a/(1+a^2) + t v$ with $t = \epsilon/\bigl(\Xi(1+a^2)\bigr)$.
+
+\begin{theorem}[Coupled spin-weight QNM enclosures and hierarchy]
+\label{thm:main}
+For every $(\epsilon, a) \in \mathcal{B}$ and each of the $16$ modes $(s, \ell, m)$ with $s \in \{0, \pm 1, \pm 2\}$, $\ell \in \{1, 2\}$, $|s| \le \ell$, and $m \in \{+1, -1\}$ (with $s = 0$ taken as the minimally coupled scalar and $s \neq 0$ as electromagnetic and gravitational Teukolsky modes):
+\begin{enumerate}
+  \item There exists a unique simple coupled resonance $(\lambda_{s,\ell,m}, \omega_{s,\ell,m})$ continued continuously from the Nariai limit inside the product disk $|v - v_{0c}(s,\ell)| \le 2^{-17}$, $|\lambda - \lambda_0(s,\ell)| \le 2^{-42}$ (centered at the dyadic point $v_{0c}$ within $2^{-121}$ of $v_0(s,\ell) = (\sqrt{4c_{s,\ell} - 1} - i)/2$, where $c_{s,\ell} = \ell(\ell+1)$ for $s \in \{0, \pm 1\}$, $c_{\pm 2, 2} = 4$, and $\lambda_0 = \ell(\ell+1) - s(s-1)$).
+  \item Every mode lies in the outward-rounded $2^{-48}$ dyadic enclosures of Table~\ref{tab:qnm}, with positive damping $-\operatorname{Im}\omega \in [8388479, 8389761]/2^{48}$ and uniform rotational Zeeman splitting
+  \[
+    \operatorname{Re}\bigl(\omega(m=+1) - \omega(m=-1)\bigr) \;\in\; \frac{[4194047,\, 4196609]}{2^{48}}.
+  \]
+  \item For both signs $m \in \{+1, -1\}$, the real frequencies obey the strict, disjoint spin-weight hierarchy
+  \[
+    \operatorname{Re}\omega(\ell = 1,\, s \in \{0,\pm 1\}) \;<\; \operatorname{Re}\omega(\ell = 2,\, s = \pm 2) \;<\; \operatorname{Re}\omega(\ell = 2,\, s \in \{0,\pm 1\}).
+  \]
+\end{enumerate}
+Analogous disjoint hierarchy and Zeeman splitting hold on the independent verification box $\mathcal{B}_{\mathrm{alt}}$ (radii $H = 2^{-16}$, $L = 2^{-40}$).
+\end{theorem}
+
+\begin{table}[h]
+\centering
+\caption{Certified $2^{-48}$ dyadic enclosures for $\operatorname{Re}\omega$ and $-\operatorname{Im}\omega$ across all 16 modes on $\mathcal{B}$ (multiplied by $2^{48}$).}
+\label{tab:qnm}
+\smallskip
+\begin{tabular}{@{}cccc@{}}
+\toprule
+Mode sector & $m$ & $2^{48}\operatorname{Re}\omega$ & $2^{48}(-\operatorname{Im}\omega)$ \\
+\midrule
+$\ell = 1,\; s \in \{0, \pm 1\}$ & $+1$ & $[24291194,\, 24295184]$ & $[8388479,\, 8389761]$ \\
+$\ell = 1,\; s \in \{0, \pm 1\}$ & $-1$ & $[20095866,\, 20099856]$ & $[8388479,\, 8389761]$ \\
+$\ell = 2,\; s = \pm 2$          & $+1$ & $[34585963,\, 34591210]$ & $[8388479,\, 8389761]$ \\
+$\ell = 2,\; s = \pm 2$          & $-1$ & $[30390635,\, 30395882]$ & $[8388479,\, 8389761]$ \\
+$\ell = 2,\; s \in \{0, \pm 1\}$ & $+1$ & $[42327374,\, 42333566]$ & $[8388479,\, 8389761]$ \\
+$\ell = 2,\; s \in \{0, \pm 1\}$ & $-1$ & $[38132046,\, 38138238]$ & $[8388479,\, 8389761]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Honest scope.}
+This theorem applies specifically to the narrow slow-rotation near-Nariai boxes $\mathcal{B}$ and $\mathcal{B}_{\mathrm{alt}}$ ($r_c/r_+ - 1 \approx 2^{-23}$, $a/r_+ \approx 2^{-27}$) for $\ell \le 2$, $m = \pm 1$; modes with $m \in \{0, \pm 2\}$, higher overtones, and conformally coupled $s = 0$ Teukolsky scalars (whose Nariai constant shifts by $2/3$) are excluded. Within the certified disks, $s \in \{0, +1, -1\}$ at equal $(\ell, m)$, $\pm s$ partners (isospectral at Nariai order), and the damping ordering between $m = \pm 1$ share identical disk centers and remain unresolved. Analytically, the weighted-$\ell^1$ Schur/Rouch\'e arguments follow standard complex-analytic monodromy as in~\cite{KdSDipole}, while Lean~4.33.1 formalizes the finite integer arithmetic skeleton and strict interval ordering rather than Banach-space analysis.
+
+\section{Coupled KdS Teukolsky equations and Suzuki--Takasugi--Umetsu erratum}
+
+Unlike Reissner--Nordstr\"om--de Sitter ($a = 0$, where $\lambda = \ell(\ell+1) - s(s-1)$ is an exact constant~\cite{RNdSSpin}), rotating KdS ($a > 0$) couples the radial and angular problems through $\xi = a\omega$ and $\alpha = \frac{\Lambda}{3}a^2$. With $K = \omega(r^2 + a^2) - am$ and $D(x) = 1 + \alpha x^2$ ($x = \cos\theta$), the separated radial and angular equations~\cite{STU} are
+\[
+\Delta_r^{-s}\frac{d}{dr}\bigl(\Delta_r^{s+1} R_s'\bigr) + \left[\frac{\Xi^2 K^2 - i s \Xi K \Delta_r'}{\Delta_r} + 4 i s \Xi \omega r - 2h \mu_s r^2 + 2s(1 - \alpha) - \lambda\right] R_s = 0,
+\]
+where $\mu_s = (s+1)(2s+1)$ for $s \neq 0$ and $\mu_0 = 0$ (minimally coupled scalar), and
+\begin{multline*}
+\frac{d}{dx}\bigl[D(1-x^2) S_s'\bigr] + \biggl\{\lambda - s(1-\alpha) + \frac{\Xi^2 \xi^2}{\alpha} - 2\alpha\kappa x^2 \\
++ \frac{\Xi}{D}\left[2s(\alpha m - \Xi\xi)x - \frac{\Xi^2\xi^2}{\alpha} + 2m\Xi\xi + s^2\right] - \frac{\Xi^2 m^2}{D(1-x^2)} - \frac{\Xi(s^2 + 2smx)}{1-x^2}\biggr\} S_s = 0,
+\end{multline*}
+with $\kappa = 1$ ($s \neq 0$) and $\kappa = 0$ ($s = 0$). Comparing directly against the separated operator form (2.7) of~\cite{STU} and the Kerr limit $\alpha \to 0$ reveals that Eq.~(3.1) in the printed paper carries a sign typo $-2m(1+\alpha)\xi$ in the bracket instead of the correct $+2m(1+\alpha)\xi$. Using the corrected sign reproduces standard Kerr Teukolsky eigenvalues and passes exact three-point rational chart matching across all $s \in \{-2,\dots,2\}$, $m = \pm 1$ to within $2^{-90}$.
+
+Stripping regular-singular horizon and pole factors $S_s = (1-x)^{|m+s|/2}(1+x)^{|m-s|/2} y_{\mathrm{ang}}(x)$ and $R_s = (1+x)^{-s}\exp\bigl(\int i x U/g\,dx\bigr) y_{\mathrm{rad}}(r_{\text{scaled}})$ (with $x = (r-1)/\epsilon$, $\Delta_r/\epsilon^2 = (1-x^2)G$, $U = v + \Xi\omega(2x + \epsilon x^2)$) yields polynomial coefficient charts $A y'' + B y' + C y = 0$ whose remaining singularities ($D = 0$ and $G = 0$) lie at $|x| \gtrsim 2^{20}$---far outside the weighted Hardy polydisks ($\rho_{\mathrm{ang}} = 4$, $\rho_{\mathrm{rad}} = 8$). At $\alpha = \epsilon = 0$, the radial chart collapses to $F_{s,\ell}(v) = v^2 + i v - c_{s,\ell}$, reproducing the Cardoso--Lemos Nariai spectra~\cite{CL} with $\pm s$ isospectrality ($c_{s,\ell} = \ell(\ell+1)$ for $|s| \le 1$, $\ell(\ell+1) - 2$ for $|s|=2$).
+
+\section{Nested Schur contraction and Rouch\'e isolation}
+
+In the weighted-$\ell^1$ Taylor algebra $X_\rho$ ($\|y\| = \sum_{n \ge 0}|c_n|\rho^n$), the unperturbed angular operator $L_b$ is triangular on the Jacobi basis with diagonal $d_n = -(n-k)(n+k+2M_0+1)$, where $M_0 = \max(|m|,|s|)$ and $k = \ell - M_0 \in \{0, 1\}$ is the Jacobi pivot. Eliminating all degrees $n \neq k$ via the Schur complement $s = [L x^k]_k - P L T (I + R)^{-1} Q L x^k$ cancels $O(1)$ degree-lowering base entries cleanly, yielding $|s - [L x^k]_k| \le \varepsilon_s = b_\varphi \|z_{>k}\| + q_p \|z\|$.
+
+Uniform contraction $q = q_b + q_p < 1$ on the limit rectangle $[0, \epsilon_1] \times [0, a_1]$ and nested complex-analytic Rouch\'e bounds:
+\begin{enumerate}
+  \item \emph{Inner angular Rouch\'e count:} For every $v$ in $|v - v_0| \le H = 2^{-17}$, $|s_{\mathrm{ang}}(\lambda, v) - (\lambda - \lambda_0)| < L = 2^{-42}$ (worst margin $\approx 0.30\,L$), certifying a unique simple holomorphic branch $\lambda(v)$.
+  \item \emph{Outer radial Rouch\'e count:} Substituting $|\lambda(v) - \lambda_0| \le L$ into $s_{\mathrm{rad}}(v, \lambda(v))$ certifies $|s_{\mathrm{rad}} - F_{s,\ell}(v)| < \min_{|v-v_0|=H}|F_{s,\ell}(v)|$ across all 16 modes (worst ratio $\approx 0.70$ at $s = \pm 2$), proving a unique simple coupled resonance $(\lambda(v_*), v_*)$ on the entire rectangle.
+  \item \emph{Directed interval observables:} Translating $v_*$ to $\omega$ on a shared metric before rounding yields the Zeeman split $[4194047, 4196609]/2^{48}$ and disjoint separation across $(\ell, |s|)$ sectors in Table~\ref{tab:qnm}.
+\end{enumerate}
+
+\section{Exact verification and formalization}
+
+\begin{enumerate}
+  \item \textbf{AST-gated zero-float verifier (\texttt{verify\_gr14\_kds\_spin.py}):} Executes under \texttt{python3 -I -S} (exit~0) with a pre-execution AST gate forbidding float/complex literals, true division, negative exponents, and numeric packages. Internally re-verifies first-principles matching points ($< 2^{-90}$), $2^{-120}$ directed-rounding column contractions (exact $n \le 64$ + analytic tail), inner/outer Rouch\'e bounds, and observable ordering. Both default (\texttt{exit 0}) and \texttt{--alt} (\texttt{exit 0}) succeed, while \texttt{--mutate} rejects all 16 corrupted controls (8 AST probes + 8 physics/math falsifications including conformal $s=0$, reversed ordering, wrong pivot, $\rho=1$, tiny $H$, and the Suzuki--Takasugi--Umetsu printed sign typo), exiting with status~1.
+  \item \textbf{Lean~4.33.1 formal skeleton (\texttt{Challenge/Basic.lean}):} Built against \texttt{Std} with \texttt{-DwarningAsError=true}, \texttt{0 sorry}, and \texttt{0 native\_decide}, proving 20 finite bookkeeping, discriminant, interval-transfer, width, Zeeman-sign, and ordering theorems across main and \texttt{Alt} boxes. All 11 checked \texttt{\#print axioms} declarations in \texttt{LEAN\_AXIOMS.txt} depend solely on standard axioms \texttt{[propext, Quot.sound]}.
+\end{enumerate}
+
+\begin{thebibliography}{9}
+\bibitem{STU} H.~Suzuki, E.~Takasugi, and H.~Umetsu, \emph{Perturbations of Kerr--de Sitter black holes and Heun's equations}, Prog.\ Theor.\ Phys.\ \textbf{100} (1998), 491--505 (\texttt{gr-qc/9805064}).
+\bibitem{CL} V.~Cardoso and J.~P.~S.~Lemos, \emph{Quasinormal modes of the near extremal Schwarzschild--de Sitter black hole}, Phys.\ Rev.\ D \textbf{67} (2003), 084020.
+\bibitem{KdSDipole} D.~Garman, \emph{Certified Rotational Splitting and Damping Bounds for Scalar Dipole Quasinormal Modes on Rotating Kerr--de Sitter Black Holes}, Zenodo (2026), \url{https://doi.org/10.5281/zenodo.24680594}.
+\bibitem{RNdSSpin} D.~Garman, \emph{Purely Damped Spin-$s$ Modes of Reissner--Nordstr\"om--de Sitter Black Holes}, Zenodo (2026), \url{https://doi.org/10.5281/zenodo.24694512}.
+\end{thebibliography}
+
+\end{document}

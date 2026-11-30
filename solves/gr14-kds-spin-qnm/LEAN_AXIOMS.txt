@@ -1,0 +1,13 @@
+# Lean 4.33.1, lean -DwarningAsError=true Challenge/Basic.lean (exit 0)
+# allowed set: [propext, Classical.choice, Quot.sound]; observed subset below
+'Challenge.Enc.below_lt' depends on axioms: [propext, Quot.sound]
+'Challenge.disc_identity' depends on axioms: [propext, Quot.sound]
+'Challenge.iso_pm' depends on axioms: [propext]
+'Challenge.class_table' does not depend on any axioms
+'Challenge.sqrt_floor_order' depends on axioms: [propext, Quot.sound]
+'Challenge.Main.hierarchy_p' depends on axioms: [propext, Quot.sound]
+'Challenge.Main.hierarchy_m' depends on axioms: [propext, Quot.sound]
+'Challenge.Main.widths' does not depend on any axioms
+'Challenge.Main.zeeman_sign' does not depend on any axioms
+'Challenge.Alt.hier_p' does not depend on any axioms
+'Challenge.Alt.positivity' does not depend on any axioms
