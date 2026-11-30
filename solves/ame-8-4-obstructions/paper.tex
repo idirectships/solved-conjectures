@@ -1,0 +1,97 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{hidelinks,pdfauthor={Drew Garman}}
+\newtheorem{theorem}{Theorem}
+\title{Support bounds for $\mathrm{AME}(8,4)$ and a four-site deformation obstruction}
+\author{Drew Garman\\{\small BeaconLight Research / iDirectShips Consulting}}
+\date{November 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Four-site uniformity forces any absolutely maximally entangled state of eight ququarts to have at least 512 nonzero coefficients in every local product basis. An explicit graph tensor has maximally mixed marginals on 34 of the 35 balanced cuts. We exclude every complex pointwise multiplier depending on any four sites as a means of restoring the remaining cut while preserving the others. The exclusion uses exact Fourier-support constraints and allows continuous phases. The existence of an unrestricted state is left open.
+\end{abstract}
+\section{A bound in every local product basis}
+An $\mathrm{AME}(8,4)$ state is a unit vector in $(\mathbb C^4)^{\otimes 8}$ whose reduced density matrix on each choice of four sites is $I_{256}/256$. Its support in a fixed product basis consists of the basis words with nonzero amplitude.
+\begin{theorem}
+For every such state and every unit product vector, the squared overlap is at most $7/2560$. In every local product basis the support contains at least $512$ words.
+\end{theorem}
+\begin{proof} Measure a hypothetical AME in arbitrary local orthonormal bases. Any four outcomes are jointly uniform. Fix two target outcomes, an event of probability $1/16$. The six other outcomes are now pairwise uniform. Let $T$ count their matches to six more prescribed outcomes. Then $\mathbb E T=6/4$ and $\mathbb E[T(T-1)]=30/16$. On integer $0\le T\le6$, $(T-1)(T-2)\ge0$, with value 20 at six. Its expectation is $7/8$, hence the probability of the full eight-symbol word is at most $(1/16)(7/8)/20=7/2560$. Every normalized product vector occurs in some such basis. Every four-site fibre has mass $1/256>7/2560$ and therefore at least two nonzero entries. Summing over the 256 disjoint fibres proves the support bound.
+\end{proof}
+
+\section{A graph tensor with one defective cut}
+Number the sites from zero. Let $F=\mathbb F_2[t]/(t^2+t+1)$ with digits $0,1,2,3$ denoting $0,1,t,1+t$. For symmetric $G$ with zero diagonal, set
+
+\[
+\psi(x)=4^{-4}(-1)^{\operatorname{Tr}_{F/\mathbb F_2}(\sum_{i<j}G_{ij}x_i x_j)}.
+\]
+
+The entries above the diagonal, one row per site, are
+\[
+\begin{array}{rrrrrrr}
+1&3&0&1&0&2&0\\
+ &1&3&0&0&1&0\\
+ & &1&2&2&3&1\\
+ & & &0&3&0&3\\
+ & & & &1&2&0\\
+ & & & & &3&1\\
+ & & & & & &1
+\end{array}
+\]
+ The graph verifier generates all 65,536 signs and computes every balanced flattening's row inner products as integer Hamming distances. On 34 cuts the 256 sign rows are pairwise orthogonal with squared norm 256. On $\{0,1,5,7\}\mid\{2,3,4,6\}$ there are 16 mutually orthogonal row classes up to sign, each repeated 16 times. The reduced state there has 16 equal nonzero eigenvalues $1/16$.
+
+\begin{theorem} Fix any four sites $I$ and any function $f:F^I\to\mathbb C$. No normalized tensor proportional to $f(x_I)\psi(x)$ is AME. \end{theorem}
+This covers all products of amplitude or phase factors whose combined set of arguments lies in those four sites. It also applies after local unitaries on the resulting state. A general gate mixing different computational basis strings on four sites lies outside this theorem.
+
+\paragraph{Reduction to forbidden Fourier coefficients.} The measurement marginal on $I$ forces $|f|$ to be constant, so normalize it to one. For shifts $d$ on $I$, put $g_d(u)=f(u+d)\overline{f(u)}$. Its Fourier characters are $\chi_h(u)=(-1)^{\operatorname{Tr}(h\cdot u)}$. Every $g_d$ has nonempty spectrum, and $g_0=1$.
+
+An AME state has zero expectation for every nonidentity Pauli supported on at most four sites, since the Paulis form an orthogonal operator basis on each marginal. Write the candidate as the diagonal graph unitary applied to the phase state on $I$ tensored with uniform states on its complement. Conjugation by the graph unitary sends $X(x)Z(y)$ to $X(x)Z(y+Gx)$ up to a scalar phase. For support in a four-set $U$, enumerate $x$ supported in $U$. The vector $y$ is free on $U$ and zero elsewhere. To survive the uniform states outside $I$, $y+Gx$ must vanish there. Its remaining values $h$ on $I$ are free on $I\cap U$ and forced on $I\setminus U$. The expectation is then a Fourier coefficient of $g_{x_I}$ up to conjugation and a phase. Each such $(x_I,h)$ is forbidden for a nonidentity physical Pauli. A nonzero $x$ inducing $(0,0)$ contradicts AME outright. The checker builds these sets by exact field arithmetic.
+
+\paragraph{Propagation.} Denote the still possible frequencies of $g_d$ by $B_d$. Each update below preserves $\operatorname{supp}\widehat g_d\subseteq B_d$.
+
+\begin{enumerate}
+\item If $\chi_h(e)$ is the same sign for all $h\in B_d$, translation by $e$ multiplies $g_d$ by that sign. The multiplicative second difference $s_{de}(u)=g_d(u+e)\overline{g_d(u)}$ is symmetric in $d,e$. Hence we retain in $B_e$ only frequencies with that sign under translation by $d$.
+\item The identity $g_{d+e}(u)=g_d(u+e)g_e(u)$ implies $B_{d+e}$ can be intersected with $B_d+B_e$. The implementation skips large sumsets to save work. Skipping an intersection retains a superset of the true support.
+\item For the last two four-sets, compute upper sets for the spectra of $s_{de}$ for pairs of single-site shifts. Translation by $d+e$ fixes $s_{de}$. For nonzero frequency $z$, its coefficient is a sum of $\chi_h(e)\widehat g_d(h)\overline{\widehat g_d(h+z)}$. The unweighted sum is zero because $|g_d|^2=1$. Hence $z$ can be discarded if the available pairs $h,h+z\in B_d$ are empty or all such $h$ have the same sign under $e$. Apply the same test with $d,e$ interchanged. If the spectrum of $s_{de}$ is then confined to characters trivial on a third shift $t$, its multiplicative difference under $t$ is one. Multiplicative differences commute, so $s_{dt}$ is invariant under $e$ and $s_{et}$ under $d$. Iterate these restrictions.
+\item In each last case the checker forces a particular $s_{de}$ to be constant. Translation by $d$ conjugates $s_{de}$, so its constant value is $+1$ or $-1$. Both branches force an empty first-difference spectrum. Only this derived sign is branched on. The entries of $f$ range over the entire unit circle throughout.
+
+\end{enumerate}
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+First contradiction & Four-site sets\\
+\midrule
+Inherited nonidentity Pauli & 40\\
+Initially empty spectrum & 4\\
+Incompatible mixed differences & 23\\
+Empty sumset intersection & 1\\
+Both second-difference signs excluded & 2\\
+\midrule
+Total & 70\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The last two sets are $(0,1,3,6)$ and $(2,3,5,7)$. For all 56 choices of three sites, an inherited nonidentity Pauli alone suffices. Since $f=1$ realizes 34 perfect cuts, the maximum in this whole deformation family is exactly 34. As positive controls, the checker retains the true spectra of all 256 fourth-root phase functions on one ququart and of a four-site nonquadratic phase. For the latter it also evaluates the second differences directly and checks every derived spectral restriction.
+
+\section{Further restrictions on the support and stabilizers}
+\subsection{Binary affine dimension}
+Label each site's four symbols by two bits. Suppose the support is contained in an affine subspace of dimension at most nine. Enlarge to dimension nine and translate to a linear space. Every projection onto four sites is surjective, as every four-symbol outcome occurs. In a nine-row generator matrix, the two columns per site span a binary line (a 2D vector subspace), and every four lines span eight dimensions.
+
+The first six lines span at least eight dimensions. If their span had dimension eight, the relation space on the 12 columns would have dimension four. Projection of a relation to the two bits of each site has a kernel of dimension at least two. These six kernels are pairwise disjoint away from zero, since a relation vanishing on two sites would involve at most four lines. This requires 18 nonzero vectors among 15. Thus the span has dimension nine and the relation space has dimension three. Each of its six kernels now has dimension one. A larger kernel would use at least three nonzero vectors, and the other five would require five more among a total of seven.
+
+The six kernel points are therefore six distinct nonzero vectors in $\mathbb F_2^3$. An invertible change of relation coordinates takes the one omitted point to 7. Permute sites to order the others. Two surjections to a two-bit symbol with the same kernel differ only by an invertible relabeling of that symbol. Thus a single quotient of $(\mathbb F_2)^{12}$ by the canonical three relations covers every possible start. The checker constructs this quotient, verifies its four-line ranks and enumerates extensions. A new line is admissible exactly when its three nonzero points all avoid the spans of the old triples. There are 45 available points and eight admissible seventh lines. Each leaves zero admissible eighth points. This contradiction proves that the binary affine span has dimension at least ten. This recovers the short additive-code obstruction (cf.~\cite{short}) and applies it to states with arbitrary phases and arbitrary supports inside the affine space. An AME with exactly 512 nonzero entries would have to use a nonaffine support.
+
+\subsection{Stabilizer codespaces with up to two logical qubits} Identify each ququart with two qubits. A physical Pauli anticommuting with a check has zero expectation throughout the codespace. Every other Pauli restricts to a logical Pauli up to phase. It suffices to find a pure logical stabilizer state whose nonzero Pauli expectations are a subset of those of the proposed logical state.
+
+For one logical qubit a pure state has a nonzero Bloch component, so an eigenstate along that axis works. For two, write $\rho=\frac14\sum_P r_P P$ in Hermitian Pauli representatives. Since $\rho$ is pure, some nonidentity $r_P$ is nonzero. The coefficient equation from $\rho^2=\rho$ has left side $4r_P$ after clearing denominators. The two identity terms supply $2r_P$ on the other side. Anticommuting ordered pairs cancel. Thus a commuting pair of distinct nonidentity $Q,R$ with $QR=\pm P$ has $r_Qr_R\ne0$. Their joint eigenstate has Pauli support exactly $I,P,Q,R$. Its encoded physical state is a stabilizer completion and preserves every zero required of the original physical state. The codespace of dimension one already consists of a stabilizer state.
+
+The checker verifies the two-qubit Pauli multiplication signs and exhausts all 32,767 nonempty support masks. Ball, Moreno and Simoens~\cite{ball} exclude a grouped binary stabilizer AME. Together the results imply that any AME must have at most 13 independent binary Pauli stabilizers in any local two-qubit identification. The logical Pauli verifier checks the completion step.
+
+\begin{thebibliography}{9}
+\bibitem{short} J. Bierbrauer, Y. Edel, G. Faina, S. Marcugini and F. Pambianco, Short additive quaternary codes, \emph{IEEE Trans. Inform. Theory} \textbf{55} (2009), 952--954.
+\href{https://doi.org/10.1109/TIT.2008.2011447}{doi:10.1109/TIT.2008.2011447}.
+\bibitem{ball} S. Ball, E. Moreno and R. Simoens,
+\emph{Stabiliser codes over fields of even order} (2024).
+\href{https://arxiv.org/abs/2401.06618}{arXiv:2401.06618}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,80 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{hidelinks,pdfauthor={Drew Garman}}
+\newtheorem{theorem}{Theorem}
+\title{Five-ball covers of diameter-one sets in four dimensions}
+\author{Drew Garman\\{\small BeaconLight Research / iDirectShips Consulting}}
+\date{November 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Every diameter-one set in $\mathbb R^4$ with squared circumradius at least $123/320$ admits a cover by five closed balls of squared radius $2499/10000$. The centres are obtained from the contacts of a smallest enclosing ball. A common translation of five dual contact vectors reduces the covering test to four exact rational inequalities. The resulting partition has squared part diameter at most $2499/2500$. A regular simplex shows that five parts can be necessary.
+\end{abstract}
+\section{Covering a set from its contact simplex}
+\begin{theorem} Let $K$ be a bounded subset of Euclidean four-space of diameter one. If its squared circumradius $r$ satisfies $r\ge r_0=123/320$, the five closed balls constructed below cover $K$. Each has squared radius $c=2499/10000$. Assigning a point to the first ball containing it gives a partition into at most five sets of squared diameter at most $4c<1$.
+
+\end{theorem}
+\begin{proof}
+\textit{Contacts and their covariance.} Take the closure and place the circumcentre at zero. The origin lies in the convex hull of the contacts with the enclosing sphere. Otherwise strict separation allows a small translation of the centre that reduces the enclosing radius, by compactness. Choose a minimal positive convex representation of zero by contacts $p_i$, with weights $\lambda_i$ summing to one. The contacts are affinely independent, so their number $m$ is at most five. The variance identity gives
+
+\[
+r=\sum_{i<j}\lambda_i\lambda_j\|p_i-p_j\|^2
+\le (1-\sum_i\lambda_i^2)/2\le (m-1)/(2m).
+\]
+
+Since $r_0>3/8$, there are exactly five contacts. They span four-space and $r\le2/5$. Set $M=\sum_i\lambda_i p_i p_i^T$. The contact covariance upper bound is $M\preceq(1/2-r)I$. One short proof uses the matrix with entries $\lambda_j(1-\|p_i-p_j\|^2)$. It is nonnegative with row sum $1-2r$. Conjugating by the diagonal matrix of $\sqrt{\lambda_i}$ gives $(1-2r)ss^T+2P^TP$, where $s_i=\sqrt{\lambda_i}$ and the columns of $P$ are $s_i p_i$. Since $Ps=0$, the positive eigenvalues of $2P^TP$ occur on $s^\perp$ and are at most the original row sum. This gives the contact covariance estimate of Arman et al.~\cite[Lemma~6]{contacts}.
+
+Use uniform bounds throughout the interval. Put $U=1/2-r_0$, $L=r_0-3U$ and $v=2U$. Every eigenvalue of $M$ lies in $[L,U]$ because $\operatorname{tr}M=r\ge r_0$. Here $L>0$.
+
+\paragraph{Contact weights.} The weighted mean of $\|p_i-p_j\|^2$ over $j$ is $2r$, so $\lambda_i\le1-2r\le v$. Remove one contact of weight $\lambda$ and renormalize the remaining four. Their centroid is $-\lambda p_i/(1-\lambda)$. Their variance is $r(1-2\lambda)/(1-\lambda)^2$ and is at most $3/8$ by the same pairwise-distance identity. Thus
+
+\[
+3\lambda^2+(2-8v)\lambda+4v-1\ge0.
+\]
+
+Here one may substitute $r_0$ for $r$ in the lower bound on the variance since $\lambda<1/2$. The displayed quadratic is strictly increasing for $\lambda\ge0$ and negative at $m_0=13507/100000$. Hence every $\lambda_i>m_0$.
+
+\paragraph{Dual contact vectors.} Write $d_i=M^{-1}p_i$, $H_i=\|d_i\|^2$, $S=\sum_i\lambda_i H_i=\operatorname{tr}M^{-1}$, and $w=\sum_i\lambda_i H_i p_i$. The matrix $P^TM^{-1}P$ is the orthogonal projection onto $s^\perp$, so $p_i^T M^{-1} p_i=1/\lambda_i-1$.
+
+For $t\in[L,U]$, $(t-L)(t-U)\le0$ bounds $1/t$ by $(L+U-t)/(LU)$. Applying the same chord inequality to $1/t\in[1/U,1/L]$ bounds $1/t^2$ by $(1/L+1/U)/t-1/(LU)$. Consequently
+
+\[
+\begin{aligned} S&\le S_*=(4(L+U)-r_0)/(LU),\\
+H_i&\le H_*=(1/L+1/U)(1/m_0-1)-r_0/(LU).
+\end{aligned}
+\]
+
+Cauchy--Schwarz gives $H_i\ge(1/\lambda_i-1)^2/r\ge4r/(1-2r)^2\ge h_*=4r_0/v^2$. For any unit vector $u$, apply weighted Cauchy--Schwarz to $u\cdot w=\sum_i\lambda_i(H_i-S)(u\cdot p_i)$. It yields $\|w\|^2\le U\operatorname{Var}_\lambda(H)$. Averaging $(H_*-H_i)(H_i-h_*)\ge0$ bounds the variance by $(H_*-S)(S-h_*)$. The checker verifies $h_*<S_*<(H_*+h_*)/2$, so this expression is at most its value at $S_*$. In particular $\|w\|< W=1531/100$.
+
+\paragraph{Centres and covering inequality.} Take
+
+\[
+a=1/30,\quad A_0=141/1000,\quad b=a^2/[2(A_0-a)]=5/969,
+\]
+and use the centres $c_i=a d_i+bw$. For $x\in K$, let $q=\|x\|^2\le r$ and $A=(1-r-q)/2>0$. Since $\|x-p_i\|\le1$, the numbers $\mu_i=\lambda_i(1+x\cdot p_i/A)$ are nonnegative and sum to one. The identities $\sum\mu_i d_i=x/A$ and $\sum\mu_i H_i=S+x\cdot w/A$ now give
+
+\[
+\begin{aligned}
+\min_i\|x-c_i\|^2&\le\sum_i\mu_i\|x-c_i\|^2\\
+&
+=q-\frac{2aq}{A}+a^2S+b^2\|w\|^2
++2b(A_0/A-1)x\cdot w.
+\end{aligned}
+\]
+
+The common translation $bw$ controls the term contributed by unequal dual lengths. Use $\sqrt q\le19/30$, define $H=c-a^2S_*-b^2W^2$ and $E=2bW(19/30)$. After multiplication by $1-r-q>0$, it suffices to verify, for both signs $\sigma$,
+
+\[
+(H-q)(1-r-q)+4aq-\sigma E(2A_0-1+r+q)>0.
+\]
+
+This polynomial is affine in $r$ and monic quadratic in $q$. The verifier checks both endpoints $r_0,2/5$ and both signs. For each resulting $q^2+Bq+C$ it proves $C-B^2/4>0$ in rational arithmetic. This covers every interior value and every real $q$ without a parameter grid. \end{proof}
+
+\paragraph{Sharpness of the part count.} The part count is sharp within this radius regime. The five points $e_i-\mathbf1/5$ in the sum-zero hyperplane of $\mathbb R^5$, with inner product scaled by $1/2$, have pairwise distance one. Their centroid is zero and their squared circumradius is $2/5$ by the variance identity. Each smaller-diameter part contains at most one of them. The certificate checks the rational coordinates and distances. Optimality of the threshold or of $c$ remains open.
+
+\begin{thebibliography}{1}
+\bibitem{contacts} A. Arman, A. Bondarenko, A. Prymak and D. Radchenko,
+\emph{Borsuk number in four dimensions is at most seven} (2026).
+\href{https://arxiv.org/abs/2610.39078}{arXiv:2610.39078}.
+\end{thebibliography}
+\end{document}
