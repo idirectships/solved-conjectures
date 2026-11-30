@@ -44,7 +44,7 @@ The negative control stops at the first violated inequality. At $\alpha=5/8$, th
 Compute the digests from the package directory.
 
 ```sh
-shasum -a 256 paper.tex verify_net.py README.md OPEN_NET_REPORT.md summary.md CLAUDE_AUDIT_58.md
+shasum -a 256 paper.tex verify_net.py README.md OPEN_NET_REPORT.md summary.md
 ```
 
 ```text
@@ -53,5 +53,4 @@ eb8866f002e279349ea2b88492e5879e47696bb13faf41049125a62efcc3947c  paper.tex
 a2e5cd8ce6c36eb2a61551f3641d196556024e1cd9c14c248b3572397504b507  README.md
 be2cbbd18dbb05423b0aad55b75dd79b781338870534922f76f56be003a32a75  OPEN_NET_REPORT.md
 cb877e9f5d0473143e347bc089407836705ec0242e6060fc491469257fda5752  summary.md
-12d12c2277d650431b7859e9c23bf3e879012948a595e900236ad7f9c4118793  CLAUDE_AUDIT_58.md
 ```

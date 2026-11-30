@@ -1,4 +1,4 @@
-# Verification record for Paper #22
+# Verification Record — KNdS Scalar Dipole β = 1/2 Crossing
 
 Drew Garman · BeaconLight Research · November 30, 2026
 
@@ -8,9 +8,9 @@ SHA-256 digests cover the exact bytes of the manuscript, technical report, relea
 
 ```text
 228a95de22be81d615e0d10631867c78e60a98e52d7f1b5d65d3677f84d475f2  paper.tex
-0bc280b3fa0fab77866935315fc5c68d6f5d911af91b8bc09f7f62d7f94b74cf  README.md
-ba79a6e03cb58fc41b863b6b85db9bef5b24e25a6b2001f44fdaf8d0439642c6  KNDS_SCC_REPORT.md
-a18564c787dddc38027cd75ca2c000e72d42921776d7aeebb1410babcae71b32  verify_knds_scc.py
+cc9ffd838a8a6e7e740ebcc260cea434c1c66656da8a69f737d54fb9bd754f09  README.md
+a2de57e33f544ec5d149871eb6446d90f30699ab8fcaa9add4a8276b881174a2  KNDS_SCC_REPORT.md
+3ce4f8f054f479d6d67961fb5e1cde8d80dabda81d4b2f1d241748fd24172269  verify_knds_scc.py
 0e90f3c5b827af4760463b26b60afa6352f5008b7b6c29c0fea6e3f9fe7c8f2b  Challenge/Basic.lean
 96e98d16e87866f7f377776ddca111c30e50559c92007ed3b44d9f7cee5b5f9e  paper.pdf
 ```

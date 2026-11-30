@@ -1,6 +1,6 @@
 # A Certified Unextendible Partial Third Basis (Four-Ray Quartet) for a One-Parameter Non-Fourier Hadamard Family in $\mathbb{C}^{10}$
 
-**Paper #24 · Drew Garman · November 30, 2026**  
+**Drew Garman · November 30, 2026**  
 BeaconLight Research
 
 We construct an explicit one-parameter family of non-Fourier complex Hadamard pairs `(E, H(t)/sqrt(10))` (`|t| = 1`) in `C^10` together with an orthonormal four-ray partial third basis `S(t)/sqrt(10)` that is uniformly mutually unbiased to both `E` and `H(t)/sqrt(10)` yet admits no fifth common unbiased ray.

@@ -1,6 +1,6 @@
 # Certified Unique β = 1/2 Crossing for a Transmitted Kerr–Newman–de Sitter Scalar Dipole
 
-**Paper #22 · Drew Garman · November 30, 2026**  
+**Drew Garman · November 30, 2026**  
 BeaconLight Research
 
 We isolate a purely damped, neutral, minimally coupled massless scalar quasinormal mode (`ω = -i s`, lowest odd axisymmetric sector continuing `ℓ = 1, m = 0`) across a closed parameter box of subextremal Kerr–Newman–de Sitter black holes, prove that its singular interior component transmits with strictly nonzero amplitude to the right future Cauchy horizon, and prove a unique, transverse crossing of the local `H^1` energy threshold `β_1 = s / κ_- = 1/2`.

@@ -1,6 +1,6 @@
 # Breaking the 2.90 Barrier for Erdős Problem #170: An Asymptotic Upper Bound of 2.898120045484704 and Sharp Single-Arc Optimality
 
-**Paper #25 · Drew Garman · November 30, 2026**  
+**Drew Garman · November 30, 2026**  
 BeaconLight Research
 
 Let `F(N)` be the minimum number of marks in a restricted difference basis (sparse ruler) `A ⊂ {0, 1, ..., N}` measuring every integer distance from `0` through `N`. We prove that for all sufficiently large integer spans `N`,

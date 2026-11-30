@@ -3,7 +3,7 @@ import Mathlib
 /-!
 # Algebraic certificates for the `(d+1)`-ball covering of large-circumradius sets (`d = 4, 5, 6`)
 
-Scope. This file formalises the *arithmetic* of the certificate in `BLACKBOARD.md`:
+Scope. This file formalises the *arithmetic* of the certificate in `paper.tex`:
 
 * the Jung radius `d/(2(d+1))`, the `d`-contact cap `(d-1)/(2d)` and the window between them;
 * the spectral chord identity for `tr M⁻¹`, and the monotone weight-floor quadratic;
@@ -12,7 +12,7 @@ Scope. This file formalises the *arithmetic* of the certificate in `BLACKBOARD.m
 * the concrete rational certificates for `d = 4` (regression), `d = 5` and `d = 6`;
 * the regular-simplex witness (squared circumradius `d/(2(d+1))`, unit edges).
 
-Not formalised (they are the geometric inputs of the argument, written out in `BLACKBOARD.md`):
+Not formalised (these geometric inputs are proved analytically in `paper.tex`):
 the existence of the contact simplex, the contact covariance bound `M ⪯ (1/2 - r) I`, the
 dual-vector identities and the `‖w‖` Cauchy–Schwarz estimate.
 -/

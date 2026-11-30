@@ -1,4 +1,4 @@
-# Verification record for Paper #25
+# Verification Record — Erdős #170 (Sub-2.90 Asymptotic Bound)
 
 Drew Garman · BeaconLight Research · November 30, 2026
 
@@ -14,7 +14,7 @@ against this manifest:
 
 ```text
 3f748eff3541a1f8341089619094f10efe3940433afcac9f1c17881de914ed71  paper.tex
-17802da4ba76e9ce0b9439a8d13be8c2bb2006ff1917452b90f27de16470f228  README.md
+3967f1302dc2a3b896efa7343dedaaa31690c4b6ebca20212e16a934fd9b110f  README.md
 ce7c925f05c28f05258fb05fb7c4915e2e8ac82db60c4be7980acabb018b0cc9  ERDOS_170_ALTITUDE2_REPORT.md
 d50e32eebbfcd7202027b293c708d86aba58649f226a3db8d1ca657aefa8d21c  verify_erdos_170_v2.py
 a652579c75d8f1638bd4f829bc0fb011e0bfc6079e21cdfdd9cc9d8de3df07cb  continuum_arc_v2.py

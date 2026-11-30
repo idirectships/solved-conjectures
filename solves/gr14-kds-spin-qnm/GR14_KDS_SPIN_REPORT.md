@@ -1,4 +1,4 @@
-# GR #14 — Certified Kerr–de Sitter spin-weight hierarchy of quasinormal modes
+# Certified Kerr–de Sitter Spin-Weight Hierarchy of Quasinormal Modes
 
 Status: **machine-checked arithmetic certificate + paper proof sketch.** The analytic lemmas
 (Section 3) are argued on paper following `10.5281/zenodo.24680594`; only their finite arithmetic
@@ -12,7 +12,7 @@ Units: mean of the horizon radii = 1, `r_+ = 1-e`, `r_c = 1+e`, field dependence
 
     2^-24 <= e <= 2^-24 + 2^-37,    2^-27 <= a <= 2^-27 + 2^-38,    Q = 0, Λ > 0.
 
-(So `r_c/r_+ = 1 + O(2^-23)` — see BLACKBOARD §0.)
+(So `r_c/r_+ = 1 + O(2^-23)` — see `paper.tex` §2.)
 
 **Theorem (certified).** For every `(e,a)` in the box and every mode
 `(s, l, m)` with `s ∈ {-2,-1,0,1,2}`, `l ∈ {1,2}`, `|s| ≤ l`, `m = ±1`
@@ -47,7 +47,7 @@ Its frequency lies in the enclosures below (numerators over `2^48`, outward roun
 
 ## 2. Equations and charts
 
-Full derivation, the source erratum and checks are in `BLACKBOARD.md` §2. In brief
+Full derivation, the source erratum and checks are in `paper.tex`. In brief
 (Suzuki–Takasugi–Umetsu Teukolsky equations for KdS):
 
 * radial `Δ^{-s}(Δ^{s+1}R')' + [(Ξ²K² − isΞKΔ')/Δ + 4isΞωr − 2hμ_s r² + 2s(1−α) − λ]R = 0`,
@@ -55,7 +55,7 @@ Full derivation, the source erratum and checks are in `BLACKBOARD.md` §2. In br
 * `s = 0` is the **minimally coupled** scalar (`μ_0 = κ_0 = 0`, matching `10.5281/zenodo.24680594`);
   `s ≠ 0` are the genuine Teukolsky fields (`κ = 1`, `μ_s = (s+1)(2s+1)`).
 * The printed angular equation (3.1) of the source has a sign typo in `2m(1+α)ξ`;
-  the operator form (2.7) and the Kerr limit fix the sign (BLACKBOARD §2).
+  the operator form (2.7) and the Kerr limit fix the sign (see `paper.tex`).
 
 Taylor charts (all polynomial coefficients, one denominator `G` resp. `D`):
 

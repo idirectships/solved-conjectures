@@ -1,6 +1,6 @@
 # An Asymptotic Upper Bound of 2.917307 for Erdős Problem #170 (Sparse Rulers / Restricted Difference Bases)
 
-**Paper #23 · Drew Garman · November 30, 2026**  
+**Drew Garman · November 30, 2026**  
 BeaconLight Research
 
 Let `F(N)` be the minimum number of marks in a restricted difference basis (sparse ruler) `A ⊂ {0, 1, ..., N}` measuring every integer distance from `0` through `N`. We prove the asymptotic upper bound

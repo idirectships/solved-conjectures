@@ -1,6 +1,6 @@
 # Five-Dimensional Charged Bartnik Quasi-Local Mass: Exact Dipole–Quadrupole Sandwich and Amplification Factor
 
-**Paper #26 · Drew Garman · November 30, 2026**  
+**Drew Garman · November 30, 2026**  
 BeaconLight Research
 
 We derive an explicit charged quasi-spherical upper mass bound and exact dipole–quadrupole sandwich for time-symmetric, purely electric five-dimensional Einstein–Maxwell initial data on a round $S^3$ leaf of radius $R > 0$ with strictly positive outward mean curvature $H > 0$ and constant boundary electric flux $E_\nu = \sqrt{3}\,Q/R^3$. Writing $h = RH/3 = a + bx + c(4x^2 - 1)$ on the unit $S^3$ (orthogonal $\ell = 0, 1, 2$ harmonics, $x = \cos\chi$) and $q = Q^2/R^4 < 1$, in units of $R^2/2$:

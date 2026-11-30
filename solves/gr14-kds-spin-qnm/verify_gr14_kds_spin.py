@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""GR #14 certificate: Kerr-de Sitter Teukolsky quasinormal modes, spin weights s=-2..2.
+"""Certified Kerr-de Sitter Teukolsky quasinormal modes, spin weights s=-2..2.
 
 Pure integer / Fraction arithmetic. No float or complex literals, no true division,
 no square-root or numeric-library imports (enforced by the AST gate below, which runs
@@ -11,7 +11,7 @@ on this very file BEFORE anything else is executed).
                                                      every AST probe is rejected (exit 2 if
                                                      any corruption is wrongly accepted)
 
-See BLACKBOARD.md for the equations and GR14_KDS_SPIN_REPORT.md for the proof sketch.
+See paper.tex for the equations and GR14_KDS_SPIN_REPORT.md for the proof sketch.
 """
 import ast
 import sys

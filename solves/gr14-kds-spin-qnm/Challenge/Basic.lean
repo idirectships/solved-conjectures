@@ -1,7 +1,7 @@
 import Std
 
 /-!
-# GR #14 — arithmetic skeleton of the KdS spin-weight QNM certificate
+# Arithmetic skeleton of the KdS spin-weight QNM certificate
 
 This file formalizes only the *finite integer content* of the certificate produced by
 `verify_gr14_kds_spin.py` (Std only; the kernel-checked proofs use only `decide`, `omega` and `simp`):

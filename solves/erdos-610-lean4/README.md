@@ -1,4 +1,4 @@
-# Paper #21 · Clique transversals in Erdős problem #610
+# Clique transversals in Erdős problem #610
 
 Drew Garman · BeaconLight Research / iDirectShips Consulting · November 30, 2026
 

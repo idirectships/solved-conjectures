@@ -1,4 +1,4 @@
-# Verification record for Paper #24
+# Verification Record — Unextendible Four-Ray Quartet in $\mathbb{C}^{10}$
 
 Drew Garman · BeaconLight Research · November 30, 2026
 
@@ -8,7 +8,7 @@ SHA-256 digests cover the exact bytes of the manuscript, release overview, techn
 
 ```text
 042c3c0d4cd61b70980e2bee01d7c343257a06eb58ba1ea666f2f643a8291acb  paper.tex
-46d4cbf0221eb5c015054f05d87a7b4555e4c6efc59e187325e8fdd516175632  README.md
+cdd43093c42042762c6d0ad2c9f6cda760c757f209fe3341f53f89635cf33e6c  README.md
 5470f32e7ec91398538f9899ca7b94b14e44fefab451d4aa2feacb90e34a1af7  MUB10_REPORT.md
 d6df42875192e313c400e06191be49e20cdafaab647f7c78a6d56fc1c92fe05c  verify_mub10.py
 236f6bab533defd441fc041085892bee35c7f7d1f579e1a6ff1324df34f6ff79  Challenge/Basic.lean

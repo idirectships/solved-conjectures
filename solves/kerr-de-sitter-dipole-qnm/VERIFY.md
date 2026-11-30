@@ -1,4 +1,4 @@
-# Verification record for Paper #20
+# Verification Record — Rotating KdS Scalar Dipole QNM
 
 Drew Garman · BeaconLight Research / iDirectShips Consulting · November 30, 2026
 
@@ -8,8 +8,8 @@ SHA-256 digests cover the exact bytes of the manuscript, release overview and ve
 
 ```text
 2a8d0c9acc9a05325b23be52ac763b44f048fe9e09347b0f912517d177cf1b24  paper.tex
-58480d04819cd2f00d464f2744de256a35e1298db7b1e52e6d58f0712eaacec6  README.md
-8118783602f5f5d59e0b412ee66cbd98dbfdf5bdcd52ec59e193d5adc300b635  verify_kerr_ds.py
+7c3970e607e1c7ce0da25b5c27655cb08b9d9e59a3b83bd1c1d086d822354cf6  README.md
+0dbdc43ae2dbab5fa4516d39f5022ed71218ebf02d5b8c4f024a0e800b50c0c4  verify_kerr_ds.py
 ```
 
 ## Certificate run

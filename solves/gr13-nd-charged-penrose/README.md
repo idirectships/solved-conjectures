@@ -1,6 +1,6 @@
 # Higher-Dimensional Multi-Horizon Charged Penrose Inequality: Exact Sharp Constant $b_{N,n} = (2s - 1)/s^2$ and Rational Counterexample Witnesses in Five and Six Dimensions
 
-**Paper #28 · Drew Garman · November 30, 2026**  
+**Drew Garman · November 30, 2026**  
 BeaconLight Research
 
 We extend the sharp multi-horizon charged Penrose inequality from three spatial dimensions to arbitrary spatial dimension $n \ge 3$ (spacetime dimension $n+1 \ge 4$) for time-symmetric, purely electric Einstein–Maxwell initial data with $N$ outermost horizon components. With area radius $\rho = (A/\omega_{n-1})^{1/(n-1)}$ and Schwarzschild–Tangherlini mass scale $\mathcal{R} = \rho^{n-2} = (A/\omega_{n-1})^{(n-2)/(n-1)}$, horizon areas add as $\mathcal{R}^p = \sum_{i=1}^N \mathcal{R}_i^p$ ($p = (n-1)/(n-2)$), and H\"older's inequality yields the sharp charge ceiling $Q/\mathcal{R} \le s := N^{1/(n-1)}$.

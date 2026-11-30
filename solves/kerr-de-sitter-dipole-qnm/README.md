@@ -1,6 +1,6 @@
 # Rotating Kerr–de Sitter Scalar Dipole Quasinormal Modes: Certified Rotational Split & Damping Enclosures
 
-**Paper #20 · Drew Garman · November 30, 2026**  
+**Drew Garman · November 30, 2026**  
 BeaconLight Research / iDirectShips Consulting
 
 For a massless scalar field on a closed near-Nariai parameter box, the two azimuthal sectors of the same dipole have distinct positive oscillation frequencies. In the time and azimuth used in the manuscript, the real frequency of the (m=+1) mode exceeds that of the (m=-1) mode by an amount in [4194175, 4196481] / 2⁴⁸. Both modes decay, with damping rates in [8388543, 8389697] / 2⁴⁸. Their damping order remains unresolved. The mean of the event and cosmological horizon radii sets the unit of length.

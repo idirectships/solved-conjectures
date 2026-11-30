@@ -2,7 +2,7 @@
 """Exact zero-float certificate for the alpha-parameterised rank transitions of
 the distance A_alpha matrix  D_a(G) = a*Tr(G) + (1-a)*D(G),  0 < a < 1.
 
-Normalisation (fixed once, see BLACKBOARD.md section 1):  D_a / a = T + th*D with
+Normalisation:  D_a / a = T + th*D with
 th = (1-a)/a, and the Brouwer-type excess is
     E_r(a) = [sum of r largest eigenvalues of D_a]/a - W - C(r+2,3).
 At a = 1/2 this is exactly the distance signless Laplacian excess of Paper 18.

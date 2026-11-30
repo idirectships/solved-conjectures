@@ -1,6 +1,6 @@
 # An Eighth-Order Steklov Spectral Gap on Eccentric Annuli
 
-**Paper #17 · Drew Garman · November 30, 2026**  
+**Drew Garman · November 30, 2026**  
 BeaconLight Research / iDirectShips Consulting
 
 A circular hole of radius $\rho$ is displaced by $e$ inside the unit disk. At the exceptional radius $r_* = (1-x_*)/(1+x_*)$, where $x_* = \sqrt{(\sqrt{33}-1)/16}$, the third and fourth positive Steklov eigenvalues split at eighth order,

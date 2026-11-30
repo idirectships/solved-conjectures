@@ -128,7 +128,7 @@ For the bull $01,02,12,03,14$, attach vertex $5$ at $u$, then vertex $6$ at $v$.
 
 Run `./check.sh` from this directory (`verification/`). To compare with the saved run, execute:
 ```sh
-./check.sh > /tmp/cazenave-sec7.receipt && cmp /tmp/cazenave-sec7.receipt receipt.txt
+./check.sh > check.receipt && cmp check.receipt receipt.txt
 ```
 
 1. **Universal proof.** The sign-class lemma, the cited negative square-energy theorem, Laplacian subgraph monotonicity, and the exhaustive degree and extension cases above cover unbounded graph order. Theorem 1.2 of Liu, Tang, and Zhang is the sole external theorem used.

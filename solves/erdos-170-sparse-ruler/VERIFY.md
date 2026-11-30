@@ -1,4 +1,4 @@
-# Verification record for Paper #23
+# Verification Record — Erdős #170 (2.917307 Asymptotic Bound)
 
 Drew Garman · BeaconLight Research · November 30, 2026
 
@@ -8,7 +8,7 @@ SHA-256 digests cover the exact bytes of the manuscript, technical report, relea
 
 ```text
 3678880e454d29e2eed4269c093f2336894feb942c78927a8596dac23bf2527d  paper.tex
-aa9daa2d8cbd8a1f9cf28c40eab020daf8c5e0c4d257446d513f83dc4b4d749b  README.md
+1986931c9675170b82bdab97b4f386fb72f6cda5bcf1c53f5a3046139558efb1  README.md
 36aa7ca8a6dd0229e383390b46e47f4eb40f25a93a374cfea8bfe12165a20e5e  ERDOS_170_REPORT.md
 f1d65d26601956ec4c75e360bb0d302ea7f2a75cbfa06a470f0b680c40bce585  verify_erdos_170.py
 2a914bfcbf32648652b197b5c18ea3227b424096f910141205201d6786ebad2d  weights.txt

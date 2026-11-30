@@ -3,7 +3,7 @@ import Mathlib
 /-!
 # Algebraic bridge for the distance `A_α` rank transitions
 
-Scope. This file formalises the *algebra* behind the theorem in `BLACKBOARD.md`:
+Scope. This file formalises the *algebra* behind the theorem in `paper.tex`:
 
 * the reparametrisation `D_α = α (T + θ D)` with `θ = (1-α)/α`, the identities
   `1 + θ = 1/α`, `θ ≤ 1 ↔ α ≥ 1/2`, and antitonicity of `θ` in `α`;

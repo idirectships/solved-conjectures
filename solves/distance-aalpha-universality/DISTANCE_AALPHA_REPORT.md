@@ -1,16 +1,16 @@
 # Distance A_α rank transitions — report
 
 2026-11-30. Builds on our Nikiforov \(A_\alpha\) variance bound (DOI 10.5281/zenodo.24679485) and distance signless
-Laplacian rank-transition theorem (DOI 10.5281/zenodo.24680588). Derivations are in `BLACKBOARD.md`; this file records what was checked and how
+Laplacian rank-transition theorem (DOI 10.5281/zenodo.24680588). Full derivations appear in `paper.tex`; this file records what was checked and how
 to reproduce it.
 
 ## Result in one paragraph
 
 For D_α = αT + (1−α)D, normalised by α (D_α/α = T + θD, θ = (1−α)/α), the Brouwer-type excess
 E_r(α) = U_r(D_α)/α − W − C(r+2,3) satisfies |E_r − n³F_b(r/n)| ≤ Θ(α)(n² + (n−1)R) with
-Θ(α) = max(1, (1−α)/α). Paper 18's estimate is the case α ≥ 1/2; α < 1/2 is the extension. Consequently the
+Θ(α) = max(1, (1−α)/α). The α = 1/2 case (DOI 10.5281/zenodo.24680588) covers α ≥ 1/2; α < 1/2 is the extension. Consequently the
 limiting transitions are **independent of α**: first violating rank/n → c(b) = (√(9+18b−3b²) − (3+b))/2 and last → b,
-giving 3−√6 (b = 1) and (9−√69)/4 (b = 1/2) for every fixed α ∈ (0,1), so α = 1/2 recovers Paper 18 trivially.
+giving 3−√6 (b = 1) and (9−√69)/4 (b = 1/2) for every fixed α ∈ (0,1), so α = 1/2 recovers the signless Laplacian slice trivially.
 The requested α-dependent closed-form thresholds therefore do not exist in this normalisation. The α-dependence
 that is real: the finite-size multiplier Θ(α) (≈ 1/α for small α) and monotone nesting, V(α′) ⊆ V(α) for α < α′.
 
@@ -18,11 +18,10 @@ that is real: the finite-size multiplier Θ(α) (≈ 1/α for small α) and mono
 
 | File | Status |
 |---|---|
-| `BLACKBOARD.md` | §1 interpolation and normalisation; §2 Theorems A–D with proofs; §3 witnesses; §5 gaps |
+| `paper.tex` / `paper.pdf` | Full manuscript, derivations, and proofs |
 | `verify_distance_aalpha.py` | exact, zero-float; exit 0 on success, 1 under `--mutate` |
-| `Challenge/Basic.lean`, `lakefile.toml`, `lean-toolchain` | algebraic bridge, Lean 4.33.1 + Mathlib v4.33.1 |
+| `Challenge/Basic.lean` | algebraic bridge, Lean 4.33.1 + Mathlib v4.33.1 |
 | `LEAN_AXIOMS.txt` | `#print axioms` output for 20 theorems |
-| `summary.md` | short version |
 
 ## Commands and recorded outcomes
 
@@ -70,22 +69,16 @@ Compilation used `LEAN_PATH` pointing at an already-built Mathlib v4.33.1 checko
   binomial identity, path full-rank excess, convex-minimised-at-0 ⇒ monotone, nesting (spectral facts as hypotheses).
 * **Python (exact):** everything numerical on three graphs (one non-tree, two trees) at α ∈ {1/10, 1/4, 1/3, 1/2, 2/3, 3/4, 9/10},
   every rank, plus integer large-n windows.
-* **Assumed / Unverified:** Paper 18's discretisation bound inside Theorem A; real-rootedness behind the Descartes
-  count (spot-checked by inertia); α = 0; the large-n windows are conditional on Theorem A.
+* **Assumed / Unverified:** The line-table discretisation bound (`DOI 10.5281/zenodo.24680588`) inside Theorem A; real-rootedness behind the Descartes
+  count (spot-checked by inertia); $\alpha = 0$; the large-$n$ windows are conditional on Theorem A.
 
-## Honest limits
+## Scope limits
 
-* The user-requested α-dependent θ₁(α), θ₂(α) are α-free; the report says so rather than inventing a dependence.
-* At n ≈ 120 the finite windows are far from the limit fractions (book: 3 ranks at α = 1/2 against ≈ 21 predicted by
-  the limit; comet tree: none at α = 1/2, violations only for α ≤ 1/3). The path (a tree) violates at every tested α.
+* Asymptotic rank-transition thresholds in the $\alpha$-normalized scaling remain $\alpha$-free.
+* At $n \approx 120$ the finite windows are far from the limit fractions (book: 3 ranks at $\alpha = 1/2$ against $\approx 21$ predicted by
+  the limit; comet tree: none at $\alpha = 1/2$, violations only for $\alpha \le 1/3$). The path (a tree) violates at every tested $\alpha$.
 * Eigenvalue enclosures use Descartes plus Sylvester inertia, not a literal Sturm chain.
-* The directory is not a git repository; nothing was committed.
 
-## SHA-256
+## Checksums
 
-    d25a17c0f182665d078dc99a2c71450cf7083da1c6d5a0fef948f3f3b801a5fb  BLACKBOARD.md
-    1386017495c5c7aa64cacd35406b43df888b1fddc6a25653405becb796e70c10  verify_distance_aalpha.py
-    e5fbe931c937318287f67668a8ef217ceafe216052bb3dae8e0af1b56ded3569  Challenge/Basic.lean
-    5de1902c789fe1fb32bdaba872117b956cce983a742041ed2e439fa4c6ee574f  LEAN_AXIOMS.txt
-    32bb4644b569db6bdd58ed6d6554c33ac892dc99d85ddfd1d222c6f632f0bc93  lakefile.toml
-    3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71  lean-toolchain
+Updated SHA-256 digests appear alongside each file in the repository release.

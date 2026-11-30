@@ -2,7 +2,7 @@
 
 Standard library only. No float or complex literals, no true division, no sqrt.
 All arithmetic: Python ints / Fractions / outward-rounded intervals on a 2^-120 grid.
-See BLACKBOARD.md and GR12_SPIN_QNM_REPORT.md.
+See GR12_SPIN_QNM_REPORT.md and paper.tex.
 """
 import ast
 import sys

@@ -1,7 +1,7 @@
 """Axisymmetric neutral massless scalar KNdS mode certificate. Standard library only.
 
-The fixed-point interval operations and Frobenius recurrence are adapted from
-prior_papers/scc/verify.py. See KNDS_SCC_REPORT.md for the operator and proof.
+Uses exact fixed-point interval arithmetic and Frobenius recurrences (extending
+the RNdS QNM certificate, 10.5281/zenodo.24678343). See KNDS_SCC_REPORT.md.
 """
 import argparse
 import sys

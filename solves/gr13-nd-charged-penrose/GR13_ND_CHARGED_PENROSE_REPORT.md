@@ -1,11 +1,11 @@
-# GR13 — n-dimensional multi-horizon charged Penrose bound (generalizing Paper #5)
+# n-Dimensional Multi-Horizon Charged Penrose Bound (Generalizing 3D Case)
 
 ## Result
 Let `n >= 3` be the spatial dimension, `Rcal = rho^(n-2) = (A/omega_{n-1})^((n-2)/(n-1))` (so `Rcal` is the Schwarzschild–Tangherlini scale, `2m = Rcal`), `Q` the electric charge normalized so extremal RN has `Q = m`, and `N` the number of outermost horizon components. Define
 
     s = N^(1/(n-1)),      b_{N,n} = (2s - 1)/s^2 = (2 N^(1/(n-1)) - 1) / N^(2/(n-1)).
 
-* `b_{N,3} = (2 sqrt(N) - 1)/N` (Paper #5). Checked exactly and in Lean (`bND_three`).
+* `b_{N,3} = (2 sqrt(N) - 1)/N` (`10.5281/zenodo.24678340`). Checked exactly and in Lean (`bND_three`).
 * The naive inequality `2m >= Rcal + Q^2/Rcal` has coefficient `1 > b_{N,n}` for `N >= 2`. The sharp universal coefficient is `b_{N,n}`, **conditional on the hypotheses below**.
 * `b_{1,n} = 1`; `b_{N,n}` strictly decreases in `N`, strictly increases in `n`, tends to 1 as `n -> infinity`.
 * Exact rational `N = 2` witnesses violating the naive inequality (normalized `Rcal = 1`):
@@ -16,10 +16,10 @@ Let `n >= 3` be the spatial dimension, `Rcal = rho^(n-2) = (A/omega_{n-1})^((n-2
 | 4 | (19/20, 1/39) | 23/20 | 17503/15200 | 37/3800 |
 | 5 | (19/20, 1/39) | 11/10 | 8371/7600 | 27/7600 |
 
-The `n = 3` row reproduces Paper #5's witness.
+The `n = 3` row reproduces the 3D charged Penrose witness (`10.5281/zenodo.24678340`).
 
 ## How it is derived
-Full derivation in `BLACKBOARD.md`. In short, with `g = (UV)^(2/(n-2)) delta`, `U = 1+H`, `V = 1+e^2 H`, `H` harmonic in `R^n`: the Maxwell constraint becomes `d(psi^2 dPhi) = 0` and the Hamiltonian constraint reduces to `psi'' = -k psi^-3`. Neither depends on `n`, so `n` enters only through the harmonic kernel `r^-(n-2)` and area scaling `A ~ rho^(n-1)`. One horizon has `Rcal = w(1+e)^2`, `m = (1+e^2)w`, `Q = (1-e^2)w`. Areas add as `Rcal^((n-1)/(n-2))`, so Hölder with the per-component bound `Q_i <= Rcal_i` gives `Q <= N^(1/(n-1)) Rcal`. The rest is the Paper #5 algebra with `sqrt(N)` replaced by `s`.
+Full derivation in `paper.tex`. In short, with `g = (UV)^(2/(n-2)) delta`, `U = 1+H`, `V = 1+e^2 H`, `H` harmonic in `R^n`: the Maxwell constraint becomes `d(psi^2 dPhi) = 0` and the Hamiltonian constraint reduces to `psi'' = -k psi^-3`. Neither depends on `n`, so `n` enters only through the harmonic kernel `r^-(n-2)` and area scaling `A ~ rho^(n-1)`. One horizon has `Rcal = w(1+e)^2`, `m = (1+e^2)w`, `Q = (1-e^2)w`. Areas add as `Rcal^((n-1)/(n-2))`, so Hölder with the per-component bound `Q_i <= Rcal_i` gives `Q <= N^(1/(n-1)) Rcal`. The rest follows the 3D algebra (`10.5281/zenodo.24678340`) with `sqrt(N)` replaced by `s`.
 
 ## What is verified
 | Artifact | Command | Result |
@@ -36,10 +36,10 @@ The Python verifier covers exact identities and rational test points: harmonicit
 **Proved/verified here:** the algebra above, and the explicit `n`-dimensional data computations (potentials, mass, charge, area radius at the throat, separated-limit ratios).
 
 **Not proved here (hypotheses the headline claim depends on for n >= 4):**
-1. Per-component area–charge bound `Q_i <= Rcal_i` for stable outermost horizons in dimension `n` (the `n = 3` case is Dain–Jaramillo–Reiris, cited by Paper #5).
+1. Per-component area–charge bound `Q_i <= Rcal_i` for stable outermost horizons in dimension `n` (the `n = 3` case is Dain–Jaramillo–Reiris, cited in the 3D proof, `10.5281/zenodo.24678340`).
 2. Single-horizon charged Penrose inequality `2m >= Rcal + Q^2/Rcal` and the charged positive mass bound `m >= Q` in dimension `n` (`n = 3`: Khuri–Weinstein–Yamada). I did not check the literature for higher-dimensional versions; treat as unverified.
-3. Geometric attainment of the profile at finite separation: Paper #5 uses localization of outermost horizons and an area-continuity/implicit-function lemma. The `n`-dimensional analogue is **not** proved. The witnesses are therefore exact in the separated limit (`L -> infinity`) and the choice of `tau` in the bracket interval is justified by continuity, which presupposes (3). The numbers `m`, `Q`, `Rcal` are exact algebraic outputs of the data family; their realization by actual finite-separation initial data is the conditional step.
-4. The monotonicity of `S(tau)` is checked on a grid for `n = 3..6`, not proved (the `n = 3` proof is in Paper #5).
+3. Geometric attainment of the profile at finite separation: the 3D proof (`10.5281/zenodo.24678340`) uses localization of outermost horizons and an area-continuity/implicit-function lemma. The `n`-dimensional analogue is **not** proved. The witnesses are therefore exact in the separated limit (`L -> infinity`) and the choice of `tau` in the bracket interval is justified by continuity, which presupposes (3). The numbers `m`, `Q`, `Rcal` are exact algebraic outputs of the data family; their realization by actual finite-separation initial data is the conditional step.
+4. The monotonicity of `S(tau)` is checked on a grid for `n = 3..6`, not proved (for `n = 3`, see `10.5281/zenodo.24678340`).
 5. Hölder's inequality is classical; Lean does not formalize it, and Python only checks test points.
 6. Electric charge only. Magnetic charge in `n >= 4` needs `(n-2)`-form fluxes and is not treated.
 7. The charge normalization constant relating `Q` to the Maxwell flux is dimension-dependent and was fixed by the convention `Q = m` at extremality, not recomputed from a stated Einstein–Maxwell action.

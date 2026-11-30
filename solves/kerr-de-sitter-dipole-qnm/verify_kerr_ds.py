@@ -18,7 +18,7 @@ L = F(1, 1 << 42)               # separation constant disk about 2
 
 
 class Interval:
-    """Paper #6 fixed-point arithmetic. Endpoints are integers in grid units."""
+    """Fixed-point interval arithmetic. Endpoints are integers in grid units."""
     def __init__(self, lo, hi):
         check(lo <= hi, "reversed interval")
         self.lo, self.hi = lo, hi

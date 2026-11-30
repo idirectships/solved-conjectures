@@ -1,4 +1,4 @@
-# Verification record for Paper #26
+# Verification Record — 5D Charged Bartnik Dipole–Quadrupole Sandwich
 
 Drew Garman · BeaconLight Research · November 30, 2026
 
@@ -8,7 +8,7 @@ SHA-256 digests cover the exact bytes of the manuscript, technical report, relea
 
 ```text
 0d2730d7fce6613d0eb4e3726e676c8380932450e0552589f07f19325914e8a2  paper.tex
-1974641a42ef8c84fddb7eb545a18c05d58afae45996c6f5d166d094587c128a  README.md
+f220211840024607c18f23c35a4794c910bdefc6a96ccac593366b6645327f13  README.md
 9ff8a839e3d397654dca8b5e820122bb761e2c65210df81de42db26b77817bcb  GR11_5D_CHARGED_BARTNIK_REPORT.md
 83e05acb0e1b852e8e559d0aa8abc88c86f2eba25d7d4e2a25810505255070e5  verify_5d_charged_bartnik.py
 e1e4092349c5c8bdc207016f6e650247ded7f2a650a3accd71cd42432d8e16df  Challenge/Basic.lean

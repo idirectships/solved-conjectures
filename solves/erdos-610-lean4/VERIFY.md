@@ -1,4 +1,4 @@
-# Verifying Paper #21
+# Verifying Erdős #610 (Lean 4 Sub-Portion)
 
 ## Check the release files
 
