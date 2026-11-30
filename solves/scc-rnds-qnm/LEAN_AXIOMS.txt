@@ -1,0 +1,3 @@
+'NeumannTail.chart_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeumannTail.coefficient_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeumannTail.omitted_tail' depends on axioms: [propext, Classical.choice, Quot.sound]

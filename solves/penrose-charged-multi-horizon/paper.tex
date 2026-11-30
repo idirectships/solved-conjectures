@@ -1,0 +1,228 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{The charged Penrose inequality at fixed horizon count}
+\author{Drew Garman\\ \small BeaconLight Research\\ \small iDirectShips Consulting}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the infimum of the ADM mass of time-symmetric charged
+exteriors with prescribed total horizon area, total charge and number
+\(N\) of compact outermost horizon components. With area radius \(r\)
+and charge magnitude \(0\le q<\sqrt N\,r\), the infimum is
+\((r+q^2/r)/2\) for \(q\le r\) and \(q\) for \(q\ge r\). We approach
+the endpoint \(q=\sqrt N\,r\) by a sequence of compact horizons. A family of separated charged
+Brill--Lindquist data realizes the sharpness at fixed area and charge.
+The largest universal coefficient in \(2m\ge r+bq^2/r\) is
+\(b=(2\sqrt N-1)/N\). For two compact horizons we obtain the exact
+data \(r=1,\ q=5/4,\ m=181/144\).
+\end{abstract}
+
+\section{The fixed-data problem}
+Let \((M,g,E,B)\) be a smooth orientable three-dimensional
+time-symmetric exterior, complete up to its compact outermost minimal
+boundary, with one strongly asymptotically flat end in the sense
+of \cite{KWY}. Suppose that the boundary has exactly \(N\ge1\)
+two-sided components and that
+\[
+ \operatorname{div}_g E=\operatorname{div}_g B=0,\qquad
+ R_g\ge 2\bigl(|E|_g^2+|B|_g^2\bigr).
+\]
+Write \(m\) for ADM mass, \(q\) for the Euclidean norm of the electric
+and magnetic fluxes at infinity divided by \(4\pi\), and
+\(r=\sqrt{|\partial M|/(4\pi)}\). Put \(x=q/r\) and \(s=\sqrt N\).
+
+\begin{theorem}\label{thm:profile}
+Among exteriors as above with stable minimal boundary, for each
+prescribed \(r>0\) and \(0\le x<s\),
+\[
+ \inf_{\substack{|\partial M|=4\pi r^2,\ q=xr\\
+                  \#\pi_0(\partial M)=N}}\frac{2m}{r}
+ =F(x),\qquad
+ F(x)=\begin{cases}1+x^2,&0\le x\le1,\\ 2x,&1<x\le s.\end{cases}
+\]
+The same infimum holds among axisymmetric purely electric electrovacuum
+exteriors. At fixed \(r\) there is also a sequence with \(x\to s\) and
+\(2m/r\to2s\).
+\end{theorem}
+
+\begin{theorem}\label{thm:coeff}
+For the exteriors of Theorem~\ref{thm:profile} and real \(a,b\), the bound
+\(2m\ge ar+bq^2/r\) holds universally if and only if \(a\le1\) and \(a+Nb\le2\sqrt N\).
+In particular, the largest \(b\) for \(a=1\) is
+\[
+ \boxed{b_N=\frac{2\sqrt N-1}{N}}.
+\]
+\end{theorem}
+
+\texttt{ChargedPenrose.lean} formalizes the algebraic classification of
+quadratic minorants of \(F\), the optimal coefficient \(b_N\), and the
+rational witness calculations. The geometric identification of \(F\)
+uses the localization and uniqueness theorems of \cite{SSA,BSA} and
+the implicit function argument in Lemma~\ref{lem:area}. The lower
+bounds use the charged positive mass theorem and the charged Penrose
+inequality \cite{KWY}, together with the stability bound \cite{DJR}.
+
+Khuri, Weinstein and Yamada proved the lower bound \(2m/r\ge1+x^2\)
+when \(x\le1\) \cite[Theorem~1.1]{KWY}. The charged positive mass
+theorem gives \(m\ge q\) throughout the class \cite{KWY}.
+Weinstein and Yamada exhibited the failure of the unit charge
+coefficient for a disconnected horizon \cite{WY}. The question here
+is whether the two mass bounds can be approached with all three data
+\(r,q,N\) held fixed.
+
+For a boundary component of area \(4\pi r_i^2\), let \(Q_i\) be its
+two-component charge vector, with orientations chosen toward the
+exterior. Stability gives \(|Q_i|\le r_i\) \cite{DJR}. Indeed the
+constant test function in the stability inequality and Gauss--Bonnet
+give \(\int (|E|^2+|B|^2)\le4\pi\) on the component, and
+Cauchy--Schwarz bounds each flux. Gauss' law and
+\(r^2=\sum_i r_i^2\) now give
+\(q=|\sum_i Q_i|\le\sum_i r_i\le sr\). This proves the allowed range
+and the lower bound in Theorem~\ref{thm:profile}.
+
+\section{Separated centers and outermost area}
+Take centers \(p_i=iL\,\mathbf e_z\), positive weights \(w_i\), and
+\(0<e\le1\). On punctured Euclidean space put
+\[
+ H=\sum_i\frac{w_i}{|y-p_i|},\quad U=1+H,\quad V=1+e^2H,
+ \qquad g=(UV)^2\delta,\quad E^\flat=d\log(V/U),\quad B=0.
+\]
+These geometrostatic data satisfy the electrovacuum constraints.
+Indeed the Euclidean flux density is \((e^2-1)\nabla H\). Writing
+\(\phi=\sqrt{UV}\), harmonicity reduces the scalar constraint to
+\(-8\phi''=2\phi[(\log(V/U))']^2\), where primes differentiate in \(H\).
+Expansion at infinity gives, exactly at each separation,
+\begin{equation}\label{eq:charges}
+ m=(1+e^2)W,\qquad q=(1-e^2)W,\qquad W=\sum_i w_i.
+\end{equation}
+
+\begin{lemma}\label{lem:area}
+Fix \(e>0\). For weights in a compact subset of \((0,\infty)^N\) and
+all sufficiently large \(L\), the outermost boundary consists of one
+sphere at each center. Its area radius depends continuously on the
+weights and, as \(L\to\infty\), satisfies
+\[
+ r\longrightarrow (1+e)^2\Bigl(\sum_i w_i^2\Bigr)^{1/2}.
+\]
+\end{lemma}
+\begin{proof}
+In coordinates centered at \(p_i\), the metric converges smoothly on
+compact annuli to the isolated Reissner--Nordstr\"om metric. Its
+spherical area radius is \(f(\rho)=(\rho+w_i)(\rho+e^2w_i)/\rho\),
+minimized at \(\rho=ew_i\) with value \(f_0=w_i(1+e)^2\).
+In proper radial distance \(d\ell=f\,d\rho/\rho\), the throat has
+Jacobi operator
+\[
+ -\Delta_{S^2(f_0)}+\frac{2f_{\ell\ell}}{f_0}
+ =-\Delta_{S^2(f_0)}+\frac{4ew_i}{f_0^3}.
+\]
+By elliptic Fredholm theory, its positive spectrum makes the normal-graph mean curvature
+linearization invertible from \(C^{2,\alpha}\) to \(C^{0,\alpha}\)
+for \(0<\alpha<1\). The implicit function theorem continues the throat
+to a minimal graph, with continuous area, in the parameters \(1/L\)
+and \(w\) near each limiting configuration.
+
+To identify the graphs, the separation factor of \cite{SSA} is \(L\)
+for \(N>1\), and the mass in \eqref{eq:charges} stays bounded.
+Theorem~1.2 of \cite{SSA} supplies distinct outermost components
+enclosing the punctures. Proposition~3.19 of the same work places
+\emph{every} outermost component of area \(A_i\) inside a center ball
+of radius \(2C_1\sqrt{A_i/\pi}\le8C_1m\), by the Riemannian Penrose
+bound. Benko and Stavrov Allen \cite[Theorem~1.11(1)]{BSA} give
+uniqueness of a closed minimal surface contained in each ball of
+radius \(L/C\). Their smallness parameter is \((1+e^2)w_i/L\).
+Definition~1.7 there controls \(C\) and the reciprocal smallness
+threshold by polynomials in this parameter and the two background
+potentials at the center. These quantities are uniformly bounded on
+the chosen weight set. Thus the uniqueness balls contain both the
+graphs and all the localized components for large \(L\). Each graph
+is the corresponding outermost component. Excision leaves one end.
+A finite cover of the compact weight set in the implicit function
+argument gives the asserted continuity and area limit. For a single
+center the isolated calculation is exact.
+\end{proof}
+
+\section{Prescribing the ratio at finite separation}
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:profile}]
+For \(N>1\), put \(k=N-1\), choose weights \((1,t,\ldots,t)\),
+\(0<t\le1\), and set \(h=(1-e)/(1+e)\). By Lemma~\ref{lem:area}
+and \eqref{eq:charges},
+\[
+ \lim_{L\to\infty}\frac qr=h\,S(t),\qquad
+ S(t)=\frac{1+kt}{\sqrt{1+kt^2}},\qquad
+ \frac{2m}{q}=h+h^{-1}\quad(h>0).
+\]
+The derivative \(S'(t)=k(1-t)/(1+kt^2)^{3/2}\) shows that \(S\)
+increases from \(1\) to \(s\). Given \(0<x<s\), choose
+\(x/s<h<\min(x,1)\). Then \(hS(t_0)<x<hS(1)\) for some \(t_0>0\).
+Both strict inequalities persist at a single sufficiently large finite
+\(L\). Area continuity on \([t_0,1]\) gives a weight at this \(L\)
+with \(q/r=x\). A common dilation of weights and positions scales
+\(m,q,r\) equally, so the prescribed area is exact.
+
+Let \(h\uparrow\min(x,1)\), repeating the finite-separation choice
+at each step. The dimensionless mass \(x(h+h^{-1})\) tends to
+\(1+x^2\) for \(x\le1\) and to \(2x\) for \(x\ge1\).
+For \(x=0\) choose \(e=1\). The separated limit of \(2m/r\) is
+\(S(t)\), which tends to \(1\) as \(t\downarrow0\). To approach
+\(s\), take equal weights. At fixed \(e\) the separated limits are
+\(x=hs\) and \(2m/r=2(1+e^2)s/(1+e)^2\). Now send \(e\downarrow0\).
+Diagonal sequences and dilation give the stated limits with compact
+boundary at every step. For \(N=1\) the single subextreme
+Reissner--Nordstr\"om family realizes each \(x<1\) and approaches
+\(x=1\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:coeff}]
+The neutral infimum and upper endpoint sequence give \(a\le1\) and
+\(a+bs^2\le2s\). Conversely set \(c=(2s-1)/s^2\). Directly,
+\[
+ s^2[F(x)-1-cx^2]=
+ \begin{cases}
+ (s-1)^2x^2,&0\le x\le1,\\
+ (s-x)\big[(s-1)+(2s-1)(x-1)\big],&1\le x\le s .
+ \end{cases}
+\]
+Both expressions are nonnegative. The identity
+\[
+ s^2(1+cx^2-a-bx^2)
+ =(s^2-x^2)(1-a)+x^2(2s-a-bs^2)
+\]
+proves the bound on the whole allowed interval, including its endpoints.
+\end{proof}
+
+\paragraph{An exact two-horizon witness.}
+Set \(N=2,\ h=9/10\) (so \(e=1/19\)) and prescribe \(x=5/4\).
+The limiting squared ratios at \(t=1/4\) and \(t=1\) are
+\(81/68<25/16<81/50\). The bracketing argument produces an actual
+finite separation and positive weight. After dilation to \(r=1\),
+\[
+ q=\frac54,\qquad
+ m=\frac{5}{8}\left(\frac9{10}+\frac{10}9\right)=\frac{181}{144},
+ \qquad \frac{r+q^2/r}{2}-m=\frac7{288}.
+\]
+The conserved quantities and total area are specified exactly even
+though the interpolating weight is given implicitly.
+
+\begin{thebibliography}{9}
+\bibitem{KWY} M. Khuri, G. Weinstein and S. Yamada,
+Proof of the Riemannian Penrose inequality with charge for multiple
+black holes, \href{https://arxiv.org/abs/1409.3271}{arXiv:1409.3271}.
+\bibitem{DJR} S. Dain, J. L. Jaramillo and M. Reiris,
+Area-charge inequality for black holes,
+\href{https://arxiv.org/abs/1109.5602}{arXiv:1109.5602}.
+\bibitem{SSA} C. Sormani and I. Stavrov Allen,
+Geometrostatic manifolds of small ADM mass,
+\href{https://arxiv.org/abs/1707.03008}{arXiv:1707.03008}.
+\bibitem{BSA} T. Benko and I. Stavrov Allen,
+Brill--Lindquist--Riemann sums and their limits,
+\href{https://arxiv.org/abs/2103.11036}{arXiv:2103.11036}.
+\bibitem{WY} G. Weinstein and S. Yamada, On a Penrose inequality with
+charge, \href{https://arxiv.org/abs/math/0405602}{arXiv:math/0405602}.
+\end{thebibliography}
+\end{document}
