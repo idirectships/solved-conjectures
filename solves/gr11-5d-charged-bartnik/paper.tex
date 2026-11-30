@@ -1,0 +1,367 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{hidelinks,pdfauthor={Drew Garman},pdftitle={Five-Dimensional Charged Bartnik Quasi-Local Mass: Exact Dipole-Quadrupole Sandwich and Amplification Factor}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{remark}{Remark}
+\title{Five-Dimensional Charged Bartnik Quasi-Local Mass:\\ Exact Dipole--Quadrupole Sandwich and Amplification Factor}
+\author{Drew Garman\\ \small BeaconLight Research}
+\date{November 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We derive an explicit charged quasi-spherical upper mass bound and exact
+dipole--quadrupole sandwich for time-symmetric, purely electric
+five-dimensional Einstein--Maxwell initial data on a round three-sphere leaf
+of radius \(R > 0\) with strictly positive mean curvature \(H > 0\) and
+constant boundary electric flux \(E_\nu = \sqrt{3}\,Q/R^3\). Setting
+\(h = RH/3 = a + bx + c(4x^2 - 1)\) on the unit \(S^3\) (orthogonal
+\(\ell = 0, 1, 2\) harmonics, \(x = \cos\chi\)) and subextremal charge ratio
+\(q = Q^2/R^4 < 1\), a monotone leaf functional \(M(r)\) and spherical
+Reissner--Nordstr\"om--Tangherlini comparison yield the normalized upper bound
+\(m^* = 1 + q - a^2 - (1-q)b^2/[4(2-q)] - 3(1-q)c^2/(11-3q)\) in units of
+\(R^2/2\), strictly improving the mean-only static benchmark \(1 + q - a^2\)
+whenever \((b,c) \ne (0,0)\). The charged dipole resolvent exceeds the
+uncharged one by the exact amplification factor \(2/(2-q)\). Analytic inputs
+for global parabolic existence, corner positive mass, and \(n=4\) charged
+Hawking-type monotonicity are isolated as explicit hypotheses
+\textup{(U1)}, \textup{(U2)}, and \textup{(L1)}, alongside the unconditional
+McCormick--Miao lower bound \(m_{\mathrm{ADM}} \ge 1 - \max_{S^3} h^2\) for
+outer-minimizing competitors with \(\max_{S^3} h < 1\). All algebraic
+identities and rational inequalities are certified by an AST-gated zero-float
+Python verifier (\texttt{verify\_5d\_charged\_bartnik.py}) and a standalone
+Lean~4.33.1 formalization (\texttt{Challenge/Basic.lean}, \texttt{0 sorry},
+\texttt{0 native\_decide}, standard axioms only).
+\end{abstract}
+
+\section{Main theorem and scope}
+
+Let \((S^3, R^2\sigma)\) be a round three-sphere of radius \(R > 0\), where
+\(\sigma\) is the unit round metric on \(S^3\) with normalized probability
+measure \(d\mu = d\mathrm{vol}_\sigma / (2\pi^2)\) and inner product
+\(\langle f, g \rangle = \int_{S^3} fg\,d\mu\). We work with four-dimensional
+spatial slices (five-dimensional spacetime) carrying time-symmetric, purely
+electric Einstein--Maxwell initial data satisfying the dominant energy
+condition \(\operatorname{Scal}_g \ge 2|E|_g^2\) and \(\operatorname{div}_g E = 0\).
+Let \(Q\) be the electric charge parameter of the five-dimensional
+Reissner--Nordstr\"om--Tangherlini metric function
+\[
+  f(r) = 1 - \frac{2m}{r^2} + \frac{Q^2}{r^4},
+\]
+and define the dimensionless subextremal charge parameter \(q = Q^2/R^4 < 1\).
+Prescribe strictly positive outward mean curvature \(H > 0\) on the boundary
+leaf \(r = R\), set \(h = RH/3 > 0\), and prescribe constant boundary normal
+electric flux
+\[
+  E_\nu = \frac{\sqrt{3}\,Q}{R^3}.
+\]
+Decompose \(h\) into orthogonal spherical harmonic pieces \(\ell = 0, 1, 2\) on
+the unit \(S^3\) using \(x = \cos\chi\):
+\[
+  h = a + b x + c(4x^2 - 1),
+\]
+where \(\langle 1 \rangle = 1\), \(\langle x^2 \rangle = 1/4\),
+\(\langle x^4 \rangle = 1/8\), and \(\langle (4x^2 - 1)^2 \rangle = 1\) (these
+pieces are mutually orthogonal; the normalized dipole is \(2x\) and the
+normalized quadrupole is \(4x^2 - 1\)). All masses below are expressed in
+normalized units of \(R^2/2\) unless stated otherwise.
+
+We isolate three analytic inputs as explicit hypotheses:
+\begin{description}
+\item[(U1)] \emph{Global parabolic existence and decay:} for \(h > 0\) and
+  \(q < 1\), the charged quasi-spherical parabolic equation \eqref{eq:vode}
+  admits a global smooth positive solution \(u(r,\omega)\) on \([R,\infty)\times S^3\)
+  with asymptotically flat decay \(u - 1 = O(r^{-2})\) as \(r \to \infty\).
+\item[(U2)] \emph{Corner positive mass and admissibility:} the resulting
+  charged extension is admissible in the intended five-dimensional Bartnik
+  class (including corner positive mass / fill-in admissibility) so that its
+  ADM mass \(m_{\mathrm{ext}}\) upper-bounds the charged Bartnik mass.
+\item[(L1)] \emph{Charged Hawking-type monotonicity in \(n = 4\):} an
+  \(L^2\)-averaged charged Hawking-type lower bound
+  \(m_{\mathrm{ADM}} \ge m_{\mathrm{low}} = 1 + q - \langle h, h\rangle\)
+  holds for admissible competitors (in \(n = 4\), the classical two-dimensional
+  Gauss--Bonnet mechanism under inverse mean curvature flow has no direct
+  analogue on \(S^3\), so \textup{(L1)} is kept explicitly conditional).
+\end{description}
+
+\begin{theorem}[Exact 5D charged dipole--quadrupole sandwich and amplification]\label{thm:main}
+Let \((S^3, R^2\sigma)\) carry strictly positive normalized mean curvature
+\(h = RH/3 = a + bx + c(4x^2 - 1) > 0\) (orthogonal pieces \(\ell = 0, 1, 2\))
+and constant boundary electric flux \(E_\nu = \sqrt{3}\,Q/R^3\) with
+\(q = Q^2/R^4 < 1\). In units of \(R^2/2\):
+\begin{enumerate}
+\item Under \textup{(U1)}, the charged quasi-spherical electrovacuum extension
+  \(g = u^2 dr^2 + r^2 \sigma\), \(E^r = \sqrt{3}\,Q/(ur^3)\) satisfies
+  \(\operatorname{Scal}_g = 2|E|_g^2 = 6Q^2/r^6\) and \(\operatorname{div}_g E = 0\),
+  and its ADM mass \(m_{\mathrm{ext}}\) obeys
+  \begin{equation}\label{eq:upper}
+    m_{\mathrm{ext}} \le m^*
+    = 1 + q - a^2 - \frac{(1-q)\,b^2}{4(2-q)} - \frac{3(1-q)\,c^2}{11-3q}.
+  \end{equation}
+  Under \textup{(U1)} and \textup{(U2)}, \(m^*\) is an upper bound for the
+  charged Bartnik mass of the boundary data.
+\item Define the conditional lower endpoint
+  \begin{equation}\label{eq:lower}
+    m_{\mathrm{low}} = 1 + q - \langle h, h\rangle = 1 + q - a^2 - \frac{b^2}{4} - c^2.
+  \end{equation}
+  Then unconditionally as an algebraic inequality, \(m_{\mathrm{low}} \le m^*\)
+  with exact sandwich width
+  \begin{equation}\label{eq:width}
+    m^* - m_{\mathrm{low}} = \frac{b^2}{4(2-q)} + \frac{8c^2}{11-3q}.
+  \end{equation}
+  Under \textup{(U1)}, \textup{(U2)}, and \textup{(L1)}, the charged Bartnik
+  mass lies in \([m_{\mathrm{low}}, m^*]\).
+\item Relative to the mean-only static benchmark \(B = 1 + q - a^2\)
+  (the Reissner--Nordstr\"om--Tangherlini mass of the leaf average \(a\)),
+  \begin{equation}\label{eq:imp}
+    B - m^* = \frac{(1-q)\,b^2}{4(2-q)} + \frac{3(1-q)\,c^2}{11-3q},
+  \end{equation}
+  which is strictly positive whenever \((b, c) \ne (0, 0)\) and \(q < 1\).
+\item On the dipole eigenspace \(\ell = 1\) (eigenvalue \(\lambda_1 = 3\) of
+  \(-\Delta_\sigma\) on \(S^3\)), the charged leaf resolvent
+  \((3 + \lambda_1 - 3q)^{-1} = [3(2-q)]^{-1}\) exceeds the uncharged resolvent
+  \(1/6\) by the exact amplification factor
+  \begin{equation}\label{eq:amp}
+    \frac{(3 + 3 - 3q)^{-1}}{1/6} = \frac{2}{2-q}.
+  \end{equation}
+\item At \(q = 0\), \eqref{eq:upper}--\eqref{eq:lower} reduce to
+  \(1 - a^2 - b^2/4 - c^2 \le m \le 1 - a^2 - b^2/8 - 3c^2/11\). On round data
+  \((b = c = 0)\), \(m_{\mathrm{low}} = m_{\mathrm{ext}} = m^* = B\) equals
+  the Reissner--Nordstr\"om--Tangherlini mass with zero width.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Unconditional lower bound for outer-minimizing competitors]\label{rem:mm}
+Without assuming \textup{(L1)}, if \(\max_{S^3} h < 1\) (equivalently
+\(\max_{S^3} H < 3/R\)), then Theorem~1.2 of McCormick and Miao~\cite{mm}
+establishes an unconditional ADM mass lower bound in \(n = 4\) spatial
+dimensions for asymptotically flat, nonnegative scalar curvature extensions
+with outer-minimizing boundary: in our units of \(R^2/2\),
+\begin{equation}\label{eq:mm}
+  m_{\mathrm{ADM}} \ge 1 - \max_{S^3} h^2.
+\end{equation}
+Because \(\operatorname{Scal}_g \ge 2|E|_g^2 \ge 0\) holds automatically for
+charged extensions, \eqref{eq:mm} provides an unconditional lower floor
+whenever \(\max_{S^3} h < 1\), whereas \eqref{eq:lower} sharpens the floor to
+the \(L^2\)-averaged charged value \(m_{\mathrm{low}}\) conditional on
+\textup{(L1)}.
+\end{remark}
+
+\section{Five-dimensional quasi-spherical Einstein--Maxwell geometry}
+
+Consider the diagonal quasi-spherical metric on \([R, \infty) \times S^3\),
+\[
+  g = u(r,\omega)^2 dr^2 + r^2 \sigma, \qquad v = u^{-1}, \qquad \nu = v\partial_r.
+\]
+The round leaf \(S_r\) of radius \(r\) has induced metric \(r^2\sigma\),
+volume form \(r^3 d\mathrm{vol}_\sigma\), and mean curvature \(H_r = 3v/r\),
+so \(v(R,\omega) = h(\omega)\). Prescribe the purely radial electric field
+\[
+  E = E^r \partial_r, \qquad E^r = \frac{\sqrt{3}\,Q}{u r^3}.
+\]
+Since \(\sqrt{\det g} = u r^3 \sqrt{\det\sigma}\), the product
+\(\sqrt{\det g}\,E^r = \sqrt{3}\,Q\sqrt{\det\sigma}\) is independent of \(r\),
+so \(\operatorname{div}_g E = 0\) identically. Moreover, the normal component
+on \(S_r\) is \(E_\nu = u E^r = \sqrt{3}\,Q/r^3\) (matching the prescribed
+constant flux \(E_\nu = \sqrt{3}\,Q/R^3\) at \(r = R\)), and its squared norm
+\[
+  |E|_g^2 = u^2 (E^r)^2 = \frac{3Q^2}{r^6}
+\]
+is independent of \(u\). Thus the time-symmetric electrovacuum constraint
+\(\operatorname{Scal}_g = 2|E|_g^2\) becomes \(\operatorname{Scal}_g = 6Q^2/r^6\),
+saturating the dominant energy condition. On the spherical
+Reissner--Nordstr\"om--Tangherlini slice \(u^{-2} = f(r) = 1 - 2m/r^2 + Q^2/r^4\),
+one checks directly that
+\(3 r^{-3} \partial_r\big[r^2(1 - f)\big] = 6Q^2/r^6\).
+
+For \(g = u^2 dr^2 + r^2 \sigma\) in spatial dimension \(n = 4\), the scalar
+curvature is
+\[
+  \operatorname{Scal}_g
+  = \frac{1}{r^2}\!\left[6\left(1 - u^{-2}\right) + \frac{6r u_r}{u^3} - \frac{2\Delta_\sigma u}{u}\right].
+\]
+Equating \(\operatorname{Scal}_g = 6Q^2/r^6\) and dividing by \(6v = 6/u\)
+yields the reciprocal-lapse parabolic equation
+\begin{equation}\label{eq:vode}
+  r v_r = \frac{1}{3} L_r u - v, \qquad
+  L_r = 3 - \Delta_\sigma - \frac{3Q^2}{r^4}.
+\end{equation}
+On the spherical harmonics of degree \(\ell \ge 0\) on the unit \(S^3\), the
+positive Laplacian \(-\Delta_\sigma\) has eigenvalues \(\lambda_\ell = \ell(\ell+2)\)
+(in particular \(\lambda_0 = 0\), \(\lambda_1 = 3\), \(\lambda_2 = 8\)). Hence
+\(L_r\) acts on mode \(\ell\) as multiplication by
+\(3 + \lambda_\ell - 3q(r)\), where \(q(r) = Q^2/r^4 \le q < 1\). Every
+eigenvalue is strictly positive on \([R, \infty)\), so the resolvent
+\(T_r = L_r^{-1}\) is a well-defined, bounded, self-adjoint positive operator
+on \(L^2(S^3, d\mu)\).
+
+\section{Monotone leaf functional and spherical comparison}
+
+Set \(w = T_r v\) and \(N(r) = \langle v, T_r v\rangle = \langle v, w\rangle\).
+Differentiating \(N(r)\) using self-adjointness of \(T_r\),
+\(\partial_r T_r = -T_r (\partial_r L_r) T_r\), and
+\(\partial_r L_r = 12 Q^2 r^{-5}\) gives
+\[
+  r N'(r) = 2\langle r v_r, w\rangle - \frac{12Q^2}{r^4}\langle w, w\rangle.
+\]
+Substituting \eqref{eq:vode} and noting that
+\(\langle L_r u, w\rangle = \langle u, L_r w\rangle = \langle u, v\rangle = 1\),
+we obtain
+\[
+  r N'(r) = \frac{2}{3} - 2N(r) - \frac{12Q^2}{r^4}\langle w, w\rangle.
+\]
+Define the physical leaf mass functional
+\[
+  M(r) = \frac{r^2}{2}\big(1 - 3N(r)\big).
+\]
+Differentiating yields the exact monotone balance law
+\begin{equation}\label{eq:balance}
+  M'(r) = \frac{18 Q^2}{r^3}\langle w, w\rangle \ge 0.
+\end{equation}
+Under \textup{(U1)}, \(u - 1 = O(r^{-2})\) and \(L_r \to 3 - \Delta_\sigma\)
+as \(r \to \infty\), so \(M(r) \to m_{\mathrm{ext}}^{\mathrm{phys}}\) and
+\[
+  m_{\mathrm{ext}}^{\mathrm{phys}}
+  = M(R) + \int_R^\infty \frac{18 Q^2}{r^3}\langle w, w\rangle\,dr \ge M(R).
+\]
+
+To upper-bound the positive integral, observe that the lowest eigenvalue of
+\(L_r\) is \(3(1 - q(r)) > 0\). Spectral positivity gives
+\(T_r^2 \le [3(1 - q(r))]^{-1} T_r\), hence
+\[
+  \langle w, w\rangle = \langle v, T_r^2 v\rangle
+  \le \frac{N(r)}{3\big(1 - q(r)\big)}
+  = \frac{1 - 2M(r)/r^2}{9\big(1 - Q^2/r^4\big)}.
+\]
+Inserting this into \eqref{eq:balance} produces the linear differential
+inequality
+\begin{equation}\label{eq:compode}
+  M'(r) \le A(r)\!\left(1 - \frac{2M(r)}{r^2}\right), \qquad
+  A(r) = \frac{2Q^2 r}{r^4 - Q^2}.
+\end{equation}
+Equality in \eqref{eq:compode} is achieved precisely by the spherical
+Reissner--Nordstr\"om--Tangherlini family
+\[
+  y(r) = \frac{m_{\mathrm{phys}}^* - Q^2/r^2}{1 - Q^2/r^4},
+\]
+for which \(y(r) \to m_{\mathrm{phys}}^*\) as \(r \to \infty\) and
+\(y(R) = (m_{\mathrm{phys}}^* - Q^2/R^2)/(1 - q)\). Choosing
+\(m_{\mathrm{phys}}^* = (1 - q)M(R) + Q^2/R^2\) matches the initial value
+\(y(R) = M(R)\). Since \(2A(r)/r^2 \ge 0\), Gr\"onwall comparison implies
+\(M(r) \le y(r)\) for all \(r \ge R\), and sending \(r \to \infty\) yields
+\begin{equation}\label{eq:physupper}
+  M(R) \le m_{\mathrm{ext}}^{\mathrm{phys}} \le m_{\mathrm{phys}}^*
+  = (1 - q)M(R) + \frac{Q^2}{R^2}.
+\end{equation}
+
+\section{Mode decomposition, sandwich width, and amplification}
+
+Dividing \eqref{eq:physupper} by \(R^2/2\) converts to normalized units:
+\[
+  m^* = (1 - q)\big(1 - 3\langle h, T_R h\rangle\big) + 2q
+      = 1 + q - 3(1 - q)\langle h, T_R h\rangle.
+\]
+Writing \(h = \sum_{\ell \ge 0} h_\ell\) in orthogonal spherical harmonics on
+\(S^3\) with squared norms \(s_\ell = \langle h_\ell, h_\ell\rangle\), the
+multiplier of \(3(1-q)T_R\) on mode \(\ell\) is
+\(3(1-q)/(3 + \lambda_\ell - 3q)\), so
+\[
+  m^* = 1 + q - \sum_{\ell \ge 0} \frac{3(1-q)}{3 + \lambda_\ell - 3q}\,s_\ell,
+  \qquad
+  m_{\mathrm{low}} = 1 + q - \sum_{\ell \ge 0} s_\ell.
+\]
+Subtracting term by term gives the exact per-mode sandwich width
+\begin{equation}\label{eq:modegap}
+  m^* - m_{\mathrm{low}}
+  = \sum_{\ell \ge 0} \frac{\lambda_\ell\, s_\ell}{3 + \lambda_\ell - 3q} \ge 0.
+\end{equation}
+For the dipole--quadrupole ansatz \(h = a + bx + c(4x^2 - 1)\), we have
+\(\lambda_0 = 0, s_0 = a^2\); \(\lambda_1 = 3, s_1 = b^2/4\); and
+\(\lambda_2 = 8, s_2 = c^2\). Substituting into the formulas above immediately
+yields \eqref{eq:upper}, \eqref{eq:lower}, \eqref{eq:width}, and \eqref{eq:imp}.
+In particular, on \(\ell = 0\) the coefficient \(3(1-q)/(3-3q) = 1\) leaves
+zero gap, so round data (\(b = c = 0\)) collapse both endpoints to the
+Reissner--Nordstr\"om--Tangherlini mass \(1 + q - a^2\). For \((b,c) \ne (0,0)\)
+and \(q < 1\), both the improvement \(B - m^*\) and the width
+\(m^* - m_{\mathrm{low}}\) are strictly positive. On \(\ell = 1\), the charged
+resolvent eigenvalue is \((3 + 3 - 3q)^{-1} = [3(2-q)]^{-1}\), giving the
+amplification ratio \(2/(2-q)\) over the uncharged value \(1/6\).
+
+\paragraph{Exact numerical examples.}
+For \((a, b, c) = (3/4, 1/8, 1/16)\) (where \(h > 0\) everywhere on \(S^3\)
+since \(a - |b| - 3|c| = 7/16 > 0\)), in units of \(R^2/2\):
+\begin{itemize}
+\item At \(q = 0\): \(m_{\mathrm{low}} = 55/128\), \(m^* = 2447/5632\),
+  and \(B = 7/16\), with width \(m^* - m_{\mathrm{low}} = 27/5632\) and
+  improvement \(B - m^* = 17/5632\).
+\item At \(q = 1/4\): \(m_{\mathrm{low}} = 87/128\), \(m^* = 25163/36736\),
+  and \(B = 11/16\), with width \(m^* - m_{\mathrm{low}} = 97/18368\) and
+  improvement \(B - m^* = 93/36736\).
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Comparison between 4D (\(S^2\) leaves) and 5D (\(S^3\) leaves) charged quasi-spherical Bartnik geometry.}
+\label{tab:dim}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Quantity & 4D (\(S^2\) leaves) & 5D (\(S^3\) leaves) \\
+\midrule
+RN metric \(f(r)\) & \(1 - 2m/r + Q^2/r^2\) & \(1 - 2m/r^2 + Q^2/r^4\) \\
+Mean curvature \(h\) & \(RH/2\) & \(RH/3\) \\
+Spectrum \(\lambda_\ell\) & \(\ell(\ell+1)\): \(0, 2, 6, \dots\) & \(\ell(\ell+2)\): \(0, 3, 8, \dots\) \\
+Leaf operator \(L_r\) & \(1 - \Delta_\sigma - Q^2/r^2\) & \(3 - \Delta_\sigma - 3Q^2/r^4\) \\
+Dipole norm \(\langle x^2 \rangle\) & \(1/3\) & \(1/4\) \\
+Leaf mass \(M(r)\) & \(\frac{1}{2}r(1 - \langle v, T_r v\rangle)\) & \(\frac{1}{2}r^2(1 - 3\langle v, T_r v\rangle)\) \\
+Hawking lower bound & Unconditional (Gauss--Bonnet) & Conditional \textup{(L1)}; \eqref{eq:mm} uncond. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Formalization, verification, and reproducibility}
+
+Verification is split across two independent, zero-external-dependency
+artifacts:
+\begin{itemize}
+\item \texttt{Challenge/Basic.lean} (core Lean~4.33.1, no Mathlib, compiled
+  with \texttt{-DwarningAsError=true}) formalizes the exact rational mode
+  algebra: \texttt{dipole\_amplification}, \texttt{mode\_gap},
+  \texttt{mode\_gap\_nonneg}, \texttt{mode\_gap\_pos}, \texttt{dipole\_gap},
+  \texttt{quadrupole\_gap}, \texttt{dipole\_improves},
+  \texttt{quadrupole\_improves}, and \texttt{spherical\_no\_gap}. It contains
+  \texttt{0 sorry} and \texttt{0 native\_decide}, and every theorem depends
+  only on the standard axioms \texttt{[propext, Classical.choice, Quot.sound]}
+  (verified in \texttt{LEAN\_AXIOMS.txt}).
+\item \texttt{verify\_5d\_charged\_bartnik.py} (Python~3 standard library only,
+  run under \texttt{python3 -I -S}) begins with a self-inspecting AST gate that
+  rejects float/complex literals, division operators, non-natural exponents,
+  \texttt{float}/\texttt{complex}/\texttt{sqrt}, and non-standard imports.
+  Using exact \texttt{fractions.Fraction} arithmetic, it checks the
+  Einstein--Maxwell constraints, \(S^3\) eigenvalues and positivity of
+  \(3 + \lambda_\ell - 3q\), dipole amplification \(2/(2-q)\) across 40
+  rational values of \(q\), the spherical balance law and comparison ODE, and
+  sandwich ordering, exact width, and strict improvement across 720 rational
+  parameter tuples. Passing \texttt{--mutate} corrupts the amplification and
+  charge terms, rejects the corrupted claims, and exits~\texttt{1}.
+\end{itemize}
+Full transcripts and SHA-256 digests are recorded in \texttt{VERIFY.md}.
+
+\begin{thebibliography}{9}
+\bibitem{bartnik} R.~Bartnik,
+Quasi-spherical metrics and prescribed scalar curvature,
+\emph{J. Differential Geom.} \textbf{37} (1993), 31--71.
+\url{https://doi.org/10.4310/jdg/1214453422}.
+\bibitem{mm} S.~McCormick and P.~Miao,
+On a Penrose-like inequality in dimensions less than eight,
+\emph{Int. Math. Res. Not. IMRN} \textbf{2019} (2019), no.~7, 2069--2084.
+\url{https://arxiv.org/abs/1701.04805}.
+\bibitem{mp} P.~Miao and A.~Piubello,
+Estimates of the Bartnik mass,
+\emph{arXiv:2303.13633} (2023).
+\url{https://arxiv.org/abs/2303.13633}.
+\bibitem{cb4d} D.~Garman,
+The sharp dipole gap for a charged quasi-spherical Bartnik extension,
+Zenodo (2026).
+\url{https://doi.org/10.5281/zenodo.24679332}.
+\end{thebibliography}
+\end{document}
