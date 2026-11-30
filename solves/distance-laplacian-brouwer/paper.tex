@@ -1,0 +1,164 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{hidelinks,pdftitle={A sharp rank threshold for the distance-Laplacian Brouwer inequality},pdfauthor={Drew Garman}}
+\newtheorem{theorem}{Theorem}
+\title{A sharp rank threshold for the\\distance-Laplacian Brouwer inequality}
+\author{Drew Garman\\[3pt]\small BeaconLight Research / iDirectShips Consulting}
+\date{November 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a connected graph of order $n$ and diameter $n-1-h$, we estimate at every rank the excess in the distance-Laplacian Brouwer inequality. A diametral geodesic reduces the problem to a path, where the largest transmissions determine the leading cubic term. When $h=o(n)$, the limiting excess changes sign at relative rank $\sqrt{6}-2$, and a fraction $3-\sqrt{6}$ (approximately $55.05\%$) of the ranks violate the inequality. The uniform error has order $(h+1)n^2$, which is attained even among trees. A tree on sixteen vertices gives a half-rank violation by a sum of eight diagonal entries.
+\end{abstract}
+
+\section{The rank profile}
+Let $G$ be a simple connected graph on $n\ge2$ vertices. Write $D=(d_{ij})$ for its shortest-path distance matrix, $t_i=\sum_j d_{ij}$ for its transmissions, $T=\operatorname{diag}(t_i)$, and $W=\sum_{i<j}d_{ij}$ for its Wiener index. Write $U_r$ for the sum of the $r$ largest eigenvalues of the distance Laplacian $T-D$, counted with multiplicity. The proposed inequality is $E_r(G)\le0$, where
+
+\[
+E_r(G)=U_r-W-\binom{r+2}{3}.
+\]
+
+Zhou, Wang and Chai studied this bound \cite{zhou}. Mushtaq, Pirzada and Khan ask which graphs and ranks satisfy it \cite[Problem~2]{mushtaq}. Huang established it for bounded diameter and sufficiently large order, and found two star exceptions at diameter two \cite{huang}. We consider graphs whose diameter approaches their order.
+
+\begin{theorem} Put $h=n-1-\operatorname{diam}(G)$, the number of vertices outside a shortest path joining a diametral pair. For every $1\le r\le n$,
+
+\begin{equation}
+\left|E_r(G)-n^3 F(r/n)\right|\le (h+1)n^2,\qquad
+F(a)=\frac{(1-a)(a^2+4a-2)}{12}. \label{eq:1}
+\end{equation}
+
+The error order $(h+1)n^2$ is optimal even among trees with $h=o(n)$. If $h=o(n)$ and $r/n\to a$, then $E_r(G)/n^3\to F(a)$. The following conclusions describe the transition.
+
+\begin{itemize}
+\item The inequality holds strictly for $0\le a<\sqrt6-2$ and fails strictly for $\sqrt6-2<a<1$, in each case for all sufficiently large $n$. At half rank the excess is $n^3/96+o(n^3)$.
+\item The violating ranks form an interval of integers, possibly empty for small graphs. Their number is $(3-\sqrt6)n+O(h+1)$. For a finite sign test, the sign of $E_r$ equals that of $F(r/n)$ whenever $r$ is more than $12(h+1)$ from both $(\sqrt6-2)n$ and $n$.
+\item The largest excess, divided by $n^3$, tends to $(3\sqrt3-5)/6$. Every maximizing rank satisfies $r/n\to\sqrt3-1$.
+
+\end{itemize}
+\end{theorem}
+
+At the two zeros of $F$, equation \eqref{eq:1} gives a zero cubic coefficient. Lower-order terms can matter there. The coefficient one in the finite error bound is an upper estimate.
+
+\section{A half-rank violation on a branching tree}
+
+Take the path $0,1,\ldots,14$ and attach vertex $15$ to vertex $13$. The resulting tree has order $16$, diameter $14$, and a vertex of degree three. Its transmissions in label order are
+
+\[
+\begin{aligned}
+(t_0,\ldots,t_7)&=(119,105,93,83,75,69,65,63),\\
+(t_8,\ldots,t_{15})&=(63,65,69,75,83,93,107,107).
+\end{aligned}
+\]
+
+For a spine vertex $i$, sum its distances along the path and add $1+|i-13|$ for the extra leaf. The total transmission is $1334$, so $W=667$. On the eight coordinate vectors with indices $0,1,2,3,12,13,14,15$, the trace of the compression of $T-D$ is $790$. The variational principle proved below gives
+
+\[
+U_8\ge790>787=667+\binom{10}{3}.
+\]
+
+This is a finite illustration of the theorem. The independent characteristic-polynomial calculation in the verifier gives the stronger enclosure $54007/64<U_8\le54011/64$.
+
+\section{Proof of the theorem}
+
+\subsection*{The cost of changing distances} For any real symmetric $M$ and rank-$r$ orthogonal projection $P$, express $P$ in an orthonormal eigenbasis of $M$. Its diagonal entries lie in $[0,1]$ and sum to $r$. Thus $\operatorname{tr}(PM)$ is at most the sum of the largest $r$ eigenvalues. Indeed, moving any weight from a lower eigenvalue to an unfilled higher one can only increase the sum. Projection onto the leading eigenspace, choosing any $r$ eigenvectors at ties, attains the maximum.
+
+Write $b_{ij}=e_i-e_j$. For any symmetric nonnegative distance weights $d_{ij}$ with zero diagonal,
+
+\[
+T-D=\sum_{i<j}d_{ij}b_{ij}b_{ij}^{\mathsf T},\qquad
+U_r-W=\max_P\sum_{i<j}d_{ij}\bigl(\|P b_{ij}\|^2-1\bigr).
+\]
+
+Each coefficient in parentheses lies in $[-1,1]$, since $\|b_{ij}\|^2=2$. For two distance tables $d,d'$ on the same labels, evaluate at a maximizing projection for the first table and then exchange the tables. This gives
+
+\begin{equation}
+|E_r(d)-E_r(d')|\le\sum_{i<j}|d_{ij}-d'_{ij}|. \label{eq:2}
+\end{equation}
+
+Label a diametral geodesic of $G$ by $0,\ldots,n-h-1$ in order. Every subpath is shortest, since replacing it by a shorter walk shortens the full geodesic. Complete the numbering arbitrarily and compare with the path $P_n$ in label order. Only pairs meeting the last $h$ labels can differ. There are at most $h(n-1)$ such pairs, and both distances are between $1$ and $n-1$. Hence
+
+\begin{equation}
+|E_r(G)-E_r(P_n)|\le h(n-1)(n-2). \label{eq:3}
+\end{equation}
+
+\subsection*{A path is controlled by its diagonal} Let $H_r$ be the sum of the $r$ largest transmissions of $P_n$. A coordinate projection gives $H_r\le U_r(P_n)$. For the reverse estimate, cut the path at each of its $n-1$ edges. Let $s_j$ equal $+1$ to the left of cut $j$ and $-1$ to its right. Two vertices are separated by exactly their distance in cuts, so entry by entry
+
+\[
+-D=\frac12\sum_{j=1}^{n-1}s_js_j^{\mathsf T}
+       -\frac{n-1}{2}\mathbf{1}\mathbf{1}^{\mathsf T}.
+\]
+
+For any $P$, the positive terms contribute at most $\tfrac12\sum_j\|s_j\|^2=\binom n2$ to the projected trace. The last term contributes at most zero, and $\operatorname{tr}(PT)\le H_r$. Maximizing yields
+
+\begin{equation}
+0\le U_r(P_n)-H_r\le\binom n2. \label{eq:4}
+\end{equation}
+
+\subsection*{Sum the transmissions} At vertex $i\in\{0,\ldots,n-1\}$ of the path,
+
+\[
+t_i=\frac{i(i+1)+(n-i-1)(n-i)}2.
+\]
+
+These numbers decrease from the ends toward the middle, in equal reflected pairs. With $p=r\bmod 2$, summing in that order gives
+
+\begin{equation}
+12H_r=6n^2r-3nr^2+r^3-4r-3p(n-r). \label{eq:5}
+\end{equation}
+
+For an induction proof, the right side vanishes at $r=0$. If $q=\lfloor r/2\rfloor$ and $r<n$, subtract its value at $r$ from its value at $r+1$. For each parity the difference is $6[q(q+1)+(n-q-1)(n-q)]=12t_q$, exactly the next entry.
+
+There are $n-j$ pairs at distance $j$, giving $W(P_n)=(n^3-n)/6$. Subtracting $W(P_n)+\binom{r+2}{3}$ from \eqref{eq:5} divided by $12$ gives $n^3F(r/n)+e$, where
+
+\begin{equation}
+12e=-6r^2-8r+2n-3p(n-r). \label{eq:6}
+\end{equation}
+
+To bound the error, set $b=n-r$. Then $12e+6n(n+1)=6b(n+r)+(8-3p)b\ge0$, and $6n^2-12e-6n(n-1)=6r^2+8r+4n+3pb\ge0$. By \eqref{eq:4}, the error for the spectral sum lies between $-n(n+1)/2$ and $n^2/2$. Its absolute value is at most $n^2$. Equation \eqref{eq:3} proves \eqref{eq:1}.
+
+\subsection*{Locate and count the violations} Write $c=\sqrt6-2$. For $a\in[0,1]$,
+
+\[
+12F(a)=(1-a)(a-c)(a+2+\sqrt6).
+\]
+
+We have $a+2+\sqrt6>4$ and $\max(1-a,|a-c|)\ge(1-c)/2>1/4$. Consequently $|F(a)|\ge\min(1-a,|a-c|)/12$. Equation \eqref{eq:1} now gives the finite sign test. On the rank grid, the two strips excluded by that test contain $O(h+1)$ integers in total. Counting the integers between $cn$ and $n$ gives the asserted number. The first differences $E_{r+1}-E_r=\lambda_{r+1}(T-D)-\binom{r+2}{2}$ strictly decrease, so the set of strict violations is an interval.
+
+Dividing \eqref{eq:1} by $n^3$ gives uniform convergence on the rank grid whenever $h=o(n)$. Substitution gives $F(1/2)=1/96$. The derivative $F'(a)=(2-2a-a^2)/4$ changes sign only at $a_*=\sqrt3-1$ on $[0,1]$, and $F(a_*)=(3\sqrt3-5)/6$. Evaluating at the grid point nearest $a_*$ gives the lower bound on the limiting maximum. Outside any fixed neighborhood of $a_*$, continuity and uniqueness of the maximum give a fixed loss in $F$, which proves the claim for every maximizing rank.
+
+\subsection*{The error order is attained} Start from the path on $s=2m+1$ vertices, $m\ge2$, and attach $h$ new leaves to its central vertex. The diameter remains $2m$, so $n=s+h$ has exactly the defect in \eqref{eq:1}. When the $j$-th leaf is attached, the increase in $W$ is $m(m+1)+s+2(j-1)$. Indeed its distance to each core vertex is one plus the distance from the center, and its distance to each old leaf is two. Extending a path from $s+j-1$ to $s+j$ vertices would increase $W$ by $\binom{s+j}{2}$. The latter increase exceeds the former by
+
+\[
+m^2+(j-1)(2s+j-4)/2\ge m^2.
+\]
+
+Thus $W(P_n)-W(G)\ge hm^2$. At rank $n-1$ the spectral sum is $2W(G)$ because $T-D$ is positive semidefinite with a zero row sum. Hence $E_{n-1}(G)=W(G)-W(P_n)$. Since $n^3 F((n-1)/n)=(3n^2-6n+1)/12$, the absolute error there is at least
+
+\[
+hm^2+(3n^2-6n+1)/12.
+\]
+
+For any choice $h=o(n)$ along these trees, $m=(n-h-1)/2$, so this lower bound is $(1/4-o(1))(h+1)n^2$ or greater. This proves optimality of the order, including the path case $h=0$. \hfill$\square$
+
+\section{Exact computations}
+The accompanying program \texttt{verify\_spectral.py} checks the path identities separately for each parity. After writing $r=2q+p$, each difference is a polynomial of degree at most three in each variable. Its values on a four-by-four grid therefore determine it identically. Integer arithmetic in quadratic rings checks the transition and extremum constants.
+
+For the finite spectral checks, the program computes graph distances by breadth-first search and forms the integer distance Laplacian. The Faddeev--LeVerrier recurrence gives its characteristic polynomial. Since all roots are real, the sign variations of the coefficients after translation by a rational endpoint count exactly the roots strictly above that endpoint, with multiplicity. Bisection thus encloses each ordered eigenvalue in a dyadic interval. The program checks every rank on all 771 connected labelled graphs of orders two through five, as well as the branching example and larger path, chorded-path and central-leaf instances.
+
+\begin{thebibliography}{9}
+\bibitem{zhou} Y. Zhou, L. Wang and Y. Chai.
+Brouwer type conjecture for the eigenvalues of distance Laplacian matrix of a graph.
+\emph{Computational and Applied Mathematics} \textbf{44} (2025), 138.
+\href{https://doi.org/10.1007/s40314-025-03095-0}{doi:10.1007/s40314-025-03095-0}.
+
+\bibitem{mushtaq} U. Mushtaq, S. Pirzada and S. Khan.
+On the sum of the eigenvalues of the distance Laplacian matrix of graphs with diameter three and four.
+\emph{Revista de la Uni\'on Matem\'atica Argentina}, early view (2025).
+\href{https://doi.org/10.33044/revuma.5147}{doi:10.33044/revuma.5147}.
+
+\bibitem{huang} S. Huang.
+On a distance Laplacian analog of Brouwer's conjecture for several classes of graphs.
+\emph{AIMS Mathematics} \textbf{11} (2026), 33617--33633.
+\href{https://doi.org/10.3934/math.20261314}{doi:10.3934/math.20261314}.
+\end{thebibliography}
+\end{document}
