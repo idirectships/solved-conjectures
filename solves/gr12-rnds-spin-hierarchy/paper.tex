@@ -1,0 +1,146 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{hidelinks,pdfauthor={Drew Garman},pdftitle={Purely Damped Spin-s Quasinormal Modes of Reissner-Nordstrom-de Sitter Black Holes: Certified Ordering of Scalar and Gravito-Electromagnetic Branches}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{remark}{Remark}
+\title{Purely Damped Spin-\(s\) Modes of Reissner--Nordstr\"om--de Sitter Black Holes:\\ Certified Ordering of the Scalar and Gravito-Electromagnetic \(\ell = 2\) Branches}
+\author{Drew Garman\\ \small BeaconLight Research}
+\date{November 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove a certified spectral-ordering theorem comparing neutral massless scalar (\(s = 0\)) and axial (vector-type) Kodama--Ishibashi gravito-electromagnetic (\(\Phi_+, \Phi_-\)) purely damped quasinormal modes at angular momentum \(\ell = 2\) on near-extremal Reissner--Nordstr\"om--de Sitter (RNdS) black holes. Fixing the event-horizon scale \(r_+ = 1\) and taking the closed parameter box \(|r_- - 57/64| \le 2^{-24}\), \(|r_c - 30| \le 2^{-24}\), we continue exact Frobenius horizon series across dyadic-step interior and exterior charts in outward-rounded \(2^{-120}\) interval arithmetic, together with dual-number frequency derivatives and Cauchy-horizon transmission Wronskians. Across every parameter in the box, each of the three radial systems possesses a unique purely damped mode in an explicit frequency bracket (checked free of Frobenius resonance poles \(s/\kappa_j \in \mathbb{Z}\)), has nonzero interior Wronskian \(\mathcal{J}\) onto the non-smooth \(\beta\)-branch at the right Cauchy horizon, and satisfies the strict Cauchy-horizon regularity hierarchy
+\[
+  \tfrac{1}{2} \;<\; \beta_S \in [0.941443,\, 0.941779]
+  \;<\; \beta_{\Phi_+} \in [1.412262,\, 1.412598]
+  \;<\; \beta_{\Phi_-} \in [1.413555,\, 1.413892],
+\]
+with certified gravito-electromagnetic separation \(\beta_{\Phi_+} - \beta_S \ge 0.470483 > 2/5\) and charge-split resolution \(\beta_{\Phi_-} - \beta_{\Phi_+} \ge 9.5 \times 10^{-4}\). These modes are not claimed to be the global spectral gap (hence do not settle Strong Cosmic Censorship globally); by the vector-type sufficiency criterion of Dias--Reall--Santos, all three certified branches admit finite-energy extensions across the Cauchy horizon. All algebraic horizon factorizations, Kodama--Ishibashi root identities, and margin inequalities are formalized in Lean~4.33.1 (\texttt{Challenge/Basic.lean}, \texttt{0 sorry}, \texttt{0 native\_decide}, standard axioms only), and every ODE and Wronskian enclosure is verified by an AST-gated zero-float Python checker (\texttt{verify\_gr12\_spin\_qnm.py}) with 12/12 negative controls rejected.
+\end{abstract}
+
+\section{Introduction and honest scope}
+
+On a static Reissner--Nordstr\"om--de Sitter (RNdS) spacetime with positive cosmological constant \(\Lambda = 3h\), mass \(M\), and electric charge \(Q\), radial linear gravitational and electromagnetic perturbations couple into a \(2 \times 2\) system whenever \(Q \ne 0\). Using the Kodama--Ishibashi gauge-invariant transformation~\cite{KI,DRS}, the axial (vector-type) sector decouples into two master fields \(\Phi_\pm\),
+\[
+  f(f\Phi_\pm')' + (\omega^2 - V_\pm)\Phi_\pm \;=\; 0,
+  \qquad f(r) \;=\; 1 - \frac{2M}{r} + \frac{Q^2}{r^2} - h r^2,
+\]
+with effective potentials (equation~(4.3) of Dias--Reall--Santos~\cite{DRS})
+\[
+  V_\pm(r) \;=\; \frac{f(r)}{r^2}\!\left[\ell(\ell+1) + \frac{4Q^2}{r^2} + \frac{-3M \pm \sqrt{9M^2 + 4(\ell - 1)(\ell + 2)Q^2}}{r}\right],
+\]
+alongside the decoupled neutral massless scalar field \(S\) obeying \((\Delta\phi')' = \bigl(\frac{r^4 s^2}{\Delta} + \ell(\ell+1)\bigr)\phi\) for purely damped frequency \(\omega = -i s\) (\(s > 0\), \(\Delta = r^2 f\)).
+
+\paragraph{Why coupled spin-\(s\) RNdS modes are structurally harder.}
+Unlike the neutral scalar equation studied in~\cite{GarmanSCC,GarmanKNdS}, certifying coupled gravito-electromagnetic modes introduces three structural obstructions:
+\begin{enumerate}
+  \item[(i)] The Kodama--Ishibashi rotation introduces the irrational radical \(\sqrt{9M^2 + 4\mu^2 Q^2}\) (\(\mu^2 = (\ell-1)(\ell+2)\)), which must be rigorously enclosed without floating-point square roots;
+  \item[(ii)] The \(1/r^4\) potential term is not polynomial in \(r\) and requires transforming to inverse radius \(u = 1/r\) with \(D(u) := -u^4\Delta(1/u)\); and
+  \item[(iii)] Multiple physical branches share the same surface gravities \(\kappa_-, \kappa_+, \kappa_c\), so genuine quasinormal zeros of the exterior Wronskian \(\mathcal{D}(s)\) must be separated from Frobenius poles at \(s/\kappa_j \in \mathbb{Z}\).
+\end{enumerate}
+
+\paragraph{Honest scope.}
+\begin{enumerate}
+  \item We certify existence and uniqueness of one purely damped \(\ell = 2\) mode per bracket for \(S, \Phi_+, \Phi_-\) on a closed parameter box, together with nonzero transmission \(\mathcal{J} \ne 0\) to the inner Cauchy horizon. We do \emph{not} exclude other purely damped or oscillatory modes with smaller \(-\operatorname{Im}\omega\), and therefore do not claim a global spectral-gap or Strong Cosmic Censorship verdict.
+  \item The Kodama--Ishibashi potentials~\cite[eq.~(4.3)]{DRS}, the vector-type weak-solution sufficiency criterion \(\beta > 1/2\)~\cite[eq.~(3.15)]{DRS}, and the identification of nonzero \(\mathcal{J}\) with a non-vanishing coefficient on the non-smooth \(\beta\)-branch at the right future Cauchy horizon are imported rather than re-proved here. Only the axial sector is treated.
+\end{enumerate}
+
+\section{Background geometry and polynomial master systems}
+
+Normalize \(r_+ = 1\) and parameterize subextremal horizons \((r_-, r_+, r_c) = (x, 1, z)\) on the closed box
+\[
+  \mathcal{B} \;=\; \Bigl\{(x, z) : \bigl|x - \tfrac{57}{64}\bigr| \le 2^{-24},\;\; |z - 30| \le 2^{-24}\Bigr\}.
+\]
+Writing \(S = x + y + z\), \(B = xy + yz + xz\), and \(C = xyz\) (with \(y = r_+ = 1\)), solving \(\Delta(r) = r^2(1 - h r^2) - 2Mr + Q^2 = -h(r-x)(r-y)(r-z)(r+S)\) uniquely determines
+\[
+  h \;=\; \frac{1}{S^2 - B}, \qquad M \;=\; \frac{h(SB - C)}{2}, \qquad Q^2 \;=\; hCS,
+\]
+and the surface gravities
+\[
+  \kappa_- \;=\; \frac{h(y-x)(z-x)(x+S)}{2x^2}, \qquad
+  \kappa_+ \;=\; \frac{h(y-x)(z-y)(y+S)}{2y^2}, \qquad
+  \kappa_c \;=\; \frac{h(z-x)(z-y)(z+S)}{2z^2},
+\]
+with \(\kappa_- \approx 0.068573\) on \(\mathcal{B}\).
+
+To handle the \(1/r^4\) potential in \(V_\pm\) without square roots, introduce \(u = 1/r\) and \(D(u) := -u^4\Delta(1/u) = h(1-xu)(1-yu)(1-zu)(1+Su)\). Since \(f\partial_r = D\partial_u\) and \(V_\pm = -D(u) g(u)\) with
+\[
+  g(u) \;=\; \ell(\ell+1) - q u + 4Q^2 u^2,
+\]
+where \(q = 3M \mp \sqrt{9M^2 + 4\mu^2 Q^2}\) is the smaller root (\(\Phi_+\), \(q < 3M\)) or larger root (\(\Phi_-\), \(q > 3M\)) of \(P(q) := q^2 - 6Mq - 4\mu^2 Q^2 = 0\), the axial system takes exact polynomial first-order form
+\[
+  D(u)\,\Phi_u \;=\; W, \qquad D(u)\,W_u \;=\; \bigl(s^2 - D(u)\,g(u)\bigr)\,\Phi.
+\]
+Strict monotonicity of \(P(q)\) on \((-\infty, 3M]\) and \([3M, \infty)\) isolates a unique root inside a dyadic \(q\)-bracket on one side of \(3M\) whenever the endpoint values of \(P\) have opposite signs across \(\mathcal{B}\).
+
+\section{Main theorem: Certified ordering on \(\mathcal{B}\)}
+
+\begin{theorem}[Certified \(\ell = 2\) RNdS spin hierarchy]
+\label{thm:main}
+For every \((x, z) \in \mathcal{B}\) (\(r_+ = 1\)), consider the radial eigenvalue problems for the neutral scalar \(S\) and the axial Kodama--Ishibashi gravito-electromagnetic modes \(\Phi_+, \Phi_-\) at \(\ell = 2\) with ingoing boundary condition at \(r_+\) and outgoing boundary condition at \(r_c\):
+\begin{enumerate}
+  \item Each mode admits a unique purely damped frequency \(s = i\omega\) inside its bracket in Table~\ref{tab:modes} (certified by strict sign change of the exterior Wronskian \(\mathcal{D}(s)\) at the endpoints and non-vanishing fixed-sign derivative \(\partial_s \mathcal{D}(s)\) throughout the bracket, free of Frobenius resonances \(s/\kappa_j \in \mathbb{Z}\)).
+  \item For each mode, the interior Cauchy-horizon Wronskian \(\mathcal{J}(s)\) between the ingoing event-horizon solution continued to \(r_-\) and the non-smooth inner-horizon Frobenius solution (exponent \(-s/(2\kappa_-)\)) is strictly nonzero on the entire frequency bracket and parameter box.
+  \item The regularity ratios \(\beta := s/\kappa_-\) satisfy the strict hierarchy
+    \[
+      \tfrac{1}{2} \;<\; \beta_S \;<\; \beta_{\Phi_+} \;<\; \beta_{\Phi_-},
+      \qquad \beta_{\Phi_+} - \beta_S \;\ge\; 0.470483 \;>\; \tfrac{2}{5},
+      \qquad \beta_{\Phi_-} - \beta_{\Phi_+} \;\ge\; 9.5 \times 10^{-4}.
+    \]
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[h]
+\centering
+\caption{Certified \(\ell = 2\) RNdS purely damped mode enclosures over \(\mathcal{B}\).}
+\label{tab:modes}
+\smallskip
+{\small
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+Mode & Bracket for \(s\) & Certified \(\beta = s/\kappa_-\) & \(\operatorname{sgn}(\partial_s\mathcal{D})\) & Interior \(\mathcal{J}\) \\
+\midrule
+\(S\) (\(\ell=2\)) & \([67694,\, 67718] \cdot 2^{-20}\) & \([0.941443,\, 0.941779]\) & \(< 0\) & \(> 0.22\) \\
+\(\Phi_+\) (\(\ell=2\)) & \([101548,\, 101572] \cdot 2^{-20}\) & \([1.412262,\, 1.412598]\) & \(> 0\) & \(> 0.40\) \\
+\(\Phi_-\) (\(\ell=2\)) & \([101641,\, 101665] \cdot 2^{-20}\) & \([1.413555,\, 1.413892]\) & \(> 0\) & \(> 0.015\) \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+All three certified branches sit strictly above \(\beta = 1/2\), with a certified gap exceeding \(0.4704\) between the scalar and gravito-electromagnetic modes and a clean \(O(10^{-3})\) charge-induced splitting between \(\Phi_+\) and \(\Phi_-\). Recomputing the exterior matching determinant at two distinct matching points (\(\xi = 1/2\) and \(\xi = 3/4\)) yields overlapping enclosures across all modes as required by Wronskian conservation.
+
+\section{Formal and exact computational verification}
+
+{\sloppy
+\begin{enumerate}
+  \item \textbf{AST-gated zero-float Python verifier (\texttt{verify\_gr12\_spin\_qnm.py}):} Executes an AST self-gate first (exiting 3 on any float/complex literal, true division, or numeric library reference), then computes Frobenius horizon and ordinary-chart series with geometric tail induction on an outward-rounded \(2^{-120}\) grid. Both the primary configuration (\texttt{order=18, divisor=12}) and the independent finer configuration (\texttt{--alt}, \texttt{order=24, divisor=16}) exit with status~0 and verify matching-point consistency at \(\xi = 1/2\) vs.\ \(\xi = 3/4\). Running \texttt{--mutate} rejects all 12 negative controls (7 mathematical corruptions plus 5 AST-gate probes), exiting with status~1.
+  \item \textbf{Lean~4.33.1 formalization (\texttt{Challenge/Basic.lean}):} Compiles with \texttt{-DwarningAsError=true}, \texttt{0 sorry}, and \texttt{0 native\_decide}. All 11 algebraic and margin theorems (\texttt{horizon\_factorization}, \texttt{dpoly\_factorization}, \texttt{dpoly\_delta}, \texttt{inner\_slope\_pos}, \texttt{ki\_discriminant}, \texttt{ki\_vieta}, \texttt{quadratic\_strict\_mono}, \texttt{quadratic\_strict\_anti}, \texttt{beta\_above\_half}, \texttt{beta\_order}, and \texttt{certified\_margins}) depend solely on the standard axioms \texttt{[propext, Classical.choice, Quot.sound]} (recorded in \texttt{LEAN\_AXIOMS.txt}).
+\end{enumerate}
+}
+
+\begin{thebibliography}{9}
+\bibitem{DRS}
+O.~J.~C.~Dias, H.~S.~Reall, and J.~E.~Santos,
+\emph{Strong cosmic censorship for charged de Sitter black holes with a scalar field / Einstein--Maxwell perturbations},
+Class.\ Quantum Grav.\ \textbf{36} (2019), 045005, \url{https://arxiv.org/abs/1808.02895}.
+
+\bibitem{KI}
+H.~Kodama and A.~Ishibashi,
+\emph{Master equations for perturbations of generalized static black holes with charge in higher dimensions},
+Prog.\ Theor.\ Phys.\ \textbf{111} (2004), 29--73.
+
+\bibitem{GarmanSCC}
+D.~Garman,
+\emph{Certified Dyadic-Interval Enclosures for Strong Cosmic Censorship in Reissner--Nordstr\"om--de Sitter Black Holes},
+Zenodo (2026), \url{https://doi.org/10.5281/zenodo.24678343}.
+
+\bibitem{GarmanKNdS}
+D.~Garman,
+\emph{Certified Unique \(\beta = 1/2\) Crossing for a Transmitted Kerr--Newman--de Sitter Scalar Dipole},
+Zenodo (2026), \url{https://doi.org/10.5281/zenodo.24683510}.
+\end{thebibliography}
+
+\end{document}
