@@ -11,7 +11,7 @@
 > Unconditional formal proofs, exact classifications, and explicit counterexamples settling open mathematical conjectures and questions in **Lean 4.33.1 + Mathlib**, paired with standalone manuscripts and zero-float symbolic verifiers.
 
 <p align="center">
-  <a href="#completely-resolved-conjectures--questions"><strong>15 Closed Open Problems</strong></a> ·
+  <a href="#completely-resolved-conjectures--questions"><strong>16 Closed Open Problems</strong></a> ·
   <a href="#complete-resolution-summaries"><strong>Detailed Proofs &amp; Refutations</strong></a> ·
   <a href="#four-gate-verification-standard--specification-audit"><strong>Four-Gate Standard</strong></a> ·
   <a href="./SPECIFICATION_AUDIT.md"><strong>Specification Audit</strong></a> ·
@@ -29,8 +29,8 @@
 
 | Metric | Verified Repository State |
 |---|---|
-| **Completely Closed Open Problems** | **15** open conjectures & questions settled unconditionally across **5** complete-resolution bundles (`5,019` LOC Lean 4) |
-| **Breakdown of Complete Resolutions** | **4** universal positive theorems + equality classifications (`#239534`, `#501193`, `#112951`, and Mined Randić–Edge Conjecture `(i)`), **1** exact structural classification (`arXiv:2611.34794v1`), **3** open sub-questions resolved negatively $\forall\,w > 0$ (`arXiv:2611.21979v1` Q7.5), **1** featured open conjecture refuted across all orders $n \ge 11$ (`#20829`), and **6** open registry conjectures disproved (`#1053896`–`#3580`) |
+| **Completely Closed Open Problems** | **16** open conjectures & questions settled unconditionally across **6** complete-resolution bundles (`5,019` LOC Lean 4 + dual-language exact-integer suite) |
+| **Breakdown of Complete Resolutions** | **5** universal positive theorems (`#643` + equality classifications for `#239534`, `#501193`, `#112951`, and Mined Randić–Edge Conjecture `(i)`), **1** exact structural classification (`arXiv:2611.34794v1`), **3** open sub-questions resolved negatively $\forall\,w > 0$ (`arXiv:2611.21979v1` Q7.5), **1** featured open conjecture refuted across all orders $n \ge 11$ (`#20829`), and **6** open registry conjectures disproved (`#1053896`–`#3580`) |
 | **Total Kernel-Verified Lean 4** | **17,526 lines** across **10** files (`Lean 4.33.1 + Mathlib`, `-DwarningAsError=true`, `0 sorry`, `0` compiler warnings; includes `12,507` LOC of scaffolding lemmas on active target `arXiv:2508.04209v1`) |
 | **Kernel Axiom Footprint** | `[propext, Classical.choice, Quot.sound]` — zero custom axioms, zero `sorryAx`, zero `native_decide` / `ofReduceBool` |
 
@@ -47,6 +47,7 @@ Every problem in this table is **100% closed across its entire original statemen
 | **3** | **Pinzon et al. Open Question on 1-Joined Path Trees**<br>*Exact characterization of finite trees formed by chains of one-joined labeled paths* | Pinzon, Pragel, Roberts, Marshall & Strain (`arXiv:2611.34794v1`, Nov 25, 2026) | **CLASSIFIED COMPLETELY**<br>Necessary & sufficient spine-parity and bridge-cut characterizations proved for **all** finite trees under both strict ($n_i \ge 2$) and singleton-extended ($P_1$) conventions | [`Proof.lean`](./solves/one-joined-path-trees/Proof.lean)<br>*(611 LOC)* | [`verify.py`](./solves/one-joined-path-trees/verify.py) | [`paper.pdf`](./solves/one-joined-path-trees/paper.pdf) ([`tex`](./solves/one-joined-path-trees/paper.tex)) · [`Receipt`](./solves/one-joined-path-trees/verification.txt) |
 | **4** | **Pineda Montoya et al. Open Question 7.5** *(Parts 1, 2 & 3)*<br>*Pairwise-distinct eigenvector coordinates on generically weighted graphs & digraphs* | Pineda Montoya et al. (`arXiv:2611.21979v1`, Open Question 7.5, Nov 2026) | **RESOLVED NEGATIVELY (ALL 3 PARTS)**<br>Parts 1, 2, and 3 all fail identically across **every** positive weighting $w \in (0,\infty)^E$ on explicit connected graphs and diverging-tree digraphs | [`Proof.lean`](./solves/generically-weighted-eigenvector-coordinates/Proof.lean)<br>*(1,618 LOC)* | [`verify.py`](./solves/generically-weighted-eigenvector-coordinates/verify.py) | [`paper.pdf`](./solves/generically-weighted-eigenvector-coordinates/paper.pdf) ([`tex`](./solves/generically-weighted-eigenvector-coordinates/paper.tex)) · [`Receipt`](./solves/generically-weighted-eigenvector-coordinates/verification.txt) |
 | **5** | **Six Open Spectral Graph Conjectures**<br>`#1053896`, `#2637105`, `#767395`, `#767400`, `#767422`, `#3580` | Duhamel–Cazenave Corpus (`arXiv:2611.03879v1`, `statut = ouverte`) | **DISPROVED COMPLETELY (ALL 6)**<br>6 explicit connected simple graph counterexamples refuting each conjecture on its exact domain | [`Proof.lean`](./solves/six-spectral-graph-counterexamples/Proof.lean)<br>*(818 LOC)* | [`verify.py`](./solves/six-spectral-graph-counterexamples/verify.py) | [`paper.pdf`](./solves/six-spectral-graph-counterexamples/paper.pdf) ([`tex`](./solves/six-spectral-graph-counterexamples/paper.tex)) · [`Receipt`](./solves/six-spectral-graph-counterexamples/verification.txt) |
+| **6** | **Cazenave Featured Conjecture `#643`**<br>$R(G) > \lambda_2(G) + 1$ &amp; $2m > \lambda_1(G)^2 + (\lambda_2(G) + 1)^2$ *for all connected simple graphs* | Tristan Cazenave (`arXiv:2611.03879v1`, Featured Open Problem, §7) | **PROVED UNCONDITIONALLY**<br>Holds strictly for **every** finite connected simple graph on $n \ge 2$ vertices (including non-bipartite); asymptotically sharp along barbells $B_k$ | *Paper + Dual-Lang Exact Suite*<br>([`check.sh`](./solves/cazenave-643-randic-spectral/verification/check.sh)) | [`verify.py`](./solves/cazenave-643-randic-spectral/verification/verify.py) · [`verify.cpp`](./solves/cazenave-643-randic-spectral/verification/verify.cpp) | [`main.pdf`](./solves/cazenave-643-randic-spectral/main.pdf) ([`tex`](./solves/cazenave-643-randic-spectral/main.tex)) · [`Receipt`](./solves/cazenave-643-randic-spectral/verification/receipt.txt) |
 
 ---
 
@@ -111,6 +112,11 @@ Every problem in this table is **100% closed across its entire original statemen
     <img alt="Six Spectral Graph Counterexamples — Windmill W(7,2) and P4-Blowup Bt" src="./assets/figures/six-spectral-counterexamples-light.svg" width="100%">
   </picture>
 </p>
+
+### 6. A Short Proof of Cazenave's Conjecture #643 and the Strengthened Square-Energy Bound (`#643`)
+- **Bundle:** [`solves/cazenave-643-randic-spectral/`](./solves/cazenave-643-randic-spectral/) · **Manuscript:** [`main.pdf`](./solves/cazenave-643-randic-spectral/main.pdf) ([`main.tex`](./solves/cazenave-643-randic-spectral/main.tex)) · **arXiv Source:** [`arxiv-source.tar.gz`](./solves/cazenave-643-randic-spectral/arxiv-source.tar.gz) · **Verification:** [`check.sh`](./solves/cazenave-643-randic-spectral/verification/check.sh) ([`receipt.txt`](./solves/cazenave-643-randic-spectral/verification/receipt.txt))
+- **Full Resolution:** Proves Cazenave's Featured Open Conjecture `#643` (`arXiv:2611.03879v1`, §7) and his proposed strengthened square-energy inequality unconditionally: $2m > \lambda_1(G)^2 + (\lambda_2(G) + 1)^2$ and $R(G) > \lambda_2(G) + 1$ for **every** finite simple connected graph $G$ on $n \ge 2$ vertices (including non-bipartite graphs), with asymptotic sharpness $R(B_k) - (\lambda_2(B_k) + 1) \to 0$ along the barbell graphs $B_k$ ($k \ge 3$). Appendix A also records independent machine-certified proofs of companion Section 7 conjectures `6(ii)` and `6(iii)` (crediting prior proofs by Kramer and Coba Bruges).
+- **Proof Architecture:** Combines a five-line sign-class order bound ($n > 2\lambda_2(G) + 2$ whenever $\lambda_2(G) \ge 0$) with the negative square-energy theorem of Liu, Tang, and Zhang (`arXiv:2607.18031`, Theorem 1.2) and the Favaron–Mahéo–Saclé bound $R(G) \ge m/\lambda_1(G)$, backed by a zero-dependency dual-language exact-integer verification suite (Python Faddeev–LeVerrier + UBSan C++17 determinant expansion) with byte-identical receipt (`SHA-256: c806d4ce3c16bb7d78a14ec63e6af60644c3bc03e948cad83c8de449652d59ed`).
 
 ---
 
