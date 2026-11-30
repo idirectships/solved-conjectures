@@ -1,0 +1,7 @@
+**[SUB-PORTION ONLY]** Lean 4.33.1 proves \(150.5725059 < b_* < 150.5725061\) for every spectrum satisfying the four explicit hypotheses in `AngularSpectrum`. The unconditional theorem for physical Kerr remains open. [Lean theorem](/home/drewg/work/kerr-bstar/KerrFloor.lean:99)
+
+The audit found no uncovered frequency, azimuthal sector, or degree after applying the published Teukolsky–Starobinsky identities and regular Sturm–Liouville theory. The remaining Lean work is to construct the physical angular spectrum, establish its indexing, comparison, ground-state and reflection properties, and derive the angular norm and radial identities in the same normalization. [Full audit and remaining gaps](/home/drewg/work/kerr-bstar/KERR_BSTAR_REPORT.md)
+
+- **Lean verification passed.** All 13 modules rebuilt with `-DwarningAsError=true` and zero `sorry`. The floor theorem’s axiom audit lists only `propext`, `Classical.choice`, and `Quot.sound`. [Build log](/home/drewg/work/kerr-bstar/.build/full-lean.log)
+- **The C++17 twin passed under UBSan.** Its exact-arithmetic run reproduced all 601 bytes of the Python seed’s successful output. [Verifier and mutation test](/home/drewg/work/kerr-bstar/check_verifiers.sh)
+- **Both verifiers rejected the tighter lower bound \(150.57250605\).** The strictly subextremal witness independently certifies \(\mathfrak C_2<150.57250605\) under the regular ground-mode hypothesis. [Witness proof](/home/drewg/work/kerr-bstar/KerrWitness.lean)
