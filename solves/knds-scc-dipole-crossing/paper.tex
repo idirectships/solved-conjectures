@@ -1,0 +1,346 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{hidelinks,pdfauthor={Drew Garman},pdftitle={Certified Unique beta = 1/2 Crossing for a Transmitted Kerr-Newman-de Sitter Scalar Dipole}}
+\newtheorem{theorem}{Theorem}
+\title{Certified Unique \(\beta = 1/2\) Crossing for a Transmitted\\ Kerr--Newman--de Sitter Scalar Dipole}
+\author{Drew Garman\\ \small BeaconLight Research}
+\date{November 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that a neutral, minimally coupled, massless scalar quasinormal mode
+on a family of subextremal Kerr--Newman--de Sitter black holes crosses the
+local \(H^1\) Cauchy-horizon energy threshold \(\beta_1 = s/\kappa_- = 1/2\)
+uniquely and transversely as spin increases at fixed horizon radii, while its
+singular interior component remains strictly nonzero throughout the parameter
+box. On the lower-spin slab \(a \in [24/128, 27/128]\), this yields a certified
+upper bound \(\le 522948/1048576 < 1/2\) for the exterior spectral gap ratio of
+nonstationary, neutral, linear scalar resonances. On the higher-spin slab
+\(a \in [30/128, 32/128]\), the transmitted dipole ratio satisfies
+\(\beta_1 \ge 526216/1048576 > 1/2\). On a refined horizon fiber, the unique
+crossing spin is enclosed in \(14880698 < 2^{26} a_* < 14880699\).
+A standalone Lean~4 file (\texttt{Challenge/Basic.lean}) formalizes the
+algebraic horizon-factorization and inequality bridge with \texttt{0 sorry},
+\texttt{0 native\_decide}, and standard axioms only, while a zero-dependency
+Python verifier (\texttt{verify\_knds\_scc.py}) certifies the Heun recurrence,
+infinite-tail bounds, and dyadic interval enclosures.
+\end{abstract}
+
+\section{Main theorem and scope}
+
+Use the time coordinate of Davey, Dias and Sola Gil~\cite{ddsg}, with field
+dependence \(e^{-i\omega t}\). Fix the length scale by setting \(r_c - r_+ = 29\).
+Let \(b, d, a\) vary independently in the closed box
+\[
+  \left|b - \frac{57}{64}\right| \le 2^{-20}, \qquad
+  |d| \le 2^{-20}, \qquad
+  \frac{3}{16} \le a \le \frac{1}{4},
+\]
+with ordered horizon radii \((r_-, r_+, r_c) = (b+d, 1+d, 30+d)\) and positive
+electric charge \(Q\) determined by the exact reconstruction in
+Section~\ref{sec:geometry}.
+
+\begin{theorem}\label{thm:main}
+Every metric in the closed box above admits a purely damped neutral massless
+scalar quasinormal mode \(\omega = -is\) in the lowest odd axisymmetric angular
+sector (the continuation of \(\ell=1, m=0\)). There is exactly one such real
+\(s \in [2109, 2122]\,2^{-16}\); it lies strictly inside that bracket, is a
+simple root of the separated matching determinant, and depends real analytically
+on \((b, d, a)\).
+
+For each \((b, d)\) in the box, there is a unique spin \(a_*(b,d) \in [3/16, 1/4]\)
+at which \(\beta_1 = s/\kappa_- = 1/2\). The threshold graph \(a_*(b,d)\) is
+real analytic and satisfies
+\[
+  \frac{453}{2048} < a_*(b,d) < \frac{455}{2048}.
+\]
+Throughout the box, the event-horizon mode transmits with strictly nonzero
+amplitude onto the singular branch at the right future Cauchy horizon. Thus the
+mode fails to lie in \(H^1_{\mathrm{loc}}\) up to the right Cauchy horizon for
+\(a \le a_*\) (with logarithmically divergent derivative energy at \(a = a_*\))
+and has finite local \(H^1\) energy there for \(a > a_*\). The coarse slab
+enclosures are summarized in Table~\ref{tab:coarse}.
+\end{theorem}
+
+\begin{table}[htbp]
+\centering
+\caption{Certified coarse-box enclosures for \(2^{20}\beta_1\).}
+\label{tab:coarse}
+\begin{tabular}{@{}lrp{0.46\textwidth}@{}}
+\toprule
+Normalized spin slab & \(2^{20}\beta_1\) & Scope-honest consequence\\
+\midrule
+\([24/128, 27/128]\) & \([513926, 522948]\) & Nonstationary, neutral, linear scalar resonances gap \(\le 522948/1048576 < 1/2\)\\
+\([30/128, 32/128]\) & \([526216, 534208]\) & Transmitted dipole ratio \(\beta_1 \ge 526216/1048576 > 1/2\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{theorem}[Fine localization and secant bounds]\label{thm:fine}
+For \(|b - 57/64| \le 2^{-41}\) and \(|d| \le 2^{-41}\), the unique crossing
+spin \(a_*(b,d)\) satisfies
+\[
+  14880698 < 2^{26} a_*(b,d) < 14880699.
+\]
+For \(232500 \le 2^{20} a \le 232522\) and \(a \ne a_*\),
+\[
+  \frac{1}{4} < \frac{\beta_1 - 1/2}{a - a_*} < \frac{7}{25},
+\]
+and the same bounds hold for the limiting derivative \(\partial_a \beta_1\) on
+the crossing graph. Two narrower spin slabs provide independent signed margins
+(Table~\ref{tab:fine}).
+\end{theorem}
+
+\begin{table}[htbp]
+\centering
+\caption{Certified fine-box enclosures for \(2^{32}\beta_1\) (note \(2^{31} = 2147483648\)).}
+\label{tab:fine}
+\begin{tabular}{@{}lr@{}}
+\toprule
+\(2^{20}a\) slab & Certified interval for \(2^{32}\beta_1\)\\
+\midrule
+\([232500, 232505]\) & \([2147471634, 2147477399]\)\\
+\([232517, 232522]\) & \([2147490079, 2147495851]\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All conclusions concern the linear, neutral, massless scalar wave equation. On
+the lower-spin slab \([24/128, 27/128]\), a single nonstationary mode with
+\(\beta_1 < 1/2\) immediately upper-bounds the exterior spectral gap for
+nonstationary, neutral, linear scalar resonances. On the higher-spin slab
+\([30/128, 32/128]\), the certificate establishes \(\beta_1 > 1/2\) for this
+transmitted dipole ratio; an all-mode spectral gap lower bound, generic data
+excitation, and nonlinear strong cosmic censorship remain separate open
+problems.
+
+\section{Geometry and separated equations}\label{sec:geometry}
+
+Write \(x = r_-\), \(y = r_+\), \(z = r_c\), \(S = x+y+z\), \(B = xy+yz+xz\),
+and \(C = xyz\). Reconstruct the metric parameters by
+\[
+\begin{aligned}
+  h &= \frac{\Lambda}{3} = (S^2 - B + a^2)^{-1}, &
+  M &= \frac{h(SB - C)}{2}, \\
+  Q^2 &= hCS - a^2, &
+  \Xi &= 1 + ha^2.
+\end{aligned}
+\]
+Expanding the Carter horizon quartic yields the exact identity
+\[
+  P(r) = (r^2 + a^2)(1 - hr^2) - 2Mr + Q^2 = -h(r-x)(r-y)(r-z)(r+S).
+\]
+The verifier checks \(M, h, Q^2 > 0\) uniformly across each parameter box, so
+all three physical horizons are simple and strictly ordered. At fixed horizon
+radii, \(dQ^2/da = -2a(1 + h^2CS) < 0\), so increasing spin trades off against
+charge along each slice. In our time convention the surface gravities are
+\[
+  \kappa_j = \frac{|P'(r_j)|}{2\Xi(r_j^2 + a^2)}, \qquad
+  \kappa_- = \frac{h(y-x)(z-x)(x+S)}{2\Xi(x^2+a^2)}.
+\]
+Length rescaling by \(L > 0\) sends \((M, Q, a, \Lambda) \mapsto (LM, LQ, La, \Lambda/L^2)\)
+and divides \(s, \kappa_-\) by \(L\), lifting the interior of each normalized
+box to an open region in physical Kerr--Newman--de Sitter parameter space.
+
+Setting \(u = \cos\theta\), \(\delta = ha^2\), \(A = (\Xi a s)^2\), and \(m = 0\),
+the separated angular and radial equations for \(\omega = -is\) take the form
+\[
+\begin{aligned}
+  L_s Y &= -\partial_u\big[(1-u^2)(1+\delta u^2)Y'\big]
+          - A\frac{1-u^2}{1+\delta u^2}Y = \lambda Y, \\
+  (PR')' &= \left[\lambda + \frac{(\Xi s)^2(r^2+a^2)^2}{P}\right]R.
+\end{aligned}
+\]
+We impose regularity at the poles \(u = \pm 1\), the future-ingoing condition at
+\(r = r_+\), and the future-outgoing condition at \(r = r_c\), with the same
+separation constant \(\lambda(s)\) coupling both operators~\cite{ddsg}.
+
+\section{Angular eigenvalue and derivative bounds}
+
+Restrict \(L_s\) to odd axisymmetric functions on the sphere with measure \(du\).
+By the separated one-dimensional Sturm--Liouville problem with Dirichlet data at
+the equator \(u = 0\), the lowest eigenvalue \(\lambda_1(s)\) is simple. Since
+\(1 + \delta u^2\) is uniformly positive and bounded, the form domain agrees with
+that of the round sphere, and the min--max principle gives \(\lambda_2 \ge 12 - A\)
+from odd spherical degrees \(\ell = 1, 3, \ldots\). Simplicity and analytic form
+coefficients yield local real-analytic dependence of \(\lambda_1\) on the
+parameters and \(s\).
+
+Using the normalized trial function proportional to \(u\), for which
+\(\int_{-1}^{1} u^2(1-u^2)\,du / \int_{-1}^{1} u^2\,du = 2/5\), the Rayleigh
+quotient \(\mu\) obeys
+\[
+  2 + \frac{2}{5}\delta - \frac{2}{5}A \le \mu \le 2 + \frac{2}{5}\delta - \frac{2A}{5(1+\delta)}.
+\]
+Pointwise, \((L_s - 2)u/u = \delta(4u^2 - 2) - A(1-u^2)/(1+\delta u^2)\), so the
+normalized residual at \(2\) has norm at most \(2\delta + A\). Temple's
+inequality (nonnegativity of the expectation of \((L_s - \lambda_1)(L_s - \lambda_2)\))
+gives
+\[
+  \mu - \frac{(2\delta + A)^2}{12 - A - \mu} \le \lambda_1 \le \mu,
+\]
+with strict positivity of \(12 - A - \mu\) verified in interval arithmetic.
+
+Let a dot denote \(2^{-16}\) times a directional derivative (in \(s\), or in \(a\)
+along \(s = \kappa_-/2\)). The normalized eigenfunction satisfies
+\(\int_{-1}^{1} (1-u^2)|Y'|^2\,du \le \lambda_1 + A\). Differentiating the
+quadratic form via Hellmann--Feynman and using \(0 \le u^2 \le 1\) yields
+\[
+  |\dot\lambda_1| \le |\dot\delta|(\lambda_1 + A) + |\dot A| + A|\dot\delta|,
+\]
+bounding the derivative of the exact eigenvalue without differentiating the
+trial-function estimate.
+
+\section{Frobenius shooting and certified infinite tail}
+
+On a local chart \(r = c + \Delta t\), set \(V = (R, PR'/c)^{\mathsf{T}}\).
+The radial equation becomes \(P\,\partial_t V = EV\), where \(E\) is off-diagonal
+with
+\[
+  E_{12} = \Delta c, \qquad
+  E_{21} = \frac{\Delta\big[(\Xi s)^2(r^2+a^2)^2 + \lambda_1 P\big]}{c}.
+\]
+At a horizon center put \(H = (P/t)/(\Delta P'(c))\) and \(B = E/(\Delta P'(c))\);
+at an ordinary center put \(H = P/P(c)\) and \(B = tE/P(c)\). Then \(H(0) = 1\)
+and \(t H \partial_t V = BV\). At each horizon the selected Frobenius exponent in
+positive inward chart distance is \(e = -s/(2\kappa_j)\), with
+\(V = t^e \sum_{n \ge 0} v_n t^n\) and \(v_0 = (1, eP'(c)/c)^{\mathsf{T}}\); at
+ordinary points \(e = 0\) and both standard basis vectors are propagated.
+The verifier encloses \(s/\kappa_-, s/\kappa_+ \in (0, 1)\) and
+\(s/\kappa_c \in (1, 2)\) wherever needed, so indicial roots never differ by an
+integer and all horizon branches depend analytically on parameters.
+
+With \(k = \max(\deg B, \deg H)\), the Taylor coefficients satisfy
+\[
+  \big((n+e)I - B_0\big)v_n
+  = \sum_{j=1}^{\min(k,n)} \big[B_j - (n-j+e)H_j I\big]v_{n-j}.
+\]
+The verifier evaluates exact interval \(2\times 2\) inverses up to order \(N = 18\)
+(and \(N = 24\) in the alternative replay), both in real intervals and in
+first-order dual numbers (jets) \(u + \epsilon v\) with submultiplicative norm
+\(|u| + |v|\). Define \(U = \sum_{j=1}^{k} 2^j \|H_j\|\) and
+\(W = \sum_{j=1}^{k} 2^j \|B_j\|\). Every chart verifies
+\[
+  U < 1, \qquad
+  N+1 > \|e\| + \|B_0\|, \qquad
+  (N+1)(1-U) \ge \|e\|(1+U) + \|B_0\| + W.
+\]
+For \(n > N\), the left inverse has norm at most \(1/(n - \|e\| - \|B_0\|)\) by a
+Neumann series. Setting \(K = \max_{N-k < i \le N} 2^i \|v_i\|\), induction
+establishes \(\|v_n\| \le K 2^{-n}\) for all \(n > N\), giving a rigorous tail
+bound \(\le K 2^{-N}\) at \(t = 1\) (and convergence on compact subsets of
+\(|t| < 2\)).
+
+On the exterior, shooting runs from \(r-d = 1\) and \(30\) to the match point
+\(8\) (119 and 59 charts; alternatively to match point \(10\) at order \(24\)).
+On the interior, shooting runs along the affine image of \([57/64, 1]\) onto
+\([r_-, r_+]\) from both endpoints to the midpoint (35 charts per side).
+Transferring to the next chart multiplies the second component by \(c/(c+\Delta)\).
+Vanishing of the exterior matching determinant \(D(s)\) is equivalent to a
+quasinormal mode in the chosen angular sector.
+
+\section{Root isolation, transmission, and crossing}
+
+On the coarse box, the verifier certifies
+\[
+\begin{aligned}
+  D\!\left(\frac{2109}{65536}\right) &\in [41, 55], \qquad
+  D\!\left(\frac{2122}{65536}\right) \in [-48, -35], \\
+  \partial_s D &\in [-657415, -268330].
+\end{aligned}
+\]
+By the intermediate value theorem and strict monotonicity, there is a unique,
+simple real root \(s(b,d,a)\) in the bracket, which is real analytic by the
+implicit function theorem.
+
+For interior transmission, let \(J\) be the Wronskian determinant of the
+event-horizon solution continued inward against the inner-horizon Frobenius
+solution of exponent \(-s/(2\kappa_-)\). In outgoing regular coordinates
+\(u_{\mathrm{out}} = t - r_*\) at the right future Cauchy horizon, where
+\(dr_*/dr = \Xi(r^2+a^2)/P\) gives \(r_* = -\log(r - r_-)/(2\kappa_-) + \text{smooth}\),
+the \(-s/(2\kappa_-)\) branch is smooth while the \(+s/(2\kappa_-)\) branch
+scales as \((r - r_-)^{\beta_1}\). Across the entire coarse box and frequency
+bracket, the verifier certifies
+\[
+  2^{20} J \in [-69106, -44521] < 0,
+\]
+proving that the singular branch always carries nonzero amplitude. Its transverse
+derivative scales as \((r - r_-)^{\beta_1 - 1}\), whose square is locally
+integrable iff \(2\beta_1 - 2 > -1\), i.e., \(\beta_1 > 1/2\).
+
+Put \(T(a) = \kappa_-(a)/2\) and \(F(a) = D(T(a), a)\) at fixed \((b, d)\).
+Direct interval division certifies \(\beta_1 < 1/2\) on \([24, 27]/128\) and
+\(\beta_1 > 1/2\) on \([30, 32]/128\) (Table~\ref{tab:coarse}). On the three
+intervening spin cells \([27,28]/128\), \([28,29]/128\), and \([29,30]/128\),
+the total derivative \(dF/da\) is enclosed in \([3943, 9510]\), \([4737, 11049]\),
+and \([5740, 12987]\), respectively. Strict positivity yields uniqueness and
+analyticity of the crossing \(a_*(b,d)\), with
+\(1024 F(453/2048) \in [-5628, -2888]\) and \(1024 F(455/2048) \in [1983, 4737]\)
+locating \(a_* \in (453/2048, 455/2048)\).
+
+On the fine box \(|b - 57/64|, |d| \le 2^{-41}\) and
+\(232500 \le 2^{20}a \le 232522\), using the refined frequency bracket
+\([33846, 33855]\,2^{-20}\), the verifier certifies
+\[
+\begin{aligned}
+  2^{36}\kappa_- &\in [4436798725, 4436847819], &
+  2^{24}Q^2 &\in [14074655, 14074813], \\
+  \partial_s D &\in [-456301, -440914], &
+  F' &\in [7611, 7645],
+\end{aligned}
+\]
+and \(2^{24} J \in [-900052, -896939]\),
+together with \(2^{24} F(14880698/2^{26}) \in [-683, -294]\) and
+\(2^{24} F(14880699/2^{26}) \in [1224, 1613]\). Applying the mean value theorem
+to \(F(a) - F(a_*)\) in \(a\) and to \(D(T(a), a) - D(s(a), a)\) in \(s\) yields
+the secant enclosure \((1/4, 7/25)\) and the fine-slab bounds of
+Table~\ref{tab:fine}.
+
+\section{Formalization, verification, and reproducibility}
+
+The verification splits cleanly into two audited artifacts:
+\begin{itemize}
+\item \texttt{Challenge/Basic.lean} (Lean~4.33.1) formalizes the standalone
+  algebraic horizon-factorization and inequality bridge: the Carter quartic
+  factorization (\texttt{horizon\_factorization}), inner-horizon displacement
+  and slope positivity (\texttt{at\_inner}, \texttt{inner\_slope\_pos}),
+  threshold equivalences (\texttt{below\_half}, \texttt{above\_half},
+  \texttt{gap\_below\_of\_mode}), and the exact rational slab separation
+  (\texttt{slab\_margins}). It compiles with \texttt{0 sorry},
+  \texttt{0 native\_decide}, and standard axioms only.
+\item \texttt{verify\_knds\_scc.py} (Python~3 standard library only, directed
+  outward rounding on the \(2^{-120}\) dyadic grid) certifies the coupled angular
+  Temple/Hellmann--Feynman bounds, Heun Frobenius recurrences, infinite-tail
+  induction inequalities, interior transmission Wronskians, and all coarse and
+  fine enclosures.
+\end{itemize}
+
+The default run (\texttt{python3 -I -S verify\_knds\_scc.py}, exterior match 8,
+series order 18) and the independent alternative replay (\texttt{--alt}, match 10,
+order 24) both print \texttt{PASS} and exit~0. The negative-control suite
+(\texttt{--mutate}) corrupts the frequency sign brackets, coarse and fine slab
+inequalities, coarse and fine crossing spin faces, and the secant window; every
+corrupted claim is rejected and the script exits~1. Full transcripts and SHA-256
+checksums are recorded in \texttt{VERIFY.md}.
+
+The fixed-point interval arithmetic and chart Frobenius recurrence build on the
+Reissner--Nordstr\"om--de Sitter certificate~\cite{scc}, while the coupled
+frequency-dependent angular eigenvalue treatment parallels the rotating
+Kerr--de Sitter dipole enclosure~\cite{kds}.
+
+\begin{thebibliography}{9}
+\bibitem{ddsg} A.~Davey, O.~J.~C.~Dias and D.~Sola~Gil,
+Strong cosmic censorship in Kerr--Newman--de Sitter,
+\emph{arXiv:2404.03724} (2024).
+\url{https://arxiv.org/abs/2404.03724}.
+\bibitem{scc} D.~Garman,
+Scalar strong cosmic censorship certificate for Reissner--Nordstr\"om--de Sitter,
+Zenodo (2026).
+\url{https://doi.org/10.5281/zenodo.24678343}.
+\bibitem{kds} D.~Garman,
+Rotating Kerr--de Sitter scalar dipole quasinormal modes: certified rotational
+split and damping enclosures,
+\emph{solved-conjectures} (2026).
+\url{https://github.com/idirectships/solved-conjectures}.
+\end{thebibliography}
+\end{document}
