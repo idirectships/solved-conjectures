@@ -1,0 +1,541 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,hyperref}
+\emergencystretch=1.5em
+\hypersetup{hidelinks,pdfauthor={Drew Garman},pdftitle={An Asymptotic Upper Bound of 2.917307 for Erdos Problem \#170 (Sparse Rulers / Restricted Difference Bases)}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\title{An Asymptotic Upper Bound of \(2.917307\) for Erd\H{o}s Problem~\#170\\ (Sparse Rulers / Restricted Difference Bases)}
+\author{Drew Garman\\ \small BeaconLight Research}
+\date{November 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let \(F(N)\) denote the least cardinality of a restricted difference basis
+(sparse ruler) \(A \subset \{0,1,\ldots,N\}\) such that every integer
+\(d \in \{0,1,\ldots,N\}\) is expressible as \(a - b\) with \(a,b \in A\).
+We prove the asymptotic upper bound
+\[
+  \limsup_{N\to\infty}\frac{F(N)^2}{N}
+  \le C
+  = \frac{149366098869817523990409}{51200000000000000000000}
+  \approx 2.917306618551123,
+\]
+and hence \(100000\,F(N)^2 \le 291731\,N\) for all sufficiently large integer
+spans \(N\). This improves upon both the 63-year Wichmann barrier of~\(3\) and
+the recent \(73/25 = 2.920\) bound (as well as its \(2.91816333\ldots\)
+finer-grid estimate). The improvement comes from an asymmetric parabolic
+baseline (\(a = 161/128\), \(R = 225/64\)) paired with a piecewise-affine
+partner density certified by \(2{,}700\) exact integer Bernstein inequalities,
+transferred via uniform finite-field Chernoff sampling, a simultaneous subspace
+hyperplane cover, synchronized-carry cyclic folding, and a deterministic
+cyclic-digit and patch lift covering every span. A zero-dependency Python
+verifier (\texttt{verify\_erdos\_170.py}) checks all \(2{,}700\) Bernstein
+coefficients, an independent exact quadratic minimization (minimum witness
+surplus \(78055007 / 13686272000000000\)), the universal carry and patch
+identities, and direct difference coverage across \(54\) concrete spans. A
+standalone Lean~4.36.0 file (\texttt{Challenge/Basic.lean}) compiles with
+\texttt{0 sorry} and \texttt{0 native\_decide}, mechanically checking the two
+exact rational threshold comparisons while stating \texttt{FamilyStatement} as a
+standalone target proposition.
+\end{abstract}
+
+\section{Main theorem and scope}
+
+For a positive integer \(N\), a \emph{restricted difference basis} (or
+\emph{sparse ruler}) of span \(N\) is a subset \(A \subset \{0,1,\ldots,N\}\)
+such that \(\{a - b : a, b \in A,\ a \ge b\} = \{0,1,\ldots,N\}\). Let
+\(F(N)\) be the minimum cardinality of such a set. Erd\H{o}s Problem~\#170 asks
+for the asymptotic constant \(\lim_{N\to\infty} F(N)^2 / N\), whose existence
+was established by R\'edei and R\'enyi~\cite{redei-renyi}. Leech~\cite{leech}
+and Wichmann~\cite{wichmann} constructed explicit rulers showing
+\(F(N)^2/N \le 3 + o(1)\), a barrier that stood for over six decades until
+recent finite-field and cyclic-folding constructions~\cite{anon2026,eriksson2026}
+broke below~\(3\), achieving \(73/25 = 2.920\) (with an \(M=120\) certificate
+giving \(2.91956816\ldots\) and a reported \(M=240\) estimate of
+\(2.91816333\ldots\)).
+
+\begin{theorem}\label{thm:main}
+Let
+\[
+  C = \frac{149366098869817523990409}{51200000000000000000000}
+    = 2.917306618551123\ldots.
+\]
+Then
+\[
+  \limsup_{N\to\infty}\frac{F(N)^2}{N} \le C.
+\]
+In particular, since \(C < 291731/100000 < 73/25\), we have
+\[
+  100000\,F(N)^2 \le 291731\,N
+\]
+for all sufficiently large integer spans \(N\). Moreover, there is an explicit
+deterministic family \((A'_N)_{N \ge 1}\) of complete restricted difference
+bases with \(\limsup_{N\to\infty} |A'_N|^2/N \le C\), and its cardinality-padded
+variant \((A_N)_{N \ge 1}\) satisfies \(\lim_{N\to\infty} |A_N|^2/N = C\).
+\end{theorem}
+
+\begin{table}[htbp]
+\centering
+\caption{Comparison of asymptotic upper bounds on \(\limsup_{N\to\infty} F(N)^2/N\).}
+\label{tab:comparison}
+\begin{tabular}{@{}llr@{}}
+\toprule
+Construction & Basis / mesh & Upper bound\\
+\midrule
+Wichmann (1963)~\cite{wichmann} & Explicit interval blocks & \(3.00000000\ldots\)\\
+Eriksson (2026)~\cite{eriksson2026} & Certified \(M = 120\) & \(2.91956816\ldots\)\\
+Eriksson (2026)~\cite{eriksson2026} & Reported \(M = 240\) estimate & \(2.91816333\ldots\)\\
+\textbf{This work} & \textbf{Certified \(M = 256\), \(J = 322\)} & \(\mathbf{2.91730661\ldots}\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Scope.}
+Theorem~\ref{thm:main} is an asymptotic upper bound: no effective onset \(N_0\)
+for the inequality \(100000\,F(N)^2 \le 291731\,N\) is asserted, and the exact
+extremal constant \(\lim_{N\to\infty} F(N)^2/N\) remains open. The direct
+difference enumeration in \texttt{verify\_erdos\_170.py} verifies coverage of
+the Section~\ref{sec:lift} lift across \(54\) concrete spans (where the smallest
+observed ratio \(|A_N|^2/N\) is \(4\), attained at \(N=1\)); the asymptotic
+density bound relies on the existence of arbitrarily large templates from
+Sections~\ref{sec:sampling}--\ref{sec:fold}.
+
+\section{A finite certificate on a continuous interval}\label{sec:cert}
+
+Set \(M = 256\), \(J = 322\), \(H = 2J + M = 900\), \(a = J/M = 161/128\),
+\(R = H/M = 225/64\), and \(S = 10^9\). Let \(I = [a, R)\). The certificate
+file \texttt{weights.txt} stores \(H + 2 = 902\) nonnegative knot integers,
+representing a piecewise-affine function \(f : [0, R) \to [0, \infty)\) on the
+uniform mesh of step \(1/M\) with two consecutive knots at \(a\) (one on each
+side of the jump discontinuity at \(a\)). We use the right-hand limit at \(a\)
+and extend \(f\) by zero outside \([0, R)\). Let the point mass at the origin
+be \(c = 544768043/S\), and define the total partner mass
+\[
+  K = c + \int_0^R f(t)\,dt = \frac{325437316041}{256000000000},
+\]
+where exact trapezoidal integration over the \(900\) affine cells gives
+\(\int_0^R f(t)\,dt = 185976697033/256000000000\).
+
+\begin{proposition}[Continuous witness certificate]\label{prop:cert}
+For every \(x \in [0, R)\), the witness density
+\[
+  W(x) = f(x) + c\,1_I(x) + \int_0^R f(t)\big\{1_I(t+x) + 1_I(t-x)\big\}\,dt
+\]
+satisfies
+\[
+  W(x) \ge 1 + \lambda, \qquad \lambda = \frac{2617}{512000000000},
+\]
+and the associated squared cost equals
+\[
+  C = \frac{(1 + R - a + K)^2}{2R}
+    = \frac{149366098869817523990409}{51200000000000000000000}.
+\]
+\end{proposition}
+
+\begin{proof}
+Let \(P(s) = \int_{-\infty}^s f(t)\,dt\). The integral term in \(W(x)\) equals
+\[
+  P(R-x) - P(a-x) + P(R+x) - P(a+x).
+\]
+Since \(a = J/M\) and \(R = H/M\) are mesh points, each of the four arguments
+crosses a knot of \(f\) only when \(x\) is a mesh point \(i/M\). Consequently,
+\(W\) is a polynomial of degree at most~\(2\) on every open cell
+\((i/M, (i+1)/M)\). Taking the one-sided limits \(W_0, W_1\) at the endpoints
+of a cell and the midpoint value \(W_{1/2}\), the degree-\(2\) Bernstein
+coefficients on \([0,1]\) are
+\[
+  b_0 = W_0, \qquad
+  b_1 = 2W_{1/2} - \frac{W_0 + W_1}{2}, \qquad
+  b_2 = W_1.
+\]
+Because the Bernstein basis polynomials \((1-u)^2\), \(2u(1-u)\), and \(u^2\)
+are nonnegative and sum identically to~\(1\) on \([0,1]\), we have
+\(W(x) \ge \min(b_0, b_1, b_2)\) throughout the closed cell (and at the jump
+\(x = a\) by right-continuity).
+
+Multiplying by \(16MS = 4{,}096{,}000{,}000{,}000\) clears all denominators.
+Exhaustive exact integer evaluation across all \(H = 900\) cells
+(\(2{,}700\) Bernstein coefficients) in \texttt{verify\_erdos\_170.py} gives a
+minimum scaled coefficient of
+\[
+  4{,}096{,}000{,}020{,}936 > 4{,}096{,}000{,}000{,}000 = 16MS,
+\]
+with exact surplus \(20936 / (16MS) = 2617 / 512000000000 = \lambda\).
+
+As an independent check, \texttt{verify\_erdos\_170.py} parses the two
+continuous knot runs \([0,a]\) and \([a,R]\) separately, sums exact half-cell
+trapezoids whose translated heights fall in \(I\), verifies all \(2{,}700\)
+Bernstein coefficients against the prefix-integral computation, and minimizes
+each cell's quadratic directly over its endpoints and any interior vertex. This
+independent exact minimization yields the global minimum witness surplus
+\[
+  \inf_{0 \le x < R} \big(W(x) - 1\big)
+  = \frac{78055007}{13686272000000000} > \lambda.
+\]
+Finally, substituting \(R - a = (H-J)/M = 578/256\) and \(K\) into
+\((1 + R - a + K)^2/(2R)\) yields \(C\) exactly.
+\end{proof}
+
+The certificate in \texttt{weights.txt} was discovered via a simplex linear
+program (\texttt{search\_weights.cpp}) minimizing \(c + \int_0^R f\) subject to
+the \(2{,}700\) Bernstein inequalities and nonnegativity of the knots; only
+exact primal feasibility and the exact rational cost enter the proof.
+
+\section{A labeled near-cover with cost \(C\)}\label{sec:sampling}
+
+Write \([n] = \{0,\ldots,n-1\}\). Let \(q\) tend to infinity through primes and
+choose a prime \(p\) with \(q^8 < p < 2q^8\) by Bertrand's postulate. Set
+\(k = \lceil p/M \rceil\), \(P_0 = Mk\), \(n = Hk\), \(s = Jk\), and
+\(\ell = \lfloor \sqrt{p} \rfloor\). In \([n] \times \mathbb{F}_p\), define the
+parabolic baseline
+\[
+  B = (\{0\} \times \mathbb{F}_p) \cup \{(j, j^2) : s \le j < n\}.
+\]
+Call a target \((d, \alpha) \in [n] \times \mathbb{F}_p\) \emph{interior} if
+\(\ell \le d \le n - \ell\) and \(p \nmid d\). The fraction of non-interior
+targets among all \(np\) targets is \(O(\ell/n + 1/p)\).
+
+\paragraph{Baseline-to-baseline pairs.}
+If \(d \ge s\), then \((d, d^2) - (0, d^2 - \alpha) = (d, \alpha)\). If
+\(d < s\), then there are \(n - s - d \ge Mk \ge p\) consecutive integers \(j\)
+with both \(j\) and \(j - d\) in \([s, n)\); since \(p \nmid d\), the
+difference \((j, j^2) - (j-d, (j-d)^2) = (d, 2jd - d^2)\) attains every residue
+\(\alpha \in \mathbb{F}_p\). In both cases the two baseline marks have distinct
+heights.
+
+\paragraph{Partner mass and uniform constants.}
+Assign each candidate position \(y = (u, z) \in [n] \times \mathbb{F}_p\) the
+weight
+\[
+  w(y) = f(u/P_0) + \frac{cp}{\ell}\,1_{[0,\ell)}(u).
+\]
+From the stored knots in \texttt{weights.txt}, we have
+\(\sup f = 455232024/S < 1\) and total variation of the zero extension
+\(\mathrm{TV}(f) = 1545117606/S < 2\) (summing absolute successive knot
+differences, including the jump at \(a\), plus both exterior jumps to zero).
+On any union of consecutive grid cells, the left-Riemann-sum error for
+\(P_0 \int f\) is at most \(\mathrm{TV}(f) < 2\). Since \(0 \le P_0 - p \le 255\)
+and \(\int_0^R f < 1\), the total sampling weight \(T = \sum_y w(y)\) satisfies
+\[
+  T \le p\Big(P_0 \int_0^R f + 2\Big) + c p^2 \le K p^2 + 257 p.
+\]
+
+For each interior target \((d, \alpha)\), let \(E(d,\alpha)\) be the set of
+positions \(y\) such that \(b - y = (d,\alpha)\) or \(y - b = (d,\alpha)\) for
+some \(b \in B\). Take \(p \ge 2048\), so \(n = R P_0 < 4p\). Counting the
+contributions to \(\sum_{y \in E(d,\alpha)} w(y)\):
+\begin{itemize}
+\item The zero fiber \(\{0\} \times \mathbb{F}_p\) exposes all \(p\) positions
+  at height \(u = d\), contributing ordinary weight \(p f(d/P_0)\).
+\item The two arc orientations expose one position at each height \(u\) with
+  \(u + d \in [s, n)\) or \(u - d \in [s, n)\), respectively. Since the arc
+  cutoffs and their translates are grid-aligned, their ordinary weights sum to
+  at least \(P_0 \int_0^R f(t)\{1_I(t+d/P_0) + 1_I(t-d/P_0)\}\,dt - 4\), with
+  \(P_0 \ge p\).
+\item A position repeated between the two arc lists satisfies
+  \(4ud \equiv 2\alpha \pmod{p}\). Since \(p \nmid d\) and \(n < 4p\), there
+  are at most \(4\) such heights; the zero-fiber list intersects each arc list
+  in at most one position at height \(d\). Removing these at most \(6\)
+  ordinary-weight duplicates costs at most \(6\sup f < 6\).
+\item If \(d \ge s\), then \(u + d \in [s, n)\) for every \(0 \le u < \ell\)
+  (using \(d \le n - \ell\)). Counting the extra atom weight \(cp/\ell\) once
+  per height contributes \(cp\).
+\end{itemize}
+Combining these four bounds with Proposition~\ref{prop:cert} gives, uniformly
+over all interior targets \((d,\alpha)\),
+\[
+  \sum_{y \in E(d,\alpha)} w(y) \ge p\,W(d/P_0) - 10 \ge p(1 + \lambda) - 10.
+\]
+
+\paragraph{Single sample via Chernoff and union bounds.}
+Draw \(L = \lceil Kpq \rceil\) positions independently with probabilities
+proportional to \(w(y)\). For each fixed interior target, keep a draw when it
+witnesses an unused baseline and assign one such baseline. Before \(q + 1\)
+successes, at most \(q\) baselines have been used; each used baseline can
+exclude at most two positions, each of weight at most \(1 + p/\ell\) (since
+\(c < 1\)). Set
+\[
+  \epsilon = \frac{\lambda}{2} = \frac{2617}{1024000000000}.
+\]
+Take \(q\) sufficiently large that
+\begin{equation}\label{eq:q-thresh}
+  \frac{10 + 2q}{p} + \frac{2q}{\ell} + \frac{257(1+\epsilon)}{Kp} \le \epsilon,
+\end{equation}
+which holds uniformly for \(q^8 < p < 2q^8\) because \(\ell = \lfloor \sqrt{p} \rfloor \ge q^4\).
+Subtracting the excluded weight and applying~\eqref{eq:q-thresh} yields
+\[
+  p(1+\lambda) - 10 - 2q\Big(1 + \frac{p}{\ell}\Big)
+  \ge (1+\epsilon)\Big(p + \frac{257}{K}\Big),
+\]
+so dividing by \(T \le Kp^2 + 257p\) shows that before \(q+1\) successes, each
+trial succeeds with conditional probability at least \(\rho = (1+\epsilon)/(Kp)\).
+
+Coupling each trial with an independent \(\mathrm{Unif}[0,1]\) variable shows
+that failing to reach \(q+1\) successes implies \(X \le q\) for
+\(X \sim \mathrm{Bin}(L, \rho)\). Its mean satisfies
+\(\mu = L\rho \ge (1+\epsilon)q\). With \(\delta = \epsilon/(1+\epsilon)\), we
+have \(q \le (1-\delta)\mu\), and the multiplicative Chernoff bound gives
+\[
+  \Pr(X \le q) \le \exp\!\left(-\frac{\delta^2\mu}{2}\right)
+  \le \exp\!\left(-\frac{\epsilon^2 q}{2(1+\epsilon)}\right).
+\]
+There are at most \(np < 4p^2 < 16q^{16}\) interior targets. By the union
+bound, the probability that any interior target fails is at most
+\[
+  16q^{16}\exp\!\left(-\frac{\epsilon^2 q}{2(1+\epsilon)}\right) < 1
+  \qquad\text{once}\qquad
+  \frac{\epsilon^2 q}{2(1+\epsilon)} > \log 16 + 16\log q.
+\]
+Hence for all sufficiently large primes \(q\), a single sample succeeds
+simultaneously for all interior targets, assigning to each interior target a
+matching of \(q+1\) pairs in \(B \times [L]\). Because a baseline and a draw
+index determine the positively oriented target uniquely, distinct matchings are
+edge-disjoint.
+
+\begin{lemma}[Simultaneous subspace cover]\label{lem:subspace}
+Given any finite nonempty collection of \(m\) edge-disjoint matchings of size
+\(q+1\) in \(B \times [L]\), there exist a finite-dimensional \(\mathbb{F}_q\)-vector
+space \(V\) of dimension \(2h\), \(h\)-dimensional subspaces \(P_b \subset V\)
+(\(b \in B\)), and \((h-1)\)-dimensional subspaces \(U_y \subset V\)
+(\(y \in [L]\)) such that \(P_b + P_{b'} = V\) for all \(b \ne b'\) and
+\(\bigcup_{(b,y) \in D} (P_b + U_y) = V\) for every matching \(D\).
+\end{lemma}
+
+\begin{proof}
+Choose a finite extension \(K_0/\mathbb{F}_q\) with \(|K_0| > |B| + 1\) and
+pick \(\beta \in K_0 \setminus \mathbb{F}_q\). The \(\mathbb{F}_q\)-plane
+\(\Pi = \{(x+\beta z, z) : x,z \in \mathbb{F}_q\} \subset K_0^2\) has
+\(q+1\) distinct finite \(K_0\)-slopes on its \(\mathbb{F}_q\)-lines. In each
+slot \(i \in \{1,\ldots,m\}\) (corresponding to the \(i\)-th matching), assign
+these \(q+1\) slopes bijectively to the \(q+1\) matched baselines, and assign
+all remaining baselines unused, mutually distinct slopes \(s_{bi} \in K_0\).
+
+Choose a further finite extension \(E/K_0\) with a generator \(\gamma\) of
+degree exceeding \(|B| + 1\), and set \(W = (E^2)^m\) over \(\mathbb{F}_q\),
+so \(\dim_{\mathbb{F}_q} W = 2h\) with \(h = m[E:\mathbb{F}_q]\). Define the
+\(h\)-space \(D_b \subset W\) as the direct sum of the slope graphs
+\(z_i = s_{bi} x_i\). Since \(s_{bi} \ne s_{b'i}\) for \(b \ne b'\), distinct
+\(D_b\) intersect only at zero.
+
+For each \(y \in [L]\) and slot \(i\), let \(t_i\) be the slope of \(y\)'s
+matched baseline in slot \(i\) (or an unused slope if \(y\) is unmatched), and
+let \((u_i, t_i u_i)\) generate the corresponding \(\mathbb{F}_q\)-line of
+\(\Pi\) (or set \(u_i = 1\) if unmatched). For the distinct nonzero differences
+\(v = s_{bi} - t_i\), the rational functions \(1\) and \(X/(X-v)\) are linearly
+independent over \(K_0\) (by their distinct poles with nonzero residues);
+clearing denominators gives degree at most \(|B| < [E:K_0]\), so evaluation at
+\(\gamma\) preserves independence. Thus there exists an \(\mathbb{F}_q\)-linear
+functional \(f_i : E \to \mathbb{F}_q\) with \(f_i(1) = 1\) and
+\(f_i(\gamma/(\gamma-v)) = 0\) for all such \(v\).
+
+Define the \((h+1)\)-space \(D'_y \subset W\) by freely choosing
+\(x_1,\ldots,x_m \in E\) and a single shared \(e \in \mathbb{F}_q\), and setting
+\[
+  z_i = t_i x_i + \gamma\big(x_i - u_i f_i(x_i/u_i) + e u_i\big).
+\]
+For a matched edge \((b,y)\) in slot \(i\), membership in \(D_b\) sets
+\(z_i = t_i x_i\), so dividing by \(\gamma u_i\) and applying \(f_i\) forces
+\(e = 0\) and \(x_i/u_i \in \mathbb{F}_q\). In every other slot \(j \ne i\),
+edge-disjointness gives \(v = s_{bj} - t_j \ne 0\), whence
+\(x_j/u_j = [\gamma/(\gamma-v)] f_j(x_j/u_j)\); applying \(f_j\) forces
+\(x_j = 0\). Hence \(D_b \cap D'_y\) is precisely the designated
+\(\mathbb{F}_q\)-line in slot \(i\).
+
+Set \(V = W^*\), \(P_b = D_b^\perp\), and \(U_y = (D'_y)^\perp\). Pairwise
+trivial intersection of \(D_b\) gives \(P_b + P_{b'} = V\). For each matching
+\(D\), the lines \(D_b \cap D'_y\) exhaust the \(q+1\) lines of a
+\(2\)-dimensional \(\mathbb{F}_q\)-plane, so every functional in \(V\)
+annihilates at least one of them, yielding
+\(\bigcup_{(b,y)\in D}(P_b + U_y) = V\) via \((D_b \cap D'_y)^\perp = P_b + U_y\).
+\end{proof}
+
+Attaching \(P_b\) to each baseline \(b \in B\) at parity \(0 \in \mathbb{Z}/2\)
+and \(U_y\) to each draw index \(y \in [L]\) at parity \(1 \in \mathbb{Z}/2\)
+produces a labeled set in \([n] \times G\), where
+\(G = \mathbb{F}_p \times \mathbb{Z}/2 \times V\), that measures every interior
+target at all even and odd labels (except an \(o(1)\) fraction of heights) with
+normalized cardinality
+\[
+  \frac{(p + n - s)q^h + L q^{h-1}}{\sqrt{2np\,q^{2h}}}
+  = \frac{1 + R - a + K}{\sqrt{2R}} + o(1)
+  = \sqrt{C} + o(1).
+\]
+
+\section{Removing cyclic coordinates by synchronized carries}\label{sec:fold}
+
+For any prime \(u\), put \(b = u(u-1)\). Using Chinese Remainder Theorem
+coordinates \((i \bmod (u-1),\ z \bmod u)\), start with \(\{(i, g^i) : 0 \le i < u-1\}\)
+for a primitive root \(g\) modulo \(u\), and adjoin an explicit axis basis of
+size \(O(\sqrt{u})\) on each coordinate (for modulus \(l\) with
+\(v = \lceil\sqrt{l}\rceil\), take \(0,\ldots,v-1\) and the multiples of \(v\)
+up to \(\lceil l/v\rceil v\) reduced modulo \(l\)). This yields an explicit
+cyclic difference basis \(D \subset [0, b)\) with \(|D|/\sqrt{b} \to 1\) as
+\(u \to \infty\).
+
+\begin{lemma}[One-coordinate carry fold]\label{lem:fold}
+Suppose a subset of \([n] \times G' \times \mathbb{Z}/g\) (\(g \ge 2\))
+measures all but a fraction \(\delta\) of the \(n|G'|g\) targets using exact
+nonnegative height differences, with normalized size \(M_0\). For any
+\(0 < \eta < 1\), there is a subset of \([n'] \times G'\) with \(n' \ge 2n\),
+normalized size at most \((1+\eta)M_0\), and exceptional fraction at most
+\(\delta + \eta + 1/n\).
+\end{lemma}
+
+\begin{proof}
+Set \(k_1 = \lceil \log(1/\eta)/\log(16/15) \rceil\) and choose a prime \(u\)
+with \(b = u(u-1) \ge 16\) large enough that \((|D|/\sqrt{b})^{k_1} \le 1+\eta\).
+Under a uniform random rotation of \(D\) modulo \(b\), for each
+\(1 \le r < \lfloor b/4 \rfloor\), fixed cyclic witnesses for \(r\) and
+\(r+1\) both avoid wraparound (producing positive integer differences) with
+probability at least \(1 - (2r+1)/b \ge 1/2\). The expected number of such
+\emph{good digits} is at least \((\lfloor b/4 \rfloor - 1)/2 \ge b/16\), so
+some fixed rotation of \(D\) has at least \(b/16\) good digits.
+
+Put \(B_0 = b^{k_1}\) and let \(Y\) be the set of \(k_1\)-digit base-\(b\)
+integers with digits in the rotated \(D\). Replace each mark \((x, \alpha, z)\)
+(\(0 \le z < g\)) by \((xgB_0 + gy + z, \alpha)\) for all \(y \in Y\), giving
+new height count \(n' = ngB_0 \ge 2n\). To measure \(jgB_0 + gr + e\)
+(\(0 \le r < B_0\), \(0 \le e < g\)), the low-coordinate difference is
+\(e - c_0 g\) with \(c_0 \in \{0,1\}\). Proceeding through the digits \(r_i\)
+of \(r\), choose \(y_i, y'_i \in D\) realizing
+\[
+  y_i - y'_i = r_i + c_i - b c_{i+1}, \qquad c_{i+1} \in \{0,1\},
+\]
+using equal digits with outgoing carry \(1\) if \(r_i + c_i = b\). At any good
+digit \(r_i\), the outgoing carry is \(0\) for \emph{both} incoming carries
+\(c_i \in \{0,1\}\). Hence whenever \(r\) contains at least one good digit, the
+final carry \(C_r\) is independent of \(c_0\). At most a fraction
+\((15/16)^{k_1} \le \eta\) of words \(r\) lack a good digit. For each good
+\(r\), requesting the old target \((j + C_r, \alpha, e \bmod g)\) determines
+\(c_0\), after which the digit differences telescope to \(jgB_0 + gr + e\).
+Old exceptions contribute at most \(\delta\), and overflow (\(j + C_r \ge n\))
+contributes at most \(1/n\). The normalized size multiplies by
+\(|Y|/\sqrt{B_0} = (|D|/\sqrt{b})^{k_1} \le 1 + \eta\).
+\end{proof}
+
+Applying Lemma~\ref{lem:fold} sequentially to all \(L_0 = 2h + 2\) cyclic
+coordinates of \(G = \mathbb{F}_p \times \mathbb{Z}/2 \times V\) with
+\(\eta = 1/(q(L_0+1))\) multiplies the normalized size by at most
+\((1+\eta)^{L_0} \le e^{1/q}\) and adds at most \(1/q + 2/n\) to the
+exceptional fraction (since \(n\) at least doubles at each fold). Adjoining
+\(0\) and \(t-1\) costs at most two marks. Consequently, for arbitrarily large
+\(t\), there exist integer templates \(B \subset [0, t)\) containing \(0\) and
+\(t-1\) such that
+\begin{equation}\label{eq:templates}
+  \frac{|B|}{\sqrt{t}} \le \sqrt{C} + o(1), \qquad
+  \frac{h_t}{t} = o(1), \qquad
+  h_t = \big|[0,t) \setminus (B - B)\big|.
+\end{equation}
+
+\section{Deterministic lift to every integer span}\label{sec:lift}
+
+Given any integer span \(N \ge 1\), enumerate widths
+\(t \le \lfloor \log_2(N+1) \rfloor\) (starting at \(t=2\) when \(N \ge 3\),
+and \(t=1\) for \(N=1,2\)). For each width \(t\), take the largest prime \(p\)
+such that \(tv \le N + 1\) where \(v = p(p-1)\), skipping infeasible widths.
+Enumerate masks \(B \subset [0, t)\) containing both \(0\) and \(t-1\), and
+form the product marks \(\{jv + x : j \in B,\ x \in D_p\}\), where \(D_p\) is
+the explicit CRT cyclic difference basis modulo \(v\).
+
+For \(0 \le j < t-1\), call the ordinary band \([jv, (j+1)v - 1]\)
+\emph{good} if both \(j\) and \(j+1\) lie in \(B - B\), and \emph{bad}
+otherwise (for \(t > 1\), skip masks with no good ordinary band). Let \(b_0\)
+be the number of bad ordinary bands. Form the \emph{patch list} consisting of
+all bad ordinary bands together with the terminal interval \([(t-1)v, N]\); let
+\(W\) be the total number of integers in the patch list and
+\(l = \lceil \sqrt{W} \rceil\). Adjoin the shared lower marks \([0, l-1]\),
+partition each patch interval into consecutive cells of at most \(l\) integers,
+and adjoin the right endpoint of every cell.
+
+\paragraph{Universal finite coverage.}
+In any good band, write \(d = jv + r\) with \(0 \le r < v\). A cyclic witness
+in \(D_p\) has integer difference \(r - cv\) for some \(c \in \{0,1\}\), and
+choosing a coarse witness in \(B\) for \(j+c\) yields product difference
+\((j+c)v + (r - cv) = d\). In any patched cell \([b, b+s-1]\) (\(s \le l\)),
+every \(d = b + i\) (\(0 \le i < s\)) is realized as \((b+s-1) - (s-1-i)\)
+using the cell's right endpoint and a shared lower mark in \([0, l-1]\). Every
+mark lies in \([0, N]\), and both \(0\) and \(N\) are covered.
+
+The cardinality of this candidate ruler is bounded by the deterministic score
+\[
+  T_N(t, B) = |B|\,|D_p| + 2\lceil\sqrt{W}\rceil + b_0 + 1,
+\]
+since the \(b_0 + 1\) patch intervals split into at most \(W/l + b_0 + 1\)
+cells. Let \(A'_N\) be the first candidate minimizing \(T_N(t, B)\) (at most
+\(2(N+1)\) masks are inspected; \(t=2, B=\{0,1\}\) is always feasible for
+\(N \ge 3\)).
+
+\paragraph{Proof of Theorem~\ref{thm:main}.}
+Fix any template \((t, B)\) from~\eqref{eq:templates} having at least one good
+band. For all sufficiently large \(N\), this template participates in the
+minimization. By the prime number theorem, \(p \sim \sqrt{N/t}\), so
+\(v/N \to 1/t\), \(|D_p|/\sqrt{N} \to 1/\sqrt{t}\), and the terminal patch
+width divided by \(N\) tends to \(1/t\). Each missing coarse difference spoils
+at most two ordinary bands, so \(b_0 \le 2h_t\) and
+\(W/N \to (b_0 + 1)/t \le (2h_t + 1)/t\). Minimizing \(T_N\) therefore gives
+\[
+  \limsup_{N\to\infty} \frac{|A'_N|}{\sqrt{N}}
+  \le \frac{|B|}{\sqrt{t}} + 2\sqrt{\frac{2h_t + 1}{t}}.
+\]
+Letting the fixed template width \(t \to \infty\) along the sequence
+in~\eqref{eq:templates} gives \(\limsup_{N\to\infty} |A'_N|/\sqrt{N} \le \sqrt{C}\).
+Since \(F(N) \le |A'_N|\), squaring yields \(\limsup_{N\to\infty} F(N)^2/N \le C\).
+Padding \(A'_N\) with the least unused integers in \([0,N]\) up to cardinality
+\(\max(|A'_N|, \lfloor\sqrt{CN}\rfloor)\) produces \(A_N\) with
+\(\lim_{N\to\infty} |A_N|^2/N = C\).
+
+\section{Formalization, verification, and reproducibility}\label{sec:verify}
+
+The release contains two audited verification artifacts together with the
+stored integer certificate (\texttt{weights.txt}) and the optional discovery LP
+(\texttt{search\_weights.cpp}):
+\begin{itemize}
+\item \texttt{verify\_erdos\_170.py} (Python~3.10+ standard library only;
+  AST-checked to contain no floating-point literals and no inexact division
+  operators) verifies: (i)~the Bernstein change-of-basis identity; (ii)~all
+  \(2{,}700\) scaled Bernstein coefficients (minimum
+  \(4{,}096{,}000{,}020{,}936 > 4{,}096{,}000{,}000{,}000\)) and exact squared
+  cost \(C\); (iii)~an independent half-cell trapezoid and exact quadratic
+  minimization confirming minimum witness surplus
+  \(78055007/13686272000000000\); (iv)~the universal carry, fold-telescoping,
+  patch, and band-exhaustiveness identities; (v)~CRT cyclic difference coverage
+  for \(p \in \{2,3,5,7,11,17,31\}\); and (vi)~direct brute-force difference
+  coverage of \(A_N\) across \(54\) concrete spans
+  (\(1\text{--}26\), \(94\), \(997\text{--}1022\), \(65535\)).
+\item \texttt{Challenge/Basic.lean} (Lean~4.36.0) compiles cleanly with
+  \texttt{0 sorry} and \texttt{0 native\_decide}. Its two theorems,
+  \texttt{cost\_below\_eventual\_bound} and
+  \texttt{eventual\_bound\_below\_target}, use \texttt{decide} to check the
+  exact rational threshold comparisons \(C < 291731/100000\) and
+  \(291731/100000 < 73/25\). \texttt{FamilyStatement} is a standalone target
+  proposition whose completeness, limit, and asymptotic upper bound receive
+  their proofs in Sections~\ref{sec:cert}--\ref{sec:lift}.
+\end{itemize}
+
+Running \texttt{python3 -I -S verify\_erdos\_170.py} exits~0. Running the
+negative control \texttt{python3 -I -S verify\_erdos\_170.py --mutate} deletes
+the interior mark~\(1\) at span \(997\), triggering
+\texttt{FAIL: span 997, uncovered distance 678} and exit status~1. Full
+transcripts and SHA-256 checksums are recorded in \texttt{VERIFY.md}.
+
+\begin{thebibliography}{9}
+\bibitem{redei-renyi} L.~R\'edei and A.~R\'enyi,
+On the representation of the numbers \(1,2,\ldots,N\) by means of differences,
+\emph{Mat.\ Sb.\ (N.S.)} \textbf{24(66)} (1949), 385--389.
+\bibitem{leech} J.~Leech,
+On the representation of \(1,2,\ldots,n\) by differences,
+\emph{J.\ London Math.\ Soc.} \textbf{31} (1956), 160--169.
+\bibitem{wichmann} B.~Wichmann,
+A note on restricted difference bases,
+\emph{J.\ London Math.\ Soc.} \textbf{38} (1963), 465--466.
+\bibitem{anon2026} Anonymous,
+Breaking the Wichmann barrier for sparse rulers (Sections 2--3),
+\emph{AIRR Preprint ARR-2026-0M01J8552W9GAR5R} (2026).
+\url{https://airr.science/papers/ARR-2026-0M01J8552W9GAR5R/versions/v1/}.
+\bibitem{eriksson2026} H.~Eriksson,
+An improved upper bound for restricted difference bases (Theorem 2 and propositions),
+\emph{AIRR Preprint ARR-2026-2HF5FA61MH8CQVM7} (2026).
+\url{https://airr.science/papers/ARR-2026-2HF5FA61MH8CQVM7/versions/v1/}.
+\end{thebibliography}
+\end{document}
