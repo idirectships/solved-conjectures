@@ -1,0 +1,10 @@
+axisymmetric principal Morawetz coefficient: sharp extremal factor
+ell=3..5: 135 Bernstein leaves; ell>=6: orthant certificate
+ell=2, m=-2: order 10, 1 Bernstein leaves, C2>151
+ell=2, m=-1: order 10, 1 Bernstein leaves, C2>151
+ell=2, m=0: order 10, 1 Bernstein leaves, C2>151
+ell=2, m=1: order 10, 1 Bernstein leaves, C2>151
+ell=2, m=2: order 20, 13 Bernstein leaves, C2>1505725059/10000000
+all minimizing c>=0 lie in (3693/5000, 7387/10000)
+subextremal witness: c=92331/125000, M*omega=c+1/10^12, C2<1505725061/10000000
+PASS: 1505725059/10000000 < sharp floor < 1505725061/10000000 (exact rationals)
