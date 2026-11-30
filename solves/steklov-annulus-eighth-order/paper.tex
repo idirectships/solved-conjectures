@@ -1,0 +1,196 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{hidelinks,pdftitle={An Eighth-Order Steklov Spectral Gap on Eccentric Annuli},pdfauthor={Drew Garman}}
+\newtheorem{theorem}{Theorem}
+\title{An Eighth-Order Steklov Spectral Gap on Eccentric Annuli}
+\author{Drew Garman\\[3pt]\small BeaconLight Research\\\small iDirectShips Consulting}
+\date{November 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+At a distinguished radius of a circular hole in the unit disk, displacement of the hole by $e$ splits the third and fourth positive Steklov eigenvalues by $Ce^8+O(e^{10})$, where $671354<2^{28}C<671355$.
+The even and odd branches meet along an analytic curve of radii. The gap factors as $e^4$ times the squared radius difference from this curve times a positive analytic function.
+A zero of the leading radial coupling selects the exceptional radius.
+At $e=1/64$ we enclose a radius of exact multiplicity two and, separately, resolve a positive gap of order $10^{-18}$ at the exceptional radius. An infinite-dimensional Schur reduction supplies the proof, with outward-rounded dyadic intervals certifying its numerical inequalities.
+\end{abstract}
+\section*{Main result}
+Let $\Omega_{\rho,e}=B_1(0)\setminus\overline{B_\rho((e,0))}$, with $0<\rho<1$ and $|e|<1-\rho$. Use $\Delta u=0$ in the domain and $\partial_\nu u=\sigma u$ on \emph{both} circles, with the outward normal of the domain. Count multiplicities starting at $\sigma_0=0$. Put
+\[
+ x_*=\sqrt{(\sqrt{33}-1)/16},\qquad r_*=\frac{1-x_*}{1+x_*}=0.29487517\ldots .
+\]
+
+\begin{theorem} In a neighborhood of $(r_*,0)$ there are real analytic functions $r(s)$ and $H(\rho,s)>0$, with $r(0)=r_*$, such that
+\begin{equation}
+ \boxed{\quad \sigma_4-\sigma_3=e^4\,[\rho-r(e^2)]^2 H(\rho,e^2).\quad} \tag{1}\label{eq:1}
+\end{equation}
+For each sufficiently small $e\ne0$, the unique nearby hole radius giving equality $\sigma_3=\sigma_4$ is $r(e^2)$. The eigenspace there has dimension two, with one even and one odd eigenfunction under reflection across the line of centers. Write $\kappa=r'(0)$ and $H_*=H(r_*,0)$. On holding the physical hole radius fixed at $r_*$,
+\begin{equation}
+ \sigma_4(\Omega_{r_*,e})-\sigma_3(\Omega_{r_*,e})
+   = C e^8+O(e^{10}), \qquad C=H_*\kappa^2.
+ \tag{2}\label{eq:2}
+\end{equation}
+The coefficients satisfy the following strict bounds.
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Quantity & Certified enclosure \\
+\midrule
+$\kappa$ & $(1585576,1585577)/2^{28}$ \\
+$H_*$ & $(18350,18351)/2^8$ \\
+$C$ & $(671354,671355)/2^{28}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In particular, $C$ is the sharp limiting coefficient in \eqref{eq:2}. Equation \eqref{eq:1} also gives a sharp two-sided local inequality. For every $\eta>0$, shrinking the neighborhood permits the lower and upper factors $H_*-\eta$ and $H_*+\eta$. The quotient tends to $H_*$ along every approach with nonzero denominator.
+
+At the \emph{specified displacement} $e=1/64$, there exists a radius $\rho$ and an exactly double eigenvalue with
+\begin{equation}
+ \begin{gathered}\rho\in(79155335,79155336)/2^{28},\\
+ \sigma_3=\sigma_4\in(522334489,522334491)/2^{28}.\end{gathered}
+ \tag{3}\label{eq:3}
+\end{equation}
+At the same displacement, holding $\rho=r_*$ instead gives the strict bounds
+\begin{equation}
+ \frac{658029}{2^{76}}<\sigma_4-\sigma_3<\frac{658030}{2^{76}} .
+ \tag{3a}\label{eq:3a}
+\end{equation}
+The gap is about $8.709\times10^{-18}$. Both finite-displacement conclusions have direct certificates independent of the size of the neighborhood in \eqref{eq:1}.\end{theorem}
+
+\paragraph{Relation to earlier work.}
+Nigam discusses the moving-hole problem in a survey of computational spectral geometry~\cite{Nigam}.
+Ftouhi proves that the first positive Steklov eigenvalue is maximal for concentric spheres~\cite{Ftouhi}.
+Diao and Zhang prove strict decrease under displacement and simplicity off center. Their Proposition~7.3 gives quadratic splitting of the lowest doublet in the plane~\cite{DiaoZhang}.
+Here the concentric modes have angular degree two. Their coupling through the logarithmic radial mode vanishes at a distinguished radius, which raises the order of splitting there.
+
+\section{A flux pencil on two circles}
+
+Map the reference annulus $q<|z|<1$ into the unit disk by $z\mapsto (z+a)/(1+az)$, with $a$ real, and set $t=a^2$. The image of the inner circle has radius and center
+\begin{equation}
+ \rho=\frac{q(1-t)}{1-tq^2},\qquad e=\frac{a(1-q^2)}{1-tq^2}.
+ \tag{4}\label{eq:4}
+\end{equation}
+These follow by substituting the inverse map into $|z|=q$. The change $(q,a)\mapsto(\rho,e)$ is a local analytic diffeomorphism at $(r_*,0)$, with derivative $\operatorname{diag}(1,1-r_*^2)$ and determinant $1-r_*^2$.
+
+Use $d\theta$ as the measure on \emph{each} reference circle. Conformal invariance of planar Dirichlet energy leaves its boundary operator $D$ fixed. In the boundary trace norm the arclength density on circle $R\in\{1,q\}$ is $W_R=R(1-t)/|1+aR e^{i\theta}|^2$. Thus the pulled-back trace equation is $Df=\sigma W f$. The operator $D$ gives outward flux per unit angle, including the inner boundary's radius and normal sign.
+
+Write $s=(1,1)/\sqrt{2}$, $d=(1,-1)/\sqrt{2}$ in outer, inner order. On Fourier mode $j\ge1$, $D^{-1}$ in the ordered basis $s,d$ is
+\[
+ B_j=\frac1j\operatorname{diag}(T_j,T_j^{-1}),\qquad T_j=\frac{1+q^j}{1-q^j}.
+\]
+Indeed, in the log-radius coordinate the symmetric and antisymmetric harmonic extensions on a cylinder of length $L=\log(1/q)$ have flux multipliers $j\tanh(jL/2)$ and $j\coth(jL/2)$. On angular mode zero the common constant is the kernel, and the linear log-radius solution gives inverse multiplier $B_0=L/2$ in direction $d$.
+
+Let $P$ project orthogonally onto the complement of the common constant, and let $B=D^\dagger$ on that space. For positive eigenvalues the flux $p=Df$ satisfies the bounded self-adjoint pencil
+\begin{equation}
+ [P(1-t)W^{-1}P-zB]p=0,\qquad z=(1-t)\sigma.
+ \tag{5}\label{eq:5}
+\end{equation}
+Conversely $f=W^{-1}p/\sigma$ has $Pf=Bp$, hence $Df=p$. The first term in \eqref{eq:5} is coercive for real $|a|<1$, and $B$ is positive, injective and compact on the flux space. Conjugation by the inverse square root of the first term reduces the count of positive eigenvalues below $z>0$ to the negative inertia of \eqref{eq:5}, by the compact self-adjoint spectral theorem.
+
+On circle $R$, $(1-t)W_R^{-1}=1/R+tR+2a\cos\theta$. Consequently the odd sector, in the orthonormal sine basis $j\ge1$, is block tridiagonal with neighboring blocks $aI$ and diagonal blocks
+\begin{equation}
+ \begin{gathered}K_j=
+ \begin{pmatrix}h-zT_j/j& b\\ b&h-z/(jT_j)\end{pmatrix},
+ \\ h=\frac{1+1/q+t(1+q)}2,\quad b=\frac{1-1/q+t(1-q)}2 .\end{gathered}
+ \tag{6}\label{eq:6}
+\end{equation}
+The even sector in normalized cosines has the same blocks, plus the scalar $k_0=h-zL/2$ at mode zero. Its coupling to mode one is $\sqrt{2}\,a d$. Hereafter $s,d$ used as subscripts denote the two coordinates in \eqref{eq:6}. The factor $\sqrt2$ follows from the differing $L^2$ norms of $1$ and $\cos\theta$.
+
+\section{A two-dimensional reduction with the whole Fourier tail}
+
+Let $R_{33}$ be the first diagonal block of the inverse odd tail starting at $j=3$. For $z>0$ a lower form bound for that tail, or any deeper tail, is
+\begin{equation}
+ 1-2|a|-zT_3/3.
+ \tag{7}\label{eq:7}
+\end{equation}
+Indeed $1/R+tR\ge1$, the two shifts have total norm at most $2|a|$, and $T_j/j$ decreases. At the base point used below the bound is strictly positive. All these operators depend analytically in norm near that point. For the diagonal coefficients this follows, for example, by using a complex $q$-disk with $|q|\le q_{\max}<1$, where the rational expressions in $q^j$ are uniformly bounded. The local inverse is analytic by the norm-convergent Neumann series. Conjugation of mode $j$ by $(-1)^j$ takes $a$ to $-a$, so $R_{33}$ is analytic in $t$ at zero.
+
+Eliminate mode one and the tail in the odd pencil. With $M=K_1^{-1}$, define
+\begin{equation}
+ \begin{gathered} E=K_2-tM-tR_{33},\qquad
+ u=(1,-E_{sd}/E_{dd})^T,\\
+ F=E_{ss}-E_{sd}^2/E_{dd},\qquad G=d^T M u.\end{gathered}
+ \tag{8}\label{eq:8}
+\end{equation}
+The retained coordinate is $p_{2,s}=1$. The reconstructed mode-two vector is $u$, and $p_1=-aMu$. The odd eigenvalue equation is $F=0$. With the eliminated coordinates reconstructed as $p$, one has $F_z=-\langle p,Bp\rangle<0$. To see this, differentiate the quadratic form on the reconstructed vector. Its residual vanishes on the eliminated coordinates, and its retained coordinate is fixed.
+
+In the even problem retain the radial coordinate as well. Exact elimination gives the symmetric matrix
+\begin{equation}
+ \begin{gathered}\begin{pmatrix}g&-\sqrt2\,tG\\-\sqrt2\,tG&F\end{pmatrix},
+ \\
+ g=k_0-2t\left(M_{dd}+t\,M_{dd}^2/E_{dd}\right).\end{gathered}
+ \tag{9}\label{eq:9}
+\end{equation}
+The term in parentheses is the $1d,1d$ entry of the complementary inverse. Equivalently, first eliminating mode one adds the coupling $-\sqrt2\,t d^TM$ to mode two, then eliminating $p_{2,d}$ gives \eqref{eq:9}. Thus $G=0$ at an odd root forces an exact even eigenfunction when $t>0$.
+
+\section{The exceptional concentric radius and the eigenvalue index}\label{sec:radius}
+
+At $t=0$, imposing both $F=0$ and $G=0$ asks for a mode-two null vector proportional to $K_1s$. Put $x=(1-q)/(1+q)$, so $T_1=1/x$, $T_2=(1+x^2)/(2x)$, and $b=-xh$. The $d$-row of $K_2K_1s=0$ reads $b[2h-z(T_1+1/(2T_2))]=0$. Hence
+\begin{equation}
+ z=\frac{2hx(1+x^2)}{1+2x^2}.
+ \tag{10}\label{eq:10}
+\end{equation}
+With $y=x^2$, the $s$-row, after clearing nonzero factors, is
+\[
+ 2y(1+2y)^2-(1+2y-y^2)=(1+y)(8y^2+y-1)=0 .
+\]
+The quadratic is strictly increasing for $y>0$ and has the unique positive root $y=(\sqrt{33}-1)/16$. The substitutions are reversible because under \eqref{eq:10} the $s$-coordinate of $K_1s$ is $-h/(1+2y)\ne0$. This proves exactly that $F=G=0$ at $q=r_*,t=0,z=z_*$ given by \eqref{eq:10}.
+
+At that point the verifier proves $\det K_1<0$, $E_{dd}>0$, $k_0>0$, $z_*>0$, and \eqref{eq:7} positive. Thus the complementary space in each sector contributes exactly one negative direction. The odd and even simple sector roots together occupy slots 3 and 4 in the positive spectrum. Invertibility on the complementary space persists locally. The implicit function theorem gives analytic roots $z_o(q,t)$ from $F$ and $z_e(q,t)$ from $D_e=gF-2t^2G^2$. In fact at the base point $(D_e)_z=k_0 F_z<0$.
+
+\section{The squared gap factor and its sharp coefficient}
+
+Write $\mathcal G(q,t)=G(q,t,z_o(q,t))$. For $i=q,t$, its derivatives are $\mathcal G_i=G_i-G_z F_i/F_z$, with the right-hand partials taken before substituting the odd root. At the base point the verifier proves $\mathcal G_q>0$. Thus the zero set is locally $q=Q(t)$, with $Q(0)=r_*$, and
+\begin{equation}
+ \begin{gathered}Q'(0)=-\mathcal G_t/\mathcal G_q,\\
+ \mathcal G(q,t)=(q-Q(t))V(q,t),\quad V(r_*,0)=\mathcal G_q .\end{gathered}
+ \tag{11}\label{eq:11}
+\end{equation}
+The last factor is analytic by integration of the $q$-derivative along the segment from $Q(t)$ to $q$.
+
+Evaluate $D_e$ at the odd root to obtain $-2t^2\mathcal G^2$. Define $J$ as the negative of the average of $(D_e)_z$ on the segment joining the two roots, including its derivative value when they coincide. Then $J$ is analytic and $J(r_*,0)=k_0(-F_z)>0$. Subtracting the two determinant values gives the \emph{exact} gap
+\begin{equation}
+ \sigma_4-\sigma_3=\frac{z_o-z_e}{1-t}
+   =\frac{2t^2(q-Q(t))^2V(q,t)^2}{(1-t)J(q,t)}.
+ \tag{12}\label{eq:12}
+\end{equation}
+The sign identifies the even root as the lower one. The inertia count continues to identify the pair throughout a sufficiently small neighborhood.
+
+Pass to physical coordinates by \eqref{eq:4}. In $(q,t)\mapsto(\rho,e^2)$ the Jacobian determinant at the base is $(1-r_*^2)^2>0$. Indeed, writing $S=1-r_*^2$, the derivative in these variables is $\bigl(\begin{smallmatrix}1&-r_* S\\0&S^2\end{smallmatrix}\bigr)$. Along $q=Q(t)$, the physical radius defines $r(e^2)$. At fixed $e^2$, the function $q-Q(t)$ vanishes there with $\rho$-derivative 1 at the base point. It therefore factors analytically as $(\rho-r(e^2))$ times a local unit with base value 1. Also $t/e^2=(1-tq^2)^2/(1-q^2)^2$ extends analytically. These identities give \eqref{eq:1}. The exact coefficients are
+\begin{equation}
+ \begin{gathered}\kappa=\frac{Q'(0)-r_*S}{S^2},\qquad
+ H_*=\frac{2\mathcal G_q^2}{S^4 k_0(-F_z)},\\ C=H_*\kappa^2 .\end{gathered}
+ \tag{13}\label{eq:13}
+\end{equation}
+Every term on the right is evaluated at the algebraic point \eqref{eq:10}, except for the elementary logarithm in $k_0$. For an explicit finite formula for the derivatives in \eqref{eq:13}, use \eqref{eq:6}--\eqref{eq:8} with $R_{33}=K_3^{-1}$ and differentiate once at $t=0$. This is exact because the tail is multiplied by $t$ and its constant term is $K_3^{-1}$. The dyadic enclosures prove $\kappa>0$, so \eqref{eq:2} follows by analytic expansion with a nonzero coefficient. They also show why the distinction between the physical radius $\rho$ and conformal radius $q$ matters in this calculation.
+
+\section{A double eigenvalue at a prescribed displacement}
+
+Fix $e=1/64$. For a given $q$, \eqref{eq:4} gives
+\[
+ a=\frac{2e}{1-q^2+\sqrt{(1-q^2)^2+4e^2q^2}}.
+\]
+Use the closed $q$-interval $[20269185745,20269185746]/2^{36}$ and candidate physical eigenvalue interval $[\ell,r]=[522334489,522334491]/2^{28}$. Throughout the corresponding box in $(q,t,z)$ with $z$ between $(1-t)\ell$ and $(1-t)r$, the verifier proves \eqref{eq:7} exceeds $1/5$. In particular every diagonal block of the inverse tail starting at $j=13$ is positive with norm at most 5. Start with diagonal entries in $[0,5]$ and off-diagonal entry in $[-5,5]$ for its first block. Exact Schur recursion
+\[
+ R_{jj}=(K_j-tR_{j+1,j+1})^{-1},\qquad j=12,11,\ldots,3,
+\]
+encloses \eqref{eq:8}. Here each $R_{jj}$ refers to the inverse of the tail \emph{starting at $j$}. All interval inversions exclude zero determinants.
+
+On the whole box the tests give $\det K_1<0,\ E_{dd}>0,\ g>0$. At the lower and upper spectral endpoints they give $F>0$ and $F<0$ respectively, uniformly in $q$. Since $F_z<0$, each $q$ has a unique continuous odd root in this bracket. At the two exact $q$-endpoints, bisection of $F$ and evaluation of \eqref{eq:8} give respectively $\mathcal G<0$ and $\mathcal G>0$. The intermediate value theorem gives a common zero of $F,G$ at an interior radius. At that zero \eqref{eq:9} has one-dimensional kernel and its remaining pivot is positive. The inertia argument gives one positive eigenvalue below it in each sector, one eigenfunction from each sector at it, and no further eigenfunctions at it. Equation \eqref{eq:4} encloses the physical radius as in \eqref{eq:3}. This proves exact equality from opposite coupling signs even though the common eigenvalue itself is known only within an interval.
+
+For \eqref{eq:3a}, recover $q$ at the prescribed physical geometry from
+\[
+ b_0=1+\rho^2-e^2,\qquad q=\frac{2\rho}{b_0+\sqrt{b_0^2-4\rho^2}}.
+\]
+Indeed \eqref{eq:4} gives $q+1/q=b_0/\rho$, and $q<1$ selects the displayed root. Enclose $q,a$ at $\rho=r_*$ and $e=1/64$. On $19/10\le z\le2$ the same tail and complementary inertia checks pass. Bisect the two scalar functions $F$ and $F-2t^2G^2/g$ separately, with strict endpoint signs. Both are Schur complements normalized at $p_{2,s}=1$, hence have negative $z$-derivative by the argument following \eqref{eq:8}. Subtracting their root intervals and dividing by $1-t$ gives \eqref{eq:3a}. This calculation resolves the two eigenvalues directly without using the asymptotic coefficient. \hfill\(\square\)
+
+\section*{Verification and proof scope}
+The checker uses integer endpoints on a $2^{-128}$ grid, floors lower bounds and ceilings upper bounds, uses integer square roots, and encloses $L=2\operatorname{atanh}((1-q)/(1+q))$ by 96 terms with a geometric remainder. First derivatives use the product and reciprocal rules on intervals. The paper proves the Fourier-tail form bound, the Schur reductions and inertia count, analytic dependence and factorization, and the identity $F_z=-\langle p,Bp\rangle<0$ wherever the complementary inverse exists. Python evaluates the scalar tail bound, pivots, endpoint signs and coefficient enclosures with outward rounding. Its interval derivative check for $F_z$ is at the exceptional base point only. The Lean module proves scalar ring identities for the algebra of Section~\ref{sec:radius}. The accompanying \texttt{VERIFY.md} records the commands, output and source checksums.
+
+\begin{thebibliography}{9}
+\bibitem{Nigam} N. Nigam, \emph{At the intersection of numerical analysis and spectral geometry}, Proceedings of the International Congress of Mathematicians 2026, vol.~7, pp.~90--109. \href{https://doi.org/10.1137/25M1807083}{doi:10.1137/25M1807083}.
+\bibitem{Ftouhi} I. Ftouhi, \emph{Where to place a spherical obstacle so as to maximize the first nonzero Steklov eigenvalue}, 2025. \href{https://arxiv.org/abs/2501.02289}{arXiv:2501.02289}.
+\bibitem{DiaoZhang} H. Diao and J. Zhang, \emph{Strict monotonicity of the first positive Steklov eigenvalue on eccentric spherical shells in every dimension}, 2026. \href{https://arxiv.org/abs/2611.15063v1}{arXiv:2611.15063v1}.
+\end{thebibliography}
+\end{document}
