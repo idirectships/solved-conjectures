@@ -1,0 +1,614 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,hyperref}
+\emergencystretch=1.5em
+\hypersetup{hidelinks,pdfauthor={Drew Garman},pdftitle={Breaking the 2.90 Barrier for Erdos Problem \#170: An Asymptotic Upper Bound of 2.898120045484704 and Sharp Single-Arc Optimality}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\title{Breaking the \(2.90\) Barrier for Erd\H{o}s Problem~\#170:\\ An Asymptotic Upper Bound of \(2.898120045484704\)\\ and Sharp Single-Arc Optimality}
+\author{Drew Garman\\ \small BeaconLight Research}
+\date{November 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let \(F(N)\) denote the least cardinality of a restricted difference basis
+(sparse ruler) \(A \subset \{0,1,\ldots,N\}\) such that every integer
+\(d \in \{0,1,\ldots,N\}\) is expressible as \(a - b\) with \(a,b \in A\).
+We prove that for all sufficiently large integer spans \(N\),
+\[
+  31250000000000\,F(N)^2 \le 90566251421397\,N,
+\]
+and hence
+\[
+  \limsup_{N\to\infty}\frac{F(N)^2}{N}
+  \le C
+  = \frac{90566251421397}{31250000000000}
+  = 2.898120045484704 < 2.90.
+\]
+This breaks the \(2.90\) barrier and improves upon Wichmann's 1963 bound
+of~\(3\), the recent \(73/25 = 2.920\) bound, and our earlier
+\(2.917307\) bound. The gain is primarily geometric: shifting the parabolic
+baseline arc down to \(a_0 = 0.304564738\), \(R_0 = 1 + 2a_0 = 1.609129476\)
+(in field-size units) eliminates the origin atom completely and admits a
+degree-\(70\) piecewise-polynomial partner profile supported near the far end,
+giving transfer cost \(C_{70} < C\). Second, we prove sharp single-arc
+optimality inside the zero-fibre plus parabolic-arc linear-programming model
+with \(R \ge 2a + 1\): the infimum \(C_*\) over all admissible single arcs and
+all arbitrary asymmetric partner measures satisfies
+\[
+  2.89812004548470 \le C_* \le 2.898120045484704,
+\]
+a certified bracket of width \(4 \times 10^{-15}\) (an LP-model infimum, not a
+lower bound on \(F(N)\)). We also give an exact contraction formula for the
+short-arc partner optimum, a convergent finite-LP hierarchy for \(C_*\), and a
+rigorous self-autocorrelation relaxation witness of squared mass
+\(2.436776956562416\ldots\) (explicitly not a ruler bound). A zero-dependency
+Python~3.10+ verifier (\texttt{verify\_erdos\_170\_v2.py}) checks all exact
+rational certificates, parameter-polynomial inequalities, box decompositions,
+mixed-radix carry synchronization, and direct difference coverage on \(54\)
+concrete spans.
+\end{abstract}
+
+\section{Main theorems and scope}
+
+For a positive integer \(N\), a \emph{restricted difference basis} (or
+\emph{sparse ruler}) of span \(N\) is a subset \(A \subset \{0,1,\ldots,N\}\)
+such that \(\{a - b : a, b \in A,\ a \ge b\} = \{0,1,\ldots,N\}\). Let
+\(F(N)\) be the minimum cardinality of such a set. Erd\H{o}s Problem~\#170 asks
+for the asymptotic constant \(\lim_{N\to\infty} F(N)^2 / N\), whose existence
+was established by R\'edei and R\'enyi~\cite{redei-renyi}. Leech~\cite{leech}
+and Wichmann~\cite{wichmann} constructed explicit rulers establishing
+\(F(N)^2/N \le 3 + o(1)\). Recent finite-field and cyclic-folding
+constructions~\cite{anon2026,eriksson2026} broke below~\(3\), achieving
+\(73/25 = 2.920\), and our previous all-span certificate~\cite{garman2026r1}
+lowered the upper bound to
+\(149366098869817523990409 / 51200000000000000000000 \approx 2.91730662\).
+
+All terminating decimals specifying parameters, certificates, or inequalities
+below denote exact rational numbers.
+
+\begin{theorem}[Sub-\(2.90\) asymptotic upper bound]\label{thm:main}
+Let
+\[
+  C = \frac{90566251421397}{31250000000000} = 2.898120045484704 < 2.90.
+\]
+Then for all sufficiently large integer spans \(N\),
+\[
+  31250000000000\,F(N)^2 \le 90566251421397\,N,
+\]
+and in particular
+\[
+  \limsup_{N\to\infty}\frac{F(N)^2}{N} \le C.
+\]
+Moreover, there is an explicit deterministic family \((A'_N)_{N \ge 1}\) of
+complete restricted difference bases with
+\(\limsup_{N\to\infty} |A'_N|^2/N \le C_{70} < C\), and its
+cardinality-padded variant \((A_N)_{N \ge 1}\) satisfies
+\(\lim_{N\to\infty} |A_N|^2/N = C\).
+\end{theorem}
+
+For any single-arc geometry \((a, R)\) with \(a \ge 0\) and \(R \ge 2a + 1\),
+let \(I = [a, R)\) and write \(k(x, t) = 1_I(t+x) + 1_I(t-x)\). The
+\emph{zero-fibre plus parabolic-arc LP model} minimizes the total partner mass
+\(K = \nu([0, R])\) over all finite nonnegative Borel measures \(\nu\) on
+\([0, R]\) satisfying
+\begin{equation}\label{eq:primal-measure}
+  \nu(dx) + \left(\int_0^R k(x,t)\,d\nu(t)\right)dx \ge dx
+  \qquad\text{on } [0, R],
+\end{equation}
+with squared cost \((1 + R - a + K)^2 / (2R)\). Let \(C_*(a, R)\) denote the
+infimum of this squared cost at fixed \((a, R)\), and let
+\(C_* = \inf\{C_*(a, R) : a \ge 0,\ R \ge 2a + 1\}\).
+
+\begin{theorem}[Sharp single-arc optimality in the LP model]\label{thm:opt}
+Inside the zero-fibre plus parabolic-arc LP model with \(R \ge 2a + 1\), the
+infimum over all admissible single arcs and all arbitrary asymmetric partner
+measures satisfies
+\begin{align*}
+  2.89812004548470
+  &= \frac{28981200454847}{10000000000000} \\
+  &\le C_*
+  \le \frac{90566251421397}{31250000000000}
+  = 2.898120045484704,
+\end{align*}
+a bracket of width \(4 \times 10^{-15}\). At the archived geometry
+\((a, R) = (161/128, 225/64)\), the corresponding arbitrary-measure infimum
+satisfies \(2.9173059658 \le C_*(161/128, 225/64) \le 2.9173059932\).
+\end{theorem}
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Progression of asymptotic upper bounds on \(\limsup_{N\to\infty} F(N)^2/N\).}
+\label{tab:progression}
+\begin{tabular}{@{}llr@{}}
+\toprule
+Construction & Geometry / certificate & Upper bound\\
+\midrule
+Wichmann (1963)~\cite{wichmann} & Explicit interval blocks & \(3.000000000000000\)\\
+Eriksson (2026)~\cite{eriksson2026} & Certified \(M = 120\) & \(2.91956816\ldots\)\\
+Garman (2026)~\cite{garman2026r1} & \(a = 161/128,\ R = 225/64\) & \(2.917306618551123\ldots\)\\
+\textbf{This work} & \textbf{\(a_0 = 0.304564738,\ R_0 = 1.609129476\)} & \(\mathbf{2.898120045484704}\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Certified squared-cost brackets across optimization domains.}
+\label{tab:domains}
+\begin{tabular}{@{}p{0.44\linewidth}l@{}}
+\toprule
+Optimization domain & Certified squared-cost bounds\\
+\midrule
+Archived \(a=161/128,\ R=225/64\), arbitrary partner measures & \(2.9173059658 < C_* < 2.9173059932\)\\
+New \(a_0=0.304564738,\ R_0=1.609129476\), arbitrary partners & \(2.89812004548470 < C_* < 2.898120045484704\)\\
+Single-arc LP model (\(a\ge 0,\ R\ge 2a+1\)), arbitrary partners & \(2.89812004548470 < C_* < 2.898120045484704\)\\
+Self-autocorrelation on \([0,1]\) (\textbf{not a ruler bound}) & \(2{-}2\min_{t>0}\frac{\sin t}{t} \le C_{\mathrm{ac}} \le 2.436776956562417\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Scope and non-claims.}
+Theorem~\ref{thm:main} is an asymptotic upper bound with an unknown finite
+onset \(N_0\). The \(54\)-span direct difference enumeration in
+Section~\ref{sec:verify} checks deterministic finite difference coverage of the
+lift; its mark counts do not verify the sub-\(2.90\) asymptotic ratio.
+Theorem~\ref{thm:opt} bounds the infimum \emph{within the zero-fibre plus
+parabolic-arc LP model with \(R \ge 2a + 1\)}; its lower endpoint gives no
+lower bound on \(F(N)\) or on arbitrary ruler constructions. Likewise, the
+unrestricted self-autocorrelation witness of squared mass
+\(2.436776956562416\ldots\) in Section~\ref{sec:autocorr} is explicitly
+\textbf{not a ruler bound}. Both the exact extremal constant
+\(\lim_{N\to\infty} F(N)^2/N\) and optimality over unrestricted folding
+constructions remain open.
+
+\section{Partner LP, quadratic lifts, and the degree-70 primal}\label{sec:primal}
+
+In~\eqref{eq:primal-measure}, a singular direct contribution cannot supply an
+absolutely continuous deficit. For any nonnegative measurable dual function
+\(g : [0, R] \to [0, \infty)\) satisfying
+\begin{equation}\label{eq:dual-ineq}
+  g(t) + \int_0^R g(x)\,k(x, t)\,dx \le 1
+  \qquad\text{for all } t \in [0, R],
+\end{equation}
+integrating~\eqref{eq:primal-measure} against \(g\) and applying Tonelli's
+theorem yields \(K = \nu([0,R]) \ge \int_0^R g(x)\,dx\). At the finitely many
+jump points of a piecewise-polynomial dual \(g\), taking the smaller one-sided
+value preserves~\eqref{eq:dual-ineq} everywhere (since the integral term is
+continuous in \(t\)), certifying a valid lower bound against arbitrary
+measures including atoms at jumps, without invoking infinite-dimensional strong
+duality.
+
+\paragraph{Archived geometry tightness.}
+At the Round~1 geometry \((a, R) = (161/128, 225/64)\), the stored
+piecewise-affine witness achieves its exact global minimum in zero-based cell
+\(898\) at local coordinate \(u = 26569/26731\), i.e.,
+\(x = 24031007/6843136\) with exact surplus
+\(W(x) - 1 = 78055007 / 13686272000000000\). Optimizing the partner profile at
+this fixed geometry can shave only about \(6 \times 10^{-7}\) off the squared
+cost: our quadratic primal/dual certificates in \texttt{weights\_v2.txt}
+(\(4{,}570\) primal and \(4{,}580\) adjoint Bernstein checks) bracket
+\(C_*(161/128, 225/64)\) between \(14586529829/5000000000 = 2.9173059658\) and
+\(7293264983/2500000000 = 2.9173059932\).
+
+\paragraph{Discovering the short-arc basin.}
+Sweeping the boundary relation \(R = 1 + 2a\) below \(R = 2\) via collocation
+(\texttt{search\_weights\_v2.cpp}) uncovered a substantially deeper basin near
+\(a_0 = 0.304564738\), \(R_0 = 1 + 2a_0 = 1.609129476\), where the optimal
+partner density needs no origin atom and turns positive near
+\(b_0 = 0.451781352899296\). On each knot interval, a piecewise-quadratic
+density produces a cubic witness under the linear kernel \(k\); elevating once
+to degree~\(4\) yields five Bernstein controls per cut interval. In
+\texttt{weights\_v2.txt}, the quadratic short-arc primal has \(270\) density
+pieces, \(580\) witness intervals, \(2{,}900\) Bernstein controls strictly
+above~\(1\) (minimum surplus exceeding \(10^{-11}\)), exact mass
+\(2248298312194353184567/(3 \cdot 10^{21})\), and squared cost
+\[
+  \frac{83942107050041185524852078252835334366977489}
+       {28964330568000000000000000000000000000000000}
+  = 2.898120046412570\ldots,
+\]
+already well below~\(2.90\), paired with a quadratic dual verified by
+\(3{,}825\) adjoint Bernstein checks giving the short-arc bracket
+\([1811325027/625000000,\allowbreak\ 5796240093/2000000000]\).
+
+\paragraph{The degree-70 primal certificate.}
+To tighten the upper bound to \(15\) decimal places without storing a massive
+weight table, fix \(a_0 = 0.304564738\), \(R_0 = 1 + 2a_0\),
+\(b_0 = 0.451781352899296\), and \(S = [b_0, R_0]\). Because \(a_0 < b_0 < 2a_0\),
+the primal integral operator on densities supported on \(S\) simplifies to
+\[
+  Th(x) = P(R_0 - x) + P(R_0) - P(x + a_0),
+  \qquad P(s) = \int_{b_0}^s h(t)\,dt,
+\]
+extended by zero off \(S\). Partition \(S\) into \(15\) rational spatial cells
+by all knots of the form \(q + k a_0\) (\(q \in \{0, R_0, b_0, R_0 - b_0\}\),
+\(-10 \le k \le 10\)) lying in \(S\). On this partition, every translation or
+reflection of an integration limit maps each cell onto another cell or into the
+zero-extension region.
+
+Compute the even Neumann partial sum \(f_{70} = \sum_{j=0}^{70} (-T)^j 1\)
+using exact Bernstein primitive integration (at each step, the primitive
+controls start from the preceding total and accumulate cell width times each
+input control divided by degree plus one; reversing an argument reverses the
+control order). Clamp any negative Bernstein control of \(f_{70}\) to zero to
+form the nonnegative degree-\(70\) polynomial profile \(p_{70}\) on the \(15\)
+cells, and extend \(p_{70}\) by zero on \([0, b_0)\).
+
+\begin{proposition}[Degree-70 continuous witness]\label{prop:deg70}
+Let \(f = (1 + 10^{-18})\,p_{70}\) and \(K_{70} = \int_0^{R_0} f(t)\,dt\). Then
+\(f\) is bounded, of bounded variation, nonnegative on \([0, R_0)\), and its
+witness
+\[
+  W(x) = f(x) + \int_0^{R_0} f(t)\big\{1_{[a_0, R_0)}(t+x) + 1_{[a_0, R_0)}(t-x)\big\}\,dt
+\]
+satisfies \(W(x) \ge 1 + 10^{-18}\) for all \(x \in [0, R_0)\). Its squared
+transfer cost satisfies
+\[
+  C_{70} = \frac{(2 + a_0 + K_{70})^2}{2(1 + 2a_0)}
+  < C = \frac{90566251421397}{31250000000000} = 2.898120045484704,
+\]
+with \(2.92 \times 10^{-16} < C - C_{70} < 2.94 \times 10^{-16}\).
+\end{proposition}
+
+\begin{proof}
+In \texttt{continuum\_arc\_v2.py}, the verifier independently integrates the
+final clamped controls of \(p_{70}\), degree-elevates \(p_{70}\) from degree
+\(70\) to \(71\), and adds its controls to those of \(T p_{70}\). All \(1{,}080\)
+resulting Bernstein controls on \(S\) are at least~\(1\), proving
+\(p_{70}(x) + T p_{70}(x) \ge 1\) on \(S\). For \(x \in [0, b_0)\), since
+\(b_0 > a_0\) and \(p_{70}\) is supported on \([b_0, R_0]\), the integral
+\(T p_{70}(x)\) is nonincreasing on \([0, b_0]\) (both integration windows
+shrink as \(x\) increases) and equals at least~\(1\) at \(x = b_0\), hence
+\(W(x) \ge (1 + 10^{-18})\) throughout \([0, R_0)\). Exact rational evaluation
+of \(K_{70}\) and \(C_{70}\) (whose reduced numerator has \(2{,}131\) digits)
+confirms \(C_{70} < C\) with the stated gap.
+\end{proof}
+
+\section{Proof of sharp single-arc optimality (Theorem~\ref{thm:opt})}\label{sec:opt}
+
+We partition the admissible parameter domain \(\{(a, R) : a \ge 0,\ R \ge 2a+1\}\)
+into three regions: the tail \(R \ge 7\), the outer compact range
+\(R \in [1, 49/32] \cup [213/128, 7]\), and the short-arc neighborhood
+\(R \in [49/32, 213/128]\).
+
+\paragraph{Tail \(R \ge 7\).}
+Integrating~\eqref{eq:primal-measure} over \(x \in [0, R]\) gives
+\(K(1 + R - a) \ge R\), i.e., \(K \ge R/(1 + R - a)\). Setting
+\(s = (1 + R - a)/\sqrt{R}\), the squared cost is at least \((s + 1/s)^2/2\).
+Since \(R \ge 2a + 1\), we have \(s \ge (R+3)/(2\sqrt{R}) > 1\), which is
+strictly increasing for \(R \ge 7\) and already exceeds \(C\) at \(R = 7\).
+
+\paragraph{Outer box trees: \(R \in [1, 49/32] \cup [213/128, 7]\).}
+Normalize coordinates to \([0,1]\) and put \(z = a/R \in [0, 1/2]\). In
+normalized coordinates, the adjoint integral scales by \(R\) and the physical
+dual mass is \(R \int_0^1 g\). On a parameter box \([u, v] \times [z_{\mathrm{lo}}, z_{\mathrm{hi}}]\),
+a nonnegative dual \(g\) faces the largest kernel at the corner
+\((R, z) = (v, z_{\mathrm{lo}})\). Put \(z_1 = \min(z_{\mathrm{hi}}, (1 - 1/v)/2)\).
+If \(g\) is dual-feasible at \((v, z_{\mathrm{lo}})\) with \(m = \int_0^1 g\),
+then throughout the feasible part of the box the squared cost is at least
+\[
+  \min_{u \le s \le v}\frac{(1 + s(1 - z_1 + m))^2}{2s},
+\]
+attained exactly by clamping \(1/(1 - z_1 + m)\) to \([u, v]\). Two binary
+trees in \texttt{geometry\_v2.txt} partition
+\(([1, 49/32] \cup [213/128, 7]) \times [0, 1/2]\) into \(761\) leaves:
+\(640\) carry piecewise-affine duals verified on all knot and translated-knot
+intervals at the difficult corner, while the remaining leaves are infeasible or
+closed by the constant dual \(1/[1 + v(1 - z_{\mathrm{lo}})]\). Every feasible
+leaf strictly exceeds~\(C\).
+
+\paragraph{Boundary reduction on \(R \in [49/32, 213/128]\).}
+Fix \(R \in [49/32, 213/128]\), so the boundary start \(a = (R-1)/2\) satisfies
+\(17/64 \le a \le 85/256 < 1/3\). Given any wider admissible arc
+\([a - \Delta, R)\) (\(\Delta \ge 0\)) with feasible partner measure \(\nu\)
+of mass \(K_{\mathrm{wide}}\), removing the strip \([a - \Delta, a)\) reduces
+the integrated witness by at most \(K_{\mathrm{wide}} \Delta\) (for each fixed
+partner height, the two orientations partition the strip up to a null set of
+target heights). Adding an ordinary partner density equal to this missing
+witness repairs every absolutely continuous deficit on \([0, R]\), giving
+\(K_{\mathrm{boundary}} \le (1 + \Delta) K_{\mathrm{wide}}\). On the other
+hand, the unit density on \([2a, R]\) is primal-feasible at the boundary arc
+with mass~\(1\) (since \(a \le 1/3\), below \(2a\) its two integrals sum to at
+least \(2 - 3a \ge 1\)), so \(K_{\mathrm{boundary}} \le 1\). Hence
+\[
+  \Delta + K_{\mathrm{wide}}
+  \ge \Delta + \frac{K_{\mathrm{boundary}}}{1 + \Delta}
+  \ge K_{\mathrm{boundary}}.
+\]
+Thus the infimum over \(R \in [49/32, 213/128]\) is attained on the boundary
+arc \(R = 1 + 2a\), \(a \in [17/64, 85/256]\).
+
+\paragraph{Parameter-polynomial certificate on \(a \in [17/64, 85/256]\).}
+Set \(b(a) = b_0 + \frac{7}{5}(a - a_0)\) and \(S(a) = [b(a), 1 + 2a]\). By
+endpoint affinity, \(a < b(a) < 2a\) throughout \([17/64, 85/256]\). On
+\(S(a)\), the restricted adjoint operator is
+\(Hh(t) = P(R - t) + P(t - a)\) (with \(P\) the primitive of \(h\) extended by
+zero off \(S(a)\)), whose row mass is at most
+\(\max(R - 2b, R - a - b) < 1\). Grouping terms in pairs shows that the odd
+partial sum \(g_{59} = \sum_{j=0}^{59} (-H)^j 1\) is nonnegative on \(S(a)\)
+and satisfies \(g_{59} + H g_{59} = 1 - H^{60} 1 \le 1\). Integrating the
+feasible unit terminal density on \([2a, R] \subset S(a)\) against \(g_{59}\)
+gives \(\int_{S(a)} g_{59} \le 1\). Extending \(g_{59}\) by zero off \(S(a)\)
+yields a valid global dual (for \(t < b(a)\), the second orientation vanishes
+and the first is at most \(\int_{S(a)} g_{59} \le 1\)), so
+\(m(a) = \int_{S(a)} g_{59}\) is a rigorous lower bound on every partner
+measure at \((a, 1+2a)\).
+
+Partitioning \(S(a)\) by the affine knots \(q + ka\)
+(\(q \in \{0, R, b(a), R - b(a)\}\), \(-10 \le k \le 10\)), each iteration of
+\(H\) raises the polynomial degree in~\(a\) by at most~\(1\) on any parameter
+interval where the knot ordering is fixed, so \(m(a)\) is a polynomial in~\(a\)
+of degree at most~\(60\) on each such interval. Enumerating all knot collisions
+inside \(S(a)\) and subdividing on either side of \(a_0\) produces \(7\)
+parameter intervals. On each interval, \texttt{continuum\_arc\_v2.py} evaluates
+\(m(a)\) at \(61\) equally spaced rational points, converts via exact Newton
+forward differences to the degree-\(60\) Bernstein basis, and verifies that
+every Bernstein coefficient of
+\[
+  2 + a + m(a) - \frac{y^2 + 2(1 + 2a)L}{2y}
+\]
+is strictly positive, with \(y = 3.053997508242565\) and
+\(L = 2.89812004548470\). By the AM--GM inequality,
+\((y^2 + 2(1+2a)L)/(2y) \ge \sqrt{2(1+2a)L}\), proving
+\((2 + a + m(a))^2 / (2(1+2a)) > L\) throughout \([17/64, 85/256]\). Combining
+this with the outer box trees, the \(R \ge 7\) tail, and
+Proposition~\ref{prop:deg70} completes the proof of Theorem~\ref{thm:opt}.
+
+\paragraph{Exact fixed-geometry contraction and convergent LP hierarchy.}
+At \((a_0, R_0)\), let \(d = 9/20\), \(D = [d, R_0]\), and define
+\(Th(x) = \int_d^{R_0 - x} h(t)\,dt + \int_{x+a_0}^{R_0} h(t)\,dt\) and
+\(\Phi h = (1 - Th)_+\). Since \(\|T\|_\infty = T1(d) < 2\) and
+\(\|T^2\|_\infty = T(T1)(d) < 17/20\), \(\Phi^2\) is a contraction in sup norm
+with unique fixed point \(f_* = \Phi f_*\), and the exact arbitrary-measure
+infimum mass is \(K_* = \lim_{j\to\infty} \int_D \Phi^{2j}(0)(x)\,dx\)
+(converging at rate \((17/20)^j\)). Indeed, the verifier bounds
+\(\|p - \Phi p\|_D < 10^{-7}\) for the rational primal \(p\), which locates the
+support start \(b \in (d, 2a_0)\) of \(f_*\) and proves global primal
+feasibility on \([0, R_0]\); solving \(g = 1 - T_S^* g\) on \(S = [b, R_0]\)
+(a contraction on \([0,1]\)-valued functions) yields a global dual with
+\(\int f_* = \int g\).
+
+More generally, dividing \([1,7] \times [0,1/2]\) into rational boxes of width
+at most \(1/n\) and discretizing \([0,1]\) into \(n\) equal spatial bins with
+upper/lower indicator envelopes \(U_{ij}, L_{ij}\) yields finite rational LPs
+\(M_B = \min\{\sum_j m_j : m_j \ge 0,\ nm_i/u + \sum_j U_{ij} m_j \ge 1\}\) and
+\(h_n = \min_B (1 + u(1 - t) + M_B)^2/(2v)\) such that
+\(C_* = \lim_{n\to\infty} h_n\) with \(O(1/n)\) convergence, proving equality
+of the infima over step densities, splines, and arbitrary Borel measures.
+
+\section{Self-autocorrelation relaxation (not a ruler bound)}\label{sec:autocorr}
+
+In the quadratic self-autocorrelation relaxation, one minimizes
+\(\mu([0,1])^2\) over nonnegative Borel measures \(\mu\) on \([0,1]\) whose
+autocorrelation \(\mu * \widetilde{\mu}\) dominates Lebesgue measure on
+\([-1,1]\). As emphasized by Chen and Gu~\cite{chengu2026}, this relaxation
+does \emph{not} produce multiplicity-one sparse rulers and is \textbf{not a
+ruler bound}.
+
+In \texttt{autocorrelation\_v2.txt}, we certify a witness
+\(\mu = c\delta_0 + h(x)\,dx\) with \(c = 0.6266\) and \(h\) piecewise-affine
+on \(2{,}000\) equal cells, of exact squared mass
+\begin{align*}
+  &\frac{1559537252199946255651135943121}{640000000000000000000000000000} \\
+  &\qquad = 2.436776956562416\ldots\quad\text{(not a ruler bound)}.
+\end{align*}
+On each shift cell, \(c h(t) + \int_0^{1-t} h(x)h(x+t)\,dx\) is cubic; the
+verifier checks all \(8{,}000\) cubic Bernstein controls are at least~\(1\)
+(improving slightly on~\cite{chengu2026}'s \(2.4367779339850\ldots\)).
+Writing \(\rho = \mu * \widetilde{\mu} - 1_{[-1,1]}dt \ge 0\), the Fourier
+bound \(0 \le |\widehat{\mu}(t)|^2 = 2\sin(t)/t + \widehat{\rho}(t)\) with
+\(|\widehat{\rho}| \le \mu([0,1])^2 - 2\) gives the lower bound
+\(2 - 2\min_{t>0} \sin(t)/t \approx 2.4344672564\), leaving a bracket of width
+about \(0.00231\). (Matching moments up to degree \(2m\) with \((2m+1)\)-atomic
+measures by Carath\'eodory's theorem gives a convergent lower semialgebraic
+hierarchy, matched above by rational step densities.)
+
+We also screened \(211{,}888\) two-interval and small-mask disconnected
+parabolic baselines with independent partner atoms at grid boundaries across
+two coarse sweeps; no candidate beat the certified short single arc (best
+coarse costs \(2.93728\) and \(2.92044\)), though this finite search provides
+no lower bound on arbitrary disconnected baselines.
+
+\section{Finite-field transfer, cyclic folding, and all-span lift}\label{sec:transfer}
+
+We transfer the degree-\(70\) certificate of Proposition~\ref{prop:deg70} to
+complete integer rulers at every span \(N\), following the finite-field
+sampling, simultaneous subspace cover, synchronized-carry folding, and
+deterministic lift architecture of~\cite{anon2026,garman2026r1}. Because
+\(f = (1 + 10^{-18})p_{70}\) has \emph{no origin atom}, all sampling weights
+remain uniformly bounded.
+
+\paragraph{Finite-field sampling.}
+Write \(a_0 = J/M\), \(R_0 = H/M\), \(H = 2J + M\) with \(M = 10^9\). Let \(q\)
+grow through primes, choose a prime \(p\) with \(q^2 < p < 2q^2\), and set
+\(k = \lceil p/M \rceil\), \(P = Mk\), \(n = Hk\), \(s = Jk\). In
+\([n] \times \mathbb{F}_p\), take the parabolic baseline
+\[
+  B = (\{0\} \times \mathbb{F}_p) \cup \{(j, j^2) : s \le j < n\}.
+\]
+Retain all targets \((d, \alpha)\) with \(0 < d < n\) and \(p \nmid d\)
+(exceptional fraction \(O(1/p + 1/n)\)). Every retained target has a
+baseline-to-baseline pair with distinct heights: for \(d \ge s\) subtract a
+zero-fibre mark from \((d, d^2)\); for \(d < s\), \(n - s - d \ge Mk \ge p\)
+consecutive arc heights \(j\) cover every residue \(2jd - d^2 \in \mathbb{F}_p\).
+
+Assign each position \((u, z) \in [n] \times \mathbb{F}_p\) weight \(f(u/P)\).
+Its total weight is \(T = pPK + O(p) = p^2 K_{70} + O(p)\). For each retained
+target \((d, \alpha)\), the zero fibre exposes all \(p\) positions at height
+\(d\), while the two arc orientations expose one position at each allowed
+height \(u\) with \(u \pm d \in [s, n)\). Since \(f\) has bounded variation,
+these sums match \(P\,W(d/P)\) up to \(O(1)\), and position duplicates satisfy
+\(4ud \equiv 2\alpha \pmod p\) (at most \(O(1)\) bounded weights since
+\(p \nmid d\) and \(n/p = O(1)\)) or meet height~\(d\) in at most two
+positions. Hence the usable weight for \((d, \alpha)\) is at least
+\(p\,W(d/P) - O(1)\).
+
+Draw \(L = \lceil K_{70} pq \rceil\) independent positions from this
+distribution. Greedily retaining draws that witness an unused baseline loses at
+most \(2q\) bounded-weight positions before \(q + 1\) successes. Fixing
+\(0 < \lambda < 10^{-18}\), the conditional success probability exceeds
+\((1 + \lambda/2)/(p K_{70})\) for large \(q\), so a multiplicative Chernoff
+bound gives per-target failure probability \(\exp(-\Omega_\lambda(q))\). Since
+there are \(O(p^2) = O(q^4)\) targets, a union bound yields a single sample
+assigning to every retained target a matching of \(q + 1\) edges in
+\(B \times [L]\); these matchings are pairwise edge-disjoint because the
+positive height difference fixes orientation and field difference.
+
+\paragraph{Simultaneous subspace labels.}
+By the simultaneous subspace cover lemma (dualizing slope graphs \(D_b\) in
+\(W_0 = (E^2)^m\) over a tower \(\mathbb{F}_q \subset K_0 \subset E\) with
+\([E:K_0] > |B| + 1\) and \((h+1)\)-spaces \(D'_y\) intersecting each matched
+\(D_b\) in the designated \(\mathbb{F}_q\)-line of a rational plane \(\Pi\),
+and setting \(V = W_0^*\), \(P_b = D_b^\perp\), \(U_y = (D'_y)^\perp\)),
+attaching \(P_b\) at parity~\(0\) to each \(b \in B\) and \(U_y\) at parity~\(1\)
+to each \(y \in [L]\) yields a labeled set in \([n] \times G\) with
+\(G = \mathbb{F}_p \times \mathbb{Z}/2 \times V\) that covers every retained
+target at all even and odd labels, with normalized size
+\[
+  \frac{(p + n - s)q^h + L q^{h-1}}{\sqrt{2np\,q^{2h}}}
+  = \frac{1 + R_0 - a_0 + K_{70}}{\sqrt{2R_0}} + o(1)
+  = \sqrt{C_{70}} + o(1).
+\]
+
+\paragraph{Synchronized-carry cyclic folding.}
+For any prime \(u\), the CRT primitive-root construction modulo \(v = u(u-1)\)
+gives explicit cyclic difference bases \(D_u \subset [0, v)\) with
+\(|D_u|/\sqrt{v} \to 1\). A uniform rotation of \(D_u\) has at least \(v/16\)
+\emph{good digits} \(r\) whose witnesses for both \(r\) and \(r+1\) have zero
+outgoing carry. Replacing a cyclic factor \(\mathbb{Z}/g\) by \(k\)-digit
+base-\(v\) words over the rotated \(D_u\) synchronizes the carry chain
+whenever a word contains at least one good digit (all but a fraction
+\((15/16)^k\) of words), multiplying normalized size by
+\((|D_u|/\sqrt{v})^k\) and adding at most \((15/16)^k + 1/n\) to the
+exceptional fraction.
+
+Applying this fold sequentially to all \(2h + 2\) cyclic factors of \(G\) with
+per-fold budget \(\eta = 1/[q(2h+3)]\) (choosing \(k\) so that the
+nonsynchronizing fraction is at most \(\eta/2\)) keeps total folding loss at
+most \(1/(2q)\) and initial plus overflow losses \(O(q^{-2})\). Increasing the
+final digit prime produces arbitrarily wide integer templates
+\(B_t \subset [0, t)\) (containing \(0\) and \(t-1\) at cost at most two marks)
+satisfying, for each sufficiently large \emph{fixed} \(q\),
+\begin{equation}\label{eq:fixed-q-templates}
+  h_t = \big|[0,t) \setminus (B_t - B_t)\big| \le \Big(\frac{1}{q} + o(1)\Big)t,
+  \qquad
+  \frac{|B_t|}{\sqrt{t}} \le e^{1/q}\big(\sqrt{C_{70}} + o_q(1)\big) + \frac{2}{\sqrt{t}}
+\end{equation}
+as \(t \to \infty\) at fixed \(q\), where \(o_q(1) \to 0\) as \(q \to \infty\).
+(The verifier also tests mixed-radix folding on radices \(20, 42, 110\) across
+all \(92{,}400\) words, confirming \(92{,}355\) synchronize and exactly \(45\)
+fail; since any complete cyclic alphabet satisfies \(|D|^2 \ge v\), mixed
+radices can tune finite carry loss but cannot beat multiplier~\(1\)
+asymptotically.)
+
+\paragraph{Deterministic lift and proof of Theorem~\ref{thm:main}.}
+For any span \(N \ge 1\), search widths \(t \le \lfloor \log_2(N+1) \rfloor\)
+(starting at \(t = 2\) for \(N \ge 3\) and \(t = 1\) for \(N = 1, 2\)), take
+the largest prime \(p\) with \(tv \le N + 1\) where \(v = p(p-1)\), and
+enumerate endpoint-containing masks \(B \subset [0, t)\) having at least one
+good ordinary band \([jv, (j+1)v - 1]\) (meaning \(j, j+1 \in B - B\)) when
+\(t > 1\). Form product marks \(\{jv + x : j \in B,\ x \in D_p\}\) and patch
+the \(b_0\) bad ordinary bands plus the terminal interval \([(t-1)v, N]\)
+(total width \(W\)) using shared lower marks \([0, l-1]\) (\(l = \lceil\sqrt{W}\rceil\))
+and the right endpoint of every cell of length at most~\(l\). Every distance in
+\([0, N]\) is covered, and the ruler size is at most
+\(|B|\,|D_p| + 2l + b_0 + 1\). Let \(A'_N\) be the first minimizer of this
+deterministic score.
+
+For any fixed eligible template \((t, B)\), the prime number theorem gives
+\(p \sim \sqrt{N/t}\) as \(N \to \infty\), so \(b_0 \le 2h_t\) yields
+\[
+  \limsup_{N\to\infty} \frac{|A'_N|}{\sqrt{N}}
+  \le \frac{|B|}{\sqrt{t}} + 2\sqrt{\frac{2h_t + 1}{t}}.
+\]
+Letting \(t \to \infty\) along~\eqref{eq:fixed-q-templates} at fixed
+sufficiently large \(q\) (so \(2h_t < t - 1\) eventually, ensuring a good band
+and patch term at most \(2\sqrt{2/q}\)), and \emph{then} taking \(q \to \infty\),
+gives \(\limsup_{N\to\infty} |A'_N|/\sqrt{N} \le \sqrt{C_{70}} < \sqrt{C}\).
+Since \(F(N) \le |A'_N|\), squaring proves
+\(31250000000000\,F(N)^2 \le 90566251421397\,N\) for all sufficiently large
+\(N\). Padding \(A'_N\) with the least unused marks up to
+\(\max(|A'_N|, \lfloor\sqrt{CN}\rfloor)\) produces \(A_N\) with
+\(\lim_{N\to\infty} |A_N|^2/N = C\).
+
+\section{Verification and reproducibility}\label{sec:verify}
+
+The release packages three categories of artifacts:
+\begin{itemize}
+\item \emph{Zero-dependency Python~3.10+ verifiers:}
+  \texttt{verify\_erdos\_170\_v2.py} together with its helpers
+  \texttt{continuum\_arc\_v2.py} and \texttt{verify\_erdos\_170.py}.
+\item \emph{Exact rational certificates:} \texttt{weights\_v2.txt},
+  \texttt{geometry\_v2.txt}, \texttt{autocorrelation\_v2.txt}, and
+  \texttt{weights.txt}.
+\item \emph{Optional discovery and polishing code:}
+  \texttt{search\_weights\_v2.cpp} and \texttt{polish\_weights\_v2.py}.
+\end{itemize}
+
+Before executing any helper, \texttt{verify\_erdos\_170\_v2.py} inspects all
+three Python ASTs to forbid floating-point literals and inexact division. It
+then checks: (i)~the archived minimum surplus
+\(78055007/\allowbreak 13686272000000000\); (ii)~both quadratic primal/dual pairs
+(\(2{,}900\) and \(4{,}570\) primal Bernstein controls); (iii)~the degree-\(70\)
+primal (\(15\) pieces, \(1{,}080\) witness controls, \(C_{70} < C\));
+(iv)~the global single-arc lower bound
+\(L = 28981200454847/\allowbreak 10000000000000\) across \(761\) outer leaves
+and \(7\) short-arc parameter intervals; (v)~the self-autocorrelation
+relaxation (\(8{,}000\) cubic Bernstein controls); (vi)~mixed-radix
+synchronization (\(92{,}355\) of \(92{,}400\) words); and (vii)~direct integer
+difference enumeration on \(54\) concrete spans (\(1\text{--}26\), \(94\),
+\(997\text{--}1022\), \(65535\); six representative spans appear in
+Table~\ref{tab:spans}).
+
+\begin{table}[htbp]
+\centering
+\caption{Selected entries from the \(54\)-span deterministic finite coverage check (checking finite coverage only, not the asymptotic ratio).}
+\label{tab:spans}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Concrete \(N\) & Chosen width \(t\) & Marks & Distinct nonnegative differences\\
+\midrule
+\(1\) & \(1\) & \(2\) & \(2\)\\
+\(26\) & \(2\) & \(15\) & \(27\)\\
+\(94\) & \(5\) & \(26\) & \(95\)\\
+\(997\) & \(2\) & \(113\) & \(998\)\\
+\(1{,}022\) & \(4\) & \(112\) & \(1{,}023\)\\
+\(65{,}535\) & \(7\) & \(720\) & \(65{,}536\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Running \texttt{python3 -I -S verify\_erdos\_170\_v2.py} exits~\(0\). Running
+the negative control \texttt{python3 -I -S verify\_erdos\_170\_v2.py --mutate}
+rejects both a zeroed terminal Bernstein control in the short primal and a
+deleted interior mark~\(1\) at span~\(997\) (uncovered distance~\(678\)),
+exiting~\(1\). Full transcripts and SHA-256 digests are recorded in
+\texttt{VERIFY.md}.
+
+\begin{thebibliography}{9}
+\bibitem{redei-renyi} L.~R\'edei and A.~R\'enyi,
+On the representation of the numbers \(1,2,\ldots,N\) by means of differences,
+\emph{Mat.\ Sb.\ (N.S.)} \textbf{24(66)} (1949), 385--389.
+\bibitem{leech} J.~Leech,
+On the representation of \(1,2,\ldots,n\) by differences,
+\emph{J.\ London Math.\ Soc.} \textbf{31} (1956), 160--169.
+\bibitem{wichmann} B.~Wichmann,
+A note on restricted difference bases,
+\emph{J.\ London Math.\ Soc.} \textbf{38} (1963), 465--466.
+\bibitem{anon2026} Anonymous,
+Breaking the Wichmann barrier for sparse rulers (Sections 2--3),
+\emph{AIRR Preprint ARR-2026-0M01J8552W9GAR5R} (2026).
+\url{https://airr.science/papers/ARR-2026-0M01J8552W9GAR5R/versions/v1/}.
+\bibitem{eriksson2026} H.~Eriksson,
+An improved upper bound for restricted difference bases (Theorem 2 and propositions),
+\emph{AIRR Preprint ARR-2026-2HF5FA61MH8CQVM7} (2026).
+\url{https://airr.science/papers/ARR-2026-2HF5FA61MH8CQVM7/versions/v1/}.
+\bibitem{garman2026r1} D.~Garman,
+An asymptotic upper bound of \(2.917307\) for Erd\H{o}s Problem~\#170 (Sparse rulers / restricted difference bases),
+\emph{BeaconLight Research} (2026), Zenodo DOI: \href{https://doi.org/10.5281/zenodo.24684277}{10.5281/zenodo.24684277}.
+\bibitem{chengu2026} Y.~Chen and Y.~Gu,
+Asymmetric autocorrelation witnesses and restricted difference bases (\S\S2--5),
+\emph{arXiv preprint arXiv:2610.18888v1} (2026).
+\end{thebibliography}
+\end{document}
