@@ -1,0 +1,132 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{hidelinks,pdfauthor={Drew Garman},pdftitle={Six- and Seven-Ball Covers of Large-Circumradius Unit-Diameter Sets in Five and Six Dimensions}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\title{Six- and Seven-Ball Covers of Large-Circumradius Unit-Diameter Sets\\ in Five and Six Dimensions}
+\author{Drew Garman\\ \small BeaconLight Research}
+\date{November 30, 2026}
+\begin{document}
+\sloppy
+\maketitle
+\begin{abstract}
+Every bounded subset \(K \subset \mathbb{R}^d\) of diameter at most \(1\) with sufficiently large squared circumradius admits an explicit covering by \(d + 1\) closed balls of diameter strictly less than \(1\), formed by a common translation of dual vectors of a minimal contact simplex. Extending the four-dimensional certificate of~\cite{GarmanBorsuk4} (\(R^2 \ge 123/320\), five balls of squared radius \(2499/10000\)), we establish exact rational covering thresholds strictly below Jung's circumradius \(J_d = \frac{d}{2(d+1)}\) in dimensions \(d = 5\) and \(d = 6\): in \(\mathbb{R}^5\), every unit-diameter set with \(R^2 \ge 51/125\) (\(0.408 < 5/12\)) is covered by six closed balls of squared radius \(249/1000\) (yielding parts of squared diameter at most \(249/250 < 1\) across a window of width \(13/1500\), \(52\%\) of the full-simplex interval \((2/5, 5/12]\)); in \(\mathbb{R}^6\), every unit-diameter set with \(R^2 \ge 17/40\) (\(0.425 < 3/7\)) is covered by seven closed balls of squared radius \(499/2000\) (squared part diameter at most \(499/500 < 1\) across a window of width \(1/280\), \(30\%\) of \((5/12, 3/7]\)). Regular simplices show that \(d+1\) parts are sharp in both regimes. All rational constants, trace and weight-floor inequalities, affine radius interpolation, completed-square positivity margins, and regular-simplex sharpness witnesses are certified by an AST-gated zero-float Python verifier (\texttt{verify\_borsuk\_d5.py}, with 18/18 negative mutation controls rejected) and formalized across 29 theorems in Lean~4.33.1 (\texttt{Challenge/Basic.lean}, \texttt{0 sorry}, \texttt{0 native\_decide}, standard axioms only).
+\end{abstract}
+
+\section{Introduction and main theorem}
+
+For any bounded set \(K \subset \mathbb{R}^d\) of diameter \(1\), Jung's theorem bounds its squared circumradius above by \(J_d := \frac{d}{2(d+1)}\), attained by the regular \(d\)-simplex of edge length \(1\). When \(R^2\) lies strictly above the \((d-1)\)-simplex threshold \(J'_d := \frac{d-1}{2d}\), every minimal representation of the circumcenter in the convex hull of boundary contacts must use a full \((d+1)\)-point simplex, and a regular simplex shows that at least \(d+1\) parts of diameter strictly less than \(1\) are needed.
+
+Extending the dual-simplex construction introduced for \(d = 4\) in~\cite{GarmanBorsuk4}, we establish certified partial-regime Borsuk coverings in dimensions \(d = 5\) and \(d = 6\) using explicit translated dual vectors and purely rational completed-square certificates.
+
+\begin{theorem}[Explicit \((d+1)\)-ball coverings for \(d \in \{4,5,6\}\)]
+\label{thm:main}
+Let \(K \subset \mathbb{R}^d\) be a bounded subset of diameter at most \(1\) with squared circumradius \(r = R^2 \le J_d = \frac{d}{2(d+1)}\). Assume \(r \ge r_0\) according to the corresponding row of Table~\ref{tab:certs}:
+\begin{enumerate}
+  \item For \(d = 5\) and \(r \ge 51/125\) (covering an interval of length \(13/1500\) below Jung's \(5/12\)), \(K\) is covered by \(6\) closed balls of squared radius \(c = 249/1000\), partitioning \(K\) into at most \(6\) sets of squared diameter at most \(4c = 249/250 < 1\).
+  \item For \(d = 6\) and \(r \ge 17/40\) (covering an interval of length \(1/280\) below Jung's \(3/7\)), \(K\) is covered by \(7\) closed balls of squared radius \(c = 499/2000\), partitioning \(K\) into at most \(7\) sets of squared diameter at most \(4c = 499/500 < 1\).
+\end{enumerate}
+In both dimensions, as well as the regression case \(d = 4\) (\(r_0 = 123/320\), \(c = 2499/10000\)), regular unit-edge \(d\)-simplices show that \(d+1\) parts of diameter strictly less than \(1\) are necessary.
+\end{theorem}
+
+\begin{table}[h]
+\centering
+\caption{Exact rational covering parameters for \(d = 4, 5, 6\). Here \(J'_d = \frac{d-1}{2d}\) is the \(d\)-contact cap, \(J_d = \frac{d}{2(d+1)}\) is Jung's circumradius squared, and the window fraction is \((J_d - r_0)/(J_d - J'_d)\).}
+\label{tab:certs}
+\smallskip
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}ccccccccccc@{}}
+\toprule
+\(d\) & Parts & \(J'_d\) & \(r_0\) & \(J_d\) & Window & Window \% & \(a\) & \(A_0\) & \(c\) & \(4c\) \\
+\midrule
+4 & 5 & \(3/8\) & \(123/320\) & \(2/5\) & \(1/64\) & \(62.5\%\) & \(1/30\) & \(141/1000\) & \(2499/10000\) & \(2499/2500\) \\
+5 & 6 & \(2/5\) & \(51/125\) & \(5/12\) & \(13/1500\) & \(52.0\%\) & \(3/100\) & \(33/250\) & \(249/1000\) & \(249/250\) \\
+6 & 7 & \(5/12\) & \(17/40\) & \(3/7\) & \(1/280\) & \(30.0\%\) & \(17/600\) & \(127/1000\) & \(499/2000\) & \(499/500\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Honest scope.}
+This theorem resolves Borsuk's partition bound only for sets whose squared circumradius satisfies \(r \ge r_0\); sets with \(R^2 < r_0\) are not covered, and Borsuk's conjecture in \(d = 5\) and \(d = 6\) remains open in general. The thresholds \(51/125\) and \(17/40\) are certified rational points with margin rather than proven optima of the method (grid exploration places the dual-simplex method frontier near \(0.4076\) in \(d=5\) and \(0.4247\) in \(d=6\)). Moreover, Lean~4.33.1 and Python verify the complete algebraic, spectral-chord, affine-interpolation, completed-square, and regular-simplex chains, whereas the geometric reduction from the contact simplex (Section~\ref{sec:proof}) is established directly by elementary Euclidean and linear-algebraic arguments.
+
+\section{Self-contained proof}
+\label{sec:proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Replace \(K\) by its closure, preserving diameter \(\le 1\) and circumradius squared \(r = R^2\), and translate the unique circumcenter to \(0\). The origin lies in the convex hull of the contact set \(\{p \in K : \|p\|^2 = r\}\), since otherwise a hyperplane separates \(0\) from the compact contact set and moving the center slightly toward that set strictly reduces the enclosing radius. By Carath\'eodory's theorem, choose a minimal positive convex representation \(0 = \sum_{i=0}^{m-1} \lambda_i p_i\) with \(\lambda_i > 0\), \(\sum_i \lambda_i = 1\), \(\|p_i\|^2 = r\), and \(\|p_i - p_j\| \le 1\). Minimality ensures affine independence, so \(m \le d+1\).
+
+\paragraph{Contact count and covariance bound.}
+Since \(\sum \lambda_i p_i = 0\) and \(\|p_i\|^2 = r\), expanding pairwise squared distances yields
+\[
+r \;=\; \frac{1}{2}\sum_{i,j}\lambda_i\lambda_j \|p_i - p_j\|^2
+\;=\; \sum_{i<j}\lambda_i\lambda_j \|p_i - p_j\|^2
+\;\le\; \frac{1}{2}\left(1 - \sum_{i=0}^{m-1}\lambda_i^2\right)
+\;\le\; \frac{m-1}{2m}.
+\]
+Because \(r \ge r_0 > J'_d = \frac{d-1}{2d}\), we must have \(m > d\), hence \(m = d + 1\) and the contact points \(\{p_0,\dots,p_d\}\) span \(\mathbb{R}^d\). (Applied to all points of \(K\) via Jung's theorem, also \(r \le J_d = \frac{d}{2(d+1)} < 1/2\).)
+
+Define the \(d \times d\) contact covariance matrix \(M := \sum_{i=0}^d \lambda_i p_i p_i^\top\) and the \((d+1) \times (d+1)\) matrix \(N_{ij} := \lambda_j(1 - \|p_i - p_j\|^2)\). Because \(\|p_i - p_j\| \le 1\), \(N\) is entrywise nonnegative with constant row sum
+\[
+\sum_{j=0}^d N_{ij} \;=\; 1 - 2r + 2p_i \cdot \sum_{j=0}^d \lambda_j p_j \;=\; 1 - 2r.
+\]
+Hence the spectral radius of \(N\) is \(1 - 2r\). Conjugating \(N\) by \(\operatorname{diag}(\sqrt{\lambda_i})\) yields the symmetric matrix \((1 - 2r)ss^\top + 2P^\top P\), where \(s_i = \sqrt{\lambda_i}\) (\(\|s\| = 1\)) and \(P\) is the \(d \times (d+1)\) matrix with columns \(\sqrt{\lambda_i}\,p_i\). Since \(Ps = \sum \lambda_i p_i = 0\), \(s\) is a null vector of \(P^\top P\), so every nonzero eigenvalue of \(2P^\top P\) (equivalently of \(2PP^\top = 2M\)) is an eigenvalue of \(N\) and hence at most \(1 - 2r\). With \(U := \frac{1}{2} - r_0\), \(L := r_0 - (d-1)U\), and \(v := 2U = 1 - 2r_0 < 1/2\), every eigenvalue of \(M\) lies in \([L, U]\) (since \(\operatorname{tr}(M) = r \ge r_0\) and \(M\) has \(d\) eigenvalues each \(\le U\)), with \(L > 0\) verified for each \(d\).
+
+\paragraph{Weight bounds.}
+From \(N_{ii} = \lambda_i \le \sum_j N_{ij} = 1 - 2r\), we have \(\lambda_i \le 1 - 2r \le v < 1/2\). Fixing \(i\) with weight \(\lambda = \lambda_i\) and renormalizing the remaining \(d\) contacts by \(\tilde\lambda_j = \lambda_j/(1 - \lambda)\) gives centroid \(-\frac{\lambda}{1-\lambda}p_i\) and variance
+\[
+\sum_{\substack{j < k \\ j,k \ne i}} \tilde\lambda_j\tilde\lambda_k \|p_j - p_k\|^2
+\;=\; r - \frac{\lambda^2 r}{(1 - \lambda)^2}
+\;=\; \frac{r(1 - 2\lambda)}{(1 - \lambda)^2}
+\;\le\; J'_d.
+\]
+Because \(1 - 2\lambda > 0\) and \(r \ge r_0\), we obtain \(g(\lambda) := J'_d(1 - \lambda)^2 - r_0(1 - 2\lambda) = J'_d\lambda^2 + (2r_0 - 2J'_d)\lambda + (J'_d - r_0) \ge 0\). Since \(g'(\lambda) > 0\) on \([0,\infty)\) for \(r_0 > J'_d > 0\) and the certificate checks \(g(m_0) < 0\) (with \(m_0 = 6141/50000\) for \(d \in \{5,6\}\)), every contact weight satisfies \(\lambda_i > m_0\).
+
+\paragraph{Dual vectors and chord bounds.}
+Set \(d_i := M^{-1}p_i\), \(H_i := \|d_i\|^2 = p_i^\top M^{-2}p_i\), \(S := \sum_{i=0}^d \lambda_i H_i = \operatorname{tr}(M^{-1})\), and \(w := \sum_{i=0}^d \lambda_i H_i p_i\). Because \(PP^\top = M\) is invertible and \(Ps = 0\), the symmetric idempotent matrix \(P^\top M^{-1} P\) has rank \(d\) on \(s^\perp\) and annihilates \(s\), so \(P^\top M^{-1} P = I_{d+1} - ss^\top\). Reading the \(i\)-th diagonal entry gives \(p_i^\top M^{-1} p_i = 1/\lambda_i - 1\).
+
+For any \(t \in [L, U]\), \((t-L)(t-U) \le 0\) implies \(1/t \le (L+U-t)/(LU)\), and similarly \(1/t^2 \le (1/L + 1/U)/t - 1/(LU)\). Summing across the eigenvalues of \(M\) (using \(\operatorname{tr}(M) = r \ge r_0\)) and taking quadratic forms with \(p_i\) (using \(\lambda_i > m_0\) and \(\|p_i\|^2 = r \ge r_0\)) yields
+\[
+S \;\le\; S_* := \frac{d(L+U) - r_0}{LU} = \frac{d-1}{U} + \frac{1}{L}, \qquad
+H_i \;\le\; H_* := \left(\frac{1}{L} + \frac{1}{U}\right)\left(\frac{1}{m_0} - 1\right) - \frac{r_0}{LU}.
+\]
+Conversely, Cauchy--Schwarz gives \(H_i \ge (p_i^\top M^{-1}p_i)^2 / \|p_i\|^2 \ge \frac{4r}{(1-2r)^2} \ge h_* := \frac{4r_0}{v^2}\). Since \(\sum \lambda_i p_i = 0\), any unit vector \(u\) satisfies \(u \cdot w = \sum \lambda_i (H_i - S)(u \cdot p_i)\), so weighted Cauchy--Schwarz and the Bhatia--Davis variance bound give
+\[
+\|w\|^2 \;\le\; U\,\operatorname{Var}_\lambda(H) \;\le\; U(H_* - S)(S - h_*) \;\le\; U(H_* - S_*)(S_* - h_*) \;<\; W^2,
+\]
+using the verified inequalities \(h_* \le S \le S_* < (H_* + h_*)/2\), with \(W = 599/50\) (\(d=5\)) and \(W = 141/25\) (\(d=6\)).
+
+\paragraph{Covering polynomial and completed squares.}
+Define ball centers \(c_i := a d_i + b w\) for \(i = 0, \dots, d\), where \(b := a^2 / \bigl(2(A_0 - a)\bigr) > 0\). For any \(x \in K\), let \(q := \|x\|^2 \le r \le J_d\) and \(A := (1 - r - q)/2 \ge (1 - 2J_d)/2 = \frac{1}{2(d+1)} > 0\). Because \(\|x - p_i\|^2 \le 1\), we have \(x \cdot p_i \ge -A\), so \(\mu_i := \lambda_i(1 + x \cdot p_i / A) \ge 0\) satisfy \(\sum \mu_i = 1\), \(\sum \mu_i d_i = x/A\), and \(\sum \mu_i H_i = S + x \cdot w / A\). Using \(2b(A_0 - a) = a^2\),
+\[
+\min_{0 \le i \le d} \|x - c_i\|^2
+\;\le\; \sum_{i=0}^d \mu_i \|x - c_i\|^2
+\;=\; q - \frac{2aq}{A} + a^2 S + b^2\|w\|^2 + 2b\left(\frac{A_0}{A} - 1\right) x \cdot w.
+\]
+Choosing \(\mathrm{nb}\) with \(\mathrm{nb}^2 > J_d\) (\(\mathrm{nb} = 13/20\) for \(d=5\); \(\mathrm{nb} = 2/3\) for \(d=6\)) gives \(|x \cdot w| < W \cdot \mathrm{nb}\). Setting \(H := c - a^2 S_* - b^2 W^2\) and \(E := 2b W \cdot \mathrm{nb}\), multiplying \(c - \sum \mu_i \|x - c_i\|^2 > 0\) by \(1 - r - q = 2A > 0\) reduces the covering condition for every \(x \in K\) to verifying, for both signs \(\sigma \in \{-1, 1\}\),
+\[
+\mathcal{C}_\sigma(r, q) \;:=\; (H - q)(1 - r - q) + 4aq - \sigma E(2A_0 - 1 + r + q) \;>\; 0.
+\]
+For fixed \((q,\sigma)\), \(\mathcal{C}_\sigma(r, q)\) is affine in \(r\), so positivity across all \(r \in [r_0, J_d]\) follows from positivity at the endpoints \(r \in \{r_0, J_d\}\). At each endpoint and each sign \(\sigma \in \{-1, 1\}\), \(\mathcal{C}_\sigma(r, q) = q^2 + B q + C = (q + B/2)^2 + (C - B^2/4)\), and all four margins \(C - B^2/4\) are verified strictly positive in exact rational arithmetic (minimum margin \(\approx 2.96 \times 10^{-4}\) for \(d=5\) and \(\approx 1.65 \times 10^{-4}\) for \(d=6\)). Thus every \(x \in K\) lies in some \(\overline{B}(c_i, \sqrt{c})\), partitioning \(K\) into at most \(d+1\) subsets of squared diameter \(\le 4c < 1\).
+
+\paragraph{Sharpness.}
+In the sum-zero hyperplane of \(\mathbb{R}^{d+1}\) equipped with half the standard inner product (isometric to \(\mathbb{R}^d\)), the \(d+1\) vectors \(v_i = e_i - \frac{1}{d+1}\mathbf{1}\) satisfy \(\|v_i - v_j\|^2 = 1\) (\(i \ne j\)) and \(\|v_i\|^2 = \frac{d}{2(d+1)} = J_d\). Every subset of diameter \(< 1\) contains at most one \(v_i\), forcing at least \(d+1\) parts.
+\end{proof}
+
+\section{Formal and exact computational verification}
+
+\begin{enumerate}
+  \item \textbf{AST-gated zero-float Python verifier (\texttt{verify\_borsuk\_d5.py}):} Run in isolated mode via \texttt{python3 -I -S verify\_borsuk\_d5.py} (exit status~0). Before any arithmetic executes, an AST self-gate rejects float/complex literals, true division \texttt{/}, forbidden numeric functions, and external imports. All rational chain checks, completed-square margins, and simplex witnesses pass in exact \texttt{fractions.Fraction} arithmetic for \(d \in \{4, 5, 6\}\). Running \texttt{--mutate} rejects all 18 corrupted claims (6 AST probes and 12 mathematical falsifications) and exits with status~1.
+  \item \textbf{Lean~4.33.1 formalization (\texttt{Challenge/Basic.lean}):} Built against Mathlib~\texttt{v4.33.1} with \texttt{-DwarningAsError=true}, \texttt{0 sorry}, and \texttt{0 native\_decide}, proving 29 theorems covering Jung/cap thresholds, the trace-chord identity, weight-floor monotonicity, affine \(r\)-interpolation, completed-square positivity, the concrete certificates \texttt{c4}, \texttt{c5}, and \texttt{c6}, and regular-simplex identities. Every theorem uses solely \texttt{[propext, Classical.choice, Quot.sound]} (\texttt{LEAN\_AXIOMS.txt}).
+\end{enumerate}
+
+\begin{thebibliography}{1}
+\bibitem{GarmanBorsuk4}
+D.~Garman,
+\emph{Five-ball covers of diameter-one sets in four dimensions},
+Zenodo (2026), \url{https://doi.org/10.5281/zenodo.24679029}.
+\end{thebibliography}
+
+\end{document}
