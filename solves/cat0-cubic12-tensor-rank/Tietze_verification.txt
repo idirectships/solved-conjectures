@@ -1,0 +1,6 @@
+Tietze CAT(0) certificate verification (n=12, edges=18)
+cuts=2773 splits=11 leaves=12 maxdepth=5
+max_leaf_bound=1545164306749/102400000000
+target=1509/100
+root_zhou=5887/390
+VERIFIED: max sum_edges P <= 1509/100 < 5887/390

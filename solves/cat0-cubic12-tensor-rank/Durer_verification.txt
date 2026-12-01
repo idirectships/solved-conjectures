@@ -1,0 +1,6 @@
+Durer CAT(0) certificate verification (n=12, edges=18)
+cuts=108771 splits=9076 leaves=9077 maxdepth=19
+max_leaf_bound=150890079372361/10485760000000
+target=1439/100
+root_zhou=28449/1976
+VERIFIED: max sum_edges P <= 1439/100 < 28449/1976

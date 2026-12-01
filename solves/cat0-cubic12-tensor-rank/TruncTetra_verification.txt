@@ -1,0 +1,6 @@
+TruncTetra CAT(0) certificate verification (n=12, edges=18)
+cuts=1258 splits=1018 leaves=1019 maxdepth=16
+max_leaf_bound=93126645457261/6553600000000
+target=1421/100
+root_zhou=5955/419
+VERIFIED: max sum_edges P <= 1421/100 < 5955/419

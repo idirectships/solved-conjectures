@@ -1,0 +1,47 @@
+=== Tietze ===
+Tietze python (-I -S, AST zero-float): byte-identical, 7/7 mutants rejected (0 survivors)
+Tietze C++17 (clang++, UBSan+ASan): byte-identical, 7/7 mutants rejected (0 survivors)
+Tietze Zhou witness (-I -S, exact Fraction): byte-identical, strictly copositive
+=== Durer ===
+Durer python (-I -S, AST zero-float): byte-identical, 7/7 mutants rejected (0 survivors)
+Durer C++17 (clang++, UBSan+ASan): byte-identical, 7/7 mutants rejected (0 survivors)
+Durer Zhou witness (-I -S, exact Fraction): byte-identical, strictly copositive
+=== TruncTetra ===
+TruncTetra python (-I -S, AST zero-float): byte-identical, 7/7 mutants rejected (0 survivors)
+TruncTetra C++17 (clang++, UBSan+ASan): byte-identical, 7/7 mutants rejected (0 survivors)
+TruncTetra Zhou witness (-I -S, exact Fraction): byte-identical, strictly copositive
+lean: skipped (verified in LEAN_AXIOMS.txt under leanprover/lean4:v4.33.1)
+Challenge.lean: OK
+Challenge/Basic.lean: OK
+Durer_cert_data.txt.gz: OK
+Durer_verification.txt: OK
+Durer_witness.txt: OK
+Durer_witness_verification.txt: OK
+LEAN_AXIOMS.txt: OK
+README.md: OK
+Tietze_cert_data.txt.gz: OK
+Tietze_verification.txt: OK
+Tietze_witness.txt: OK
+Tietze_witness_verification.txt: OK
+TruncTetra_cert_data.txt.gz: OK
+TruncTetra_verification.txt: OK
+TruncTetra_witness.txt: OK
+TruncTetra_witness_verification.txt: OK
+classify_cubic12.py: OK
+classify_results.json: OK
+cubic12_graphs.py: OK
+gen_cubic12_cert.py: OK
+lake-manifest.json: OK
+lakefile.toml: OK
+lean-toolchain: OK
+make_witness.py: OK
+paper.pdf: OK
+paper.tex: OK
+srg_engine.py: OK
+verify_all.sh: OK
+verify_cubic12.sh: OK
+verify_cubic12_cert.cpp: OK
+verify_cubic12_cert.py: OK
+verify_cubic12_witness.py: OK
+zhou3.py: OK
+ALL OK
