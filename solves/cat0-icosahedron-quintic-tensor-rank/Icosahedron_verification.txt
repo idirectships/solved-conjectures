@@ -1,0 +1,6 @@
+Icosahedron CAT(0) certificate verification (n=12, edges=30)
+cuts=34719 splits=6906 leaves=6907 maxdepth=22
+max_leaf_bound=1100480450540233/52428800000000
+target=2099/100
+root_zhou=21/1
+VERIFIED: max sum_edges P <= 2099/100 < 21/1

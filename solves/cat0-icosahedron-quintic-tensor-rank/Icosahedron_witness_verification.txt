@@ -1,0 +1,4 @@
+Icosahedron Zhou witness: n=12 supports=4095 singular=0 violated=0
+triangle rows OK, entries in [0,1], symmetric
+sum_E P = 1049897287/50000000 > bound 2099/100 : True
+STRICTLY COPOSITIVE WITNESS VERIFIED

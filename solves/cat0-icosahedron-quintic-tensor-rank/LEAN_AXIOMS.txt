@@ -1,0 +1,13 @@
+'Icosahedron.euler_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Icosahedron.euler_planar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Icosahedron.reshetnyak_euler' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Icosahedron.cn_four_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Icosahedron.sq_triangle_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Icosahedron.ico_edge_list_count' does not depend on any axioms
+'Icosahedron.ico_edge_count' does not depend on any axioms
+'Icosahedron.ico_five_regular' does not depend on any axioms
+'Icosahedron.ico_symm' does not depend on any axioms
+'Icosahedron.ico_irrefl' does not depend on any axioms
+'Icosahedron.ico_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Icosahedron.ico_drop_nat' does not depend on any axioms
+'Icosahedron.icosahedron_strict' depends on axioms: [propext, Classical.choice, bb_ico, cn4Value, zhouValue, zhou_thm_2_2_ico, Quot.sound]

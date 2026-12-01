@@ -1,0 +1,25 @@
+=== Icosahedron ===
+Icosahedron python (-I -S, AST zero-float): byte-identical, 7/7 mutants rejected (0 survivors)
+Icosahedron C++17 (clang++, UBSan+ASan): byte-identical, 7/7 mutants rejected (0 survivors)
+Icosahedron Zhou witness (-I -S, exact Fraction): byte-identical, strictly copositive (4,095/4,095 supports)
+lean: skipped (verified in LEAN_AXIOMS.txt under leanprover/lean4:v4.33.1)
+Icosahedron/Basic.lean: OK
+Icosahedron.lean: OK
+Icosahedron_cert.txt.gz: OK
+Icosahedron_verification.txt: OK
+Icosahedron_witness.txt: OK
+Icosahedron_witness_verification.txt: OK
+LEAN_AXIOMS.txt: OK
+README.md: OK
+REPORT.md: OK
+lake-manifest.json: OK
+lakefile.toml: OK
+lean-toolchain: OK
+paper.pdf: OK
+paper.tex: OK
+verify_all.sh: OK
+verify_quintic.sh: OK
+verify_quintic_cert.cpp: OK
+verify_quintic_cert.py: OK
+verify_quintic_witness.py: OK
+ALL OK

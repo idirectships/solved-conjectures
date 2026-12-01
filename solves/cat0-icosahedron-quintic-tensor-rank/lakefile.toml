@@ -1,0 +1,9 @@
+name = "icosahedron"
+version = "0.1.0"
+defaultTargets = ["Icosahedron"]
+
+[leanOptions]
+warningAsError = true
+
+[[lean_lib]]
+name = "Icosahedron"
