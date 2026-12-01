@@ -1,0 +1,6 @@
+A5 CAT(0) certificate verification (n=10, edges=20)
+cuts=18369 splits=1803 leaves=1804 maxdepth=29
+max_leaf_bound=387972310723461/26214400000000
+target=74/5
+root_zhou=19978/1343
+VERIFIED: max sum_edges P <= 74/5 < 19978/1343

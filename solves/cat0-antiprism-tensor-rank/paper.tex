@@ -1,0 +1,218 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref,microtype}
+\hypersetup{hidelinks,pdfauthor={Drew Garman},pdftitle={Strict CAT(0) Tensor-Rank Bounds for Odd Antiprisms A5 and A7 vs. Even A6 and Quartic Circulant Controls}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{remark}{Remark}
+\title{Strict $\mathrm{CAT}(0)$ Tensor-Rank Bounds for Odd Antiprisms\\ $A_5 = C_{10}(1,2)$ and $A_7 = C_{14}(1,2)$ vs.\ Even $A_6$ and Quartic Circulant Controls}
+\author{Drew Garman\\ \small BeaconLight Research $\cdot$ iDirect Ships}
+\date{December 1, 2026}
+\begin{document}
+\sloppy
+\hbadness=2000
+\emergencystretch=3em
+\maketitle
+
+\begin{abstract}
+We establish an odd-versus-even antiprism dichotomy among $4$-regular (quartic) circulant and polyhedral graphs on $n \in \{10, 12, 14\}$ vertices by comparing the true Zhou copositive linear programming ceiling $Z(G)$ against the intrinsic $\mathrm{CAT}(0)$ Bruhat--Tits $\mathrm{CN}$ $4$-point relaxation on the full unreduced metric domain $[0, 1]^{\binom{n}{2}}$ (zero symmetry breaking). The even \textbf{Hexagonal Antiprism} $A_6 = C_{12}(1,2)$ ($\mathrm{max\text{-}cut} = 18 = Z$) and the two bipartite quartic circulant controls $C_{10}(1,3)$ ($\mathrm{max\text{-}cut} = 20 = Z$) and $C_{14}(1,3)$ ($\mathrm{max\text{-}cut} = 28 = Z$) are Zhou-tight, whereas the \textbf{Cuboctahedron} ($n = 12$, $|E| = 24$, $\mathrm{max\text{-}cut} = 16$, Zhou $= 18$) did not yield a finished $\mathrm{CN4}$ certificate within time limits and is recorded as \emph{Unverified} with no separation claimed. In contrast, \textbf{both odd antiprisms strictly beat exact strictly-copositive Zhou witnesses}:
+\begin{align*}
+  E(A_5) &\le \frac{74}{5} = 14.8 < \frac{14875632637352507}{10^{15}} \approx 14.875633 \le Z(A_5)
+  \;\;(1{,}804\text{ leaves, depth } 29), \\
+  E(A_7) &\le \frac{209}{10} = 20.9 < \frac{10499989911000989}{5 \cdot 10^{14}} \approx 20.999980 \le Z(A_7)
+  \;\;(1{,}393\text{ leaves, depth } 16).
+\end{align*}
+Each lower bound on $Z(G)$ is established independently by an explicit exact-rational matrix $P^*$ verified in pure arbitrary-precision rational arithmetic (\texttt{fractions.Fraction}, zero floats) to satisfy all $3\binom{n}{3}$ metric triangle inequalities and to have $M^* = J - 2P^*$ \emph{strictly copositive} across all $2^n - 1$ non-empty principal submatrices ($1{,}023$ supports for $A_5$ and $16{,}383$ supports for $A_7$, with $0$ singular and $0$ violated supports). All graph-tensor-rank consequences are explicitly conditional on Theorem~2.3 of Anand~(\texttt{arXiv:2611.36285}, Nov~26, 2026: $\mathrm{CAT}(0)$ embeddability of spectral wire metrics) and Zhou's Theorem~2.2 (copositivity of $J - 2P$), with \emph{zero dependence} on $\omega = 9/4$. Thirty-six theorems---including the intrinsic Bruhat--Tits $\mathrm{CN}$ $4$-point inequality, its squared triangle step, the planar Euler and Reshetnyak identities, $25$ zero-axiom kernel proofs of $4$-regularity, symmetry, irreflexivity, and edge counts across all five circulants, the cross-multiplied strict \texttt{Nat} and \texttt{Rat} drops directly against the exact proven witness rationals, and $2$ hypothesis-parameterized conditional strict-improvement theorems---are formally verified in core Lean~4.33.1 (\texttt{Antiprisms/}\penalty0\texttt{Basic.lean}, no Mathlib, $0$ custom axioms, \texttt{0 sorry}, \texttt{0 native\_decide}, \texttt{-DwarningAsError}\penalty0\texttt{=true}). Both spatial branch-and-bound certificates are independently verified in exact arithmetic by an AST-gated zero-float Python verifier (\texttt{python3 -I -S}) and a standalone C++17 verifier compiled with UBSan and ASan, producing byte-identical receipts and rejecting $7/7$ adversarial mutations per certificate ($0$ survivors).
+\end{abstract}
+
+\section{Problem formulation and explicit conditional scope}
+
+Let $G = (V, E)$ be a simple graph on $n$ vertices $V = \{0, 1, \dots, n - 1\}$ with $N_V := \binom{n}{2}$ unordered vertex pairs ($N_V = 45$ for $n = 10$, $66$ for $n = 12$, and $91$ for $n = 14$). Consider symmetric $n \times n$ nonnegative data $P = (P_{ij})_{0 \le i, j < n}$ with $P_{ii} = 0$, $P_{ij} \in [0, 1]$, and lifted squared-distance variables $D_{ij} := P_{ij}^2$ subject to:
+\begin{enumerate}
+  \item \emph{Metric triangle inequalities:} $P_{jk} \le P_{ij} + P_{ik}$ for all $3\binom{n}{3}$ ordered triples with $j < k$ and $i \notin \{j, k\}$ ($360$ inequalities for $n = 10$ and $1{,}092$ for $n = 14$).
+  \item \emph{Copositivity of $J - 2P$ (Zhou, Theorem~2.2):} $a^\top (J - 2P) a \ge 0$ for every $a \in \mathbb{R}_{\ge 0}^{n}$, equivalently
+  \begin{equation}
+  \label{eq:copos}
+    4 \sum_{0 \le i < j < n} a_i a_j P_{ij} \;\le\; \Bigl(\sum_{i=0}^{n-1} a_i\Bigr)^2
+    \qquad \forall\, a \in \mathbb{R}_{\ge 0}^{n}.
+  \end{equation}
+  \item \emph{$\mathrm{CAT}(0)$ embeddability (Anand, \texttt{arXiv:2611.36285}, Theorem~2.3):} there exist points $x_0, \dots, x_{n-1}$ in a $\mathrm{CAT}(0)$ metric space $(X, d)$ with $P_{ij} = d(x_i, x_j)$ for all $i, j$.
+\end{enumerate}
+Let $\mathcal{F}(G)$ denote the feasible set of all matrices $P$ satisfying (1)--(3), and define
+\begin{equation}
+\label{eq:EG}
+  E(G) \;:=\; \sup_{P \in \mathcal{F}(G)} \sum_{\{i, j\} \in E(G)} P_{ij}.
+\end{equation}
+Every $2$-coloring $\chi : V \to \{0, 1\}$ induces a cut metric $P_{ij} = |\chi(i) - \chi(j)| \in \mathcal{F}(G)$ embedded in $[0, 1]$ (which is $\mathrm{CAT}(0)$), so $\mathrm{max\text{-}cut}(G) \le E(G) \le Z(G)$, where $Z(G)$ denotes the true Zhou copositive optimum over conditions~(1)--(2) alone.
+
+\begin{remark}[Explicit scope and zero $\omega = 9/4$ dependence]
+\label{rem:scope}
+Every graph-tensor-rank consequence of Theorems~\ref{thm:cn} and~\ref{thm:main} is \emph{explicitly conditional} on: (i)~Theorem~2.3 of Anand~(\texttt{arXiv:2611.36285}, Nov~26, 2026) asserting $\mathrm{CAT}(0)$ embeddability of the spectral wire metric $P$, and (ii)~Zhou's Theorem~2.2 asserting copositivity of $J - 2P$. Our proofs have \emph{zero dependence} on $\omega = 9/4$ or on any fast matrix-multiplication exponent assumption. Within the $\mathrm{CAT}(0)$ + copositivity feasible set $\mathcal{F}(G)$, the upper bounds of Theorem~\ref{thm:main} are unconditional exact-rational theorems.
+\end{remark}
+
+\section{Intrinsic $\mathrm{CAT}(0)$ Bruhat--Tits $\mathrm{CN}$ $4$-point theorem}
+
+\begin{theorem}[Intrinsic $\mathrm{CAT}(0)$ Bruhat--Tits $\mathrm{CN}$ $4$-point inequality]
+\label{thm:cn}
+Let $(X, d)$ be a $\mathrm{CAT}(0)$ space and let $a, b, c, d \in X$. Then
+\begin{equation}
+\label{eq:cn4}
+  d(a,c)^2 + d(b,d)^2 \;\le\; d(a,b)^2 + d(b,c)^2 + d(c,d)^2 + d(d,a)^2.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Let $m \in X$ be the unique geodesic midpoint of the segment $[a, c]$, so $d(a,m) = d(c,m) = \frac{1}{2}d(a,c)$. Applying the Bruhat--Tits $\mathrm{CN}$ inequality~\cite{BridsonHaefliger} to $b$ and $d$ against $[a,c]$ yields
+\begin{align}
+  d(b,m)^2 &\le \tfrac{1}{2}d(a,b)^2 + \tfrac{1}{2}d(b,c)^2 - \tfrac{1}{4}d(a,c)^2, \label{eq:cn-b}\\
+  d(d,m)^2 &\le \tfrac{1}{2}d(d,a)^2 + \tfrac{1}{2}d(c,d)^2 - \tfrac{1}{4}d(a,c)^2. \label{eq:cn-d}
+\end{align}
+By the triangle inequality $0 \le d(b,d) \le d(b,m) + d(d,m)$ and $(x+y)^2 \le 2x^2 + 2y^2$, we obtain $d(b,d)^2 \le 2\,d(b,m)^2 + 2\,d(d,m)^2$. Substituting~\eqref{eq:cn-b} and~\eqref{eq:cn-d} yields~\eqref{eq:cn4} directly without Reshetnyak majorization.
+\end{proof}
+
+In the lifted variables $D_{ij} = P_{ij}^2$, there are $3\binom{10}{4} = 630$ $\mathrm{CN}$ $4$-point inequalities for $A_5$ ($n = 10$) and $3\binom{14}{4} = 3{,}003$ for $A_7$ ($n = 14$).
+
+\section{Odd-vs-even antiprism dichotomy and quartic circulant controls}
+
+The $k$-gonal antiprism $A_k$ ($k \ge 3$) is the $4$-regular vertex-transitive circulant graph $C_{2k}(1, 2)$ on $2k$ vertices with $4k$ edges, formed by connecting two $k$-cycles with an alternating band of $2k$ triangles. We survey the antiprism sequence $A_5, A_6, A_7$ alongside the bipartite quartic circulant controls $C_{10}(1,3)$, $C_{14}(1,3)$ and the Archimedean Cuboctahedron ($n = 12$, $|E| = 24$). Table~\ref{tab:survey} records the classification across all six graphs:
+\begin{enumerate}
+  \item \textbf{Three Zhou-tight controls ($Z(G) = \mathrm{max\text{-}cut}(G)$):} the even \textbf{Hexagonal Antiprism} $A_6 = C_{12}(1,2)$ ($\mathrm{max\text{-}cut} = 18$, Zhou LP $= 18$, backed by an exact strictly-copositive witness $W_{A_6} = 899997887001333 / (5 \cdot 10^{13}) \approx 17.999958$ across all $4{,}095$ supports) and the two bipartite controls $C_{10}(1,3)$ ($20$) and $C_{14}(1,3)$ ($28$). Because $Z(G) = \mathrm{max\text{-}cut}(G)$, no strict $\mathrm{CAT}(0)$ separation below $Z(G)$ is possible on these three graphs.
+  \item \textbf{One unverified open case (Cuboctahedron):} the Cuboctahedron ($n = 12$, $|E| = 24$, $\mathrm{max\text{-}cut} = 16$, Zhou LP $= 18$) has an exact strictly-copositive Zhou witness $W_{\mathrm{Cubocta}} = 2249997573000477 / 125000000000000 \approx 17.999981$ across all $4{,}095$ supports, proving $Z(\mathrm{Cubocta}) \ge 17.99998 > 16$. However, spatial branch-and-bound attempts at targets $17.9$, $17.95$, and $17.99$ did not finish within their time budgets; whether $\mathrm{CN4}$ strictly beats $Z$ on the Cuboctahedron remains \textbf{Unverified}, and no separation is claimed.
+  \item \textbf{Two certified strict $\mathrm{CAT}(0)$ drops (both odd antiprisms):} both the \textbf{Pentagonal Antiprism} $A_5 = C_{10}(1,2)$ ($\mathrm{max\text{-}cut} = 14$, Zhou LP $\approx 14.8757$) and the \textbf{Heptagonal Antiprism} $A_7 = C_{14}(1,2)$ ($\mathrm{max\text{-}cut} = 20$, Zhou LP $= 21$) are strictly separated below exact strictly-copositive Zhou witnesses.
+\end{enumerate}
+
+\begin{table}[h]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Classification of antiprisms $A_5, A_6, A_7$, bipartite controls $C_{10}(1,3), C_{14}(1,3)$, and the Cuboctahedron.}
+\label{tab:survey}
+\smallskip
+\begin{tabular}{@{}lcccll@{}}
+\toprule
+Graph & $(n, |E|)$ & Max-Cut & Zhou LP & Status & Certified CN4 \\
+\midrule
+\textbf{$A_5 = C_{10}(1,2)$ (Pentagonal)} & $(10, 20)$ & $14$ & $\approx 14.8757$ & \textbf{Certified $\mathrm{CN4} < Z$} & $\mathbf{74/5 = 14.8}$ \\
+$C_{10}(1,3)$ (bipartite control) & $(10, 20)$ & $20$ & $20$ & Zhou-tight ($Z = \mathrm{MC}$) & --- \\
+$A_6 = C_{12}(1,2)$ (Hexagonal) & $(12, 24)$ & $18$ & $18$ & Zhou-tight ($Z = \mathrm{MC}$) & --- \\
+Cuboctahedron & $(12, 24)$ & $16$ & $18$ & Unverified ($W \ge 17.99998$) & --- \\
+$C_{14}(1,3)$ (bipartite control) & $(14, 28)$ & $28$ & $28$ & Zhou-tight ($Z = \mathrm{MC}$) & --- \\
+\textbf{$A_7 = C_{14}(1,2)$ (Heptagonal)} & $(14, 28)$ & $20$ & $\mathbf{21}$ & \textbf{Certified $\mathrm{CN4} < Z$} & $\mathbf{209/10 = 20.9}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Main theorem, exact Zhou witnesses, and B\&B certificates}
+
+Each circulant $C_n(S)$ on $V = \{0, 1, \dots, n - 1\}$ has edge set $\{\{i, (i+s) \bmod n\} : i \in V,\, s \in S\}$, formalized directly in \texttt{Antiprisms/}\penalty0\texttt{Basic.lean} and verified $4$-regular, symmetric, and irreflexive in core Lean~4.33.1.
+
+\begin{theorem}[Strict $\mathrm{CAT}(0)$ bounds for the odd antiprisms $A_5$ and $A_7$]
+\label{thm:main}
+For every $P \in \mathcal{F}(A_5)$ (satisfying all $360$ metric triangle inequalities, Zhou copositivity~\eqref{eq:copos}, and all $630$ $\mathrm{CAT}(0)$ $\mathrm{CN}$ $4$-point inequalities~\eqref{eq:cn4} with $D_{ij} = P_{ij}^2$), and for every $P \in \mathcal{F}(A_7)$ (satisfying all $1{,}092$ triangle inequalities,~\eqref{eq:copos}, and all $3{,}003$ $\mathrm{CN}$ $4$-point inequalities):
+\begin{align*}
+  E(A_5) &\;\le\; \frac{74}{5} = 14.8 \;<\; \frac{14875632637352507}{10^{15}} \approx 14.875633 \;\le\; Z(A_5), \\
+  E(A_7) &\;\le\; \frac{209}{10} = 20.9 \;<\; \frac{10499989911000989}{5 \cdot 10^{14}} \approx 20.999980 \;\le\; Z(A_7).
+\end{align*}
+\end{theorem}
+
+\subsection{Exact-rational strictly-copositive Zhou witnesses}
+
+Rounding the converged Zhou LP primal optima to $10^{-9}$, scaling by $1 - 10^{-6}$, and adding a small exact rational shift $\tau$ ($\tau = 10^{-9}$ for $A_5$; $\tau = 10^{-7}$ for $A_7$, $A_6$, and the Cuboctahedron) yields explicit symmetric rational matrices $P^*$ (\texttt{A5\_witness.txt}, \texttt{A7\_witness.txt}, \texttt{A6\_witness.txt}, \texttt{Cubocta\_witness.txt}). The standalone script \texttt{verify\_q1014\_witness.py} (executed under \texttt{python3 -I -S} in pure \texttt{fractions.Fraction} arithmetic, zero floats) verifies for each witness:
+\begin{enumerate}
+  \item $P^*_{ii} = 0$, $P^*_{ij} = P^*_{ji} \in [0, 1]$, and all $3\binom{n}{3}$ metric triangle inequalities hold exactly;
+  \item for every non-empty support $S \subseteq \{0, \dots, n-1\}$ ($2^{10}-1 = 1{,}023$ supports for $A_5$; $2^{14}-1 = 16{,}383$ supports for $A_7$; $2^{12}-1 = 4{,}095$ supports each for $A_6$ and the Cuboctahedron), the principal submatrix $M^*_S = (J - 2P^*)_S$ is nonsingular ($0$ singular supports) and the unique exact rational solution $v$ of $M^*_S v = \mathbf{1}$ is \emph{not} strictly negative ($0$ violated supports), certifying strict copositivity of $M^*$ by the KKT/Kaplan criterion~\cite{Kaplan2000};
+  \item the exact rational edge sums satisfy
+  \begin{align*}
+    \sum_{\{i,j\}\in E(A_5)} P^*_{ij} &\;=\; \frac{14875632637352507}{1000000000000000} \;\approx\; 14.87563264 \;>\; \frac{74}{5}, \\
+    \sum_{\{i,j\}\in E(A_7)} P^*_{ij} &\;=\; \frac{10499989911000989}{500000000000000} \;\approx\; 20.99997982 \;>\; \frac{209}{10}.
+  \end{align*}
+\end{enumerate}
+
+\subsection{Exact-rational spatial branch-and-bound weak-duality certificates}
+
+On any axis-aligned sub-box $B = \prod_{k=0}^{N_V - 1} [l_k, u_k] \subseteq [0, 1]^{N_V}$ with dyadic endpoints $l_k, u_k \in \frac{1}{1024}\mathbb{Z}$, every feasible $(P, D) \in \mathbb{R}^{2N_V}$ with $D_k = P_k^2$ satisfies the linear system $A_B z \le b_B$ comprising:
+\begin{itemize}
+  \item all $3\binom{n}{3}$ triangle inequalities $P_{jk} - P_{ij} - P_{ik} \le 0$;
+  \item all $3\binom{n}{4}$ $\mathrm{CN}$ $4$-point inequalities $D_{ac} + D_{bd} - D_{ab} - D_{bc} - D_{cd} - D_{da} \le 0$;
+  \item nonnegative integer copositivity cuts $a \in \mathbb{Z}_{\ge 0}^{n}$ ($18{,}369$ cuts for $A_5$, $25{,}892$ cuts for $A_7$), giving $4\sum_{i<j} a_i a_j P_{ij} \le (\sum_i a_i)^2$;
+  \item $5$ exact lower-envelope tangents $2t P_k - D_k \le t^2$ at $t = l_k + \frac{s}{4}(u_k - l_k)$ ($s \in \{0, 1, 2, 3, 4\}$) and the exact secant chord $D_k - (l_k + u_k) P_k \le -l_k u_k$ on each coordinate $k$.
+\end{itemize}
+The gzipped certificates (\texttt{A5\_cert\_data.txt.gz}, \texttt{A7\_cert\_data.txt.gz}) encode complete binary partition trees of the unreduced root boxes $[0, 1]^{45}$ and $[0, 1]^{91}$ (zero symmetry breaking). At every leaf $B$, a sparse nonnegative rational dual vector $y \in \frac{1}{10^8}\mathbb{Z}_{\ge 0}^r$ yields reduced cost $r := c_G - A_B^\top y \in \mathbb{Q}^{2N_V}$ and exact LP weak-duality upper bound
+\begin{equation}
+\label{eq:weakdual}
+  U(B) \;:=\; y^\top b_B
+  + \sum_{k=0}^{N_V - 1} \max(r_{P,k} l_k,\, r_{P,k} u_k)
+  + \sum_{k=0}^{N_V - 1} \max(r_{D,k} l_k^2,\, r_{D,k} u_k^2),
+\end{equation}
+evaluated in exact arbitrary-precision rational arithmetic (zero floating-point operations). Table~\ref{tab:cert} summarizes both verified trees.
+
+\begin{table}[h]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Summary of the certified odd-antiprism B\&B trees on unreduced $[0, 1]^{N_V}$ and exact witness lower bounds.}
+\label{tab:cert}
+\smallskip
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Graph & $N_V$ & Cuts & Splits & Leaves & Depth & Max Leaf Bound (exact) & Target \\
+\midrule
+$A_5 = C_{10}(1,2)$ & $45$ & $18{,}369$ & $1{,}803$ & $1{,}804$ & $29$ & $387972310723461 / 26214400000000$ & $74/5 = 14.8$ \\
+$A_7 = C_{14}(1,2)$ & $91$ & $25{,}892$ & $1{,}392$ & $1{,}393$ & $16$ & $2191520967325567 / 104857600000000$ & $209/10 = 20.9$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Lean 4.33.1 formalization and dual-language verification}
+
+\subsection{Core Lean 4.33.1 formalization (\texttt{Antiprisms/Basic.lean})}
+
+The core Lean~4.33.1 module \texttt{Antiprisms/}\penalty0\texttt{Basic.lean} (namespace \texttt{Antiprisms}, zero Mathlib dependencies, compiled with \texttt{lean -DwarningAsError=true}, \textbf{$0$ custom axioms}, \texttt{0 sorry}, \texttt{0 native\_decide}, zero warnings) formally proves $36$ theorems:
+\begin{itemize}\raggedright
+  \item $27$ zero-axiom kernel proofs (\texttt{decide}): edge-list counts ($20, 20, 24, 28, 28$), ordered pairs ($40, 40, 48, 56, 56$), $4$-regularity, symmetry, and irreflexivity for all five circulants $A_5$, $C_{10}(1,3)$, $A_6$, $A_7$, and $C_{14}(1,3)$ ($25$ theorems), plus the cross-multiplied strict \texttt{Nat} drops \texttt{a5\_drop\_nat} and \texttt{a7\_drop\_nat}.
+  \item $9$ standard-axiom proofs (\texttt{[propext, Classical.choice, Quot.sound]} via \texttt{grind}): \texttt{euler\_identity}, \texttt{euler\_planar}, \texttt{reshetnyak\_euler}, \texttt{cn\_four\_point} (intrinsic Theorem~\ref{thm:cn} over \texttt{Rat}), \texttt{sq\_triangle\_step}, the exact rational drops \texttt{a5\_drop} and \texttt{a7\_drop} directly against the proven witness rationals $W_{A_5}$ and $W_{A_7}$, and the conditional strict-improvement theorems \texttt{a5\_strict} and \texttt{a7\_strict} parameterized explicitly by hypotheses (zero custom axioms).
+\end{itemize}
+\emph{Verification boundary:} Lean~4.33.1 formally verifies the intrinsic $\mathrm{CN}$ $4$-point inequality, the squared triangle step, the planar Euler/Reshetnyak identities, all $4$-regular circulant graph invariants, and the strict arithmetic drops against the exact witness rationals. The finite spatial branch-and-bound certificates ($1{,}804$ and $1{,}393$ leaves) and the strictly-copositive Zhou witnesses ($1{,}023$, $4{,}095$, and $16{,}383$ supports) are checked independently by the exact-rational verifiers below rather than inside the Lean kernel.
+
+\subsection{Dual-language exact verifiers and adversarial mutation suite}
+
+Both certificates and all four Zhou witnesses are checked independently by:
+\begin{enumerate}\raggedright
+  \item \textbf{Python~3 (\texttt{verify\_q1014\_cert.py}):} executed in isolated mode (\texttt{python3 -I -S}), pure \texttt{fractions.Fraction} arithmetic, self-gated via an AST check forbidding float literals, true division (\texttt{/}), and \texttt{float()}.
+  \item \textbf{Portable C++17 (\texttt{verify\_q1014\_cert.cpp}):} standalone exact-rational re-implementation using only standard headers and $128$-bit integer arithmetic, compiled with \texttt{-std=c++17 -O2 -Wall -Wextra -Werror} and \texttt{-fsanitize=undefined,address -fno-sanitize-recover=undefined}.
+  \item \textbf{Exact Witness Verifier (\texttt{verify\_q1014\_witness.py}):} executed under \texttt{python3 -I -S} in exact \texttt{fractions.Fraction} arithmetic, checking symmetry, $[0, 1]$ bounds, all $3\binom{n}{3}$ triangle inequalities, nonsingularity and KKT non-negativity across all $2^n - 1$ non-empty principal submatrices, and $\sum_E P^* > \mathrm{target}$.
+\end{enumerate}
+For both $A_5$ and $A_7$, Python~$-I~-S$ and C++17 UBSan+ASan produce byte-identical receipts matching \texttt{A5\_verification.txt} and \texttt{A7\_verification.txt} and reject all $7/7$ built-in adversarial mutations (\texttt{--mutate}) with \textbf{$0$ surviving mutants}, while \texttt{verify\_q1014\_witness.py} matches every \texttt{*\_witness\_verification.txt} byte-for-byte.
+
+\subsection{Cryptographic receipts (SHA-256)}
+
+Running \texttt{./verify\_all.sh} replays both exact certificate verifiers with \texttt{--mutate}, replays all four exact Zhou witnesses, checks Lean~4.33.1 when installed, and validates \texttt{SHA256SUMS}. Selected artifact SHA-256 digests:
+\begin{scriptsize}
+\begin{verbatim}
+caacfe9fa99bcf33ef518c81004557328d9b1ae07a5773b253590541f70a7af1  A5_cert_data.txt.gz
+5290d7387b84c88975c592390c117e340074e8d0aa76b236cb47b95d11e52d37  A5_verification.txt
+83777fd5c7e68d090c26f2367c0c796038baea120b0daae94bb7743b5fb1729b  A5_witness.txt
+077010160b35bb5e032baef38eb3e04ae6c8b954d07c049c82d029b89b59704f  A5_witness_verification.txt
+8df883a4adb57ef8df54890a041eb91b192ddd0885e5f292985d8ec10ef576b3  A7_cert_data.txt.gz
+dda396dc2048eff4a696f1fc0c2a7e858b966a1cd6498ef1c9ab15ff8b8fd173  A7_verification.txt
+a653f1e3f80eff4b0dec84588db5c47dd7995ffa445b152d736d9788c15367db  A7_witness.txt
+431930866918061f1e5b6de90d219a5dcc48c62fb422e5bde80f1d2e366b964e  A7_witness_verification.txt
+011f4c477cc1d4f848324b3018875c876af8098d845bd1c2e8616996ea040d7d  Antiprisms/Basic.lean
+2e564c9d990436ab100671e3980ec565706de0b54f5639af01a8795a5e6e570d  LEAN_AXIOMS.txt
+08a36c46b5a5efa79278355361146f34817e3b8b82e5fe02c31b6b0086dc3602  verify_q1014_cert.py
+36ba4b62c6d782cf41f9c36c43145a92ec415b69ce3c47a0933bcf4f4a0106c6  verify_q1014_cert.cpp
+e685b37e7b58f1f17953d5a34e2125a68d6b83ba58ec241a5e3c46be0442c66e  verify_q1014_witness.py
+\end{verbatim}
+\end{scriptsize}
+
+\begin{thebibliography}{9}
+\bibitem{Anand2026}
+E.~Anand, \texttt{arXiv:2611.36285} (Nov~26, 2026), Theorem~2.3 ($\mathrm{CAT}(0)$ embedding of spectral wire metrics) and Section~7 (intrinsic $\mathrm{CAT}(0)$ $4$-point inequality question), and Zhou's Theorem~2.2 (copositivity of $J - 2P$) cited therein.
+\bibitem{BridsonHaefliger}
+M.~R.~Bridson and A.~Haefliger, \emph{Metric Spaces of Non-Positive Curvature}, Grundlehren der mathematischen Wissenschaften \textbf{319}, Springer-Verlag, Berlin, 1999.
+\bibitem{Kaplan2000}
+W.~Kaplan, A test for copositive matrices, \emph{Linear Algebra Appl.} \textbf{313} (2000), 203--206.
+\end{thebibliography}
+
+\end{document}

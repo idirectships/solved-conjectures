@@ -1,0 +1,9 @@
+name = "antiprisms"
+version = "0.1.0"
+defaultTargets = ["Antiprisms"]
+
+[leanOptions]
+warningAsError = true
+
+[[lean_lib]]
+name = "Antiprisms"

@@ -1,0 +1,48 @@
+=== A5 ===
+A5 python (-I -S, AST zero-float): byte-identical, 7/7 mutants rejected (0 survivors)
+A5 C++17 (clang++, UBSan+ASan): byte-identical, 7/7 mutants rejected (0 survivors)
+A5 Zhou witness (-I -S, exact Fraction): byte-identical, strictly copositive
+=== A7 ===
+A7 python (-I -S, AST zero-float): byte-identical, 7/7 mutants rejected (0 survivors)
+A7 C++17 (clang++, UBSan+ASan): byte-identical, 7/7 mutants rejected (0 survivors)
+A7 Zhou witness (-I -S, exact Fraction): byte-identical, strictly copositive
+=== A6 (Zhou witness only) ===
+A6 Zhou witness (-I -S, exact Fraction): byte-identical, strictly copositive (Zhou >= 17.999)
+=== Cubocta (Zhou witness only) ===
+Cubocta Zhou witness (-I -S, exact Fraction): byte-identical, strictly copositive (Zhou >= 17.999)
+lean: skipped (verified in LEAN_AXIOMS.txt under leanprover/lean4:v4.33.1)
+A5_cert_data.txt.gz: OK
+A5_verification.txt: OK
+A5_witness.txt: OK
+A5_witness_verification.txt: OK
+A6_witness.txt: OK
+A6_witness_verification.txt: OK
+A7_cert_data.txt.gz: OK
+A7_verification.txt: OK
+A7_witness.txt: OK
+A7_witness_verification.txt: OK
+Antiprisms.lean: OK
+Antiprisms/Basic.lean: OK
+Cubocta_witness.txt: OK
+Cubocta_witness_verification.txt: OK
+LEAN_AXIOMS.txt: OK
+README.md: OK
+REPORT.md: OK
+classify_q1014.py: OK
+classify_results.json: OK
+gen_q1014_cert.py: OK
+lake-manifest.json: OK
+lakefile.toml: OK
+lean-toolchain: OK
+make_witness.py: OK
+paper.pdf: OK
+paper.tex: OK
+q1014_graphs.py: OK
+srg_engine.py: OK
+verify_all.sh: OK
+verify_q1014.sh: OK
+verify_q1014_cert.cpp: OK
+verify_q1014_cert.py: OK
+verify_q1014_witness.py: OK
+zhou3.py: OK
+ALL OK

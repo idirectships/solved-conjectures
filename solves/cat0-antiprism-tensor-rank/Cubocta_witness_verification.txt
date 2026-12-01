@@ -1,0 +1,4 @@
+Cubocta Zhou witness: n=12 supports=4095 singular=0 violated=0
+triangle rows OK, entries in [0,1], symmetric
+sum_E P = 2249997573000477/125000000000000 > bound 17999/1000 : True
+STRICTLY COPOSITIVE WITNESS VERIFIED
