@@ -1,0 +1,5 @@
+weighted Andrasfai A3 1/50 chains 5040
+two-pentagon mixtures 1/50 relations 25531
+dense 65 {'budget': 44, 'profile': 21}
+general 50422 {'budget': 22, 'covariance': 228, 'cross-budget': 1, 'densification': 30736, 'edge-root': 273, 'larger-side': 1211, 'moment': 48, 'pool-size': 1, 'profile': 43, 'regular': 260, 'root': 463, 'row-variance': 14330, 'signed-cut': 2806}
+universal bound 2449/100000 improvement 3/50000 gap 449/100000

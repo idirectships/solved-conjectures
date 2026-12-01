@@ -1,0 +1,193 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{
+  hidelinks,
+  pdftitle={A Certified 2449/100000 Universal Sparse-Half Bound for Triangle-Free Graphs and Exact 1/50 Families},
+  pdfauthor={Drew Garman}
+}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{A Certified $\frac{2449}{100000}$ Universal Sparse-Half Bound for Triangle-Free Graphs and Exact $\frac{1}{50}$ Families}
+\author{Drew Garman\\[3pt]\small BeaconLight Research\\\small iDirectShips Consulting}
+\date{November 30, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Erd\H{o}s, Faudree, Pach, and Spencer (Erd\H{o}s Problem \#128) conjectured that every finite simple triangle-free graph on $n$ vertices contains an induced subgraph on $\lfloor n/2\rfloor$ vertices spanning at most $n^2/50$ edges. We establish three exact-arithmetic results toward this conjecture. First, we certify the universal upper bound $T = 2449/100000 = 0.02449$ for every finite triangle-free graph, improving the $491/20000 = 0.02455$ bound by $3/50000$ and narrowing the gap to $1/50$ to $449/100000$. Second, we prove the exact sharp $1/50$ bound for all nonnegative vertex weightings of the $8$-vertex Andr\'asfai graph $A_3$ and for all convex mixtures of two uniform pentagons under arbitrary triangle-free crossing relations. Third, we exhibit small explicit triangle-free maximum-cut witnesses disproving two natural local shortcuts (nonnegativity of the edge-restricted cubic crossing sum and conditional walk-variance contraction). Every numerical inequality, flag identity, simplex cover, and branch-and-bound leaf is verified in exact rational arithmetic with zero floating-point operations. The full universal $1/50$ conjecture remains open.
+\end{abstract}
+
+\section{Main results and honest scope}
+
+For a finite simple graph $G = (V, E)$ on $n \ge 1$ vertices, let $e(S)$ denote the number of edges induced by $S \subseteq V$, and define the normalized sparse-half parameter
+\[
+\beta(G) \;=\; \frac{1}{n^2}\min_{\substack{S \subseteq V \\ |S| = \lfloor n/2\rfloor}} e(S).
+\]
+Erd\H{o}s, Faudree, Pach, and Spencer~\cite{EFPS} conjectured that $\beta(G) \le 1/50$ for every finite triangle-free graph $G$, attained asymptotically by balanced blow-ups of the $5$-cycle $C_5$. Balogh, Clemen, and Lidick\'y~\cite{BCL} established the maximum-cut density budgets used as external inputs below and proved $\beta(G) \le 0.024842$ (later tightened to $491/20000 = 0.02455$ via signed-cut inequalities).
+
+\begin{remark}[Scope]
+This paper establishes partial progress toward the universal $1/50$ conjecture together with two exact sharp $1/50$ family theorems. The universal $1/50$ conjecture remains open in general; our universal constant $2449/100000$ leaves a gap of $449/100000$.
+\end{remark}
+
+\begin{theorem}[Universal sparse-half bound]\label{thm:universal}
+Every finite simple triangle-free graph $G$ on $n$ vertices has a subset of $\lfloor n/2\rfloor$ vertices spanning at most
+\[
+\boxed{\frac{2449}{100000}\,n^2 \;=\; 0.02449\,n^2}
+\]
+edges. This improves $491/20000$ by $3/50000$ and narrows the gap to $1/50$ to $449/100000$.
+\end{theorem}
+
+\begin{theorem}[Exact $1/50$ families]\label{thm:families}
+The sharp Erd\H{o}s--Faudree--Pach--Spencer bound $\beta \le 1/50$ holds for:
+\begin{enumerate}
+\item Every nonnegative vertex weighting $w \in \Delta_7$ of the $8$-vertex Andr\'asfai graph $A_3$ (the $3$-regular triangle-free circulant on $\mathbb{Z}_8$ with cyclic edge differences $\{3,4,5\}$), with equality on its induced $5$-cycle faces.
+\item Every convex mixture of two uniform $5$-cycles joined by any triangle-free crossing relation (including shared vertices), certified across all $25{,}531$ valid crossing relations.
+\end{enumerate}
+\end{theorem}
+
+\begin{proposition}[Disproved maximum-cut shortcuts]\label{prop:shortcuts}
+Let $X, Y$ be a maximum cut of a finite triangle-free graph, with $S_v = |N(v) \cap X|/|X|$ and $d_v = |N(v) \cap Y|/|Y|$ for $v \in Y$.
+\begin{enumerate}
+\item On $C_5$ with maximum cut $X = \{0,2\}$ and $Y = \{1,3,4\}$, we have $Z = \mathbb{E}[S] = 2/3$ and $Z_e = \mathbb{E}[dS]/\mathbb{E}[d] = 1/2$, yet the oriented $Y$-edge cubic sum
+\[
+\frac{1}{|Y|^2}\sum_{(v,w)\in \vec{E}(Y)} \bigl(1 - 2(S_v + S_w)\bigr)^3 \;=\; -\frac{2}{9} \;<\; 0.
+\]
+Hence positivity of the cubic crossing form holds only globally over all vertex pairs, not on $Y$-edges alone.
+\item On the $6$-vertex triangle-free graph with edge set $\{(0,4),(1,4),(1,5),(2,3),(2,5),(3,4)\}$ and maximum cut $X=\{0,1,2\}$, $Y=\{3,4,5\}$, let $\operatorname{walk}(v) = \frac{1}{|Y|}\sum_{w\in N_Y(v)} S_w$. Then
+\[
+\operatorname{Var}\bigl(\operatorname{walk}(v) \mid d_v = 1/3\bigr) \;=\; \frac{1}{324} \;>\; \frac{2}{729} \;=\; \frac{\operatorname{Var}(S)}{9}.
+\]
+Hence a naive conditional walk-variance contraction bound fails even on a $6$-vertex maximum cut.
+\end{enumerate}
+\end{proposition}
+
+\section{Fractional relaxation, external inputs, and maximum-cut notation}
+
+Consider the fractional relaxation minimizing $\frac{1}{2}\sum_{u\sim v} h_u h_v$ over $h \in [0,1]^V$ with $\sum_{v\in V} h_v = n/2$. Transferring mass between two fractional vertices changes the objective by a quadratic with nonpositive leading coefficient (zero on nonedges, negative on edges), so an endpoint costs no more. Iteration leaves at most one fractional vertex; for odd $n$, discarding that vertex yields an integral subset of size $\lfloor n/2\rfloor$ with no greater edge count. Averaging within twin classes proves invariance under uniform blow-ups, and a maximum cut lifts to a maximum cut because its crossing objective is multilinear in the class fractions.
+
+Assume for contradiction that a finite triangle-free graph satisfies $\beta(G) > T := 2449/100000$, and pass to a sufficiently large even uniform blow-up. Fix a maximum cut $(X, Y)$ with $|X|/n = x \le y = 1 - x$, internal edge masses $q = e(X)/n^2$ and $j = e(Y)/n^2$, crossing mass $b = e(X,Y)/n^2 = xyZ$, and total edge mass $m = q + j + b$. Set $k = 1/2 - x$ and $a = k/y$. We invoke two published external bounds from~\cite{BCL}:
+\begin{itemize}
+\item \textbf{Cut budgets:} $q + j \le I := 2/47$ in general, and $q + j \le 1/25$ whenever $m \ge M := 3197/20000$. Thus in the general branch we may impose $m \le M$.
+\item \textbf{Independent-set profile:} Any independent set of mass $s \in [1/3, 1/2]$ yields $\beta(G) \le F(s) := \frac{1}{2}\bigl[s(\frac{1}{2}-s) + (\frac{3}{8}-s)_+^2\bigr]$. Consequently every independent set and every neighborhood has mass strictly below
+\[
+D \;:=\; \frac{9}{16} - 8T \;=\; \frac{18329}{50000} \;=\; 0.36658,
+\]
+and deleting the internal edges of $X$ gives $q \ge \max\bigl(0,\, T - F(x)\bigr)$ for $x \ge 1/3$.
+\end{itemize}
+
+For $x \le 1/3$, a uniform half inside $Y$ has cost $j/(4y^2) > T$, so $j > 4Ty^2 \ge 4T(2/3)^2 = 2449/56250 > 2/47 = I$, immediately excluding $x \le 1/3$ in both branches. Hence $x \in [1/3, 1/2]$.
+
+Write $B_{iv} \in \{0,1\}$ for crossing adjacency ($i\in X, v\in Y$) and $A_{vw} \in \{0,1\}$ for internal $Y$-adjacency, with uniform probability expectations on the indicated sides:
+\[
+R_i = \mathbb{E}_v[B_{iv}],\quad
+S_v = \mathbb{E}_i[B_{iv}],\quad
+Z = \mathbb{E}[R] = \mathbb{E}[S],\quad
+d_v = \mathbb{E}_w[A_{vw}],\quad
+p = \mathbb{E}[d] = \frac{2j}{y^2},\quad
+Z_e = \frac{\mathbb{E}[dS]}{p}.
+\]
+The uniform half on $Y$ gives $p > 8T$. Since $G$ is triangle-free, the $X$-neighborhoods of adjacent $Y$-vertices are disjoint, so $S_v + S_w \le 1$ on every $Y$-edge and $Z_e \le 1/2$.
+
+\section{Universal certificate for \texorpdfstring{$T = 2449/100000$}{T = 2449/100000}}
+
+The universal proof refines the signed-cut framework using five ingredients verified in exact rational arithmetic by \texttt{hard\_certificate\_v2.py}.
+
+\subsection{Five-position cubic Gram certificate and shifted refinement}
+Assign crossing signs $W_{iv} = 1 - 2B_{iv} \in \{-1,+1\}$ and set $C_{vw} = \mathbb{E}_i[W_{iv}W_{iw}]$. Sampling three independent roots in $X$ with replacement gives
+\[
+\mathbb{E}_{v,w}\bigl[C_{vw}^3\bigr]
+\;=\;
+\mathbb{E}_{i_1,i_2,i_3}\!\left[\bigl(\mathbb{E}_v[W_{i_1v}W_{i_2v}W_{i_3v}]\bigr)^2\right]
+\;\ge\; 0.
+\]
+Since $C_{vw} \le 1$, we have $\mathbb{E}[C^2] \ge \mathbb{E}[C^2(1-C)]$. On a $Y$-edge $vw$, triangle-freeness forces $C_{vw} = 1 - 2(S_v + S_w)$. Applying Jensen's inequality to the convex minorant $v(v-1)_+^2 \le v(v-1)^2$ on $v \ge 0$ yields the cubic Gram saving
+\begin{equation}\label{eq:cube}
+\mathbb{E}[C^2] \;\ge\; 4pZ_e(4Z_e - 1)_+^2.
+\end{equation}
+Inside the row-variance partition of the general branch, we combine \eqref{eq:cube} with a shifted nonnegative square $(1-C)(C + \theta)^2$ at $\theta = 1/12$: expanding $(1-C)(C+\theta)^2 \ge 0$ and using $\mathbb{E}[C^3]\ge 0$ gives
+\[
+(1 + 2\theta)\,\mathbb{E}[C^2] \;\ge\; \mathbb{E}\bigl[(1-C)(C+\theta)^2\bigr] + (2\theta + \theta^2)\,\mathbb{E}[C] - \theta^2,
+\]
+where $\mathbb{E}[C] = \mathbb{E}_i[(1-2R_i)^2] = (1-2Z)^2 + 4\operatorname{Var}(R)$ directly couples the row variance $\operatorname{Var}(R)$ into the crossing-loss saving.
+
+\subsection{Rooted neighborhood switches and imbalance penalty}
+Sample $(i,v) \in X \times Y$ independently. Move $N_Y(i)$ across the cut; if $B_{iv}=1$ also move $N_X(v)$, and if $B_{iv}=0$ move $X \setminus N_X(v)$. For any crossing edge $wj$, the verifier checks by exhaustive truth table over $\{0,1\}^3$ that $wj$ is lost precisely when the three bits $(B_{iv}, B_{wv}, B_{ij})$ have even parity, i.e., $2\,\mathbf{1}_{\text{lost}} = 1 + W_{iv}W_{wv}W_{ij}$. Averaging over all roots yields crossing loss bounded by
+\[
+xy\!\left(\frac{Z}{2} + \frac{4e_R e_S - \mathbb{E}[C^2]}{4}\right),
+\qquad
+e_R = \mathbb{E}\bigl|R - \tfrac{1}{2}\bigr|,\quad
+e_S = \mathbb{E}\bigl|S - \tfrac{1}{2}\bigr|.
+\]
+Every cut of imbalance $h = \bigl|\frac{1}{2} - |X'|/n\bigr|$ has internal mass at least $2T + (8T - 2m)h + 8Th^2$, obtained by eliminating the crossing mass between the uniform half on the larger side and the uniform completion of the smaller side. Comparing the expected internal mass of the switched cut (on all roots, on crossing-edge roots, and on the larger-side half with independent $X$-part) against this imbalance floor yields the \texttt{signed-cut}, \texttt{edge-root}, and \texttt{larger-side} contradictions.
+
+\subsection{Local irregular bounds, latent bins, and one-class densification}
+To control irregular cuts without assuming constant degrees, the verifier combines:
+\begin{enumerate}
+\item \textbf{Shifted profile parameterization:} On each interval $[l,r] \subseteq [1/3,1/2]$, we parameterize the internal $Y$-mass via $b_{\mathrm{off}} = xj/(1-x) - T$, sharpening the lower bound on $H = (T-q)/(kx)$ via exact Bernstein ratios over $[l,r]$.
+\item \textbf{Independent-pool cap and latent $8$-bin cover:} Every independent pool $P_0 \subset Y$ (including $\{S > 1/2\}$) has relative mass at most
+\[
+U \;=\; \min\!\left\{\frac{D}{y},\; 1 - \frac{p}{2w},\; \frac{1}{2} + \frac{\sigma_d}{2p},\; \frac{1}{2} + \frac{\max(0,\text{excess})}{2ap}\right\},
+\qquad
+w = \frac{p/2 - 4T(1-a)^2}{a}.
+\]
+When $p > 9a/8$ and $0 < H \le 1/2$, the size of the independent upper tail $\{S > 1/2\}$ is covered by $8$ rational subintervals of $[0, U]$, tightening $e_S$.
+\item \textbf{Row-variance $8$-bin coupling:} Covering $\operatorname{Var}(R) \in [0, Z(U-z)]$ by $8$ rational subintervals simultaneously couples $\operatorname{Var}(R)$ into the $X$-residue, the $Y$-gain, the imbalance $e_R$, and the shifted Gram saving (\texttt{row-variance}).
+\item \textbf{One-class densification:} In narrow general-branch boxes ($z > 9/20$, $r - l < 1/500$), adding a single independent vertex class of relative mass $\delta \in \{1/50, 1/40, 7/250, 3/100\}$ joined to a maximum-cut side forces a tighter degree cap $\min\bigl(D,\, [M(1+\delta)^2 - q_{\mathrm{floor}} - lyz]/\delta\bigr)$ across four strata of the internal budget $q+j \in [0, I]$ (\texttt{densification}).
+\end{enumerate}
+
+\subsection{Branch-and-bound coverage and negative control}
+Partitioning $x \in [1/3, 1/2]$ into $64$ initial intervals of width $1/384$ (preserving the profile bend $3/8$) and running exact rational branch-and-bound in $(x, b_{\mathrm{off}}, Z)$ closes the entire parameter space:
+\begin{itemize}
+\item \textbf{Dense branch ($m \ge M$, $q+j \le 1/25$):} $65$ certified leaves ($44$ \texttt{budget}, $21$ \texttt{profile}).
+\item \textbf{General branch ($m \le M$, $q+j \le 2/47$):} $50{,}422$ certified leaves across $13$ active contradiction rules ($30{,}736$ \texttt{densification}, $14{,}330$ \texttt{row-variance}, $2{,}806$ \texttt{signed-cut}, $1{,}211$ \texttt{larger-side}, $463$ \texttt{root}, $273$ \texttt{edge-root}, $260$ \texttt{regular}, $228$ \texttt{covariance}, $48$ \texttt{moment}, $43$ \texttt{profile}, $22$ \texttt{budget}, $1$ \texttt{cross-budget}, and $1$ \texttt{pool-size}).
+\end{itemize}
+All square-root upper bounds use outward-rounded integer square roots (\texttt{math.isqrt} at scale $10^{10}$). Running the negative control \texttt{--mutate} (disabling the cubic Gram saving \eqref{eq:cube}) fails immediately at the exact singleton $(x, j, Z) = (51/125, 179/5000, 241/500)$, confirming that the cubic Gram certificate is active and essential.
+
+\section{Exact \texorpdfstring{$1/50$}{1/50} family proofs}
+
+\subsection{All weightings of the Andr\'asfai graph \texorpdfstring{$A_3$}{A3}}
+Let $A_3$ be the $8$-vertex triangle-free circulant on $\mathbb{Z}_8$ with edges at cyclic differences $\{3,4,5\}$. Every consecutive triple $\{i, i+1, i+2\}$ in $\mathbb{Z}_8$ is an independent set of $A_3$. For any probability weighting $w \in \Delta_7$, if some consecutive triple has mass $s \ge 2/5$, then the independent-set bound immediately gives $\beta(A_3, w) \le \frac{1}{2}s(\frac{1}{2}-s) \le 1/50$.
+
+Otherwise $w_i + w_{i+1} + w_{i+2} \le 2/5$ for all $i \in \mathbb{Z}_8$. Define the eight cyclic shifts $v^{(j)} \in \Delta_7$ of $\frac{1}{10}(0,2,0,2,2,0,2,2)$. Direct linear algebra (verified in \texttt{andrasfai\_three()}) shows that the triple sums of $v^{(j)}$ equal $4/10 - (2/10)\delta_{ij}$, and the explicit affine inverse expresses every standard basis vector $e_u$ as $\frac{1}{10}\sum_{j=0}^7 \bigl(2 - 5\,\mathbf{1}_{(u-j)\bmod 8 < 3}\bigr) v^{(j)}$. Hence the polytope $\{w \in \Delta_7 : w_i + w_{i+1} + w_{i+2} \le 2/5\ \forall i\}$ is the simplex spanned by $\{v^{(0)}, \dots, v^{(7)}\}$.
+
+Consider the barycentric subdivision of this $7$-simplex: each maximal simplex corresponds to a nested chain $S_1 \subset S_2 \subset \dots \subset S_8$ of nonempty subsets of $\{0,\dots,7\}$ with $|S_r| = r$, whose vertices are the barycenters $w(S_r) = \frac{1}{r}\sum_{j\in S_r} v^{(j)}$. Modulo cyclic rotation of $\mathbb{Z}_8$, there are $7! = 5{,}040$ maximal chains. On every one of the $5{,}040$ chains, the verifier constructs fractional halves $h(S_r)$ supported on $w(S_r)$ (each with total mass $1/2$ and coordinates in $[0, w(S_r)]$) satisfying the pairwise bilinear inequalities
+\[
+h(S_r)^\top A_3 h(S_{r'}) \;\le\; \frac{1}{25} \qquad (1 \le r \le r' \le 8).
+\]
+For any convex combination $w = \sum_{r=1}^8 \lambda_r w(S_r)$ in the simplex, $h = \sum_{r=1}^8 \lambda_r h(S_r)$ is a valid fractional half for $w$ with unordered edge cost $\frac{1}{2} h^\top A_3 h \le \frac{1}{50}(\sum_r \lambda_r)^2 = 1/50$. Equality $1/50$ is attained at $v^{(0)}$, whose support is an induced $5$-cycle.
+
+\subsection{All convex mixtures of two uniform pentagons}
+Let $G$ be a convex mixture with weights $\lambda$ and $1-\lambda$ of two uniform $5$-cycles $C_5^{(1)}$ and $C_5^{(2)}$, joined by any triangle-free crossing relation $B \in \{0,1\}^{5\times 5}$ (including the case of shared vertices, where identical vertices have identical neighborhoods and no edge between them). Triangle-freeness requires each row of $B$ to be an independent set in $C_5$ ($11$ admissible masks) and adjacent rows to be disjoint; exhaustive enumeration confirms exactly $25{,}531$ admissible relations $B$.
+
+On a single uniform $5$-cycle, an optimal fractional half has weights $\frac{1}{10}h$ with $h \in \{0,1,2\}^5$, $\sum_j h_j = 5$, and $\sum_j h_j h_{j+1} = 2$ (internal unordered cost $1/50$). For every one of the $25{,}531$ relations $B$, \texttt{pentagon\_pairs()} finds a pair $(h_1, h_2)$ of optimal $C_5$ halves with $h_1^\top B h_2 \le 4$ (i.e., normalized crossing cost at most $\frac{4}{100}\lambda(1-\lambda) = \frac{1}{25}\lambda(1-\lambda)$). Hence the combined half $(\lambda \frac{h_1}{10}, (1-\lambda)\frac{h_2}{10})$ has total unordered edge cost at most
+\[
+\frac{1}{50}\lambda^2 + \frac{1}{50}(1-\lambda)^2 + \frac{1}{25}\lambda(1-\lambda) \;=\; \frac{1}{50}.
+\]
+
+\section{Exact verification and reproducibility}
+
+The standalone verifier \texttt{hard\_certificate\_v2.py} relies solely on the Python standard library (\texttt{Fraction} and \texttt{isqrt}), importing exact rational helpers from \texttt{certificate.py}. It passes an automated AST audit confirming zero floating-point literals or calls, and reproduces all claims in Theorems~\ref{thm:universal}--\ref{thm:families} and Proposition~\ref{prop:shortcuts}:
+\begin{verbatim}
+python3 -I -S hard_certificate_v2.py           # exit 0
+python3 -I -S hard_certificate_v2.py --mutate  # exit 1
+\end{verbatim}
+Companion inherited verification modules (\texttt{certificate.py}, \texttt{audit.py}, \texttt{verify.cpp}, \texttt{audit.hpp}, \texttt{rational.hpp}) and full SHA-256 digests are recorded in \texttt{VERIFY.md}.
+
+\begin{thebibliography}{9}
+\bibitem{EFPS}
+P.~Erd\H{o}s, R.~Faudree, J.~Pach, and J.~Spencer,
+How to make a graph bipartite,
+\emph{J.~Combin.~Theory Ser.~B} \textbf{45} (1988), 86--98.
+
+\bibitem{BCL}
+J.~Balogh, F.~C.~Clemen, and B.~Lidick\'y,
+Max cuts in triangle-free graphs,
+in \emph{Trends in Mathematics}, Birkh\"auser (2022), 509--521.
+\end{thebibliography}
+
+\end{document}
