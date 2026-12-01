@@ -1,0 +1,36 @@
+mutants survived: 0
+c7 python (-I -S, AST zero-float): byte-identical, 0 mutants survived
+mutants survived: 0
+c7 C++17 (clang++, UBSan+ASan): byte-identical, 0 mutants survived
+mutants survived: 0
+c9 python (-I -S, AST zero-float): byte-identical, 0 mutants survived
+mutants survived: 0
+c9 C++17 (clang++, UBSan+ASan): byte-identical, 0 mutants survived
+mutants survived: 0
+c11 python (-I -S, AST zero-float): byte-identical, 0 mutants survived
+mutants survived: 0
+c11 C++17 (clang++, UBSan+ASan): byte-identical, 0 mutants survived
+lean: skipped (verified in LEAN_AXIOMS.txt under leanprover/lean4:v4.33.1)
+Challenge/Basic.lean: OK
+Challenge.lean: OK
+LEAN_AXIOMS.txt: OK
+README.md: OK
+c7_cert_data.txt: OK
+c7_verification.txt: OK
+c9_cert_data.txt: OK
+c9_verification.txt: OK
+c11_cert_data.txt: OK
+c11_verification.txt: OK
+lake-manifest.json: OK
+lakefile.toml: OK
+lean-toolchain: OK
+paper.pdf: OK
+paper.tex: OK
+verify_all.sh: OK
+verify_c7_cert.cpp: OK
+verify_c7_cert.py: OK
+verify_c9_cert.cpp: OK
+verify_c9_cert.py: OK
+verify_c11_cert.cpp: OK
+verify_c11_cert.py: OK
+ALL OK

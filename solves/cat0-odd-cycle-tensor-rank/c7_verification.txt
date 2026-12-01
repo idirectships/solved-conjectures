@@ -1,0 +1,6 @@
+C7 CAT(0) certificate verification
+cuts=22 splits=526 leaves=527 maxdepth=17
+max_leaf_bound=320496996261109/52428800000000
+target=153/25
+root_zhou=49/8
+VERIFIED: max sum_cycle P <= 153/25 < 49/8

@@ -1,0 +1,182 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{hidelinks,pdfauthor={Drew Garman},pdftitle={Strict CAT(0) Upper Bounds for Odd-Cycle Tensor Rank Graphs (C7, C9, C11) via Intrinsic Bruhat-Tits Inequalities}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{remark}{Remark}
+\title{Strict $\mathrm{CAT}(0)$ Upper Bounds for Odd-Cycle Tensor Rank Graphs\\ ($C_7, C_9, C_{11}$) via Intrinsic Bruhat--Tits Inequalities}
+\author{Drew Garman\\ \small BeaconLight Research / iDirectShips Consulting}
+\date{December 1, 2026}
+\begin{document}
+\sloppy
+\maketitle
+
+\begin{abstract}
+We establish three strict, exact-rational upper bounds beating the Zhou copositivity ceiling $E(C_m) \le m - 1 + \frac{1}{m+1} = \frac{m^2}{m+1}$ for the odd-cycle $\mathrm{CAT}(0)$ metric maximization program associated with graph tensor rank:
+\begin{align*}
+  E(C_7) &\le \frac{153}{25} = 6.12 < \frac{49}{8} = 6.125, \\
+  E(C_9) &\le \frac{1619}{200} = 8.095 < \frac{81}{10} = 8.100, \\
+  E(C_{11}) &\le \frac{403}{40} = 10.075 < \frac{121}{12} = 10.083\overline{3}.
+\end{align*}
+In addition, we give a self-contained three-line intrinsic proof of the $\mathrm{CAT}(0)$ Euler $4$-point inequality directly from the Bruhat--Tits $\mathrm{CN}$ inequality and the triangle inequality, answering Section~7 of Anand~(\texttt{arXiv:2611.36285}, Nov~26, 2026) without invoking Reshetnyak majorization. All results are explicitly conditional on Theorem~2.3 of Anand~(\texttt{arXiv:2611.36285}) ($\mathrm{CAT}(0)$ embeddability of spectral wire metrics) and Zhou's Theorem~2.2 (copositivity of $J - 2P$), and have \emph{zero dependence} on $\omega = 9/4$ or any matrix-multiplication exponent hypothesis. The intrinsic Bruhat--Tits $\mathrm{CN}$ $4$-point lemma, its squared triangle-inequality step, the planar Euler and Reshetnyak comparison identities, and the exact rational target inequalities for $C_7, C_9, C_{11}$ are formally verified in core Lean~4.33.1 (\texttt{Challenge/Basic.lean}, no Mathlib, \texttt{0 sorry}, \texttt{0 native\_decide}, \texttt{-DwarningAsError=true}). The finite spatial branch-and-bound weak-duality certificates ($527$, $525$, and $1{,}326$ leaves) are independently checked in exact rational arithmetic by both an AST-gated zero-float Python verifier (\texttt{python3 -I -S}) and a standalone C++17 verifier compiled with \texttt{-Wall -Wextra -Werror -fsanitize=undefined,address}, producing byte-identical receipts and rejecting $7/7$ adversarial mutations per cycle ($0$ survivors).
+\end{abstract}
+
+\section{Problem formulation and explicit conditional scope}
+
+Let $m \ge 3$ be an odd integer and let $C_m$ be the $m$-cycle on vertex set $\{0, 1, \dots, m-1\}$ with edge set $E(C_m) = \{\{i, (i+1)\bmod m\} : 0 \le i < m\}$. Consider symmetric $m \times m$ nonnegative data $P = (P_{ij})_{0 \le i, j < m}$ with $P_{ii} = 0$, $P_{ij} \in [0, 1]$, and squared-distance matrix $D_{ij} := P_{ij}^2$ subject to:
+\begin{enumerate}
+  \item \emph{Metric triangle inequalities:} $P_{jk} \le P_{ij} + P_{ik}$ for all triples of distinct indices $(i, j, k)$.
+  \item \emph{Copositivity of $J - 2P$ (Zhou, Theorem~2.2):} $a^\top (J - 2P) a \ge 0$ for every $a \in \mathbb{R}_{\ge 0}^m$, equivalently
+  \begin{equation}
+  \label{eq:copos}
+    4 \sum_{0 \le i < j < m} a_i a_j P_{ij} \;\le\; \Bigl(\sum_{i=0}^{m-1} a_i\Bigr)^2
+    \qquad \forall\, a \in \mathbb{R}_{\ge 0}^m.
+  \end{equation}
+  \item \emph{$\mathrm{CAT}(0)$ embeddability (Anand, \texttt{arXiv:2611.36285}, Theorem~2.3):} there exist points $x_0, \dots, x_{m-1}$ in a $\mathrm{CAT}(0)$ metric space $(X, d)$ with $P_{ij} = d(x_i, x_j)$ for all $i, j$.
+\end{enumerate}
+Let $\mathcal{F}_m$ denote the feasible set of all matrices $P$ satisfying (1)--(3), and define the odd-cycle extremal value
+\begin{equation}
+\label{eq:Em}
+  E(C_m) \;:=\; \sup_{P \in \mathcal{F}_m} \sum_{i=0}^{m-1} P_{i,\,(i+1)\bmod m}.
+\end{equation}
+Zhou's copositivity baseline yields $E(C_m) \le m - 1 + \frac{1}{m+1} = \frac{m^2}{m+1}$ (specifically $49/8 = 6.125$ for $C_7$, $81/10 = 8.100$ for $C_9$, and $121/12 = 10.083\overline{3}$ for $C_{11}$).
+
+\begin{remark}[Explicit scope and zero $\omega = 9/4$ dependence]
+\label{rem:scope}
+Every graph-tensor-rank consequence of Theorems~\ref{thm:cn} and~\ref{thm:main} is \emph{explicitly conditional} on: (i)~Theorem~2.3 of Anand~(\texttt{arXiv:2611.36285}, Nov~26, 2026) asserting $\mathrm{CAT}(0)$ embeddability of the spectral wire metric $P$, and (ii)~Zhou's Theorem~2.2 asserting copositivity of $J - 2P$. Conversely, our proofs have \emph{zero dependence} on $\omega = 9/4$ or on any fast matrix-multiplication exponent assumption. Within the $\mathrm{CAT}(0)$ + copositivity feasible set $\mathcal{F}_m$, the upper bounds of Theorem~\ref{thm:main} are unconditional exact-rational theorems.
+\end{remark}
+
+\section{Intrinsic three-line $\mathrm{CAT}(0)$ Bruhat--Tits $\mathrm{CN}$ $4$-point theorem}
+
+Section~7 of Anand~(\texttt{arXiv:2611.36285}) asks for a direct intrinsic $\mathrm{CAT}(0)$ derivation of the Euler $4$-point inequality in squared distances without passing through Reshetnyak's majorization theorem. The Bruhat--Tits $\mathrm{CN}$ inequality gives a three-line proof.
+
+\begin{theorem}[Intrinsic $\mathrm{CAT}(0)$ Bruhat--Tits $\mathrm{CN}$ $4$-point inequality]
+\label{thm:cn}
+Let $(X, d)$ be a $\mathrm{CAT}(0)$ space and let $a, b, c, d \in X$. Then
+\begin{equation}
+\label{eq:cn4}
+  d(a,c)^2 + d(b,d)^2 \;\le\; d(a,b)^2 + d(b,c)^2 + d(c,d)^2 + d(d,a)^2.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Let $m \in X$ be the unique geodesic midpoint of the segment $[a, c]$, so $d(a,m) = d(c,m) = \frac{1}{2}d(a,c)$. Applying the Bruhat--Tits $\mathrm{CN}$ inequality to $b$ and $d$ against $[a,c]$ yields
+\begin{align}
+  d(b,m)^2 &\le \tfrac{1}{2}d(a,b)^2 + \tfrac{1}{2}d(b,c)^2 - \tfrac{1}{4}d(a,c)^2, \label{eq:cn-b}\\
+  d(d,m)^2 &\le \tfrac{1}{2}d(d,a)^2 + \tfrac{1}{2}d(c,d)^2 - \tfrac{1}{4}d(a,c)^2. \label{eq:cn-d}
+\end{align}
+By the triangle inequality $0 \le d(b,d) \le d(b,m) + d(d,m)$ and the elementary inequality $(x+y)^2 \le 2x^2 + 2y^2$ (since $(x-y)^2 \ge 0$), we have
+\begin{equation}
+\label{eq:sqtri}
+  d(b,d)^2 \;\le\; 2\,d(b,m)^2 + 2\,d(d,m)^2.
+\end{equation}
+Substituting~\eqref{eq:cn-b} and~\eqref{eq:cn-d} into~\eqref{eq:sqtri} gives
+\[
+  d(b,d)^2 \;\le\; d(a,b)^2 + d(b,c)^2 + d(c,d)^2 + d(d,a)^2 - d(a,c)^2,
+\]
+which rearranges immediately to~\eqref{eq:cn4}.
+\end{proof}
+
+Applying Theorem~\ref{thm:cn} to each of the $3\binom{m}{4}$ cyclic orderings of unordered $4$-subsets $\{a,b,c,d\} \subset \{0, \dots, m-1\}$ provides $3\binom{m}{4}$ linear inequalities in the lifted squared-distance variables $D_{ij} = P_{ij}^2$ ($105$ rows for $C_7$, $378$ rows for $C_9$, and $990$ rows for $C_{11}$).
+
+\section{Main certified bounds for $C_7, C_9, C_{11}$}
+
+\begin{theorem}[Strict odd-cycle $\mathrm{CAT}(0)$ upper bounds]
+\label{thm:main}
+For every $P \in \mathcal{F}_m$ (satisfying metric triangle inequalities, Zhou copositivity~\eqref{eq:copos}, and the $\mathrm{CAT}(0)$ $4$-point inequalities~\eqref{eq:cn4} with $D_{ij} = P_{ij}^2$):
+\begin{enumerate}
+  \item For $C_7$: $E(C_7) \le \dfrac{153}{25} = 6.12 < \dfrac{49}{8} = 6.125$ (strict gap $\dfrac{1}{200}$).
+  \item For $C_9$: $E(C_9) \le \dfrac{1619}{200} = 8.095 < \dfrac{81}{10} = 8.100$ (strict gap $\dfrac{1}{200}$).
+  \item For $C_{11}$: $E(C_{11}) \le \dfrac{403}{40} = 10.075 < \dfrac{121}{12} = 10.083\overline{3}$ (strict gap $\dfrac{1}{120}$).
+\end{enumerate}
+\end{theorem}
+
+\subsection{Why spatial branching and copositivity cuts are required}
+
+At the root of the lifted linear program (before copositivity cuts beyond the all-ones vector $a = \mathbf{1}$ and before spatial branching), maximizing $\sum_{e \in C_m} P_e$ subject to $0 \le P \le 1$, triangle inequalities, $\sum_{i<j} P_{ij} \le m^2/4$, all $3\binom{m}{4}$ $\mathrm{CN}$ $4$-point inequalities in $D$, $17$ tangent lower bounds $2t P_k - D_k \le t^2$, and the chord $D_k \le P_k$ attains exactly the Zhou ceiling $m^2/(m+1)$ for every $m \in \{5, 7, 9, 11\}$. Breaking below $m^2/(m+1)$ requires combining nonnegative integer copositivity cuts~\eqref{eq:copos} with spatial branch-and-bound partitioning of the McCormick/convex-envelope box $[l_k, u_k]$.
+
+\subsection{Exact weak-duality branch-and-bound certificates}
+
+Let $N_V = \binom{m}{2}$ ($21$, $36$, and $55$ pairs for $m = 7, 9, 11$). On any axis-aligned sub-box $B = \prod_{k=1}^{N_V} [l_k, u_k] \subseteq [0, 1]^{N_V}$ with dyadic endpoints $l_k, u_k \in \frac{1}{1024}\mathbb{Z}$, every $P \in \mathcal{F}_m \cap B$ satisfies the valid linear system $A_B z \le b_B$ in $z = (P, D) \in \mathbb{R}^{2N_V}$ consisting of:
+\begin{itemize}
+  \item (\texttt{t}) all $3\binom{m}{3}$ triangle inequalities $P_{jk} - P_{ij} - P_{ik} \le 0$;
+  \item (\texttt{c}) a finite list of nonnegative integer copositivity cuts $a \in \mathbb{Z}_{\ge 0}^m$, giving $4\sum_{i<j} a_i a_j P_{ij} \le (\sum_i a_i)^2$;
+  \item (\texttt{e}) all $3\binom{m}{4}$ $\mathrm{CN}$ $4$-point inequalities $D_{ac} + D_{bd} - D_{ab} - D_{bc} - D_{cd} - D_{da} \le 0$;
+  \item (\texttt{g}) exact lower-envelope tangents $2t P_k - D_k \le t^2$ at $t = l_k + \frac{s}{4}(u_k - l_k)$ for $s \in \{0,1,2,3,4\}$;
+  \item (\texttt{h}) the exact upper-envelope secant chord $D_k - (l_k + u_k) P_k \le -l_k u_k$ valid for $D_k = P_k^2$ on $[l_k, u_k]$.
+\end{itemize}
+Each certificate file (\texttt{c7\_cert\_data.txt}, \texttt{c9\_cert\_data.txt}, \texttt{c11\_cert\_data.txt}) encodes a complete binary partition tree of $[0, 1]^{N_V}$ (each internal node splits one coordinate $P_k$ at $p/1024 \in (l_k, u_k)$ into $[l_k, p/1024]$ and $[p/1024, u_k]$). At every leaf $B$, the certificate supplies a sparse nonnegative rational dual vector $y \ge 0$ (with denominator $10^8$). Setting the reduced cost $r := c_{\mathrm{cyc}} - A_B^\top y \in \mathbb{Q}^{2N_V}$, LP weak duality gives the exact rational upper bound
+\begin{equation}
+\label{eq:weakdual}
+  \max_{P \in \mathcal{F}_m \cap B} \sum_{e \in C_m} P_e
+  \;\le\; y^\top b_B
+  + \sum_{k=1}^{N_V} \max(r_{P,k} l_k,\, r_{P,k} u_k)
+  + \sum_{k=1}^{N_V} \max(r_{D,k} l_k^2,\, r_{D,k} u_k^2).
+\end{equation}
+Since the leaf boxes cover $[0, 1]^{N_V}$ completely, the maximum of~\eqref{eq:weakdual} over all leaves is an unconditional exact-rational upper bound on $E(C_m)$. Table~\ref{tab:certs} summarizes the three verified certificates.
+
+\begin{table}[h]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\caption{Exact-rational branch-and-bound weak-duality certificates for $C_7$, $C_9$, and $C_{11}$. All leaf bounds are computed in exact rational arithmetic with zero floating-point operations (denominator $D_0 = 52{,}428{,}800{,}000{,}000$).}
+\label{tab:certs}
+\smallskip
+\begin{tabular}{@{}cccccccc@{}}
+\toprule
+Cycle & Cuts & Splits & Leaves & Depth & Max Leaf ($\times D_0$) & Target & Zhou \\
+\midrule
+$C_7$ & $22$ & $526$ & $527$ & $17$ & $320{,}496{,}996{,}261{,}109$ ($\approx 6.11283$) & $153/25 = 6.120$ & $49/8 = 6.125$ \\
+$C_9$ & $37$ & $524$ & $525$ & $18$ & $424{,}410{,}644{,}768{,}613$ ($\approx 8.09499$) & $1619/200 = 8.095$ & $81/10 = 8.100$ \\
+$C_{11}$ & $56$ & $1{,}325$ & $1{,}326$ & $17$ & $528{,}219{,}914{,}188{,}703$ ($\approx 10.07500$) & $403/40 = 10.075$ & $121/12 = 10.083\overline{3}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Lean 4.33.1 formalization and dual-language verification}
+
+\subsection{Lean 4.33.1 formalization (\texttt{Challenge/Basic.lean})}
+
+The core Lean~4.33.1 module \texttt{Challenge/Basic.lean} (namespace \texttt{Challenge}, zero Mathlib dependencies, compiled cleanly with \texttt{lake build} and \texttt{lean -DwarningAsError=true}, \texttt{0 sorry}, \texttt{0 native\_decide}, zero warnings) formalizes:
+\begin{itemize}
+  \item \texttt{cn\_four\_point} and \texttt{sq\_triangle\_step}: the intrinsic Bruhat--Tits $\mathrm{CN}$ $4$-point proof of Theorem~\ref{thm:cn} over $\mathbb{Q}$ (\texttt{Rat}), depending only on the standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+  \item \texttt{euler\_identity}, \texttt{euler\_planar}, and \texttt{reshetnyak\_euler}: the planar Euler $4$-point polynomial identity and Reshetnyak majorization comparison step.
+  \item \texttt{c7\_bound} ($153 \cdot 8 < 49 \cdot 25$), \texttt{c9\_bound} ($1619 \cdot 10 < 81 \cdot 200$), and \texttt{c11\_bound} ($403 \cdot 12 < 121 \cdot 40$): axiom-free (\texttt{decide}) kernel proofs of the strict target inequalities over $\mathbb{N}$ (plus rational forms \texttt{c7\_bound\_rat} and \texttt{c9\_lb\_rat}).
+\end{itemize}
+\emph{Verification boundary:} Lean~4.33.1 formally checks the intrinsic $\mathrm{CN}$ $4$-point theorem, the squared triangle step, the Euler/Reshetnyak identities, and the strict rational target inequalities. The finite weak-duality branch-and-bound certificates ($527$, $525$, and $1{,}326$ leaves) are checked by the two independent exact-arithmetic verifiers below rather than inside the Lean kernel.
+
+\subsection{Dual-language exact verifiers and adversarial mutation suite}
+
+Each cycle $k \in \{\texttt{c7}, \texttt{c9}, \texttt{c11}\}$ is checked independently by:
+\begin{enumerate}
+  \item \textbf{Python~3 (\texttt{verify\_<k>\_cert.py}):} executed in isolated mode (\texttt{python3 -I -S}), pure integer and \texttt{fractions.Fraction} arithmetic, self-gated via an AST check that forbids float literals, true division (\texttt{/}), and \texttt{float()}.
+  \item \textbf{Portable C++17 (\texttt{verify\_<k>\_cert.cpp}):} standalone re-implementation using only standard headers and exact $128$-bit rationals, compiled with \texttt{-std=c++17 -O2 -Wall -Wextra -Werror -fsanitize=undefined,address -fno-sanitize-recover=undefined}.
+\end{enumerate}
+For every cycle, both verifiers produce byte-identical output matching \texttt{<k>\_verification.txt}, and both pass the built-in \texttt{--mutate} negative-control suite of $7$ adversarial mutations (tighter target, zeroed leaf multipliers, dropped $\mathrm{CN}$/Euler rows, perturbed split point, truncated file, negative dual multiplier, and negative copositivity cut) with \textbf{$0$ surviving mutants}.
+
+\subsection{Cryptographic receipts (SHA-256)}
+
+Running \texttt{./verify\_all.sh} replays all six exact verifiers (Python~$-I~-S$ and C++17 UBSan+ASan across $C_7, C_9, C_{11}$), checks Lean~4.33.1 when available, and validates \texttt{SHA256SUMS}. Selected artifact SHA-256 digests:
+\begin{small}
+\begin{verbatim}
+b493642136dffb43d3740ac6c0eca545830827f75ef6a4a95f82ccdc4bd3ccd6  c7_cert_data.txt
+f9feb9b9948a6a3f0c1ed0110c5e947e217b03e789d6b29b02c577aed0115637  c9_cert_data.txt
+06afef13f097056305418e938f7192cfafa1386094df24ce8c4d53bcd166afc6  c11_cert_data.txt
+5983a08e6125eb6ec84e83ef9d33e572e2a62d5513ddf01a6d2f1efe4290e58b  c7_verification.txt
+ac3625ba82a54db3cfafc45234265a90b76474e520d5d4b0e87a2149f3570431  c9_verification.txt
+6c6a9e0c8608e8419e5770758ef43a87de92493fc4f600f1060615672ff01900  c11_verification.txt
+0bab08ac11415bcef2bf850fb7c74b760505bf8042742fb43e9f7a86cfdb4615  Challenge/Basic.lean
+a846884d10c31964f720baa1481d40a39a8041a73f3c30667ce5b82f48714b0d  LEAN_AXIOMS.txt
+\end{verbatim}
+\end{small}
+
+\begin{thebibliography}{9}
+\bibitem{Anand2026}
+E.~Anand, \texttt{arXiv:2611.36285} (Nov~26, 2026), Theorem~2.3 ($\mathrm{CAT}(0)$ embedding of spectral wire metrics) and Section~7 (intrinsic $\mathrm{CAT}(0)$ $4$-point inequality question), and Zhou's Theorem~2.2 (copositivity of $J - 2P$) cited therein.
+\bibitem{BridsonHaefliger}
+M.~R.~Bridson and A.~Haefliger, \emph{Metric Spaces of Non-Positive Curvature}, Grundlehren der mathematischen Wissenschaften \textbf{319}, Springer-Verlag, Berlin, 1999.
+\end{thebibliography}
+
+\end{document}

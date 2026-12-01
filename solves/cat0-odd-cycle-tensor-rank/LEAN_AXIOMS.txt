@@ -1,0 +1,11 @@
+'Challenge.euler_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.euler_planar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.reshetnyak_euler' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.cn_four_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.sq_triangle_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.c7_bound' does not depend on any axioms
+'Challenge.c9_bound' does not depend on any axioms
+'Challenge.c11_bound' does not depend on any axioms
+'Challenge.c7_bound_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.c9_lb_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+toolchain leanprover/lean4:v4.33.1; sorry/native_decide occurrences: 0; warningAsError=true; rc=0
