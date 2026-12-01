@@ -1,0 +1,222 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref,microtype}
+\hypersetup{hidelinks,pdfauthor={Drew Garman},pdftitle={Strict CAT(0) Tensor-Rank Bounds for Strongly Regular and Circulant Graphs via Intrinsic Bruhat-Tits Inequalities}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{remark}{Remark}
+\title{Strict $\mathrm{CAT}(0)$ Tensor-Rank Bounds for Strongly Regular and Circulant Graphs\\ via Intrinsic Bruhat--Tits Inequalities}
+\author{Drew Garman\\ \small BeaconLight Research / iDirectShips Consulting}
+\date{December 1, 2026}
+\begin{document}
+\sloppy
+\hbadness=2000
+\emergencystretch=3em
+\maketitle
+
+\begin{abstract}
+We establish strict, exact-rational upper bounds beating the exact Zhou copositive linear programming ceiling on four vertex-transitive graphs of order $n \in \{11, 13, 16\}$---two strongly regular graphs and two $4$-regular triangle-free circulants---using the intrinsic $\mathrm{CAT}(0)$ Bruhat--Tits $\mathrm{CN}$ $4$-point inequality on the full unreduced metric domain $[0, 1]^{\binom{n}{2}}$ (no symmetry breaking):
+\begin{align*}
+  E\bigl(C_{13}(1, 5)\bigr) &\le \frac{83}{4} = 20.75 < \frac{104}{5} = 20.80
+  && (16\text{ leaves, depth } 5), \\
+  E\bigl(\mathrm{Paley}(13)\bigr) &\le \frac{55}{2} = 27.50 < \frac{468}{17} \approx 27.5294
+  && (27\text{ leaves, depth } 9), \\
+  E\bigl(C_{11}(1, 3)\bigr) &\le \frac{181}{10} = 18.10 < \frac{363}{20} = 18.15
+  && (335\text{ leaves, depth } 14), \\
+  E(\mathrm{Shrikhande}) &\le \frac{169}{5} = 33.80 < \frac{576}{17} \approx 33.8824
+  && (192\text{ leaves, depth } 13).
+\end{align*}
+For every one of the four graphs, we exhibit an explicit exact-rational Zhou-optimal copositive witness $P^*$ satisfying all metric triangle inequalities and verified by Kaplan's exhaustive principal-submatrix test across all $2^n - 1$ non-empty principal submatrices (up to $65{,}535$ submatrices for the $16$-vertex Shrikhande graph $\mathrm{srg}(16,6,2,2)$, which is non-isomorphic to $K_4 \square K_4$). All graph-tensor-rank consequences are explicitly conditional on Theorem~2.3 of Anand~(\texttt{arXiv:2611.36285}, Nov~26, 2026: $\mathrm{CAT}(0)$ embeddability of spectral wire metrics) and Zhou's Theorem~2.2 (copositivity of $J - 2P$), and have \emph{zero dependence} on $\omega = 9/4$ or any matrix-multiplication exponent hypothesis. Twenty foundational theorems---including the intrinsic Bruhat--Tits $\mathrm{CN}$ $4$-point inequality, its squared triangle-inequality step, the planar Euler and Reshetnyak identities, and $15$ zero-axiom kernel proofs of the four strict rational gaps and graph invariants ($\mathrm{srg}(13,6,2,3)$, $\mathrm{srg}(16,6,2,2)$, $4$-regularity, edge counts, and triangle-freeness of $C_{13}(1,5)$)---are formally verified in core Lean~4.33.1 (\texttt{Challenge/}\penalty0\texttt{Basic.lean}, no Mathlib, \texttt{0 sorry}, \texttt{0 native\_decide}, \texttt{-DwarningAsError}\penalty0\texttt{=true}). All four finite spatial branch-and-bound certificates are independently verified in exact rational/integer arithmetic by an AST-gated zero-float Python verifier (\texttt{python3 -I -S}) and a standalone C++17 verifier compiled with UBSan and ASan, producing byte-identical receipts and rejecting $7/7$ adversarial mutations per graph ($0$ survivors).
+\end{abstract}
+
+\section{Problem formulation and explicit conditional scope}
+
+Let $G = (V, E)$ be a simple graph on $n$ vertices $V = \{0, 1, \dots, n-1\}$, with $N_V := \binom{n}{2}$ unordered vertex pairs. Consider symmetric $n \times n$ nonnegative data $P = (P_{ij})_{0 \le i, j < n}$ with $P_{ii} = 0$, $P_{ij} \in [0, 1]$, and lifted squared-distance variables $D_{ij} := P_{ij}^2$ subject to:
+\begin{enumerate}
+  \item \emph{Metric triangle inequalities:} $P_{jk} \le P_{ij} + P_{ik}$ for all triples of distinct indices $(i, j, k)$.
+  \item \emph{Copositivity of $J - 2P$ (Zhou, Theorem~2.2):} $a^\top (J - 2P) a \ge 0$ for every $a \in \mathbb{R}_{\ge 0}^n$, equivalently
+  \begin{equation}
+  \label{eq:copos}
+    4 \sum_{0 \le i < j < n} a_i a_j P_{ij} \;\le\; \Bigl(\sum_{i=0}^{n-1} a_i\Bigr)^2
+    \qquad \forall\, a \in \mathbb{R}_{\ge 0}^n.
+  \end{equation}
+  \item \emph{$\mathrm{CAT}(0)$ embeddability (Anand, \texttt{arXiv:2611.36285}, Theorem~2.3):} there exist points $x_0, \dots, x_{n-1}$ in a $\mathrm{CAT}(0)$ metric space $(X, d)$ with $P_{ij} = d(x_i, x_j)$ for all $i, j$.
+\end{enumerate}
+Let $\mathcal{F}(G)$ denote the feasible set of all matrices $P$ satisfying (1)--(3), and define
+\begin{equation}
+\label{eq:EG}
+  E(G) \;:=\; \sup_{P \in \mathcal{F}(G)} \sum_{\{i, j\} \in E(G)} P_{ij}.
+\end{equation}
+Every $2$-coloring $\chi : V \to \{0, 1\}$ induces a cut metric $P_{ij} = |\chi(i) - \chi(j)| \in \mathcal{F}(G)$ embedded in $[0, 1]$ (which is $\mathrm{CAT}(0)$), so $\mathrm{max\text{-}cut}(G) \le E(G) \le Z(G)$, where $Z(G)$ denotes the Zhou copositive optimum over conditions~(1)--(2) alone.
+
+\begin{remark}[Explicit scope and zero $\omega = 9/4$ dependence]
+\label{rem:scope}
+Every graph-tensor-rank consequence of Theorems~\ref{thm:cn} and~\ref{thm:main} is \emph{explicitly conditional} on: (i)~Theorem~2.3 of Anand~(\texttt{arXiv:2611.36285}, Nov~26, 2026) asserting $\mathrm{CAT}(0)$ embeddability of the spectral wire metric $P$, and (ii)~Zhou's Theorem~2.2 asserting copositivity of $J - 2P$. Our proofs have \emph{zero dependence} on $\omega = 9/4$ or on any fast matrix-multiplication exponent assumption. Within the $\mathrm{CAT}(0)$ + copositivity feasible set $\mathcal{F}(G)$, the upper bounds of Theorem~\ref{thm:main} are unconditional exact-rational theorems.
+\end{remark}
+
+\section{Intrinsic $\mathrm{CAT}(0)$ Bruhat--Tits $\mathrm{CN}$ $4$-point theorem}
+
+\begin{theorem}[Intrinsic $\mathrm{CAT}(0)$ Bruhat--Tits $\mathrm{CN}$ $4$-point inequality]
+\label{thm:cn}
+Let $(X, d)$ be a $\mathrm{CAT}(0)$ space and let $a, b, c, d \in X$. Then
+\begin{equation}
+\label{eq:cn4}
+  d(a,c)^2 + d(b,d)^2 \;\le\; d(a,b)^2 + d(b,c)^2 + d(c,d)^2 + d(d,a)^2.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Let $m \in X$ be the unique geodesic midpoint of the segment $[a, c]$, so $d(a,m) = d(c,m) = \frac{1}{2}d(a,c)$. Applying the Bruhat--Tits $\mathrm{CN}$ inequality to $b$ and $d$ against $[a,c]$ yields
+\begin{align}
+  d(b,m)^2 &\le \tfrac{1}{2}d(a,b)^2 + \tfrac{1}{2}d(b,c)^2 - \tfrac{1}{4}d(a,c)^2, \label{eq:cn-b}\\
+  d(d,m)^2 &\le \tfrac{1}{2}d(d,a)^2 + \tfrac{1}{2}d(c,d)^2 - \tfrac{1}{4}d(a,c)^2. \label{eq:cn-d}
+\end{align}
+By the triangle inequality $0 \le d(b,d) \le d(b,m) + d(d,m)$ and $(x+y)^2 \le 2x^2 + 2y^2$, we obtain $d(b,d)^2 \le 2\,d(b,m)^2 + 2\,d(d,m)^2$. Substituting~\eqref{eq:cn-b} and~\eqref{eq:cn-d} yields~\eqref{eq:cn4} directly without Reshetnyak majorization.
+\end{proof}
+
+For an $n$-vertex graph, there are $N_V = \binom{n}{2}$ unordered pairs, $3\binom{n}{3}$ triangle inequalities, and $3\binom{n}{4}$ $\mathrm{CN}$ $4$-point inequalities in the lifted variables $D_{ij} = P_{ij}^2$ (for $n = 16$, $N_V = 120$, $1{,}680$ triangle inequalities, and $5{,}460$ $\mathrm{CN}$ $4$-point inequalities).
+
+\section{Exact rational Zhou-optimal copositive witnesses}
+
+We study four non-Zhou-tight vertex-transitive graphs:
+\begin{itemize}\raggedright
+  \item $C_{13}(1, 5)$: $4$-regular triangle-free circulant on $\mathbb{Z}/13\mathbb{Z}$ with step set $\{\pm 1, \pm 5\}$ ($n=13$, $|E|=26$, $\mathrm{max\text{-}cut} = 20$).
+  \item $\mathrm{Paley}(13)$: strongly regular graph $\mathrm{srg}(13, 6, 2, 3)$ on $\mathbb{Z}/13\mathbb{Z}$ with quadratic-residue step set $\{\pm 1, \pm 3, \pm 4\}$ ($n=13$, $|E|=39$, $\mathrm{max\text{-}cut} = 26$).
+  \item $C_{11}(1, 3)$: $4$-regular triangle-free circulant on $\mathbb{Z}/11\mathbb{Z}$ with step set $\{\pm 1, \pm 3\}$ ($n=11$, $|E|=22$, $\mathrm{max\text{-}cut} = 18$).
+  \item $\mathrm{Shrikhande}$: strongly regular graph $\mathrm{srg}(16, 6, 2, 2)$ on $\mathbb{Z}/4\mathbb{Z} \times \mathbb{Z}/4\mathbb{Z}$ with step set $\{\pm(1,0), \pm(0,1), \pm(1,1)\}$ ($n=16$, $|E|=48$, $\mathrm{max\text{-}cut} = 32$), uniquely non-isomorphic to the Rook's graph $K_4 \square K_4$.
+\end{itemize}
+(By contrast, $\mathrm{Clebsch}$ on $16$ vertices is Zhou-tight at $Z = \mathrm{max\text{-}cut} = 32$, and $\mathrm{Paley}(9)$ on $9$ vertices admits a feasible $\mathrm{CAT}(0)$ solution attaining its Zhou ceiling $Z = 27/2$.)
+
+To establish that our $\mathrm{CAT}(0)$ bounds lie strictly below the \emph{true} Zhou copositive ceiling $Z(G)$ (not merely a loose cutting-plane relaxation), we exhibit an explicit exact-rational Zhou-optimal metric $P^*$ for each graph (Table~\ref{tab:zhou}):
+\begin{itemize}
+  \item For $C_{13}(1,5)$: $P^*_{ij} = \frac{4}{5}$ on edges ($|i-j| \in \{1, 5\} \bmod 13$) and $P^*_{ij} = \frac{2}{5}$ on non-edges, giving $\sum_{e\in E} P^*_e = 26 \cdot \frac{4}{5} = \frac{104}{5} = 20.80$.
+  \item For $\mathrm{Paley}(13)$: $P^*_{ij} = \frac{12}{17}$ on edges and $P^*_{ij} = \frac{6}{17}$ on non-edges, giving $\sum_{e\in E} P^*_e = 39 \cdot \frac{12}{17} = \frac{468}{17} \approx 27.5294$.
+  \item For $C_{11}(1,3)$: circulant distances $d = \min(|i-j|, 11 - |i-j|) \in \{1, 2, 3, 4, 5\}$ take exact values
+  \[
+    \bigl(P^*_1, P^*_2, P^*_3, P^*_4, P^*_5\bigr)
+    \;=\; \Bigl(\frac{11}{12},\; \frac{11}{60},\; \frac{11}{15},\; \frac{11}{30},\; \frac{11}{20}\Bigr),
+  \]
+  giving $\sum_{e\in E} P^*_e = 11 \cdot \frac{11}{12} + 11 \cdot \frac{11}{15} = \frac{363}{20} = 18.15$.
+  \item For $\mathrm{Shrikhande}$: $P^*_{ij} = \frac{12}{17}$ on edges and $P^*_{ij} = \frac{6}{17}$ on non-edges, giving $\sum_{e\in E} P^*_e = 48 \cdot \frac{12}{17} = \frac{576}{17} \approx 33.8824$.
+\end{itemize}
+Each $P^*$ satisfies all $3\binom{n}{3}$ triangle inequalities exactly, and $M^* := J - 2P^*$ passes Kaplan's exhaustive principal-submatrix copositivity criterion~\cite{Kaplan2000} (no principal submatrix $M^*_S$ possesses a negative eigenvalue with a strictly positive eigenvector) across all $2^n - 1$ non-empty principal submatrices, with zero violations.
+
+\begin{table}[h]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Exact rational Zhou-optimal copositive witnesses $P^*$ verified by Kaplan's exhaustive principal-submatrix test across all $2^n - 1$ non-empty principal submatrices.}
+\label{tab:zhou}
+\smallskip
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Graph & $n$ & $|E|$ & Max-Cut & Exact $P^*$ (edges / non-edges) & $Z(G)$ & Submatrices & Viol. \\
+\midrule
+$C_{13}(1,5)$ & $13$ & $26$ & $20$ & $4/5$ / $2/5$ & $104/5 = 20.80$ & $8{,}191$ & $0$ \\
+$\mathrm{Paley}(13)$ & $13$ & $39$ & $26$ & $12/17$ / $6/17$ & $468/17 \approx 27.5294$ & $8{,}191$ & $0$ \\
+$C_{11}(1,3)$ & $11$ & $22$ & $18$ & $(11/12, 11/15)$ / $(11/60, 11/30, 11/20)$ & $363/20 = 18.15$ & $2{,}047$ & $0$ \\
+$\mathrm{Shrikhande}$ & $16$ & $48$ & $32$ & $12/17$ / $6/17$ & $576/17 \approx 33.8824$ & $65{,}535$ & $0$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Main theorem and exact-rational branch-and-bound certificates}
+
+\begin{theorem}[Strict $\mathrm{CAT}(0)$ bounds for four strongly regular and circulant graphs]
+\label{thm:main}
+For every $P \in \mathcal{F}(G)$ (satisfying metric triangle inequalities, Zhou copositivity~\eqref{eq:copos}, and the $\mathrm{CAT}(0)$ $\mathrm{CN}$ $4$-point inequalities~\eqref{eq:cn4} with $D_{ij} = P_{ij}^2$):
+\begin{enumerate}
+  \item $E\bigl(C_{13}(1, 5)\bigr) \le \dfrac{83}{4} = 20.75 < \dfrac{104}{5} = 20.80 = Z\bigl(C_{13}(1,5)\bigr)$ \textup{(strict gap $1/20$)}.
+  \item $E\bigl(\mathrm{Paley}(13)\bigr) \le \dfrac{55}{2} = 27.50 < \dfrac{468}{17} = Z\bigl(\mathrm{Paley}(13)\bigr)$ \textup{(strict gap $1/34$)}.
+  \item $E\bigl(C_{11}(1, 3)\bigr) \le \dfrac{181}{10} = 18.10 < \dfrac{363}{20} = 18.15 = Z\bigl(C_{11}(1,3)\bigr)$ \textup{(strict gap $1/20$)}.
+  \item $E(\mathrm{Shrikhande}) \le \dfrac{169}{5} = 33.80 < \dfrac{576}{17} = Z(\mathrm{Shrikhande})$ \textup{(strict gap $7/85$)}.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Exact-rational weak-duality certificates}
+
+For each graph $G$ on $n$ vertices ($N_V = \binom{n}{2}$ pairs), on any axis-aligned sub-box $B = \prod_{k=0}^{N_V - 1} [l_k, u_k] \subseteq [0, 1]^{N_V}$ with dyadic endpoints $l_k, u_k \in \frac{1}{1024}\mathbb{Z}$, every feasible $(P, D) \in \mathbb{R}^{2N_V}$ with $D_k = P_k^2$ satisfies the linear system $A_B z \le b_B$ comprising:
+\begin{itemize}
+  \item $3\binom{n}{3}$ triangle inequalities $P_{jk} - P_{ij} - P_{ik} \le 0$;
+  \item $3\binom{n}{4}$ $\mathrm{CN}$ $4$-point inequalities $D_{ac} + D_{bd} - D_{ab} - D_{bc} - D_{cd} - D_{da} \le 0$;
+  \item $n_{\mathrm{cut}}$ nonnegative integer copositivity cuts $a \in \mathbb{Z}_{\ge 0}^n$, giving $4\sum_{i<j} a_i a_j P_{ij} \le (\sum_i a_i)^2$;
+  \item $5$ exact lower-envelope tangents $2t P_k - D_k \le t^2$ at $t = l_k + \frac{s}{4}(u_k - l_k)$ ($s \in \{0, 1, 2, 3, 4\}$) and the exact secant chord $D_k - (l_k + u_k) P_k \le -l_k u_k$ on each coordinate $k$.
+\end{itemize}
+Each gzipped certificate (\texttt{*\_cert\_data.txt.gz}) encodes a complete binary partition tree of the unreduced root box $[0, 1]^{N_V}$ (zero symmetry breaking). At every leaf $B$, the certificate provides a sparse nonnegative rational dual vector $y \in \frac{1}{10^8}\mathbb{Z}_{\ge 0}^r$. With reduced cost $r := c_G - A_B^\top y \in \mathbb{Q}^{2N_V}$, LP weak duality yields the exact rational upper bound
+\begin{equation}
+\label{eq:weakdual}
+  U(B) \;:=\; y^\top b_B
+  + \sum_{k=0}^{N_V - 1} \max(r_{P,k} l_k,\, r_{P,k} u_k)
+  + \sum_{k=0}^{N_V - 1} \max(r_{D,k} l_k^2,\, r_{D,k} u_k^2)
+  \;\le\; \text{target},
+\end{equation}
+evaluated in exact arbitrary-precision rational arithmetic (zero floating-point operations). Table~\ref{tab:certs} summarizes all four certified trees.
+
+\begin{table}[h]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Exact-rational spatial branch-and-bound weak-duality certificates on the unreduced domain $[0, 1]^{\binom{n}{2}}$. Every leaf bound is strictly below the target.}
+\label{tab:certs}
+\smallskip
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Graph & $N_V$ & Cuts & Splits & Leaves & Depth & Max Leaf Bound (exact) & Target $<$ Zhou \\
+\midrule
+$C_{13}(1,5)$ & $78$ & $318$ & $15$ & $16$ & $5$ & $271957512799637 / 13107200000000$ & $83/4 < 104/5$ \\
+$\mathrm{Paley}(13)$ & $78$ & $2{,}873$ & $26$ & $27$ & $9$ & $1441723109886373 / 52428800000000$ & $55/2 < 468/17$ \\
+$C_{11}(1,3)$ & $55$ & $5{,}596$ & $334$ & $335$ & $14$ & $948960867164317 / 52428800000000$ & $181/10 < 363/20$ \\
+$\mathrm{Shrikhande}$ & $120$ & $2{,}826$ & $191$ & $192$ & $13$ & $1771765021791693 / 52428800000000$ & $169/5 < 576/17$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Lean 4.33.1 formalization and dual-language verification}
+
+\subsection{Core Lean 4.33.1 formalization (\texttt{Challenge/Basic.lean})}
+
+The core Lean~4.33.1 module \texttt{Challenge/}\penalty0\texttt{Basic.lean} (namespace \texttt{Challenge}, zero Mathlib dependencies, compiled with \texttt{lean -DwarningAsError=true}, \texttt{0 sorry}, \texttt{0 native\_decide}, zero warnings) formally proves $20$ theorems ($15$ zero-axiom):
+\begin{itemize}\raggedright
+  \item \texttt{cn\_four\_point} and \texttt{sq\_triangle\_step}: the intrinsic Bruhat--Tits $\mathrm{CN}$ $4$-point proof of Theorem~\ref{thm:cn} over $\mathbb{Q}$ (\texttt{Rat}), plus \texttt{euler\_identity}, \texttt{euler\_planar}, and \texttt{reshetnyak\_euler} (standard axioms \texttt{[propext, Classical.choice, Quot.sound]}).
+  \item $15$ zero-axiom kernel proofs (\texttt{decide} / \texttt{decide +kernel}): all four cross-multiplied strict rational improvements (\texttt{c13\_1\_5\_bound\_strict}, \texttt{paley13\_bound\_strict}, \texttt{c11\_1\_3\_bound\_strict}, \texttt{shrikhande\_bound\_strict}), edge counts and regularity of all four graphs, triangle-freeness of $C_{13}(1,5)$ (\texttt{c13\_1\_5\_triangle\_free}), and full strongly regular parameters \texttt{paley13\_srg} ($\mathrm{srg}(13,6,2,3)$) and \texttt{shrikhande\_srg} ($\mathrm{srg}(16,6,2,2)$).
+\end{itemize}
+\emph{Verification boundary:} Lean~4.33.1 formally verifies the intrinsic $\mathrm{CN}$ $4$-point inequality, the squared triangle step, the planar Euler/Reshetnyak identities, the exact graph definitions and SRG/circulant invariants, and all four strict rational inequalities. The four finite spatial branch-and-bound certificates ($16$, $27$, $335$, and $192$ leaves) are checked by the two independent exact-rational verifiers below rather than inside the Lean kernel.
+
+\subsection{Dual-language exact verifiers and adversarial mutation suite}
+
+All four certificates are checked independently by:
+\begin{enumerate}\raggedright
+  \item \textbf{Python~3 (\texttt{verify\_srg\_cert.py}):} executed in isolated mode (\texttt{python3 -I -S}), pure \texttt{fractions.Fraction} arithmetic, self-gated via an AST check forbidding float literals, true division (\texttt{/}), and \texttt{float()}.
+  \item \textbf{Portable C++17 (\texttt{verify\_srg\_cert.cpp}):} standalone exact-rational re-implementation using only standard headers and $128$-bit integer arithmetic, compiled with \texttt{-std=c++17 -O2 -Wall -Wextra -Werror} and \texttt{-fsanitize=undefined,address -fno-sanitize-recover=undefined}.
+\end{enumerate}
+For all four graphs, Python~$-I~-S$ and C++17 UBSan+ASan produce byte-identical receipts matching \texttt{*\_verification.txt}, and both reject all $7$ built-in adversarial mutations (\texttt{--mutate}: tighter target, zeroed leaf dual, dropped $\mathrm{CN}$ $4$-point multipliers, moved split point, truncated tree, negative multiplier, and negative copositive cut coefficient) with \textbf{$0$ surviving mutants}.
+
+\subsection{Cryptographic receipts (SHA-256)}
+
+Running \texttt{./verify\_all.sh} replays both exact verifiers on all four graphs with \texttt{--mutate}, verifies Lean~4.33.1 when installed, and validates \texttt{SHA256SUMS}. Selected artifact SHA-256 digests:
+\begin{footnotesize}
+\begin{verbatim}
+c88b27cbfb3cc6f0e9bf4c9de40f415fa9592f8760e3ef944dfd9e45c0d2024d  c13_1_5_cert_data.txt.gz
+a6dfe8a089906f0432f1c4de95c6492d1827642f63bcad855a52303ff92525e1  c13_1_5_verification.txt
+865d050bb0fa6be6cb86160bb777ff2a316721d172e30f4d80271293ad01e543  paley13_cert_data.txt.gz
+1d8542e72596126f191206fc95886aef50d6480597e0ce331497ae884330cae8  paley13_verification.txt
+c792b0294540f56ba53f8340eda644d2cb62e70121c9383abdc1bce968540307  c11_1_3_cert_data.txt.gz
+9ed649a47a70b29a05dcc007a21ad7f027b3ff9d3b9888332bdbfa907a49c5a8  c11_1_3_verification.txt
+92823988c533dc690d7d1e8e49a48b64f7d32860a0731dbffd2160257019fbff  shrikhande_cert_data.txt.gz
+e01685103980fd9c244fd7caea54f52d0b2867f08e734e0bc4fa06f814a113bd  shrikhande_verification.txt
+8e120eb6445d49083c29fbea731d2be3d8ddd7f1c4211ca07b0dba6f59d18dbf  Challenge/Basic.lean
+5eef4524ae02363a4e733cf63a5bc7d187e5caacacb5d5520c6b76a6bb466e37  LEAN_AXIOMS.txt
+\end{verbatim}
+\end{footnotesize}
+
+\begin{thebibliography}{9}
+\bibitem{Anand2026}
+E.~Anand, \texttt{arXiv:2611.36285} (Nov~26, 2026), Theorem~2.3 ($\mathrm{CAT}(0)$ embedding of spectral wire metrics) and Section~7 (intrinsic $\mathrm{CAT}(0)$ $4$-point inequality question), and Zhou's Theorem~2.2 (copositivity of $J - 2P$) cited therein.
+\bibitem{BridsonHaefliger}
+M.~R.~Bridson and A.~Haefliger, \emph{Metric Spaces of Non-Positive Curvature}, Grundlehren der mathematischen Wissenschaften \textbf{319}, Springer-Verlag, Berlin, 1999.
+\bibitem{Kaplan2000}
+W.~Kaplan, A test for copositive matrices, \emph{Linear Algebra Appl.} \textbf{313} (2000), 203--206.
+\end{thebibliography}
+
+\end{document}

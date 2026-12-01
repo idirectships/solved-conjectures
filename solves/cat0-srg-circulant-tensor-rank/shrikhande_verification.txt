@@ -1,0 +1,6 @@
+Shrikhande CAT(0) certificate verification (n=16, edges=48)
+cuts=2826 splits=191 leaves=192 maxdepth=13
+max_leaf_bound=1771765021791693/52428800000000
+target=169/5
+root_zhou=576/17
+VERIFIED: max sum_edges P <= 169/5 < 576/17

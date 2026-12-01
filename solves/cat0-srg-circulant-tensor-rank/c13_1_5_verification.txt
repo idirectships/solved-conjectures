@@ -1,0 +1,6 @@
+C13_1_5 CAT(0) certificate verification (n=13, edges=26)
+cuts=318 splits=15 leaves=16 maxdepth=5
+max_leaf_bound=271957512799637/13107200000000
+target=83/4
+root_zhou=104/5
+VERIFIED: max sum_edges P <= 83/4 < 104/5

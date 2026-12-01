@@ -1,0 +1,6 @@
+Paley13 CAT(0) certificate verification (n=13, edges=39)
+cuts=2873 splits=26 leaves=27 maxdepth=9
+max_leaf_bound=1441723109886373/52428800000000
+target=55/2
+root_zhou=468/17
+VERIFIED: max sum_edges P <= 55/2 < 468/17

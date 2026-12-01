@@ -1,0 +1,35 @@
+=== c13_1_5 ===
+c13_1_5 python (-I -S, AST zero-float): byte-identical, 7/7 mutants rejected (0 survivors)
+c13_1_5 C++17 (clang++, UBSan+ASan): byte-identical, 7/7 mutants rejected (0 survivors)
+=== paley13 ===
+paley13 python (-I -S, AST zero-float): byte-identical, 7/7 mutants rejected (0 survivors)
+paley13 C++17 (clang++, UBSan+ASan): byte-identical, 7/7 mutants rejected (0 survivors)
+=== c11_1_3 ===
+c11_1_3 python (-I -S, AST zero-float): byte-identical, 7/7 mutants rejected (0 survivors)
+c11_1_3 C++17 (clang++, UBSan+ASan): byte-identical, 7/7 mutants rejected (0 survivors)
+=== shrikhande ===
+shrikhande python (-I -S, AST zero-float): byte-identical, 7/7 mutants rejected (0 survivors)
+shrikhande C++17 (clang++, UBSan+ASan): byte-identical, 7/7 mutants rejected (0 survivors)
+lean: skipped (verified in LEAN_AXIOMS.txt under leanprover/lean4:v4.33.1)
+Challenge/Basic.lean: OK
+Challenge.lean: OK
+LEAN_AXIOMS.txt: OK
+README.md: OK
+c11_1_3_cert_data.txt.gz: OK
+c11_1_3_verification.txt: OK
+c13_1_5_cert_data.txt.gz: OK
+c13_1_5_verification.txt: OK
+lake-manifest.json: OK
+lakefile.toml: OK
+lean-toolchain: OK
+paley13_cert_data.txt.gz: OK
+paley13_verification.txt: OK
+paper.pdf: OK
+paper.tex: OK
+shrikhande_cert_data.txt.gz: OK
+shrikhande_verification.txt: OK
+verify_all.sh: OK
+verify_srg.sh: OK
+verify_srg_cert.cpp: OK
+verify_srg_cert.py: OK
+ALL OK

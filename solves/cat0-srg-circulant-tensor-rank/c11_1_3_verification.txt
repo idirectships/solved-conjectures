@@ -1,0 +1,6 @@
+C11_1_3 CAT(0) certificate verification (n=11, edges=22)
+cuts=5596 splits=334 leaves=335 maxdepth=14
+max_leaf_bound=948960867164317/52428800000000
+target=181/10
+root_zhou=363/20
+VERIFIED: max sum_edges P <= 181/10 < 363/20
