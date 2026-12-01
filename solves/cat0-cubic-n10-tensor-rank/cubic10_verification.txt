@@ -1,0 +1,15 @@
+CUBIC10 CAT0 CN4 WEAK-DUALITY CERTIFICATE VERIFICATION
+edges 0-1 0-5 0-6 1-2 1-9 2-3 2-8 3-4 3-8 4-5 4-9 5-6 6-7 7-8 7-9
+target_bound 121/10
+reference_zhou_lp_unchecked 12.1356
+root_domain [0,1]^45 no_symmetry_breaking
+triangle_rows 360
+cn4_rows 630
+copositive_cuts 100
+static_rows 1090
+leaves 32
+splits 31
+max_depth 7
+dual_entries 1750
+min_leaf_slack_scaled 29675565559360
+RESULT PASS

@@ -1,0 +1,18 @@
+'Challenge.euler_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.euler_planar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.reshetnyak_euler' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.petersen_edge_count' does not depend on any axioms
+'Challenge.petersen_edges_distinct' does not depend on any axioms
+'Challenge.petersen_edges_in_range' does not depend on any axioms
+'Challenge.petersen_adj_edge_count' does not depend on any axioms
+'Challenge.petersen_three_regular' does not depend on any axioms
+'Challenge.petersen_triangle_free' does not depend on any axioms
+'Challenge.petersen_c4_free' does not depend on any axioms
+'Challenge.petersen_has_c5' depends on axioms: [propext]
+'Challenge.petersen_maxcut_witness' depends on axioms: [propext]
+'Challenge.petersen_maxcut_exact_le' depends on axioms: [propext]
+'Challenge.petersen_maxcut_exact' depends on axioms: [propext]
+'Challenge.petersen_bound_strict' does not depend on any axioms
+'Challenge.petersen_gap_quarter' does not depend on any axioms
+'Challenge.cn_four_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.sq_triangle_step' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,27 @@
+=== Petersen P_10 (49/4 < 25/2) ===
+petersen python (-I -S, AST zero-float): byte-identical, 7/7 mutants rejected (0 survivors)
+petersen C++17 (clang++, UBSan+ASan): byte-identical, 7/7 mutants rejected (0 survivors)
+=== Cubic Graph G_{10,13} (121/10 < 12.1356) ===
+cubic10_13 python (-I -S, AST zero-float): byte-identical, 7/7 mutants rejected (0 survivors)
+cubic10_13 C++17 (clang++, UBSan+ASan): byte-identical, 7/7 mutants rejected (0 survivors)
+lean: skipped (verified in LEAN_AXIOMS.txt under leanprover/lean4:v4.33.1)
+Challenge/Basic.lean: OK
+Challenge.lean: OK
+LEAN_AXIOMS.txt: OK
+README.md: OK
+classify_cubic10.py: OK
+cubic10_cert_13.txt: OK
+cubic10_verification.txt: OK
+lake-manifest.json: OK
+lakefile.toml: OK
+lean-toolchain: OK
+paper.pdf: OK
+paper.tex: OK
+petersen_cert_data.txt: OK
+petersen_verification.txt: OK
+verify_all.sh: OK
+verify_cubic10_cert.cpp: OK
+verify_cubic10_cert.py: OK
+verify_petersen_cert.cpp: OK
+verify_petersen_cert.py: OK
+ALL OK

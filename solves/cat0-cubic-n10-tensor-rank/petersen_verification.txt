@@ -1,0 +1,14 @@
+PETERSEN CAT0 CN4 WEAK-DUALITY CERTIFICATE VERIFICATION
+target_bound 49/4
+below_zhou_25_over_2 yes
+root_domain [0,1]^45 no_symmetry_breaking
+triangle_rows 360
+cn4_rows 630
+copositive_cuts 100
+static_rows 1090
+leaves 415
+splits 414
+max_depth 12
+dual_entries 30149
+min_leaf_slack_scaled 6294005234912
+RESULT PASS
