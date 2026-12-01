@@ -1,0 +1,4 @@
+Q9.1 Zhou witness: n=9 supports=511 singular=0 violated=0
+triangle rows OK, entries in [0,1], symmetric
+sum_E P = 176830381169667/12500000000000 > bound 707/50 : True
+STRICTLY COPOSITIVE WITNESS VERIFIED

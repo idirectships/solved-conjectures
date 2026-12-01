@@ -1,0 +1,41 @@
+=== Q7_1 ===
+Q7_1 python (-I -S, AST zero-float): byte-identical, 7/7 mutants rejected (0 survivors)
+Q7_1 C++17 (clang++, UBSan+ASan): byte-identical, 7/7 mutants rejected (0 survivors)
+Q7_1 Zhou witness (-I -S, exact Fraction): byte-identical, strictly copositive
+=== Q9_15 ===
+Q9_15 python (-I -S, AST zero-float): byte-identical, 7/7 mutants rejected (0 survivors)
+Q9_15 C++17 (clang++, UBSan+ASan): byte-identical, 7/7 mutants rejected (0 survivors)
+Q9_15 Zhou witness (-I -S, exact Fraction): byte-identical, strictly copositive
+=== Q9_1 ===
+Q9_1 python (-I -S, AST zero-float): byte-identical, 7/7 mutants rejected (0 survivors)
+Q9_1 C++17 (clang++, UBSan+ASan): byte-identical, 7/7 mutants rejected (0 survivors)
+Q9_1 Zhou witness (-I -S, exact Fraction): byte-identical, strictly copositive
+lean: skipped (verified in LEAN_AXIOMS.txt under leanprover/lean4:v4.33.1)
+Challenge.lean: OK
+Challenge/Basic.lean: OK
+LEAN_AXIOMS.txt: OK
+Q7_1_cert_data.txt.gz: OK
+Q7_1_verification.txt: OK
+Q7_1_witness.txt: OK
+Q7_1_witness_verification.txt: OK
+Q9_15_cert_data.txt.gz: OK
+Q9_15_verification.txt: OK
+Q9_15_witness.txt: OK
+Q9_15_witness_verification.txt: OK
+Q9_1_cert_data.txt.gz: OK
+Q9_1_verification.txt: OK
+Q9_1_witness.txt: OK
+Q9_1_witness_verification.txt: OK
+README.md: OK
+classify_quartic9.py: OK
+classify_results.json: OK
+lake-manifest.json: OK
+lakefile.toml: OK
+lean-toolchain: OK
+paper.pdf: OK
+paper.tex: OK
+verify_all.sh: OK
+verify_quartic9_cert.cpp: OK
+verify_quartic9_cert.py: OK
+verify_quartic9_witness.py: OK
+ALL OK

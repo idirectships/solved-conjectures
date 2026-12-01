@@ -1,0 +1,269 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref,microtype}
+\hypersetup{hidelinks,pdfauthor={Drew Garman},pdftitle={Strict CAT(0) Tensor-Rank Bounds for Quartic (4-Regular) Graphs on n <= 9 Vertices}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{remark}{Remark}
+\title{Strict $\mathrm{CAT}(0)$ Tensor-Rank Bounds for Quartic ($4$-Regular) Graphs\\ on $n \le 9$ Vertices via Intrinsic Bruhat--Tits Inequalities}
+\author{Drew Garman\\ \small BeaconLight Research / iDirectShips Consulting}
+\date{December 1, 2026}
+\begin{document}
+\sloppy
+\hbadness=2000
+\emergencystretch=3em
+\maketitle
+
+\begin{abstract}
+We carry out a complete enumeration of all $26$ connected $4$-regular (quartic) graphs on $n \in \{5, 6, 7, 8, 9\}$ vertices ($1, 1, 2, 6, 16$ isomorphism classes respectively) and compare the Zhou copositive linear programming ceiling $Z(G)$ against the intrinsic $\mathrm{CAT}(0)$ Bruhat--Tits $\mathrm{CN}$ $4$-point relaxation on the full unreduced metric domain $[0, 1]^{\binom{n}{2}}$ (no symmetry breaking). Six graphs are Zhou-tight ($Z(G) = \mathrm{max\text{-}cut}(G)$ within LP tolerance $\le 5\times 10^{-7}$); of the $20$ strict-gap graphs, $11$ admit feasible $\mathrm{CAT}(0)$ local-search data attaining $Z(G)$, $6$ remain open ($5$ branch-and-bound timeouts plus $\mathrm{Q9.9}$ incomplete, honestly reported as open rather than refuted), and \emph{three graphs admit exact-rational certified strict $\mathrm{CAT}(0)$ drops below exact strictly-copositive Zhou witnesses}:
+\begin{align*}
+  E(\mathrm{Q7.1}) &\le \frac{51}{5} = 10.200 < \frac{510415932584257}{50000000000000} \approx 10.2083
+  && (47\text{ leaves, depth } 7), \\
+  E(\mathrm{Q9.15}) &\le \frac{2833}{200} = 14.165 < \frac{177131530868517}{12500000000000} \approx 14.1705
+  && (45\text{ leaves, depth } 7), \\
+  E(\mathrm{Q9.1}) &\le \frac{707}{50} = 14.140 < \frac{176830381169667}{12500000000000} \approx 14.1464
+  && (23{,}572\text{ leaves, depth } 38).
+\end{align*}
+Each lower bound on $Z(G)$ is established independently by an explicit exact-rational matrix $P^*$ verified in pure arbitrary-precision rational arithmetic (\texttt{fractions.Fraction}, zero floats) to satisfy all metric triangle inequalities and to have $M^* = J - 2P^*$ \emph{strictly copositive} across all $2^n - 1$ non-empty principal submatrices ($127/127$ for $\mathrm{Q7.1}$, $511/511$ for $\mathrm{Q9.15}$ and $\mathrm{Q9.1}$, zero singular and zero violated supports). All graph-tensor-rank consequences are explicitly conditional on Theorem~2.3 of Anand~(\texttt{arXiv:2611.36285}, Nov~26, 2026: $\mathrm{CAT}(0)$ embeddability of spectral wire metrics) and Zhou's Theorem~2.2 (copositivity of $J - 2P$), with \emph{zero dependence} on $\omega = 9/4$. Twenty-six foundational theorems---including the intrinsic Bruhat--Tits $\mathrm{CN}$ $4$-point inequality, its squared triangle step, the planar Euler and Reshetnyak identities, and $21$ zero-axiom kernel proofs of the strict rational gaps and $4$-regular graph invariants---are formally verified in core Lean~4.33.1 (\texttt{Challenge/}\penalty0\texttt{Basic.lean}, no Mathlib, \texttt{0 sorry}, \texttt{0 native\_decide}, \texttt{-DwarningAsError}\penalty0\texttt{=true}). All three spatial branch-and-bound certificates are independently verified in exact arithmetic by an AST-gated zero-float Python verifier (\texttt{python3 -I -S}) and a standalone C++17 verifier compiled with UBSan and ASan, producing byte-identical receipts and rejecting $7/7$ adversarial mutations per graph ($0$ survivors).
+\end{abstract}
+
+\section{Problem formulation and explicit conditional scope}
+
+Let $G = (V, E)$ be a simple graph on $n$ vertices $V = \{0, 1, \dots, n-1\}$, with $N_V := \binom{n}{2}$ unordered vertex pairs. Consider symmetric $n \times n$ nonnegative data $P = (P_{ij})_{0 \le i, j < n}$ with $P_{ii} = 0$, $P_{ij} \in [0, 1]$, and lifted squared-distance variables $D_{ij} := P_{ij}^2$ subject to:
+\begin{enumerate}
+  \item \emph{Metric triangle inequalities:} $P_{jk} \le P_{ij} + P_{ik}$ for all triples of distinct indices $(i, j, k)$.
+  \item \emph{Copositivity of $J - 2P$ (Zhou, Theorem~2.2):} $a^\top (J - 2P) a \ge 0$ for every $a \in \mathbb{R}_{\ge 0}^n$, equivalently
+  \begin{equation}
+  \label{eq:copos}
+    4 \sum_{0 \le i < j < n} a_i a_j P_{ij} \;\le\; \Bigl(\sum_{i=0}^{n-1} a_i\Bigr)^2
+    \qquad \forall\, a \in \mathbb{R}_{\ge 0}^n.
+  \end{equation}
+  \item \emph{$\mathrm{CAT}(0)$ embeddability (Anand, \texttt{arXiv:2611.36285}, Theorem~2.3):} there exist points $x_0, \dots, x_{n-1}$ in a $\mathrm{CAT}(0)$ metric space $(X, d)$ with $P_{ij} = d(x_i, x_j)$ for all $i, j$.
+\end{enumerate}
+Let $\mathcal{F}(G)$ denote the feasible set of all matrices $P$ satisfying (1)--(3), and define
+\begin{equation}
+\label{eq:EG}
+  E(G) \;:=\; \sup_{P \in \mathcal{F}(G)} \sum_{\{i, j\} \in E(G)} P_{ij}.
+\end{equation}
+Every $2$-coloring $\chi : V \to \{0, 1\}$ induces a cut metric $P_{ij} = |\chi(i) - \chi(j)| \in \mathcal{F}(G)$ embedded in $[0, 1]$ (which is $\mathrm{CAT}(0)$), so $\mathrm{max\text{-}cut}(G) \le E(G) \le Z(G)$, where $Z(G)$ denotes the Zhou copositive optimum over conditions~(1)--(2) alone.
+
+\begin{remark}[Explicit scope and zero $\omega = 9/4$ dependence]
+\label{rem:scope}
+Every graph-tensor-rank consequence of Theorems~\ref{thm:cn} and~\ref{thm:main} is \emph{explicitly conditional} on: (i)~Theorem~2.3 of Anand~(\texttt{arXiv:2611.36285}, Nov~26, 2026) asserting $\mathrm{CAT}(0)$ embeddability of the spectral wire metric $P$, and (ii)~Zhou's Theorem~2.2 asserting copositivity of $J - 2P$. Our proofs have \emph{zero dependence} on $\omega = 9/4$ or on any fast matrix-multiplication exponent assumption. Within the $\mathrm{CAT}(0)$ + copositivity feasible set $\mathcal{F}(G)$, the upper bounds of Theorem~\ref{thm:main} are unconditional exact-rational theorems.
+\end{remark}
+
+\section{Intrinsic $\mathrm{CAT}(0)$ Bruhat--Tits $\mathrm{CN}$ $4$-point theorem}
+
+\begin{theorem}[Intrinsic $\mathrm{CAT}(0)$ Bruhat--Tits $\mathrm{CN}$ $4$-point inequality]
+\label{thm:cn}
+Let $(X, d)$ be a $\mathrm{CAT}(0)$ space and let $a, b, c, d \in X$. Then
+\begin{equation}
+\label{eq:cn4}
+  d(a,c)^2 + d(b,d)^2 \;\le\; d(a,b)^2 + d(b,c)^2 + d(c,d)^2 + d(d,a)^2.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Let $m \in X$ be the unique geodesic midpoint of the segment $[a, c]$, so $d(a,m) = d(c,m) = \frac{1}{2}d(a,c)$. Applying the Bruhat--Tits $\mathrm{CN}$ inequality to $b$ and $d$ against $[a,c]$ yields
+\begin{align}
+  d(b,m)^2 &\le \tfrac{1}{2}d(a,b)^2 + \tfrac{1}{2}d(b,c)^2 - \tfrac{1}{4}d(a,c)^2, \label{eq:cn-b}\\
+  d(d,m)^2 &\le \tfrac{1}{2}d(d,a)^2 + \tfrac{1}{2}d(c,d)^2 - \tfrac{1}{4}d(a,c)^2. \label{eq:cn-d}
+\end{align}
+By the triangle inequality $0 \le d(b,d) \le d(b,m) + d(d,m)$ and $(x+y)^2 \le 2x^2 + 2y^2$, we obtain $d(b,d)^2 \le 2\,d(b,m)^2 + 2\,d(d,m)^2$. Substituting~\eqref{eq:cn-b} and~\eqref{eq:cn-d} yields~\eqref{eq:cn4} directly without Reshetnyak majorization.
+\end{proof}
+
+For $n = 7$, there are $N_V = 21$ unordered pairs, $105$ triangle inequalities, and $105$ $\mathrm{CN}$ $4$-point inequalities in the lifted variables $D_{ij} = P_{ij}^2$. For $n = 9$, there are $N_V = 36$ unordered pairs, $252$ triangle inequalities, and $378$ $\mathrm{CN}$ $4$-point inequalities.
+
+\section{Complete 26-graph quartic ($n \le 9$) survey}
+
+Exhaustive isomorphism-deduplicated enumeration of connected $4$-regular graphs on $n \in \{5, 6, 7, 8, 9\}$ vertices yields exactly $1 + 1 + 2 + 6 + 16 = 26$ graphs (\texttt{classify\_quartic9.py}, \texttt{classify\_results.json}). For every graph we compute the exact max-cut by exhaustive $2$-coloring and approximate the Zhou copositive ceiling $Z(G)$ by an iterative cutting-plane LP separating violated KKT supports $S \subseteq V$ of $M = J - 2P$ (enumerating all $2^n - 1$ supports; a violated KKT point satisfies $M_S v = \mathbf{1}$ with $v < 0$ strictly componentwise). Scaling $P' = (1 - \varepsilon)P$ with $\varepsilon = 2\delta/(1 + 2\delta)$ yields a strictly copositive triangle-feasible lower-bound witness with $0$ violations across all $2^n - 1$ supports, sandwiching $(1 - \varepsilon)z \le Z(G) \le z$ ($\varepsilon \le 4.4 \times 10^{-4}$ across all $26$ graphs).
+
+Table~\ref{tab:survey} records the complete $26$-graph classification. We explicitly separate three distinct evidentiary tiers:
+\begin{enumerate}
+  \item \textbf{Certified strict $\mathrm{CAT}(0)$ drops (3 graphs):} $\mathrm{Q7.1}$, $\mathrm{Q9.15}$, and $\mathrm{Q9.1}$. Each has both an exact-rational weak-duality B\&B upper bound $E(G) \le \mathrm{target}$ and an independently verified exact-rational strictly-copositive Zhou witness $P^*$ with $\sum_{e\in E} P^*_e > \mathrm{target}$.
+  \item \textbf{Zhou-tight (6 graphs) and NLP-attained gap graphs (11 graphs):} Six graphs ($\mathrm{Q7.0}$, $\mathrm{Q8.1}$, $\mathrm{Q8.2}$, $\mathrm{Q8.4}$, $\mathrm{Q8.5}$, $\mathrm{Q9.11}$) satisfy $z - \mathrm{max\text{-}cut} \le 5\times 10^{-7}$ (LP-tolerance tightness). Eleven gap graphs ($\mathrm{Q5.0}$, $\mathrm{Q6.0}$, $\mathrm{Q8.3}$, $\mathrm{Q9.2}$--$\mathrm{Q9.6}$, $\mathrm{Q9.10}$, $\mathrm{Q9.12}$, $\mathrm{Q9.13}$) admit feasible $\mathrm{CAT}(0)$ local-search data (SLSQP) matching $z$; this is local-search evidence against a strict drop, not a formal proof.
+  \item \textbf{Open gap graphs (6 graphs, not refuted):} Five gap graphs ($\mathrm{Q8.0}$, $\mathrm{Q9.0}$, $\mathrm{Q9.7}$, $\mathrm{Q9.8}$, $\mathrm{Q9.14}$) reached the $50$-minute B\&B time limit without closing, and $\mathrm{Q9.9}$ (which shares the same Zhou LP value $\approx 14.10320$ as $\mathrm{Q9.7}$) was not completed. These six graphs are \emph{open}, not refuted.
+\end{enumerate}
+
+\begin{remark}[Transparency on Zhou rational values vs.\ exact witnesses]
+In Table~\ref{tab:survey}, the floating-point LP optima $z$ are reported as decimals; small-denominator rational guesses such as $245/24$ ($\mathrm{Q7.1}$) and $567/40$ ($\mathrm{Q9.15}$) are unverified as exact optima of the Zhou LP, and large-denominator \texttt{limit\_denominator} artifacts (such as $27529/1946$ for $\mathrm{Q9.1}$) should not be read as exact Zhou optima. Consequently, our proof of the strict inequality $E(G) < Z(G)$ for $\mathrm{Q7.1}$, $\mathrm{Q9.15}$, and $\mathrm{Q9.1}$ \emph{never relies on any rational guess}: it uses the exact rational strictly-copositive witnesses $P^*$ of Table~\ref{tab:witnesses}.
+\end{remark}
+
+\begin{table}[h]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\caption{Complete classification of all $26$ connected $4$-regular (quartic) graphs on $n \in \{5, 6, 7, 8, 9\}$ vertices. All $26$ Zhou witnesses pass all $2^n - 1$ principal-submatrix checks with $0$ violations.}
+\label{tab:survey}
+\smallskip
+\begin{tabular}{@{}lccrcccl@{}}
+\toprule
+Graph & $n$ & MC & Zhou LP $z$ & $z - \mathrm{MC}$ & NLP Value & Status & Certified CN4 Bound \\
+\midrule
+$\mathrm{Q5.0}$ & $5$ & $6$ & $6.25000$ & $0.25000$ & $6.25000$ & No drop (NLP reaches Zhou) & --- \\
+$\mathrm{Q6.0}$ & $6$ & $8$ & $9.00000$ & $1.00000$ & $9.00000$ & No drop (NLP reaches Zhou) & --- \\
+$\mathrm{Q7.0}$ & $7$ & $12$ & $12.00000$ & $0.00000$ & --- & Zhou tight & --- \\
+$\mathbf{Q7.1}$ & $7$ & $10$ & $10.20833$ & $0.20833$ & $10.14076$ & \textbf{Certified $\mathrm{CN4} < Z$} & $\mathbf{51/5 = 10.2000}$ \\
+$\mathrm{Q8.0}$ & $8$ & $12$ & $12.11937$ & $0.11937$ & $12.11136$ & Open (B\&B timeout at $12.115$) & --- \\
+$\mathrm{Q8.1}$ & $8$ & $12$ & $12.00000$ & $0.00000$ & --- & Zhou tight & --- \\
+$\mathrm{Q8.2}$ & $8$ & $12$ & $12.00000$ & $0.00000$ & --- & Zhou tight & --- \\
+$\mathrm{Q8.3}$ & $8$ & $12$ & $12.50001$ & $0.50001$ & $12.50000$ & No drop (NLP reaches Zhou) & --- \\
+$\mathrm{Q8.4}$ & $8$ & $14$ & $14.00000$ & $0.00000$ & --- & Zhou tight & --- \\
+$\mathrm{Q8.5}$ & $8$ & $16$ & $16.00000$ & $0.00000$ & --- & Zhou tight & --- \\
+$\mathrm{Q9.0}$ & $9$ & $12$ & $12.50000$ & $0.50000$ & --- & Open (timeout $12.495$; NLP none) & --- \\
+$\mathbf{Q9.1}$ & $9$ & $14$ & $14.14645$ & $0.14645$ & $14.11335$ & \textbf{Certified $\mathrm{CN4} < Z$} & $\mathbf{707/50 = 14.1400}$ \\
+$\mathrm{Q9.2}$ & $9$ & $14$ & $14.08334$ & $0.08334$ & $14.08333$ & No drop (NLP reaches Zhou) & --- \\
+$\mathrm{Q9.3}$ & $9$ & $14$ & $14.08335$ & $0.08335$ & $14.08333$ & No drop (NLP reaches Zhou) & --- \\
+$\mathrm{Q9.4}$ & $9$ & $12$ & $13.50000$ & $1.50000$ & $13.50000$ & No drop (NLP reaches Zhou) & --- \\
+$\mathrm{Q9.5}$ & $9$ & $12$ & $13.50000$ & $1.50000$ & $13.50000$ & No drop (NLP reaches Zhou) & --- \\
+$\mathrm{Q9.6}$ & $9$ & $14$ & $14.08334$ & $0.08334$ & $14.08334$ & No drop (NLP reaches Zhou) & --- \\
+$\mathrm{Q9.7}$ & $9$ & $14$ & $14.10320$ & $0.10320$ & $14.09098$ & Open (B\&B timeout at $14.100$) & --- \\
+$\mathrm{Q9.8}$ & $9$ & $14$ & $14.12365$ & $0.12365$ & $14.09419$ & Open (B\&B timeout at $14.120$) & --- \\
+$\mathrm{Q9.9}$ & $9$ & $14$ & $14.10320$ & $0.10320$ & $14.09098$ & Open (incomplete; same $z$ as $\mathrm{Q9.7}$) & --- \\
+$\mathrm{Q9.10}$ & $9$ & $14$ & $14.08334$ & $0.08334$ & $14.08333$ & No drop (NLP reaches Zhou) & --- \\
+$\mathrm{Q9.11}$ & $9$ & $16$ & $16.00000$ & $0.00000$ & --- & Zhou tight & --- \\
+$\mathrm{Q9.12}$ & $9$ & $16$ & $16.07144$ & $0.07144$ & $16.07143$ & No drop (NLP reaches Zhou) & --- \\
+$\mathrm{Q9.13}$ & $9$ & $12$ & $13.50000$ & $1.50000$ & $13.50000$ & No drop (NLP reaches Zhou) & --- \\
+$\mathrm{Q9.14}$ & $9$ & $14$ & $14.25000$ & $0.25000$ & $14.11063$ & Open (B\&B timeout at $14.245$) & --- \\
+$\mathbf{Q9.15}$ & $9$ & $14$ & $14.17500$ & $0.17500$ & $14.09098$ & \textbf{Certified $\mathrm{CN4} < Z$} & $\mathbf{2833/200 = 14.1650}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Main theorem, exact Zhou witnesses, and B\&B certificates}
+
+The three certified quartic graphs have explicit edge sets (verified $4$-regular, symmetric, and irreflexive in Lean~4.33.1):
+\begin{itemize}\raggedright
+  \item $\mathrm{Q7.1}$ ($n = 7$, $|E| = 14$): $\{01, 02, 03, 04, 12, 13, 15, 24, 26, 35, 36, 45, 46, 56\}$.
+  \item $\mathrm{Q9.15}$ ($n = 9$, $|E| = 18$): $\{01, 02, 03, 04, 12, 15, 16, 27, 28, 35, 36, 37, 45, 47, 48, 58, 67, 68\}$.
+  \item $\mathrm{Q9.1}$ ($n = 9$, $|E| = 18$): $\{01, 02, 03, 04, 12, 13, 14, 25, 26, 35, 36, 47, 48, 57, 58, 67, 68, 78\}$.
+\end{itemize}
+
+\begin{theorem}[Strict $\mathrm{CAT}(0)$ bounds for three quartic graphs on $n \le 9$ vertices]
+\label{thm:main}
+For every $P \in \mathcal{F}(G)$ (satisfying metric triangle inequalities, Zhou copositivity~\eqref{eq:copos}, and the $\mathrm{CAT}(0)$ $\mathrm{CN}$ $4$-point inequalities~\eqref{eq:cn4} with $D_{ij} = P_{ij}^2$):
+\begin{enumerate}
+  \item $E(\mathrm{Q7.1}) \le \dfrac{51}{5} = 10.200 < \dfrac{510415932584257}{50000000000000} \le Z(\mathrm{Q7.1})$.
+  \item $E(\mathrm{Q9.15}) \le \dfrac{2833}{200} = 14.165 < \dfrac{177131530868517}{12500000000000} \le Z(\mathrm{Q9.15})$.
+  \item $E(\mathrm{Q9.1}) \le \dfrac{707}{50} = 14.140 < \dfrac{176830381169667}{12500000000000} \le Z(\mathrm{Q9.1})$.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Exact-rational strictly-copositive Zhou witnesses}
+
+For each of $\mathrm{Q7.1}$, $\mathrm{Q9.15}$, and $\mathrm{Q9.1}$, the companion file \texttt{*\_witness.txt} supplies an explicit exact-rational symmetric $n \times n$ matrix $P^*$ with zero diagonal and entries in $[0, 1]$. The standalone script \texttt{verify\_quartic9\_witness.py} (run under \texttt{python3 -I -S} using exact \texttt{fractions.Fraction} Gaussian elimination, zero floats) checks:
+\begin{enumerate}
+  \item $P^*_{ii} = 0$, $P^*_{ij} = P^*_{ji} \in [0, 1]$, and all $3\binom{n}{3}$ triangle inequalities hold exactly;
+  \item for every non-empty support $S \subseteq \{0, \dots, n-1\}$ ($2^n - 1$ supports total), the principal submatrix $M^*_S = (J - 2P^*)_S$ is nonsingular (exact pivot check, $0$ singular supports) and the unique exact rational solution $v$ of $M^*_S v = \mathbf{1}$ is \emph{not} strictly negative ($0$ violated supports), certifying strict copositivity of $M^*$ by the KKT/Kaplan criterion~\cite{Kaplan2000};
+  \item the exact rational edge sum $\sum_{\{i,j\}\in E} P^*_{ij}$ strictly exceeds the certified $\mathrm{CN4}$ bound (Table~\ref{tab:witnesses}).
+\end{enumerate}
+
+\begin{table}[h]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Exact-rational strictly-copositive Zhou witnesses $P^*$ verified in pure \texttt{Fraction} arithmetic across all $2^n - 1$ non-empty principal submatrices.}
+\label{tab:witnesses}
+\smallskip
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Graph & $n$ & $|E|$ & Supports & Sing./Viol. & Exact Witness $\sum_{e\in E} P^*_e$ & Certified Bound \\
+\midrule
+$\mathrm{Q7.1}$ & $7$ & $14$ & $127/127$ & $0 / 0$ & $510415932584257 / 50000000000000 \approx 10.208319$ & $51/5 = 10.200$ \\
+$\mathrm{Q9.15}$ & $9$ & $18$ & $511/511$ & $0 / 0$ & $177131530868517 / 12500000000000 \approx 14.170522$ & $2833/200 = 14.165$ \\
+$\mathrm{Q9.1}$ & $9$ & $18$ & $511/511$ & $0 / 0$ & $176830381169667 / 12500000000000 \approx 14.146430$ & $707/50 = 14.140$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Exact-rational spatial branch-and-bound weak-duality certificates}
+
+On any axis-aligned sub-box $B = \prod_{k=0}^{N_V - 1} [l_k, u_k] \subseteq [0, 1]^{N_V}$ with dyadic endpoints $l_k, u_k \in \frac{1}{1024}\mathbb{Z}$, every feasible $(P, D) \in \mathbb{R}^{2N_V}$ with $D_k = P_k^2$ satisfies the linear system $A_B z \le b_B$ comprising:
+\begin{itemize}
+  \item $3\binom{n}{3}$ triangle inequalities $P_{jk} - P_{ij} - P_{ik} \le 0$;
+  \item $3\binom{n}{4}$ $\mathrm{CN}$ $4$-point inequalities $D_{ac} + D_{bd} - D_{ab} - D_{bc} - D_{cd} - D_{da} \le 0$;
+  \item $n_{\mathrm{cut}}$ nonnegative integer copositivity cuts $a \in \mathbb{Z}_{\ge 0}^n$, giving $4\sum_{i<j} a_i a_j P_{ij} \le (\sum_i a_i)^2$;
+  \item $5$ exact lower-envelope tangents $2t P_k - D_k \le t^2$ at $t = l_k + \frac{s}{4}(u_k - l_k)$ ($s \in \{0, 1, 2, 3, 4\}$) and the exact secant chord $D_k - (l_k + u_k) P_k \le -l_k u_k$ on each coordinate $k$.
+\end{itemize}
+Each gzipped certificate (\texttt{*\_cert\_data.txt.gz}) encodes a complete binary partition tree of the unreduced root box $[0, 1]^{N_V}$ (zero symmetry breaking). At every leaf $B$, the certificate provides a sparse nonnegative rational dual vector $y \in \frac{1}{10^8}\mathbb{Z}_{\ge 0}^r$. With reduced cost $r := c_G - A_B^\top y \in \mathbb{Q}^{2N_V}$, LP weak duality yields the exact rational upper bound
+\begin{equation}
+\label{eq:weakdual}
+  U(B) \;:=\; y^\top b_B
+  + \sum_{k=0}^{N_V - 1} \max(r_{P,k} l_k,\, r_{P,k} u_k)
+  + \sum_{k=0}^{N_V - 1} \max(r_{D,k} l_k^2,\, r_{D,k} u_k^2)
+  \;\le\; \text{target},
+\end{equation}
+evaluated in exact arbitrary-precision rational arithmetic (zero floating-point operations). Table~\ref{tab:certs} summarizes all three certified trees.
+
+\begin{table}[h]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Exact-rational spatial branch-and-bound weak-duality certificates on the unreduced domain $[0, 1]^{\binom{n}{2}}$. Every leaf bound is strictly below the target.}
+\label{tab:certs}
+\smallskip
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Graph & $N_V$ & Cuts & Splits & Leaves & Depth & Max Leaf Bound (exact) & Target \\
+\midrule
+$\mathrm{Q7.1}$ & $21$ & $885$ & $46$ & $47$ & $7$ & $53477229869691 / 5242880000000$ & $51/5 = 10.200$ \\
+$\mathrm{Q9.15}$ & $36$ & $2{,}185$ & $44$ & $45$ & $7$ & $742644080535121 / 52428800000000$ & $2833/200 = 14.165$ \\
+$\mathrm{Q9.1}$ & $36$ & $19{,}161$ & $23{,}571$ & $23{,}572$ & $38$ & $1482686115058943 / 104857600000000$ & $707/50 = 14.140$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Lean 4.33.1 formalization and dual-language verification}
+
+\subsection{Core Lean 4.33.1 formalization (\texttt{Challenge/Basic.lean})}
+
+The core Lean~4.33.1 module \texttt{Challenge/}\penalty0\texttt{Basic.lean} (namespace \texttt{Challenge}, zero Mathlib dependencies, compiled with \texttt{lean -DwarningAsError=true}, \texttt{0 sorry}, \texttt{0 native\_decide}, zero warnings) formally proves $26$ theorems ($21$ zero-axiom):
+\begin{itemize}\raggedright
+  \item \texttt{cn\_four\_point} and \texttt{sq\_triangle\_step}: the intrinsic Bruhat--Tits $\mathrm{CN}$ $4$-point proof of Theorem~\ref{thm:cn} over $\mathbb{Q}$ (\texttt{Rat}), plus \texttt{euler\_identity}, \texttt{euler\_planar}, and \texttt{reshetnyak\_euler} (standard axioms \texttt{[propext, Classical.choice, Quot.sound]}).
+  \item $21$ zero-axiom kernel proofs (\texttt{decide}): all six cross-multiplied strict rational improvements against both the exact verified Zhou witnesses (\texttt{q7\_1\_bound\_vs\_witness}, \texttt{q9\_15\_bound\_vs\_witness}, \texttt{q9\_1\_bound\_vs\_witness}) and the LP rational guesses (\texttt{q7\_1\_bound\_vs\_guess}, \texttt{q9\_15\_bound\_vs\_guess}, \texttt{q9\_1\_bound\_vs\_guess}), plus $15$ graph-invariant theorems (\texttt{edge\_list\_count}, \texttt{edge\_count}, \texttt{four\_regular}, \texttt{symm}, \texttt{irrefl} for each of $\mathrm{Q7.1}$, $\mathrm{Q9.15}$, and $\mathrm{Q9.1}$).
+\end{itemize}
+\emph{Verification boundary:} Lean~4.33.1 formally verifies the intrinsic $\mathrm{CN}$ $4$-point inequality, the squared triangle step, the planar Euler/Reshetnyak identities, the exact graph definitions and $4$-regularity invariants, and all six cross-multiplied strict rational inequalities. The three finite spatial branch-and-bound certificates ($47$, $45$, and $23{,}572$ leaves) and the three strictly-copositive Zhou witnesses are checked by the independent exact-rational verifiers below rather than inside the Lean kernel.
+
+\subsection{Dual-language exact verifiers and adversarial mutation suite}
+
+All three certificates and Zhou witnesses are checked independently by:
+\begin{enumerate}\raggedright
+  \item \textbf{Python~3 (\texttt{verify\_quartic9\_cert.py}):} executed in isolated mode (\texttt{python3 -I -S}), pure \texttt{fractions.Fraction} arithmetic, self-gated via an AST check forbidding float literals, true division (\texttt{/}), and \texttt{float()}.
+  \item \textbf{Portable C++17 (\texttt{verify\_quartic9\_cert.cpp}):} standalone exact-rational re-implementation using only standard headers and $128$-bit integer arithmetic, compiled with \texttt{-std=c++17 -O2 -Wall -Wextra -Werror} and \texttt{-fsanitize=undefined,address -fno-sanitize-recover=undefined}.
+  \item \textbf{Exact Witness Verifier (\texttt{verify\_quartic9\_witness.py}):} executed under \texttt{python3 -I -S} in exact \texttt{fractions.Fraction} arithmetic, checking symmetry, $[0, 1]$ bounds, all triangle inequalities, nonsingularity and KKT non-negativity across all $2^n - 1$ principal submatrices, and $\sum_E P^* > \mathrm{target}$.
+\end{enumerate}
+For all three graphs, Python~$-I~-S$ and C++17 UBSan+ASan produce byte-identical receipts matching \texttt{*\_verification.txt}, reject all $7$ built-in adversarial mutations (\texttt{--mutate}) with \textbf{$0$ surviving mutants}, and \texttt{verify\_quartic9\_witness.py} matches \texttt{*\_witness\_verification.txt} byte-for-byte.
+
+\subsection{Cryptographic receipts (SHA-256)}
+
+Running \texttt{./verify\_all.sh} replays both exact certificate verifiers on all three graphs with \texttt{--mutate}, replays all three exact Zhou witness verifiers, checks Lean~4.33.1 when installed, and validates \texttt{SHA256SUMS}. Selected artifact SHA-256 digests:
+\begin{footnotesize}
+\begin{verbatim}
+120ef7dd5a2c1c7aedbe2b965b1ae924830daffa3205fe553572dc69d3dde3b3  Q7_1_cert_data.txt.gz
+73d3ce9bfbe79c37ff6557009e8c2adfdeb1f1e33de2c4a878681b20730b09b2  Q7_1_verification.txt
+eed3e0a3ec5a4e7fd3379f6f96c7bb3306dfb83f88b193dea383dd66137e41fc  Q7_1_witness.txt
+ec33a578dff654bc52b0a44949c24e4b17ea7a3de03b40296196cf6154ce24c0  Q7_1_witness_verification.txt
+68c545a9d36730363483418e15ac62c9ecfe96530fce98f9fc3e2f4c76ffe107  Q9_15_cert_data.txt.gz
+f55625b872d971c94ecbf7d18f18ffe8e19b391ab6dd876637481e435ac95693  Q9_15_verification.txt
+b3bb1f7f0fa67531870cffa03491735a2fef760ce152910110f72f453db85d9d  Q9_15_witness.txt
+d48d50ae2c122356d99b721a74d625f8a7ead32fd20f887ea900f8db08c8e0d8  Q9_15_witness_verification.txt
+0e8b9e48c6d30298c49a78350099b98bec611bce89a025df68b8fe739ee73e26  Q9_1_cert_data.txt.gz
+19c62de92e3088962f349d76e2be376820cf20fe4f5ec39ca3c1021c207958cd  Q9_1_verification.txt
+d53a41e4857402836e700335dea9d9d4bbba38d18eb9beffd81272eb00880025  Q9_1_witness.txt
+a322f0e4e6575726ba5c77b2d0be790acedeca6522d08a021c2419980ddcd3ec  Q9_1_witness_verification.txt
+0286bfa5fefb94030e0a88cdee6f03c48b375b282a452b28a6f4854de17b85ed  Challenge/Basic.lean
+d42d4aca7bb6392edce7b1c5c6a9900154a16e6af6f21d4aab58cafafaf83afc  LEAN_AXIOMS.txt
+\end{verbatim}
+\end{footnotesize}
+
+\begin{thebibliography}{9}
+\bibitem{Anand2026}
+E.~Anand, \texttt{arXiv:2611.36285} (Nov~26, 2026), Theorem~2.3 ($\mathrm{CAT}(0)$ embedding of spectral wire metrics) and Section~7 (intrinsic $\mathrm{CAT}(0)$ $4$-point inequality question), and Zhou's Theorem~2.2 (copositivity of $J - 2P$) cited therein.
+\bibitem{BridsonHaefliger}
+M.~R.~Bridson and A.~Haefliger, \emph{Metric Spaces of Non-Positive Curvature}, Grundlehren der mathematischen Wissenschaften \textbf{319}, Springer-Verlag, Berlin, 1999.
+\bibitem{Kaplan2000}
+W.~Kaplan, A test for copositive matrices, \emph{Linear Algebra Appl.} \textbf{313} (2000), 203--206.
+\end{thebibliography}
+
+\end{document}
