@@ -1,0 +1,4 @@
+GP82 Zhou witness: n=16 supports=65535 singular=0 violated=0
+triangle rows OK, entries in [0,1], symmetric
+sum_E P = 4056935974064769/200000000000000 > bound 507/25 : True
+STRICTLY COPOSITIVE WITNESS VERIFIED

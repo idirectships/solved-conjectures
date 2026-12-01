@@ -1,0 +1,31 @@
+'Challenge.euler_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.euler_planar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.reshetnyak_euler' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.cn_four_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.sq_triangle_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.gp72_edge_list_count' does not depend on any axioms
+'Challenge.gp72_edge_count' does not depend on any axioms
+'Challenge.gp72_three_regular' does not depend on any axioms
+'Challenge.gp72_symm' does not depend on any axioms
+'Challenge.gp72_irrefl' does not depend on any axioms
+'Challenge.heawood_edge_list_count' does not depend on any axioms
+'Challenge.heawood_edge_count' does not depend on any axioms
+'Challenge.heawood_three_regular' does not depend on any axioms
+'Challenge.heawood_symm' does not depend on any axioms
+'Challenge.heawood_irrefl' does not depend on any axioms
+'Challenge.gp82_edge_list_count' does not depend on any axioms
+'Challenge.gp82_edge_count' does not depend on any axioms
+'Challenge.gp82_three_regular' does not depend on any axioms
+'Challenge.gp82_symm' does not depend on any axioms
+'Challenge.gp82_irrefl' does not depend on any axioms
+'Challenge.gp83_edge_list_count' does not depend on any axioms
+'Challenge.gp83_edge_count' does not depend on any axioms
+'Challenge.gp83_three_regular' does not depend on any axioms
+'Challenge.gp83_symm' does not depend on any axioms
+'Challenge.gp83_irrefl' does not depend on any axioms
+'Challenge.gp72_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.gp72_drop_nat' does not depend on any axioms
+'Challenge.gp82_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.gp82_drop_nat' does not depend on any axioms
+'Challenge.gp72_strict' depends on axioms: [propext, Challenge.bb_gp72, Challenge.cn4Value, Challenge.zhouValue, Challenge.zhou_thm_2_2_gp72, Classical.choice, Quot.sound]
+'Challenge.gp82_strict' depends on axioms: [propext, Challenge.bb_gp82, Challenge.cn4Value, Challenge.zhouValue, Challenge.zhou_thm_2_2_gp82, Classical.choice, Quot.sound]

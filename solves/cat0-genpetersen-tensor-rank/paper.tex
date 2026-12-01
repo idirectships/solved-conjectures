@@ -1,0 +1,237 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref,microtype}
+\hypersetup{hidelinks,pdfauthor={Drew Garman},pdftitle={Strict CAT(0) Tensor-Rank Bounds for Generalized Petersen Graphs GP(7,2) and GP(8,2)}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{remark}{Remark}
+\title{Strict $\mathrm{CAT}(0)$ Tensor-Rank Bounds for Generalized Petersen Graphs $GP(7,2)$ and $GP(8,2)$\\ via Intrinsic Bruhat--Tits Inequalities}
+\author{Drew Garman\\ \small BeaconLight Research $\cdot$ iDirect Ships}
+\date{December 1, 2026}
+\begin{document}
+\sloppy
+\hbadness=2000
+\emergencystretch=3em
+\maketitle
+
+\begin{abstract}
+We classify four distinct cubic ($3$-regular) graphs on $n \in \{14, 16\}$ vertices---the generalized Petersen graphs $GP(7,2) \cong GP(7,3)$ ($n = 14$, $|E| = 21$), $GP(8,2)$ ($n = 16$, $|E| = 24$), the M\"obius--Kantor graph $GP(8,3)$ ($n = 16$, $|E| = 24$), and the Heawood graph ($n = 14$, $|E| = 21$)---by comparing the true Zhou copositive linear programming ceiling $Z(G)$ against the intrinsic $\mathrm{CAT}(0)$ Bruhat--Tits $\mathrm{CN}$ $4$-point relaxation on the full unreduced metric domain $[0, 1]^{\binom{n}{2}}$ (zero symmetry breaking). The bipartite controls M\"obius--Kantor $GP(8,3)$ ($\mathrm{max\text{-}cut} = 24$) and Heawood ($\mathrm{max\text{-}cut} = 21$) are Zhou-tight ($Z(G) = \mathrm{max\text{-}cut}(G)$). Both non-bipartite generalized Petersen graphs \emph{admit exact-rational certified strict $\mathrm{CAT}(0)$ drops below exact strictly-copositive Zhou witnesses}:
+\begin{align*}
+  E\bigl(GP(7,2)\bigr) &\le \frac{349}{20} = 17.45 < \frac{546874568375541}{31250000000000} \approx 17.499986
+  && (278\text{ leaves, depth } 14), \\
+  E\bigl(GP(8,2)\bigr) &\le \frac{507}{25} = 20.28 < \frac{4056935974064769}{200000000000000} \approx 20.284680
+  && (3\text{ leaves, depth } 2).
+\end{align*}
+Each lower bound on $Z(G)$ is established independently by an explicit exact-rational matrix $P^*$ verified in pure arbitrary-precision rational arithmetic (\texttt{fractions.Fraction}, zero floats) to satisfy all metric triangle inequalities ($1{,}092$ for $n = 14$; $1{,}680$ for $n = 16$) and to have $M^* = J - 2P^*$ \emph{strictly copositive} across all $2^n - 1$ non-empty principal submatrices ($16{,}383/16{,}383$ supports for $GP(7,2)$ and $65{,}535/65{,}535$ supports for $GP(8,2)$, zero singular and zero violated supports). All graph-tensor-rank consequences are explicitly conditional on Theorem~2.3 of Anand~(\texttt{arXiv:2611.36285}, Nov~26, 2026: $\mathrm{CAT}(0)$ embeddability of spectral wire metrics) and Zhou's Theorem~2.2 (copositivity of $J - 2P$), with \emph{zero dependence} on $\omega = 9/4$. Thirty-one theorems---including the intrinsic Bruhat--Tits $\mathrm{CN}$ $4$-point inequality, its squared triangle step, the planar Euler and Reshetnyak identities, $22$ zero-axiom kernel proofs of all four $3$-regular graph invariants and cross-multiplied strict drops directly against the exact proven witness rationals, and $2$ conditional strict-improvement wrappers---are formally verified in core Lean~4.33.1 (\texttt{Challenge/}\penalty0\texttt{Basic.lean}, no Mathlib, $29$ free of custom axioms, \texttt{0 sorry}, \texttt{0 native\_decide}, \texttt{-DwarningAsError}\penalty0\texttt{=true}). Both spatial branch-and-bound certificates are independently verified in exact arithmetic by an AST-gated zero-float Python verifier (\texttt{python3 -I -S}) and a standalone C++17 verifier compiled with UBSan and ASan, producing byte-identical receipts and rejecting $7/7$ adversarial mutations per graph ($0$ survivors).
+\end{abstract}
+
+\section{Problem formulation and explicit conditional scope}
+
+Let $G = (V, E)$ be a simple graph on $n \in \{14, 16\}$ vertices $V = \{0, 1, \dots, n - 1\}$, with $N_V := \binom{n}{2}$ unordered vertex pairs ($N_V = 91$ for $n = 14$, $N_V = 120$ for $n = 16$). Consider symmetric $n \times n$ nonnegative data $P = (P_{ij})_{0 \le i, j < n}$ with $P_{ii} = 0$, $P_{ij} \in [0, 1]$, and lifted squared-distance variables $D_{ij} := P_{ij}^2$ subject to:
+\begin{enumerate}
+  \item \emph{Metric triangle inequalities:} $P_{jk} \le P_{ij} + P_{ik}$ for all $3\binom{n}{3}$ ordered triples with $j < k$ and $i \notin \{j, k\}$ ($1{,}092$ for $n = 14$; $1{,}680$ for $n = 16$).
+  \item \emph{Copositivity of $J - 2P$ (Zhou, Theorem~2.2):} $a^\top (J - 2P) a \ge 0$ for every $a \in \mathbb{R}_{\ge 0}^{n}$, equivalently
+  \begin{equation}
+  \label{eq:copos}
+    4 \sum_{0 \le i < j < n} a_i a_j P_{ij} \;\le\; \Bigl(\sum_{i=0}^{n-1} a_i\Bigr)^2
+    \qquad \forall\, a \in \mathbb{R}_{\ge 0}^{n}.
+  \end{equation}
+  \item \emph{$\mathrm{CAT}(0)$ embeddability (Anand, \texttt{arXiv:2611.36285}, Theorem~2.3):} there exist points $x_0, \dots, x_{n-1}$ in a $\mathrm{CAT}(0)$ metric space $(X, d)$ with $P_{ij} = d(x_i, x_j)$ for all $i, j$.
+\end{enumerate}
+Let $\mathcal{F}(G)$ denote the feasible set of all matrices $P$ satisfying (1)--(3), and define
+\begin{equation}
+\label{eq:EG}
+  E(G) \;:=\; \sup_{P \in \mathcal{F}(G)} \sum_{\{i, j\} \in E(G)} P_{ij}.
+\end{equation}
+Every $2$-coloring $\chi : V \to \{0, 1\}$ induces a cut metric $P_{ij} = |\chi(i) - \chi(j)| \in \mathcal{F}(G)$ embedded in $[0, 1]$ (which is $\mathrm{CAT}(0)$), so $\mathrm{max\text{-}cut}(G) \le E(G) \le Z(G)$, where $Z(G)$ denotes the true Zhou copositive optimum over conditions~(1)--(2) alone.
+
+\begin{remark}[Explicit scope and zero $\omega = 9/4$ dependence]
+\label{rem:scope}
+Every graph-tensor-rank consequence of Theorems~\ref{thm:cn} and~\ref{thm:main} is \emph{explicitly conditional} on: (i)~Theorem~2.3 of Anand~(\texttt{arXiv:2611.36285}, Nov~26, 2026) asserting $\mathrm{CAT}(0)$ embeddability of the spectral wire metric $P$, and (ii)~Zhou's Theorem~2.2 asserting copositivity of $J - 2P$. Our proofs have \emph{zero dependence} on $\omega = 9/4$ or on any fast matrix-multiplication exponent assumption. Within the $\mathrm{CAT}(0)$ + copositivity feasible set $\mathcal{F}(G)$, the upper bounds of Theorem~\ref{thm:main} are unconditional exact-rational theorems.
+\end{remark}
+
+\section{Intrinsic $\mathrm{CAT}(0)$ Bruhat--Tits $\mathrm{CN}$ $4$-point theorem}
+
+\begin{theorem}[Intrinsic $\mathrm{CAT}(0)$ Bruhat--Tits $\mathrm{CN}$ $4$-point inequality]
+\label{thm:cn}
+Let $(X, d)$ be a $\mathrm{CAT}(0)$ space and let $a, b, c, d \in X$. Then
+\begin{equation}
+\label{eq:cn4}
+  d(a,c)^2 + d(b,d)^2 \;\le\; d(a,b)^2 + d(b,c)^2 + d(c,d)^2 + d(d,a)^2.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Let $m \in X$ be the unique geodesic midpoint of the segment $[a, c]$, so $d(a,m) = d(c,m) = \frac{1}{2}d(a,c)$. Applying the Bruhat--Tits $\mathrm{CN}$ inequality~\cite{BridsonHaefliger} to $b$ and $d$ against $[a,c]$ yields
+\begin{align}
+  d(b,m)^2 &\le \tfrac{1}{2}d(a,b)^2 + \tfrac{1}{2}d(b,c)^2 - \tfrac{1}{4}d(a,c)^2, \label{eq:cn-b}\\
+  d(d,m)^2 &\le \tfrac{1}{2}d(d,a)^2 + \tfrac{1}{2}d(c,d)^2 - \tfrac{1}{4}d(a,c)^2. \label{eq:cn-d}
+\end{align}
+By the triangle inequality $0 \le d(b,d) \le d(b,m) + d(d,m)$ and $(x+y)^2 \le 2x^2 + 2y^2$, we obtain $d(b,d)^2 \le 2\,d(b,m)^2 + 2\,d(d,m)^2$. Substituting~\eqref{eq:cn-b} and~\eqref{eq:cn-d} yields~\eqref{eq:cn4} directly without Reshetnyak majorization.
+\end{proof}
+
+There are $3\binom{14}{4} = 3{,}003$ $\mathrm{CN}$ $4$-point inequalities for $n = 14$ and $3\binom{16}{4} = 5{,}460$ for $n = 16$ in the lifted variables $D_{ij} = P_{ij}^2$.
+
+\section{Classification of generalized Petersen graphs ($n \in \{14, 16\}$) and Heawood}
+
+We evaluate the five canonical cubic graphs (\texttt{gp\_}\penalty0\texttt{graphs.py}, \texttt{classify\_}\penalty0\texttt{gp.py}, \texttt{classify\_}\penalty0\texttt{results.json}): $GP(7,2)$, $GP(7,3)$, $GP(8,2)$, M\"obius--Kantor $GP(8,3)$, and the Heawood graph. Because $2 \cdot 3 \equiv -1 \pmod{7}$, reversing the inner cycle establishes the isomorphism $GP(7,2) \cong GP(7,3)$, leaving \textbf{$4$ distinct isomorphism classes}.
+
+For each graph we compute the exact max-cut by exhaustive $2$-coloring over $2^{n-1}$ cuts and approximate the true Zhou copositive ceiling $Z(G)$ by an iterative cutting-plane LP separating violated KKT supports $S \subseteq V$ of $M = J - 2P$ across all $2^n - 1$ non-empty supports ($16{,}383$ for $n = 14$; $65{,}535$ for $n = 16$), where a violated KKT point satisfies $M_S v = \mathbf{1}$ with $v < 0$ strictly componentwise. Scaling $P' = (1 - \varepsilon)P$ with $\varepsilon = 2\delta/(1 + 2\delta)$ yields a strictly copositive triangle-feasible lower-bound witness with $0/(2^n - 1)$ violations for every graph. Table~\ref{tab:survey} records the complete classification:
+\begin{enumerate}
+  \item \textbf{Two bipartite Zhou-tight controls:} M\"obius--Kantor $GP(8,3)$ ($n = 16$, $|E| = 24$, $\mathrm{max\text{-}cut} = 24$) and the Heawood graph ($n = 14$, $|E| = 21$, $\mathrm{max\text{-}cut} = 21$) are bipartite, so $Z(G) = \mathrm{max\text{-}cut}(G) = |E|$ holds identically.
+  \item \textbf{Two strict-gap graphs (both strictly beaten under $\mathrm{CN4}$):} $GP(7,2) \cong GP(7,3)$ ($n = 14$, $|E| = 21$, $\mathrm{max\text{-}cut} = 17$) and $GP(8,2)$ ($n = 16$, $|E| = 24$, $\mathrm{max\text{-}cut} = 20$) both exhibit strict gaps $Z(G) > \mathrm{max\text{-}cut}(G)$. In both cases the root $\mathrm{CN4}$ LP equals the Zhou LP ceiling; branching exposes the strict $\mathrm{CAT}(0)$ separation, and both admit exact-rational certified upper bounds strictly below exact strictly-copositive Zhou witnesses.
+\end{enumerate}
+
+\begin{remark}[Transparency on Zhou LP rational guesses vs.\ exact witnesses]
+In Table~\ref{tab:survey}, the floating-point LP optima $z$ and small-denominator \texttt{limit\_denominator} guesses ($35/2$ and $37689/1858$) are informative but unverified as exact optima of the Zhou LP. Consequently, our proof of the strict inequality $E(G) < Z(G)$ for both graphs \emph{never relies on any rational guess}: it uses the independently verified exact-rational strictly-copositive witnesses $P^*$ of Table~\ref{tab:witnesses}.
+\end{remark}
+
+\begin{table}[h]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Complete classification of $GP(7,2) \cong GP(7,3)$, $GP(8,2)$, M\"obius--Kantor $GP(8,3)$, and the Heawood graph. All floating-point Zhou witnesses pass all $2^n - 1$ principal-submatrix checks with $0$ violations.}
+\label{tab:survey}
+\smallskip
+\begin{tabular}{@{}lcccrcl@{}}
+\toprule
+Graph & $(n, |E|)$ & MC & Zhou LP $z$ & $z - \mathrm{MC}$ & Status & Certified CN4 Bound \\
+\midrule
+\textbf{$GP(7,2) \cong GP(7,3)$} & $(14, 21)$ & $17$ & $17.50001$ & $0.50001$ & \textbf{Certified $\mathrm{CN4} < Z$} & $\mathbf{349/20 = 17.45}$ \\
+\textbf{$GP(8,2)$} & $(16, 24)$ & $20$ & $20.28471$ & $0.28471$ & \textbf{Certified $\mathrm{CN4} < Z$} & $\mathbf{507/25 = 20.28}$ \\
+M\"obius--Kantor $GP(8,3)$ & $(16, 24)$ & $24$ & $24.00000$ & $0.00000$ & Bipartite control & --- \\
+Heawood & $(14, 21)$ & $21$ & $21.00000$ & $0.00000$ & Bipartite control & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Main theorem, exact Zhou witnesses, and B\&B certificates}
+
+All four distinct cubic graphs are encoded by explicit $0$-indexed edge lists in \texttt{Challenge/}\penalty0\texttt{Basic.lean} and verified $3$-regular, symmetric, and irreflexive in Lean~4.33.1. The two certified strict-drop graphs have edge sets:
+\begin{itemize}\raggedright
+  \item \textbf{$GP(7,2)$ ($n = 14$, $|E| = 21$):} $\{$$0\text{-}1$, $0\text{-}6$, $0\text{-}7$, $1\text{-}2$, $1\text{-}8$, $2\text{-}3$, $2\text{-}9$, $3\text{-}4$, $3\text{-}10$, $4\text{-}5$, $4\text{-}11$, $5\text{-}6$, $5\text{-}12$, $6\text{-}13$, $7\text{-}9$, $7\text{-}12$, $8\text{-}10$, $8\text{-}13$, $9\text{-}11$, $10\text{-}12$, $11\text{-}13$$\}$.
+  \item \textbf{$GP(8,2)$ ($n = 16$, $|E| = 24$):} $\{$$0\text{-}1$, $0\text{-}7$, $0\text{-}8$, $1\text{-}2$, $1\text{-}9$, $2\text{-}3$, $2\text{-}10$, $3\text{-}4$, $3\text{-}11$, $4\text{-}5$, $4\text{-}12$, $5\text{-}6$, $5\text{-}13$, $6\text{-}7$, $6\text{-}14$, $7\text{-}15$, $8\text{-}10$, $8\text{-}14$, $9\text{-}11$, $9\text{-}15$, $10\text{-}12$, $11\text{-}13$, $12\text{-}14$, $13\text{-}15$$\}$.
+\end{itemize}
+
+\begin{theorem}[Strict $\mathrm{CAT}(0)$ bounds for $GP(7,2)$ and $GP(8,2)$]
+\label{thm:main}
+For every $P \in \mathcal{F}(G)$ (satisfying all metric triangle inequalities, Zhou copositivity~\eqref{eq:copos}, and all $\mathrm{CAT}(0)$ $\mathrm{CN}$ $4$-point inequalities~\eqref{eq:cn4} with $D_{ij} = P_{ij}^2$):
+\begin{enumerate}
+  \item $E\bigl(GP(7,2) \cong GP(7,3)\bigr) \le \dfrac{349}{20} = 17.45 < \dfrac{546874568375541}{31250000000000} \le Z\bigl(GP(7,2)\bigr)$.
+  \item $E\bigl(GP(8,2)\bigr) \le \dfrac{507}{25} = 20.28 < \dfrac{4056935974064769}{200000000000000} \le Z\bigl(GP(8,2)\bigr)$.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Exact-rational strictly-copositive Zhou witnesses}
+
+For each of $GP(7,2)$ and $GP(8,2)$, the companion file \texttt{*\_witness.txt} supplies an explicit exact-rational symmetric $n \times n$ matrix $P^*$ with zero diagonal and entries in $[0, 1]$. The standalone script \texttt{verify\_gp\_witness.py} (run under \texttt{python3 -I -S} using exact \texttt{fractions.Fraction} Gaussian elimination, zero floats) checks:
+\begin{enumerate}
+  \item $P^*_{ii} = 0$, $P^*_{ij} = P^*_{ji} \in [0, 1]$, and all $3\binom{n}{3}$ triangle inequalities hold exactly ($1{,}092$ for $n = 14$; $1{,}680$ for $n = 16$);
+  \item for every non-empty support $S \subseteq \{0, \dots, n - 1\}$ ($16{,}383$ supports for $GP(7,2)$; $65{,}535$ supports for $GP(8,2)$), the principal submatrix $M^*_S = (J - 2P^*)_S$ is nonsingular (exact pivot check, $0$ singular supports) and the unique exact rational solution $v$ of $M^*_S v = \mathbf{1}$ is \emph{not} strictly negative ($0$ violated supports), certifying strict copositivity of $M^*$ by the KKT/Kaplan criterion~\cite{Kaplan2000};
+  \item the exact rational edge sum $\sum_{\{i,j\}\in E} P^*_{ij}$ strictly exceeds the certified $\mathrm{CN4}$ bound (Table~\ref{tab:witnesses}).
+\end{enumerate}
+
+\begin{table}[h]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Exact-rational strictly-copositive Zhou witnesses $P^*$ verified in pure \texttt{Fraction} arithmetic across all $2^n - 1$ non-empty principal submatrices.}
+\label{tab:witnesses}
+\smallskip
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Graph & $n$ & $|E|$ & Supports & Sing./Viol. & Exact Witness $\sum_{e\in E} P^*_e$ & Certified Bound \\
+\midrule
+$GP(7,2)$ & $14$ & $21$ & $16{,}383/16{,}383$ & $0 / 0$ & $546874568375541 / 31250000000000 \approx 17.499986$ & $349/20 = 17.45$ \\
+$GP(8,2)$ & $16$ & $24$ & $65{,}535/65{,}535$ & $0 / 0$ & $4056935974064769 / 200000000000000 \approx 20.284680$ & $507/25 = 20.28$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Exact-rational spatial branch-and-bound weak-duality certificates}
+
+On any axis-aligned sub-box $B = \prod_{k=0}^{N_V - 1} [l_k, u_k] \subseteq [0, 1]^{N_V}$ with dyadic endpoints $l_k, u_k \in \frac{1}{1024}\mathbb{Z}$, every feasible $(P, D) \in \mathbb{R}^{2 N_V}$ with $D_k = P_k^2$ satisfies the linear system $A_B z \le b_B$ comprising:
+\begin{itemize}
+  \item $3\binom{n}{3}$ triangle inequalities $P_{jk} - P_{ij} - P_{ik} \le 0$;
+  \item $3\binom{n}{4}$ $\mathrm{CN}$ $4$-point inequalities $D_{ac} + D_{bd} - D_{ab} - D_{bc} - D_{cd} - D_{da} \le 0$;
+  \item $n_{\mathrm{cut}}$ nonnegative integer copositivity cuts $a \in \mathbb{Z}_{\ge 0}^{n}$, giving $4\sum_{i<j} a_i a_j P_{ij} \le (\sum_i a_i)^2$;
+  \item $5$ exact lower-envelope tangents $2t P_k - D_k \le t^2$ at $t = l_k + \frac{s}{4}(u_k - l_k)$ ($s \in \{0, 1, 2, 3, 4\}$) and the exact secant chord $D_k - (l_k + u_k) P_k \le -l_k u_k$ on each coordinate $k$.
+\end{itemize}
+Each gzipped certificate (\texttt{*\_cert\_data.txt.gz}) encodes a complete binary partition tree of the unreduced root box $[0, 1]^{N_V}$ (zero symmetry breaking). At every leaf $B$, the certificate provides a sparse nonnegative rational dual vector $y \in \frac{1}{10^8}\mathbb{Z}_{\ge 0}^r$. With reduced cost $r := c_G - A_B^\top y \in \mathbb{Q}^{2 N_V}$, LP weak duality yields the exact rational upper bound
+\begin{equation}
+\label{eq:weakdual}
+  U(B) \;:=\; y^\top b_B
+  + \sum_{k=0}^{N_V - 1} \max(r_{P,k} l_k,\, r_{P,k} u_k)
+  + \sum_{k=0}^{N_V - 1} \max(r_{D,k} l_k^2,\, r_{D,k} u_k^2)
+  \;\le\; \text{target},
+\end{equation}
+evaluated in exact arbitrary-precision rational arithmetic (zero floating-point operations). Table~\ref{tab:certs} summarizes both certified trees. Notably, for $GP(8,2)$ on $n = 16$ vertices ($N_V = 120$), just $2$ coordinate splits ($3$ leaves, maximum depth $2$) suffice to certify $E(GP(8,2)) \le 507/25 = 20.28 < 20.284680 \le Z(GP(8,2))$.
+
+\begin{table}[h]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Exact-rational spatial branch-and-bound weak-duality certificates on the unreduced domains $[0, 1]^{91}$ ($GP(7,2)$) and $[0, 1]^{120}$ ($GP(8,2)$). Every leaf bound is strictly below the target.}
+\label{tab:certs}
+\smallskip
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Graph & $N_V$ & Cuts & Splits & Leaves & Depth & Max Leaf Bound (exact) & Target \\
+\midrule
+$GP(7,2)$ & $91$ & $2{,}856$ & $277$ & $278$ & $14$ & $365951766326393 / 20971520000000$ & $349/20 = 17.45$ \\
+$GP(8,2)$ & $120$ & $2{,}261$ & $2$ & $3$ & $2$ & $425299886837989 / 20971520000000$ & $507/25 = 20.28$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Lean 4.33.1 formalization and dual-language verification}
+
+\subsection{Core Lean 4.33.1 formalization (\texttt{Challenge/Basic.lean})}
+
+The core Lean~4.33.1 module \texttt{Challenge/}\penalty0\texttt{Basic.lean} (namespace \texttt{Challenge}, zero Mathlib dependencies, compiled with \texttt{lean -DwarningAsError=true}, \texttt{0 sorry}, \texttt{0 native\_decide}, zero warnings) formally proves $31$ theorems ($29$ free of custom axioms):
+\begin{itemize}\raggedright
+  \item $7$ standard-axiom proofs (\texttt{[propext, Classical.choice, Quot.sound]} via \texttt{grind}): \texttt{euler\_identity}, \texttt{euler\_planar}, \texttt{reshetnyak\_euler}, \texttt{cn\_four\_point} (intrinsic Theorem~\ref{thm:cn} over \texttt{Rat}), \texttt{sq\_triangle\_step}, and the two rational drops \texttt{gp72\_drop} and \texttt{gp82\_drop} directly against the exact proven witness rationals $W_{GP(7,2)} = 546874568375541/31250000000000$ and $W_{GP(8,2)} = 4056935974064769/200000000000000$.
+  \item $22$ zero-axiom kernel proofs (\texttt{decide}): for all four distinct cubic graphs ($GP(7,2)$, Heawood on \texttt{Fin 14}; $GP(8,2)$, $GP(8,3)$ on \texttt{Fin 16}), all five invariants (\texttt{edge\_list\_count}, \texttt{edge\_count}, \texttt{three\_regular}, \texttt{symm}, \texttt{irrefl}; $20$ theorems), plus two cross-multiplied strict \texttt{Nat} drops (\texttt{gp72\_drop\_nat}, \texttt{gp82\_drop\_nat}).
+  \item $2$ conditional strict-improvement wrappers (\texttt{gp72\_strict}, \texttt{gp82\_strict}) linking the abstract \texttt{cn4Value} and \texttt{zhouValue} functions via named external axioms.
+\end{itemize}
+\emph{Verification boundary:} Lean~4.33.1 formally verifies the intrinsic $\mathrm{CN}$ $4$-point inequality, the squared triangle step, the planar Euler/Reshetnyak identities, all four $3$-regular graph definitions and invariants, and the strict arithmetic drops against the exact witness rationals. The two finite spatial branch-and-bound certificates ($278$ and $3$ leaves) and the two strictly-copositive Zhou witnesses ($16{,}383$ and $65{,}535$ supports) are checked independently by the exact-rational verifiers below rather than inside the Lean kernel.
+
+\subsection{Dual-language exact verifiers and adversarial mutation suite}
+
+Both certificates and Zhou witnesses are checked independently by:
+\begin{enumerate}\raggedright
+  \item \textbf{Python~3 (\texttt{verify\_gp\_cert.py}):} executed in isolated mode (\texttt{python3 -I -S}), pure \texttt{fractions.Fraction} arithmetic, self-gated via an AST check forbidding float literals, true division (\texttt{/}), and \texttt{float()}.
+  \item \textbf{Portable C++17 (\texttt{verify\_gp\_cert.cpp}):} standalone exact-rational re-implementation using only standard headers and $128$-bit integer arithmetic, compiled with \texttt{-std=c++17 -O2 -Wall -Wextra -Werror} and \texttt{-fsanitize=undefined,address -fno-sanitize-recover=undefined}.
+  \item \textbf{Exact Witness Verifier (\texttt{verify\_gp\_witness.py}):} executed under \texttt{python3 -I -S} in exact \texttt{fractions.Fraction} arithmetic, checking symmetry, $[0, 1]$ bounds, all $3\binom{n}{3}$ triangle inequalities, nonsingularity and KKT non-negativity across all $2^n - 1$ principal submatrices ($16{,}383$ and $65{,}535$), and $\sum_E P^* > \mathrm{target}$.
+\end{enumerate}
+For both graphs, Python~$-I~-S$ and C++17 UBSan+ASan produce byte-identical receipts matching \texttt{*\_verification.txt}, reject all $7$ built-in adversarial mutations (\texttt{--mutate}) with \textbf{$0$ surviving mutants}, and \texttt{verify\_gp\_witness.py} matches \texttt{*\_witness\_verification.txt} byte-for-byte.
+
+\subsection{Cryptographic receipts (SHA-256)}
+
+Running \texttt{./verify\_all.sh} replays both exact certificate verifiers on both graphs with \texttt{--mutate}, replays both exact Zhou witness verifiers, checks Lean~4.33.1 when installed, and validates \texttt{SHA256SUMS}. Selected artifact SHA-256 digests:
+\begin{scriptsize}
+\begin{verbatim}
+324a3e1b2f3e277837368f91670140fe0f1d7d4f2eef57d54a1a67442980fe43  GP72_cert_data.txt.gz
+2cca66112c86f06ac37603c9fc33ece88e45e063e5265259ee1ce91212da2662  GP72_verification.txt
+0027d6868218e7082995cf9f70d94acf68409a42baac1a97f1a36261798b297a  GP72_witness.txt
+5c4c932923726dd19b07e28a5818eaf02c05f45d5c66e212b305d9eae97e685b  GP72_witness_verification.txt
+593b87c0a00ebfeccb4f1ac059696c08badd1faa7a7102762fa531d2deca59e8  GP82_cert_data.txt.gz
+8d2f6e5aa28d9afcd84ae2d2ddfaf999b363224a5a42e49a3de10dabad3117bf  GP82_verification.txt
+e126191d96eeb0367b3893fe99263b086c9ee231015464bdafcba055fb9c6549  GP82_witness.txt
+c016de9e682e3627ab83cd9bc6b2fc983c875b9207830decf84c1a4a16651201  GP82_witness_verification.txt
+2b69ad77fcc880b3079f85d7855de700115048317fac797b7762a17b0e913bf2  Challenge/Basic.lean
+30ade52639d30d986887cc23c4afc203edb0fa4ca82fc9a7d8c92a6aaa1471ca  LEAN_AXIOMS.txt
+\end{verbatim}
+\end{scriptsize}
+
+\begin{thebibliography}{9}
+\bibitem{Anand2026}
+E.~Anand, \texttt{arXiv:2611.36285} (Nov~26, 2026), Theorem~2.3 ($\mathrm{CAT}(0)$ embedding of spectral wire metrics) and Section~7 (intrinsic $\mathrm{CAT}(0)$ $4$-point inequality question), and Zhou's Theorem~2.2 (copositivity of $J - 2P$) cited therein.
+\bibitem{BridsonHaefliger}
+M.~R.~Bridson and A.~Haefliger, \emph{Metric Spaces of Non-Positive Curvature}, Grundlehren der mathematischen Wissenschaften \textbf{319}, Springer-Verlag, Berlin, 1999.
+\bibitem{Kaplan2000}
+W.~Kaplan, A test for copositive matrices, \emph{Linear Algebra Appl.} \textbf{313} (2000), 203--206.
+\end{thebibliography}
+
+\end{document}

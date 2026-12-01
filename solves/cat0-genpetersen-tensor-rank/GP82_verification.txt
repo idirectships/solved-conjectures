@@ -1,0 +1,6 @@
+GP82 CAT(0) certificate verification (n=16, edges=24)
+cuts=2261 splits=2 leaves=3 maxdepth=2
+max_leaf_bound=425299886837989/20971520000000
+target=507/25
+root_zhou=37689/1858
+VERIFIED: max sum_edges P <= 507/25 < 37689/1858

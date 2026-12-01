@@ -1,0 +1,39 @@
+=== GP72 ===
+GP72 python (-I -S, AST zero-float): byte-identical, 7/7 mutants rejected (0 survivors)
+GP72 C++17 (clang++, UBSan+ASan): byte-identical, 7/7 mutants rejected (0 survivors)
+GP72 Zhou witness (-I -S, exact Fraction): byte-identical, strictly copositive
+=== GP82 ===
+GP82 python (-I -S, AST zero-float): byte-identical, 7/7 mutants rejected (0 survivors)
+GP82 C++17 (clang++, UBSan+ASan): byte-identical, 7/7 mutants rejected (0 survivors)
+GP82 Zhou witness (-I -S, exact Fraction): byte-identical, strictly copositive
+lean: skipped (verified in LEAN_AXIOMS.txt under leanprover/lean4:v4.33.1)
+Challenge.lean: OK
+Challenge/Basic.lean: OK
+GP72_cert_data.txt.gz: OK
+GP72_verification.txt: OK
+GP72_witness.txt: OK
+GP72_witness_verification.txt: OK
+GP82_cert_data.txt.gz: OK
+GP82_verification.txt: OK
+GP82_witness.txt: OK
+GP82_witness_verification.txt: OK
+LEAN_AXIOMS.txt: OK
+README.md: OK
+classify_gp.py: OK
+classify_results.json: OK
+gen_gp_cert.py: OK
+gp_graphs.py: OK
+lake-manifest.json: OK
+lakefile.toml: OK
+lean-toolchain: OK
+make_witness.py: OK
+paper.pdf: OK
+paper.tex: OK
+srg_engine.py: OK
+verify_all.sh: OK
+verify_gp.sh: OK
+verify_gp_cert.cpp: OK
+verify_gp_cert.py: OK
+verify_gp_witness.py: OK
+zhou3.py: OK
+ALL OK
