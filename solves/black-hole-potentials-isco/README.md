@@ -1,10 +1,11 @@
-# Black-Hole Effective Potentials, Photon Orbits, and ISCO (Schwarzschild and Kerr)
+# Black-Hole Effective Potentials, Photon Orbits, ISCO, Ergosphere, and Kerr Shadow Limits
 
 - **Author:** Drew Garman (BeaconLight Research)
 - **MSC2020:** `83C57` (Black holes), `83C10` (Equations of motion in general relativity), `34L40` (Particular ordinary differential operators), `68V20` (Formalization of mathematics)
-- **Lean 4.35.0 + Mathlib Modules (`1,024` LOC across `2` modules, `110` theorems/lemmas, `0 sorry`, `0 native_decide`, standard axioms `[propext, Classical.choice, Quot.sound]` only):**
+- **Lean 4.35.0 + Mathlib Modules (`1,451` LOC across `3` modules, `162` theorems/lemmas, `0 sorry`, `0 native_decide`, standard axioms `[propext, Classical.choice, Quot.sound]` only):**
   - [`BlackHolePotentialsCore.lean`](./BlackHolePotentialsCore.lean) (`445` LOC, `50` theorems/lemmas)
   - [`KerrGeodesicISCOCore.lean`](./KerrGeodesicISCOCore.lean) (`579` LOC, `60` theorems/lemmas)
+  - [`KerrShadowPenroseCore.lean`](./KerrShadowPenroseCore.lean) (`427` LOC, `52` theorems/lemmas)
 
 ## Summary of Verified Results
 
@@ -24,13 +25,22 @@ Formalizes the algebraic horizon, circular-orbit specific energy and angular mom
 - **Circular-Orbit Energy, Angular Momentum & Extremal Limit:** Verifies `circularEnergy_sq`, `circularAngMom_sq`, Schwarzschild reductions (`circularEnergy_schwarzschild`, `circularAngMom_schwarzschild`), and the right-hand extremal prograde limit `r → M⁺` yielding `E = 1 / √3` and radiative efficiency `1 - 1 / √3` (`extremal_prograde_energy_tendsto`, `extremal_prograde_efficiency_tendsto`).
 - **Photon-Orbit Cubic & ISCO Polynomial:** Establishes Schwarzschild and extremal prograde/retrograde characterizations (`photon_extremal_prograde_iff`, `photon_extremal_retrograde_iff`, `isco_schwarzschild_iff`, `isco_extremal_prograde_iff`, `isco_extremal_retrograde_iff`), exact Schwarzschild and extremal ISCO energies and radiative efficiencies (`schwarzschild_isco_efficiency`, `extremal_prograde_isco_efficiency`, `extremal_retrograde_isco_efficiency`), and existence/ordering bounds for prograde and retrograde photon and ISCO radii (`photon_prograde_exists`, `photon_retrograde_exists`, `photon_ordering`, `isco_prograde_exists`, `isco_retrograde_exists`, `isco_ordering`).
 
+### 3. Kerr Ergosphere, Christodoulou–Ruffini Mass Formula & Extremal Shadow Limits (`KerrShadowPenroseCore.lean`)
+
+Formalizes the outer ergosphere, reversible Penrose energy extraction ceiling, and Bardeen spherical-photon-orbit shadow impact parameters in geometrized units (`G = c = 1`, signature `(-,+,+,+)`):
+
+- **Outer Ergosphere & Static Limit:** Proves `r_- ≤ r_+ ≤ r_ergo ≤ 2M`, polar contact `r_ergo(0) = r_ergo(π) = r_+`, equatorial static limit `r_ergo(π/2) = 2M`, strict interior separation `r_+ < r_ergo` away from the poles, and the Boyer–Lindquist `g_tt` sign flip across the static limit (`g_tt_at_static_limit`, `g_tt_pos_inside`, `g_tt_neg_outside`).
+- **Christodoulou–Ruffini Mass Formula & Penrose Ceiling:** Proves `horizonArea_eq` (`A = 16π M_irr²`), `christodoulou_ruffini` (`M² = M_irr² + J²/(4 M_irr²)`), the extremal irreducible mass `M / √2`, and the reversible rotational energy extraction ceiling `extractableEnergyFraction ≤ 1 - 1 / √2 ∈ (29.28%, 29.29%)` (`penrose_ceiling_tight`, `penrose_ceiling`).
+- **Bardeen Shadow Parameters & NHEK Limits:** Verifies the double-root Carter radial potential conditions (`spherical_orbit_conditions`), the Schwarzschild shadow radius `√27 M` (`schwarzschild_shadow_limit`, `schwarzschild_shadow_radius_sq`), the extremal (`a = M`) near-horizon (NHEK) limits `ξ → 2M`, `η → 3M²` as `r → M⁺` (`xi_nhek_limit`, `eta_nhek_limit`), the extremal equatorial shadow width `9M` (`extremal_shadow_width`), and the vertical NHEK edge height `2√3 M` (`nhek_edge_height`, `nhek_ordinate_le`).
+
 ## Honest Scope Notice
 
-In `BlackHolePotentialsCore.lean`, the tortoise coordinate `r_*` is represented algebraically through multiplication by the Schwarzschild lapse factor `f(r) = 1 - 2M/r` rather than as a separate coordinate map, and full spectral/scattering theory is outside scope. In `KerrGeodesicISCOCore.lean`, the Bardeen–Press–Teukolsky (1972) algebraic formulas are defined directly rather than derived from the Kerr metric or geodesic equations; radial stability (`∂²V_eff/∂r² = 0`), root uniqueness, and the full exterior ordering `r_+ < r_ph < r_ISCO` are not formalized here.
+In `BlackHolePotentialsCore.lean`, the tortoise coordinate `r_*` is represented algebraically through multiplication by the Schwarzschild lapse factor `f(r) = 1 - 2M/r` rather than as a separate coordinate map, and full spectral/scattering theory is outside scope. In `KerrGeodesicISCOCore.lean`, the Bardeen–Press–Teukolsky (1972) algebraic formulas are defined directly rather than derived from the Kerr metric or geodesic equations; radial stability (`∂²V_eff/∂r² = 0`), root uniqueness, and the full exterior ordering `r_+ < r_ph < r_ISCO` are not formalized here. In `KerrShadowPenroseCore.lean`, physical subextremal hypotheses (`M > 0`, `a² ≤ M²`) govern the outer horizon and outer ergosphere, and shadow results are formulated in terms of Bardeen's impact parameters `(ξ, η)` for an equatorial observer (`θ₀ = π/2`) rather than full off-equatorial ray tracing.
 
 ## Reproduction
 
 ```bash
 lake env lean -DwarningAsError=true BlackHolePotentialsCore.lean
 lake env lean -DwarningAsError=true KerrGeodesicISCOCore.lean
+lake env lean -DwarningAsError=true KerrShadowPenroseCore.lean
 ```
