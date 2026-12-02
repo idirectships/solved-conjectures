@@ -119,6 +119,10 @@ instance instMulActionLinks (D : Graph V E) : MulAction (V → G) (Links D G) wh
 def Compatible (D : Graph V E) (U : E → G) : Prop :=
   ∀ e, U (D.rev e) = (U e)⁻¹
 
+instance instDecidablePredCompatible [Fintype E] [DecidableEq G] (D : Graph V E) :
+    DecidablePred (Compatible (G := G) D) := fun _ =>
+  Fintype.decidableForallFintype
+
 theorem compatible_const_one (D : Graph V E) : Compatible D (fun _ => (1 : G)) := by
   intro e
   simp
@@ -333,6 +337,30 @@ def z2Char (u : Z2) : ℝ :=
 theorem z2Char_isClass : IsClass z2Char := by
   intro h x
   rw [mul_comm h x, mul_assoc, mul_inv_cancel, mul_one]
+
+/-- Concrete non-vacuity witness showing `[Fintype (ConfigSpace D Z2)]` is synthesized
+automatically via `instDecidablePredCompatible` on a finite 2-vertex, 2-edge graph and
+instantiates `gaugePartitionFunction_pos` and `gaugeExpectation_comp_gaugeEquiv`. -/
+example (β normConst : ℝ) (g : Fin 2 → Z2) :
+    let D : Graph (Fin 2) Bool :=
+      { src := fun b => if b then 0 else 1
+        tgt := fun b => if b then 1 else 0
+        rev := Bool.not
+        rev_rev := Bool.not_not
+        src_rev := by intro b; cases b <;> rfl
+        tgt_rev := by intro b; cases b <;> rfl }
+    let PS : PlaquetteSystem D Unit :=
+      { base := fun _ => 0
+        face := fun _ => .cons true (.cons false (.nil 0)) }
+    0 < gaugePartitionFunction PS z2Char β normConst ∧
+      gaugeExpectation PS z2Char β normConst
+          (fun U => z2Char (hol (gaugeEquiv D g U).1 (PS.face ()))) =
+        gaugeExpectation PS z2Char β normConst
+          (fun U => z2Char (hol U.1 (PS.face ()))) := by
+  intro D PS
+  exact ⟨gaugePartitionFunction_pos PS z2Char β normConst,
+    gaugeExpectation_comp_gaugeEquiv PS z2Char z2Char_isClass β normConst g
+      (fun U => z2Char (hol U.1 (PS.face ())))⟩
 
 /-! ## Pillar 2: Abstract Finite-State Reflection-Positivity / Schur-Product PSD Lemma
 
@@ -656,8 +684,10 @@ private theorem exp_sub_div_exp_add_eq_tanh (β : ℝ) :
   rw [Real.tanh_eq_sinh_div_cosh, Real.sinh_eq, Real.cosh_eq]
   field_simp
 
-/-- **Exact 2D `ℤ₂` Wilson-Loop Area Law (Algebraic Form):**
-`⟨W_R⟩ = (tanh β)^|R|` for every finite plaquette set `P` and region `R ⊆ P`. -/
+/-- **Independent-Plaquette `ℤ₂` Moment Identity (Area-Law Algebraic Form):**
+`⟨W_R⟩ = (tanh β)^|R|` for every finite plaquette set `P` and region `R ⊆ P`.
+On a 2D lattice this reproduces the `ℤ₂` Wilson-loop area law under free boundary conditions
+(where plaquettes are independent in axial gauge; not on a closed torus where `∏_p U_p = 1`). -/
 theorem areaLawExpectation_eq_tanh_pow {P : Type*} [Fintype P] [DecidableEq P]
     (β : ℝ) (R : Finset P) :
     areaLawExpectation β R = (Real.tanh β) ^ R.card := by
@@ -713,8 +743,10 @@ theorem areaLawExpectation_eq_tanh_pow {P : Type*} [Fintype P] [DecidableEq P]
     _ = (Real.tanh β) ^ R.card := by
           simp
 
-/-- **Exact 2D `ℤ₂` Wilson-Loop Area Law (Exponential Decay Form):**
-For `β > 0`, `⟨W_R⟩ = exp (-σ(β) * |R|)` with `σ(β) > 0`. -/
+/-- **Independent-Plaquette `ℤ₂` Moment Identity (Area-Law Exponential Form):**
+For `β > 0`, `⟨W_R⟩ = exp (-σ(β) * |R|)` with `σ(β) > 0`.
+On a 2D lattice this reproduces the `ℤ₂` Wilson-loop area law under free boundary conditions
+(not on a closed torus where `∏_p U_p = 1`). -/
 theorem areaLawExpectation_eq_exp_neg_area {P : Type*} [Fintype P] [DecidableEq P]
     {β : ℝ} (hβ : 0 < β) (R : Finset P) :
     areaLawExpectation β R = Real.exp (-stringTension β * (R.card : ℝ)) := by

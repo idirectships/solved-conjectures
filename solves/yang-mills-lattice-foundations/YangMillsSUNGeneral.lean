@@ -108,19 +108,19 @@ theorem sunDimSym2_three : sunDimSym2 3 = 6 := rfl
 theorem sunDimAnti2_two : sunDimAnti2 2 = 1 := rfl
 theorem sunDimAnti2_three : sunDimAnti2 3 = 3 := rfl
 
-/-- Fundamental quadratic Casimir `C₂^fund(N) = (N² - 1) / (2N)`. -/
+/-- Fundamental quadratic Casimir `C₂^fund(N) = (N² - 1) / (2N)` (standard Casimir value assumed as definition). -/
 noncomputable def sunCasimirFund (N : ℕ) : ℝ :=
   ((N : ℝ) ^ 2 - 1) / (2 * (N : ℝ))
 
-/-- Adjoint quadratic Casimir `C₂^adj(N) = N`. -/
+/-- Adjoint quadratic Casimir `C₂^adj(N) = N` (standard Casimir value assumed as definition). -/
 noncomputable def sunCasimirAdj (N : ℕ) : ℝ :=
   (N : ℝ)
 
-/-- Symmetric-2 quadratic Casimir `C₂^sym2(N) = (N + 2)(N - 1) / N`. -/
+/-- Symmetric-2 quadratic Casimir `C₂^sym2(N) = (N + 2)(N - 1) / N` (standard Casimir value assumed as definition). -/
 noncomputable def sunCasimirSym2 (N : ℕ) : ℝ :=
   (((N : ℝ) + 2) * ((N : ℝ) - 1)) / (N : ℝ)
 
-/-- Antisymmetric-2 quadratic Casimir `C₂^anti2(N) = (N - 2)(N + 1) / N`. -/
+/-- Antisymmetric-2 quadratic Casimir `C₂^anti2(N) = (N - 2)(N + 1) / N` (standard Casimir value assumed as definition). -/
 noncomputable def sunCasimirAnti2 (N : ℕ) : ℝ :=
   (((N : ℝ) - 2) * ((N : ℝ) + 1)) / (N : ℝ)
 
@@ -200,7 +200,7 @@ theorem sunCasimirFund_le_anti2 {N : ℕ} (hN : 3 ≤ N) :
   have h : (3 : ℝ) ≤ (N : ℝ) := by exact_mod_cast hN
   nlinarith
 
-/-- Exact Casimir trace sum rule for `□ ⊗ □ = Sym²(□) ⊕ Λ²(□)`. -/
+/-- Exact Casimir trace sum rule for `□ ⊗ □ = Sym²(□) ⊕ Λ²(□)` (standard Casimir values assumed). -/
 theorem sunCasimir_tensor_square_trace {N : ℕ} (hN : 2 ≤ N) :
     (sunDimSym2 N : ℝ) * sunCasimirSym2 N + (sunDimAnti2 N : ℝ) * sunCasimirAnti2 N =
       2 * (N : ℝ) ^ 2 * sunCasimirFund N := by
@@ -209,7 +209,7 @@ theorem sunCasimir_tensor_square_trace {N : ℕ} (hN : 2 ≤ N) :
   field_simp [hne]
   ring
 
-/-- Exact Casimir trace sum rule for `□ ⊗ □̄ = 1 ⊕ Adj`. -/
+/-- Exact Casimir trace sum rule for `□ ⊗ □̄ = 1 ⊕ Adj` (standard Casimir values assumed). -/
 theorem sunCasimir_adj_trace {N : ℕ} (hN : 2 ≤ N) :
     (sunDimAdj N : ℝ) * sunCasimirAdj N = 2 * (N : ℝ) ^ 2 * sunCasimirFund N := by
   rw [sunDimAdj_cast (by omega), sunCasimirAdj, sunCasimirFund]
@@ -218,7 +218,8 @@ theorem sunCasimir_adj_trace {N : ℕ} (hN : 2 ≤ N) :
 
 /-! ## Exact Casimir scaling ratios and monotone convergence to `2⁺` -/
 
-/-- Exact adjoint-to-fundamental Casimir ratio `C₂^adj(N) / C₂^fund(N) = 2N² / (N² - 1)`. -/
+/-- Exact adjoint-to-fundamental Casimir ratio `C₂^adj(N) / C₂^fund(N) = 2N² / (N² - 1)`
+(standard Casimir values assumed). -/
 theorem sunCasimirRatio_adj_fund {N : ℕ} (hN : 2 ≤ N) :
     sunCasimirAdj N / sunCasimirFund N = 2 * (N : ℝ) ^ 2 / ((N : ℝ) ^ 2 - 1) := by
   unfold sunCasimirAdj sunCasimirFund
@@ -294,7 +295,7 @@ private theorem tendsto_inv_nat_sq_sub_one :
     h2.atTop_add tendsto_const_nhds
   simpa only [Function.comp_def, one_div] using tendsto_inv_atTop_zero.comp h3
 
-/-- Convergence `C₂^adj(N) / C₂^fund(N) → 2` as `N → ∞`. -/
+/-- Convergence `C₂^adj(N) / C₂^fund(N) → 2` as `N → ∞` (standard Casimir values assumed). -/
 theorem sunCasimirRatio_adj_fund_tendsto :
     Tendsto (fun N : ℕ => sunCasimirAdj N / sunCasimirFund N) atTop (nhds 2) := by
   have hlim : Tendsto (fun N : ℕ => 2 + 2 * (1 / ((N : ℝ) ^ 2 - 1))) atTop (nhds (2 + 2 * 0)) :=
@@ -387,7 +388,8 @@ noncomputable def thooftStringTensionFund (N : ℕ) (lam : ℝ) : ℝ :=
 noncomputable def thooftStringTensionAdj (N : ℕ) (lam : ℝ) : ℝ :=
   sunStringTensionAdj N (lam / (N : ℝ))
 
-/-- Exact 't Hooft scaling identity: `σ_fund(N) = (λ / 4) (1 - 1 / N²)`. -/
+/-- Exact 't Hooft scaling identity: `σ_fund(N) = (λ / 4) (1 - 1 / N²)`
+(standard Casimir values assumed). -/
 theorem thooftStringTensionFund_eq {N : ℕ} (hN : 2 ≤ N) (lam : ℝ) :
     thooftStringTensionFund N lam = (lam / 4) * (1 - 1 / (N : ℝ) ^ 2) := by
   unfold thooftStringTensionFund sunStringTensionFund sunCasimirFund
@@ -395,7 +397,8 @@ theorem thooftStringTensionFund_eq {N : ℕ} (hN : 2 ≤ N) (lam : ℝ) :
   field_simp [hne]
   ring
 
-/-- Exact 't Hooft scaling for adjoint tension: `σ_adj(N) = λ / 2`, independent of `N`. -/
+/-- Exact 't Hooft scaling for adjoint tension: `σ_adj(N) = λ / 2`, independent of `N`
+(standard Casimir values assumed). -/
 theorem thooftStringTensionAdj_eq {N : ℕ} (hN : 2 ≤ N) (lam : ℝ) :
     thooftStringTensionAdj N lam = lam / 2 := by
   unfold thooftStringTensionAdj sunStringTensionAdj sunCasimirAdj
@@ -1263,9 +1266,14 @@ theorem clusterEstimates_of_lt_radius {d : ℕ} (hd : 2 ≤ d) {β : ℝ}
    fun p q => connectingAnimal_exp_decay hd p q hβ hb⟩
 
 /-- Scalar threshold comparison between the 2D planar `SU(N)` fundamental heat-kernel weight
-`exp(-σ_fund(N, g²))` and the `d`-dimensional plaquette-animal convergence radius `β₀(d)`.
+`exp(-σ_fund(N, g²))` and the `d`-dimensional plaquette-animal convergence radius `β₀(d)`
+(standard Casimir values assumed).
 Note: this is a pure scalar threshold equivalence, NOT a bound on the interacting `d`-dimensional
-lattice gauge-theory polymer activity. -/
+lattice gauge-theory polymer activity. In particular, it compares only the bare fundamental
+weight `exp(-g² C₂^fund / 2)` and omits representation dimension factors `d_r` (which grow with
+`N`) and non-fundamental representations; consequently, under 't Hooft scaling `g² = λ / N`,
+the resulting `N`-independent threshold does not represent a true large-`N` strong-coupling
+convergence threshold. -/
 theorem sunHeatKernelWeightFund_lt_beta0_iff {N d : ℕ} (hN : 2 ≤ N) (hd : 2 ≤ d) (gSq : ℝ) :
     sunHeatKernelWeightFund N gSq < beta0 d ↔
       (4 * (N : ℝ) / ((N : ℝ) ^ 2 - 1)) * Real.log (K_d d : ℝ) < gSq := by
@@ -1294,9 +1302,10 @@ theorem sunHeatKernelWeightFund_lt_beta0_iff {N d : ℕ} (hN : 2 ≤ N) (hd : 2 
       (lt_div_iff₀ (by positivity : (0 : ℝ) < 4 * (N : ℝ))).2 h1
     linarith
 
-/-- Summary theorem combining general `SU(N)` (`N ≥ 2`) Casimir scaling, 't Hooft large-`N`
-scaling, exact `d`-dimensional (`d ≥ 2`) plaquette degree `4(2d - 3)`, and exponentially decaying
-plaquette-animal majorants with positive exponential decay rate `Δ_d(β) > 0`. -/
+/-- Summary theorem combining general `SU(N)` (`N ≥ 2`) Casimir scaling (standard Casimir values
+assumed), 't Hooft large-`N` scaling, exact `d`-dimensional (`d ≥ 2`) plaquette degree `4(2d - 3)`,
+and exponentially decaying plaquette-animal majorants with positive exponential decay rate
+`Δ_d(β) > 0`. -/
 theorem sun_casimir_plaquetteAnimal_majorant {N d : ℕ} {β gSq lam : ℝ}
     (hN : 2 ≤ N) (hd : 2 ≤ d) (hβ : 0 < β) (hb : β < beta0 d) (hg : 0 < gSq) :
     sunCasimirAdj N / sunCasimirFund N = 2 * (N : ℝ) ^ 2 / ((N : ℝ) ^ 2 - 1) ∧

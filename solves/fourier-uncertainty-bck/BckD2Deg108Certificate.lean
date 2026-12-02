@@ -11,9 +11,10 @@ Headline theorems:
 - `aplus_two_lt_deg108`: pure-kernel shifted-SOS certificate proving $A_+(2) < 0.755242110$.
 - `aplus_two_margin_over_cohn_goncalves`: strict margin $A_+(2) + 0.00096489 < 0.756207$
   over the Cohn–Gonçalves (2019) upper bound.
-- `d2_degree108_beats_degree70`: numerical comparison against the degree-70 certificate
-  bound `< 0.755302080` (from companion standalone file `BckD2Deg70Certificate.lean`,
-  not imported here).
+- `d2_degree108_beats_degree70`: strict inequality between the exact degree-108 certified sign
+  radius $\sqrt{(3565854 / 994973) / (2\pi)}$ and the exact degree-70 certified sign radius
+  $\sqrt{(8914712 / 2487059) / (2\pi)}$ (from companion standalone file
+  `BckD2Deg70Certificate.lean`, not imported here).
 
 Conventions: Mathlib's `𝓕` uses the self-dual Fourier convention
 $\hat f(\xi) = \int f(x) e^{-2\pi i \langle x,\xi\rangle}\,dx$, and the polynomial variable
@@ -638,7 +639,10 @@ def signProducts (d : ℕ) : Set ℝ := {v | ∃ (f g : Space d → ℝ) (r s : 
   (∀ w, 𝓕 (fun x => (f x : ℂ)) w = (g w : ℂ)) ∧ f 0 ≤ 0 ∧ g 0 ≤ 0 ∧
   (∀ x, r ≤ ‖x‖ → 0 ≤ f x) ∧ (∀ x, s ≤ ‖x‖ → 0 ≤ g x)}
 
-/-- The positive-sign Fourier uncertainty constant $A_+(d) = \inf (\mathrm{signProducts}\, d)$. -/
+/-- The positive-sign Fourier uncertainty constant $A_+(d) = \inf (\mathrm{signProducts}\, d)$,
+defined over continuous $L^1$ witnesses. Restricting to continuous witnesses can only increase
+the infimum relative to the classical $L^1$ definition (`Aplus d ≥ A_+(d)_{classical}`), so
+upper bounds proved for `Aplus d` strictly imply the corresponding classical upper bounds. -/
 noncomputable def Aplus (d : ℕ) := sInf (signProducts d)
 
 theorem IsBCKWitness.bound {d : ℕ} {r : ℝ} {f : Space d → ℝ} (h : IsBCKWitness d r f) :
@@ -1086,10 +1090,14 @@ theorem aplus_two_lt_cohn_goncalves : Aplus 2 < 0.756207 :=
 theorem aplus_two_margin_over_cohn_goncalves : Aplus 2 + 0.00096489 < 0.756207 := by
   linarith only [aplus_two_lt_deg108]
 
-/-- Numerical comparison against the degree-70 certified radius bound `0.755302080`
-(from companion standalone file `BckD2Deg70Certificate.lean`, not imported here). -/
+/-- Strict inequality between the exact degree-108 certified sign radius
+`√((3565854 / 994973) / (2π))` and the exact degree-70 certified sign radius
+`√((8914712 / 2487059) / (2π))` (from companion standalone file
+`BckD2Deg70Certificate.lean`, not imported here). -/
 theorem d2_degree108_beats_degree70 :
-    Real.sqrt ((3565854 / 994973 : ℝ) / (2 * Real.pi)) < 0.755302080 :=
-  d2_degree108_radius_lt.trans (by norm_num)
+    Real.sqrt ((3565854 / 994973 : ℝ) / (2 * Real.pi)) <
+      Real.sqrt ((8914712 / 2487059 : ℝ) / (2 * Real.pi)) := by
+  apply Real.sqrt_lt_sqrt (by positivity)
+  exact div_lt_div_of_pos_right (by norm_num) (by positivity)
 
 end FourierPacking
