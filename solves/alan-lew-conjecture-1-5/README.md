@@ -9,6 +9,8 @@
   - Exact `(m, k) = (16, 5)` Lean `v4.35.0` certificate (`309` LOC, `20` theorems/lemmas, `0 sorry`, `0 native_decide`, standard axioms `[propext, Classical.choice, Quot.sound]` only): [`AlanLewM16K5.lean`](./AlanLewM16K5.lean)
   - Exact `(m, k) = (17, 5)` Lean `v4.35.0` certificate (`590` LOC, `38` theorems/lemmas, `0 sorry`, `0 native_decide`, standard axioms `[propext, Classical.choice, Quot.sound]` only): [`AlanLewM17K5.lean`](./AlanLewM17K5.lean)
   - Exact `(m, k) = (18, 5)` Lean `v4.35.0` certificate (`757` LOC, `47` theorems/lemmas, `0 sorry`, `0 native_decide`, standard axioms `[propext, Classical.choice, Quot.sound]` only): [`AlanLewM18K5.lean`](./AlanLewM18K5.lean)
+  - Exact `(m, k) = (19, 5)` Lean `v4.35.0` certificate (`1,127` LOC, `53` theorems/lemmas (`41` public), `0 sorry`, `0 native_decide`, standard axioms `[propext, Classical.choice, Quot.sound]` only): [`AlanLewM19K5.lean`](./AlanLewM19K5.lean)
+  - Exact `(m, k) = (20, 5)` Lean `v4.35.0` certificate (`1,214` LOC, `54` theorems/lemmas (`42` public), `0 sorry`, `0 native_decide`, standard axioms `[propext, Classical.choice, Quot.sound]` only): [`AlanLewM20K5.lean`](./AlanLewM20K5.lean)
   - Algebraic & finite-certificate Phase 2 Lean `v4.35.0` suite (`577` LOC, `25` theorems/lemmas, `0 sorry`, `0 native_decide`, standard axioms `[propext, Classical.choice, Quot.sound]` only): [`AlanLewPhase2.lean`](./AlanLewPhase2.lean)
 
 ## Summary of `AlanLewM16K5.lean`
@@ -35,6 +37,22 @@ Kernel-verifies the finite combinatorial, recursive, spectral-algebraic, and rea
 - **Dimension-Independent Closure of `h ∈ {8, 9, 10}` & Bridge-Facet `3 × 3` Quotient Spectrum:** Proves Ky Fan and 3-block AM–GM / quadratic certificates for `h = 10` (`h10_two_cliques_kyfan`, `h10_full_3block_closed`), `h = 9` (`h9_two_9cliques_kyfan`, `h9_h2_eq8_subcaseA_kyfan`, `h9_full_3block_closed`), and `h = 8` (`h8_two_8cliques_closed`, `h8_t1_ge1_3block_closed`, `h8_t1_eq0_pos_exact_square`, `h8_t1_eq0_pos_p1_closed`, `h8_t1_eq0_other_branches_closed`). For `h = 9, h2 = 8` with a bridge facet `f1 ∈ C1` touching all 8 facets of `C2`, verifies the exact `3 × 3` quotient characteristic roots and Ky Fan closure across all four sign patterns `(σ1, σ2) ∈ {±1}^2` (`h9_h2_eq8_subcaseB_charpoly`, `h9_h2_eq8_subcaseB_kyfan`).
 - **Universal `r ≥ 6, c ≥ 9` Inductive Chain & Spectral Negative-6-Clique Exclusion (`h ∈ {4, 5, 6, 7}`):** Verifies the inductive link-edge chain (Lemmas 15–17 and `m = 18` private/no-private closures `m18_h456_no_private_closed`, `m18_h45_private_vertex_closed`, `m18_h6_private_vertex_e_le_75`), proves the spectral variance budget excluding any eigenvalue `λ_j ≤ -5` and thus any negative 6-clique (`spectral_no_neg_6clique_m18`, `repeated_pair_edge_bound`), and exhaustively verifies all admissible star-clique row partitions (`z_cutoffs_h6_h7`, `partitions_counts_verified`, `row_partition_closure_h6_h7`), closing `h = 6` (`e ≤ 72 < 74`) and `h = 7` (`e ≤ 70 < 74`).
 
+## Summary of `AlanLewM19K5.lean`
+
+Kernel-verifies the numerical, recursive, spectral, Hermitian-matrix, and real-algebraic certificates supporting the accompanying paper's combinatorial reductions for `(m, k) = (19, 5)` (`D = 24`, `e ≥ 79`, `h ∈ {4, 5, 6, 7, 8, 9, 10, 11}`), advancing the universal cutoff `N(5)` from `18` to `19` across all dimensions `r ≥ 1`:
+
+- **Variance & Rank-One Subtraction:** Verifies the `U_sharp` / `W_sharp` tables up to `n = 19` (`U_sharp_19_values`, `W_sharp_critical_values`), global variance elimination for `e ≤ 78` (`global_variance_19_5`, closing `h ∈ {1, 2, 3}`), and rank-one clique subtraction for `h ∈ {12, ..., 19}` (`phase2_closes_h_ge_12`).
+- **Dimension-Independent `h ∈ {9, 10, 11}` Certificates & Hermitian Matrix Closures:** Proves the 3-block AM–GM / quadratic certificates (`h11_full_3block_closed`, `h10_full_3block_closed`, `h9_t1_ge1_3block_closed`, `h9_t1_eq0_pos_exact_square`, `h9_t1_eq0_pos_p1_closed`), full `19 × 19` Hermitian matrix quadratic-center theorems (`h10_h2_eq8_pos_matrix_closure`, `h9_two_cliques_matrix_closure`), and supporting arithmetic check lemmas (`h11_two_cliques_kyfan`, `h10_two_cliques_kyfan`, `h10_h2_eq8_other_signs_top5`, `h10_h2_eq8_kyfan`, `h9_t1_eq0_other_branches_closed`).
+- **Two-Stage Spectral Bootstrap, Row-Partition Enumeration (`h ∈ {6, 7, 8}`), & Coordinate-Cut / Third-Moment Closure (`h ∈ {4, 5}`):** Proves negative-7-clique and negative-6-clique spectral exclusions (`spectral_no_neg_7clique_m19`, `spectral_no_neg_6clique_m19`), repeated-pair edge bounds (`repeated_pair_edge_bounds`), exhaustive row-partition checks (`stage1_combinatorial_closure_h6`, `stage1_bootstrap_h7_h8`, `stage2_closure_h6_h7_h8`) with arithmetic check lemmas (`partitions_counts_verified`, `z_cutoffs_m19`), coordinate-cut inductive bounds (`coord_cut_bounds_m19`, `coord_cut_finish_m19`), and the full `19 × 19` Hermitian third-moment theorem (`h45_third_moment_matrix_le79`).
+
+## Summary of `AlanLewM20K5.lean`
+
+Kernel-verifies the numerical, recursive, spectral, Hermitian-matrix, and real-algebraic certificates supporting the accompanying paper's combinatorial reductions for `(m, k) = (20, 5)` (`D = 25`, `e ≥ 84`, `h ∈ {4, 5, 6, 7, 8, 9, 10, 11, 12}`), advancing the universal cutoff `N(5)` from `19` to `20` across all dimensions `r ≥ 1`:
+
+- **Variance & Rank-One Subtraction:** Verifies the `U_sharp` / `W_sharp` tables up to `n = 20` (`U_sharp_20_values`, `W_sharp_critical_values`), global variance elimination for `e ≤ 83` (`global_variance_20_5`, closing `h ∈ {1, 2, 3}`), and rank-one clique subtraction for `h ∈ {13, ..., 20}` (`phase2_closes_h_ge_13`).
+- **Dimension-Independent `h ∈ {10, 11, 12}` Certificates & Hermitian Matrix Closures:** Proves the 3-block AM–GM / quadratic certificates (`h12_full_3block_closed`, `h11_full_3block_closed`, `h10_t1_ge1_3block_closed`, `h10_t1_eq0_pos_exact_square`, `h10_t1_eq0_pos_p1_closed`), full `20 × 20` Hermitian matrix quadratic-center theorems (`h11_h2_eq8_matrix_closure`, `two_cliques_matrix_closure_m20`), and supporting arithmetic check lemmas (`h12_two_cliques_kyfan`, `h11_two_cliques_kyfan`, `h10_t1_eq0_other_branches_closed`).
+- **Four-Stage Spectral Bootstrap (`h ∈ {6, 7, 8, 9}`) & Coordinate-Cut / Third-Moment Closure (`h ∈ {4, 5}`):** Proves negative-8/7/6/5-clique spectral exclusions (`spectral_no_neg_8clique_m20` through `spectral_no_neg_5clique_m20`), repeated-pair edge bounds, exhaustive row-partition closures across `h ∈ {6, 7, 8, 9}` with arithmetic cutoff checks (`z_cutoffs_m20`, `partitions_counts_verified`), coordinate-cut inductive bounds (`coord_cut_bounds_m20`, `coord_cut_finish_m20`, giving `e(F) ≤ 86`), and the full `20 × 20` Hermitian third-moment theorem (`h45_third_moment_matrix_le86`).
+
 ## Summary of `AlanLewPhase2.lean`
 
 Kernel-verifies the algebraic cores, spectral moment bounds, signed obstruction identities, equality-family sum identities, and finite clique-certificate arithmetic (`decide +kernel`) for Lew Conjecture 1.5:
@@ -45,7 +63,7 @@ Kernel-verifies the algebraic cores, spectral moment bounds, signed obstruction 
 
 ## Honest Scope Notice
 
-Alan Lew's Conjecture 1.5 remains **open in general** in the intermediate regime `r ≥ 6`, `5 ≤ k < 5,200`. Within `AlanLewM16K5.lean`, `AlanLewM17K5.lean`, `AlanLewM18K5.lean`, and `AlanLewPhase2.lean`, the Lean kernel verifies all finite table evaluations, integer/rational bounds, spectral-variance and row-partition certificates, signed-obstruction identities, and real-algebraic AM–GM / sum-of-squares certificates; the structural simplicial-complex and spectral reductions to these algebraic and finite statements are proved in the companion mathematical text and enter the Lean theorems as explicit hypotheses.
+Alan Lew's Conjecture 1.5 remains **open in general** in the intermediate regime `r ≥ 6`, `5 ≤ k < 5,200`. Together with the companion manuscript, `AlanLewM16K5.lean`, `AlanLewM17K5.lean`, `AlanLewM18K5.lean`, `AlanLewM19K5.lean`, and `AlanLewM20K5.lean` support the contiguous universal cutoff progression `N(5): 15 → 16 → 17 → 18 → 19 → 20` across all dimensions `r ≥ 1`. Within these Lean `v4.35.0` modules and `AlanLewPhase2.lean`, the Lean kernel verifies all finite table evaluations, arithmetic check lemmas (such as `h10_h2_eq8_other_signs_top5`, `h9_t1_eq0_other_branches_closed`, `h10_t1_eq0_other_branches_closed`, `partitions_counts_verified`, `z_cutoffs_m19`, and `z_cutoffs_m20`), spectral-variance and row-partition certificates, Hermitian-matrix quadratic-center and third-moment eigenvalue theorems, signed-obstruction identities, and real-algebraic AM–GM / sum-of-squares certificates. The geometric and combinatorial reductions from a simplicial facet family to those explicit hypotheses — including Ky Fan decompositions, clique-block spectral setups, the star-clique row-partition model, and the coordinate-cut strong-induction setup — are proved in the accompanying mathematical text rather than formalized end-to-end from simplicial complexes in these modules.
 
 ## Reproduction
 
@@ -55,5 +73,7 @@ From a Lean `v4.35.0` Lake workspace with Mathlib:
 lake env lean -DwarningAsError=true AlanLewM16K5.lean
 lake env lean -DwarningAsError=true AlanLewM17K5.lean
 lake env lean -DwarningAsError=true AlanLewM18K5.lean
+lake env lean -DwarningAsError=true AlanLewM19K5.lean
+lake env lean -DwarningAsError=true AlanLewM20K5.lean
 lake env lean -DwarningAsError=true AlanLewPhase2.lean
 ```
