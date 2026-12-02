@@ -1,12 +1,13 @@
-# Black-Hole Effective Potentials, Photon Orbits, ISCO, Ergosphere, Shadow Limits, and Kerr Thermodynamics
+# Black-Hole Effective Potentials, Photon Orbits, ISCO, Ergosphere, Shadow Limits, Kerr Thermodynamics, and Kerr–Newman Charged Horizons
 
 - **Author:** Drew Garman (BeaconLight Research)
 - **MSC2020:** `83C57` (Black holes), `83C10` (Equations of motion in general relativity), `34L40` (Particular ordinary differential operators), `68V20` (Formalization of mathematics)
-- **Lean 4.35.0 + Mathlib Modules (`1,847` LOC across `4` modules, `204` theorems/lemmas, `0 sorry`, `0 native_decide`, standard axioms `[propext, Classical.choice, Quot.sound]` only):**
+- **Lean 4.35.0 + Mathlib Modules (`2,256` LOC across `5` modules, `249` theorems/lemmas, `0 sorry`, `0 native_decide`, standard axioms `[propext, Classical.choice, Quot.sound]` only):**
   - [`BlackHolePotentialsCore.lean`](./BlackHolePotentialsCore.lean) (`445` LOC, `50` theorems/lemmas)
   - [`KerrGeodesicISCOCore.lean`](./KerrGeodesicISCOCore.lean) (`579` LOC, `60` theorems/lemmas)
   - [`KerrShadowPenroseCore.lean`](./KerrShadowPenroseCore.lean) (`427` LOC, `52` theorems/lemmas)
   - [`BlackHoleThermodynamicsCore.lean`](./BlackHoleThermodynamicsCore.lean) (`396` LOC, `42` theorems/lemmas)
+  - [`KerrNewmanChargedBHCore.lean`](./KerrNewmanChargedBHCore.lean) (`409` LOC, `45` theorems/lemmas)
 
 ## Summary of Verified Results
 
@@ -42,9 +43,17 @@ Formalizes Kerr black-hole thermodynamics in geometrized Planck units (`G = c = 
 - **First Law & Smarr Relation:** Proves the differential first law `dM = (κ / 8π) dA + Ω_H dJ` (`dM = T_H dS + Ω_H dJ`) both partially and along smooth trajectories on the subextremal family (`firstLaw_partial_M`, `firstLaw_partial_J`, `firstLaw_trajectory`, `firstLaw_trajectory_thermo`), together with the Smarr identity `M = 2 T_H S + 2 Ω_H J` (`smarr_relation`, `smarr_relation_thermo`).
 - **Hawking Binary Merger Efficiency Bounds:** Conditional on Hawking's (1971) area theorem, proves the Schwarzschild equal-mass radiative efficiency ceiling `η ≤ 1 - 1 / √2 ∈ (29.28%, 29.29%)` (`schwarzschild_equal_mass_efficiency_bound`, `hawking_2929_bound`, `hawking_2928_lower_bound`, `schwarzschild_merger_efficiency_lt_2929`) and the extremal Kerr merger ceiling `η ≤ 1/2` with attainment (`extremal_merger_efficiency_le_half`, `extremal_merger_efficiency_attained`).
 
+### 5. Kerr–Newman Charged Black-Hole Horizons, Thermodynamics, Extraction Bounds & Reissner–Nordström Photon Sphere (`KerrNewmanChargedBHCore.lean`)
+
+Formalizes the charged rotating Kerr–Newman horizon algebra, charged Smarr and differential first-law identities, Christodoulou–Ruffini reversible extraction ceilings, and the outer Reissner–Nordström photon-sphere critical point in geometric/Gaussian units (`G = c = 1`, `4πε₀ = 1`, `J = M a`, `Δ(r) = r² - 2Mr + a² + Q²`):
+
+- **Kerr–Newman Horizon Algebra & Area Bounds:** Proves `r_+ + r_- = 2M`, `r_+ r_- = a² + Q²`, factorization and sign of `Δ(r)` (`delta_eq_factorized`, `delta_pos_of_gt_rPlus`, `delta_neg_between_horizons`), subextremal separation `r_- < r_+`, and sharp horizon-area and irreducible-mass bounds (`horizonArea_bounds`, `irreducibleMass_bounds`).
+- **Christodoulou–Ruffini Mass Formula, Charged Smarr & First Law:** Proves the full charged Christodoulou–Ruffini mass formula (`christodoulou_ruffini_mass_formula`), the charged Smarr relation `M = (κ / 4π) A + 2 Ω_H J + Φ_H Q` (`smarr_formula`), and the differential first law along smooth subextremal trajectories (`first_law_hasDerivAt`).
+- **Reversible Extraction & Reissner–Nordström Photon Sphere:** Proves the universal `1/2` reversible extraction ceiling (`extractableFraction_le_half`), exact extremal Reissner–Nordström attainment `1/2` (`extremal_RN_extractableFraction`) strictly exceeding extremal Kerr `1 - 1/√2` (`extremal_RN_beats_extremal_Kerr`), and characterizes the outer Reissner–Nordström photon sphere (`rPhotonRN_bounds`, `rPhotonRN_schwarzschild`, `rPhotonRN_extremal`, `rPlus_lt_rPhotonRN`, `nullPotentialRN_hasDerivAt_zero_at_rPhotonRN`).
+
 ## Honest Scope Notice
 
-In `BlackHolePotentialsCore.lean`, the tortoise coordinate `r_*` is represented algebraically through multiplication by the Schwarzschild lapse factor `f(r) = 1 - 2M/r` rather than as a separate coordinate map, and full spectral/scattering theory is outside scope. In `KerrGeodesicISCOCore.lean`, the Bardeen–Press–Teukolsky (1972) algebraic formulas are defined directly rather than derived from the Kerr metric or geodesic equations; radial stability (`∂²V_eff/∂r² = 0`), root uniqueness, and the full exterior ordering `r_+ < r_ph < r_ISCO` are not formalized here. In `KerrShadowPenroseCore.lean`, physical subextremal hypotheses (`M > 0`, `a² ≤ M²`) govern the outer horizon and outer ergosphere, and shadow results are formulated in terms of Bardeen's impact parameters `(ξ, η)` for an equatorial observer (`θ₀ = π/2`) rather than full off-equatorial ray tracing. In `BlackHoleThermodynamicsCore.lean`, the first law is proved as a differential identity on the subextremal Kerr family, the third-law theorems establish the zero-temperature extremal limit rather than dynamical unattainability, and the binary merger efficiency ceilings are conditional on Hawking's area theorem.
+In `BlackHolePotentialsCore.lean`, the tortoise coordinate `r_*` is represented algebraically through multiplication by the Schwarzschild lapse factor `f(r) = 1 - 2M/r` rather than as a separate coordinate map, and full spectral/scattering theory is outside scope. In `KerrGeodesicISCOCore.lean`, the Bardeen–Press–Teukolsky (1972) algebraic formulas are defined directly rather than derived from the Kerr metric or geodesic equations; radial stability (`∂²V_eff/∂r² = 0`), root uniqueness, and the full exterior ordering `r_+ < r_ph < r_ISCO` are not formalized here. In `KerrShadowPenroseCore.lean`, physical subextremal hypotheses (`M > 0`, `a² ≤ M²`) govern the outer horizon and outer ergosphere, and shadow results are formulated in terms of Bardeen's impact parameters `(ξ, η)` for an equatorial observer (`θ₀ = π/2`) rather than full off-equatorial ray tracing. In `BlackHoleThermodynamicsCore.lean`, the first law is proved as a differential identity on the subextremal Kerr family, the third-law theorems establish the zero-temperature extremal limit rather than dynamical unattainability, and the binary merger efficiency ceilings are conditional on Hawking's area theorem. In `KerrNewmanChargedBHCore.lean`, all results are verified as algebraic and calculus identities on the closed-form Kerr–Newman and Reissner–Nordström formulas over the physical domain `0 < M`, `a² + Q² ≤ M²`, without deriving the Kerr–Newman metric or solving the Einstein–Maxwell field equations.
 
 ## Reproduction
 
@@ -53,4 +62,5 @@ lake env lean -DwarningAsError=true BlackHolePotentialsCore.lean
 lake env lean -DwarningAsError=true KerrGeodesicISCOCore.lean
 lake env lean -DwarningAsError=true KerrShadowPenroseCore.lean
 lake env lean -DwarningAsError=true BlackHoleThermodynamicsCore.lean
+lake env lean -DwarningAsError=true KerrNewmanChargedBHCore.lean
 ```
