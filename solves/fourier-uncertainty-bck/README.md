@@ -2,9 +2,10 @@
 
 - **Author:** Drew Garman (BeaconLight Research)
 - **MSC2020:** `42B10` (Fourier and Fourier–Stieltjes transforms), `42A38` (Fourier transforms in one variable), `33C45` (Orthogonal polynomials and functions of hypergeometric type), `52C17` (Packing and covering in $n$ dimensions), `68V20` (Formalization of mathematics)
-- **Lean 4.35.0 + Mathlib Modules (`3,348` LOC across `2` modules, `144` theorems/lemmas, `0 sorry`, `0 native_decide`, standard axioms `[propext, Classical.choice, Quot.sound]` only):**
+- **Lean 4.35.0 + Mathlib Modules (`4,359` LOC across `3` modules, `195` theorems/lemmas, `0 sorry`, `0 native_decide`, standard axioms `[propext, Classical.choice, Quot.sound]` only):**
   - [`FourierUncertaintyCore.lean`](./FourierUncertaintyCore.lean) (`1,799` LOC, `46` theorems/lemmas)
   - [`FourierPackingPhase2.lean`](./FourierPackingPhase2.lean) (`1,549` LOC, `98` theorems/lemmas)
+  - [`BckD2Deg70Certificate.lean`](./BckD2Deg70Certificate.lean) (`1,011` LOC, `51` theorems/lemmas)
 - **Exact-`ℚ` Companion Certifier (`269` LOC, zero-float SymPy Descartes/Sturm isolation):**
   - [`bck_frontier_check.py`](./bck_frontier_check.py)
 
@@ -22,14 +23,19 @@
 - **All-Degree Radial Laguerre–Gaussian Eigenfunctions:** Proves `fourier_laguerre_eigenfunction` unconditionally for every degree and every dimension `d`.
 - **Pure-Kernel Degree-40 BCK Sign-Uncertainty Bound for `d = 2`:** Certifies a shifted sum-of-squares degree-40 radial Laguerre witness directly inside the Lean 4 kernel (`bck_d2_degree40_witness`, `aplus_two_lt`, `aplus_two_lt_cohn_goncalves`), proving `A₊(2) < 0.755551066 < 0.756207` (strictly improving the Cohn–Gonçalves `0.756207` benchmark) with zero external oracle and zero `native_decide`, alongside degree-4/6/8 witnesses for `d ∈ {2, 3, 4}`.
 
-### 3. Companion Exact-`ℚ` Search & Isolation Script (`bck_frontier_check.py`)
+### 3. Pure-Kernel Degree-70 `A₊(2)` Certificate (`BckD2Deg70Certificate.lean`)
+
+- **Degree-70 Shifted-SOS BCK Witness for `d = 2`:** Certifies a degree-70 even radial Laguerre witness directly inside the Lean 4 kernel via `decide +kernel` (`bck_d2_degree70_witness`, `d2_degree70_radius_lt`, `aplus_two_lt_deg70`), proving `A₊(2) < 0.755302080` with `r = √((8914712 / 2487059) / (2π))`.
+- **Margin over Benchmarks:** Proves `aplus_two_margin_over_cohn_goncalves` (`A₊(2) + 0.0009049 < 0.756207`, beating the Cohn–Gonçalves 2019 upper bound by more than `0.0009049`) and `d2_degree70_beats_degree40` (strictly improving the degree-40 certificate `< 0.755551066` in `FourierPackingPhase2.lean`), with zero external oracle and zero `native_decide`.
+
+### 4. Companion Exact-`ℚ` Search & Isolation Script (`bck_frontier_check.py`)
 
 - Higher-degree radial `+1` Laguerre linear-programming search followed by exact `ℚ` Descartes/Sturm real-root isolation.
-- Reproduces the degree-40 `d = 2` upper bound `A₊(2) < 0.755551066` (now also verified purely in the Lean 4 kernel in `FourierPackingPhase2.lean`) and checks the degree-38 `d = 12` upper bound `A₊(12) < 1.414218648` outside Lean.
+- Reproduces the degree-40 `d = 2` upper bound `A₊(2) < 0.755551066` (now superseded by the pure-kernel degree-70 certificate `A₊(2) < 0.755302080` in `BckD2Deg70Certificate.lean`) and checks the degree-38 `d = 12` upper bound `A₊(12) < 1.414218648` outside Lean.
 
 ## Honest Scope Notice
 
-In `FourierPackingPhase2.lean`, the 1D Cohn–Elkies bound (`cohn_elkies_1d_poisson_lp_bound`) proves Poisson summation unconditionally for Schwartz functions, whereas the general `d`-dimensional lattice LP bounds (`cohn_elkies_linear_image_bound`, `cohn_elkies_lattice_lp_bound`, `cohn_elkies_zlattice_bound`) take Poisson summation `hs` as an explicit hypothesis; Viazovska's modular-form magic functions for `E₈` and `Λ₂₄` are not formalized here. The degree-40 `d = 2` bound `aplus_two_lt_cohn_goncalves` is verified purely in the Lean kernel, while the degree-38 `d = 12` bound in `bck_frontier_check.py` remains checked in exact `ℚ` Python/SymPy arithmetic outside Lean.
+In `FourierPackingPhase2.lean`, the 1D Cohn–Elkies bound (`cohn_elkies_1d_poisson_lp_bound`) proves Poisson summation unconditionally for Schwartz functions, whereas the general `d`-dimensional lattice LP bounds (`cohn_elkies_linear_image_bound`, `cohn_elkies_lattice_lp_bound`, `cohn_elkies_zlattice_bound`) take Poisson summation `hs` as an explicit hypothesis; Viazovska's modular-form magic functions for `E₈` and `Λ₂₄` are not formalized here. Both the degree-40 (`FourierPackingPhase2.lean`) and degree-70 (`BckD2Deg70Certificate.lean`) `d = 2` upper bounds are verified purely in the Lean kernel, while the degree-38 `d = 12` bound in `bck_frontier_check.py` remains checked in exact `ℚ` Python/SymPy arithmetic outside Lean.
 
 ## Reproduction
 
@@ -38,6 +44,7 @@ In `FourierPackingPhase2.lean`, the 1D Cohn–Elkies bound (`cohn_elkies_1d_pois
 ```bash
 lake env lean -DwarningAsError=true FourierUncertaintyCore.lean
 lake env lean -DwarningAsError=true FourierPackingPhase2.lean
+lake env lean -DwarningAsError=true BckD2Deg70Certificate.lean
 ```
 
 ### Exact-`ℚ` Companion Script

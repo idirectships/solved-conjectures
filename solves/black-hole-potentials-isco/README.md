@@ -1,11 +1,12 @@
-# Black-Hole Effective Potentials, Photon Orbits, ISCO, Ergosphere, and Kerr Shadow Limits
+# Black-Hole Effective Potentials, Photon Orbits, ISCO, Ergosphere, Shadow Limits, and Kerr Thermodynamics
 
 - **Author:** Drew Garman (BeaconLight Research)
 - **MSC2020:** `83C57` (Black holes), `83C10` (Equations of motion in general relativity), `34L40` (Particular ordinary differential operators), `68V20` (Formalization of mathematics)
-- **Lean 4.35.0 + Mathlib Modules (`1,451` LOC across `3` modules, `162` theorems/lemmas, `0 sorry`, `0 native_decide`, standard axioms `[propext, Classical.choice, Quot.sound]` only):**
+- **Lean 4.35.0 + Mathlib Modules (`1,847` LOC across `4` modules, `204` theorems/lemmas, `0 sorry`, `0 native_decide`, standard axioms `[propext, Classical.choice, Quot.sound]` only):**
   - [`BlackHolePotentialsCore.lean`](./BlackHolePotentialsCore.lean) (`445` LOC, `50` theorems/lemmas)
   - [`KerrGeodesicISCOCore.lean`](./KerrGeodesicISCOCore.lean) (`579` LOC, `60` theorems/lemmas)
   - [`KerrShadowPenroseCore.lean`](./KerrShadowPenroseCore.lean) (`427` LOC, `52` theorems/lemmas)
+  - [`BlackHoleThermodynamicsCore.lean`](./BlackHoleThermodynamicsCore.lean) (`396` LOC, `42` theorems/lemmas)
 
 ## Summary of Verified Results
 
@@ -33,9 +34,17 @@ Formalizes the outer ergosphere, reversible Penrose energy extraction ceiling, a
 - **Christodoulou–Ruffini Mass Formula & Penrose Ceiling:** Proves `horizonArea_eq` (`A = 16π M_irr²`), `christodoulou_ruffini` (`M² = M_irr² + J²/(4 M_irr²)`), the extremal irreducible mass `M / √2`, and the reversible rotational energy extraction ceiling `extractableEnergyFraction ≤ 1 - 1 / √2 ∈ (29.28%, 29.29%)` (`penrose_ceiling_tight`, `penrose_ceiling`).
 - **Bardeen Shadow Parameters & NHEK Limits:** Verifies the double-root Carter radial potential conditions (`spherical_orbit_conditions`), the Schwarzschild shadow radius `√27 M` (`schwarzschild_shadow_limit`, `schwarzschild_shadow_radius_sq`), the extremal (`a = M`) near-horizon (NHEK) limits `ξ → 2M`, `η → 3M²` as `r → M⁺` (`xi_nhek_limit`, `eta_nhek_limit`), the extremal equatorial shadow width `9M` (`extremal_shadow_width`), and the vertical NHEK edge height `2√3 M` (`nhek_edge_height`, `nhek_ordinate_le`).
 
+### 4. Kerr Black-Hole Thermodynamics, First Law, Smarr Relation & Hawking Merger Bounds (`BlackHoleThermodynamicsCore.lean`)
+
+Formalizes Kerr black-hole thermodynamics in geometrized Planck units (`G = c = ℏ = k_B = 1`, `J = M a`):
+
+- **Horizon Area, Entropy, Surface Gravity & Extremal Limit:** Proves positivity and sharp bounds `8π M² ≤ A ≤ 16π M²` (`horizonArea_lower_bound`, `horizonArea_upper_bound`), Schwarzschild and extremal area/entropy evaluations (`horizonArea_schwarzschild`, `horizonArea_extremal`), positivity of surface gravity and Hawking temperature on `|a| < M`, and the zero-temperature extremal limit `κ → 0`, `T_H → 0` as `a → M⁻` with nonzero extremal entropy `S = 2π M²` (`tendsto_surfaceGravity_extremal`, `tendsto_hawkingTemperature_extremal`, `extremal_endpoints`).
+- **First Law & Smarr Relation:** Proves the differential first law `dM = (κ / 8π) dA + Ω_H dJ` (`dM = T_H dS + Ω_H dJ`) both partially and along smooth trajectories on the subextremal family (`firstLaw_partial_M`, `firstLaw_partial_J`, `firstLaw_trajectory`, `firstLaw_trajectory_thermo`), together with the Smarr identity `M = 2 T_H S + 2 Ω_H J` (`smarr_relation`, `smarr_relation_thermo`).
+- **Hawking Binary Merger Efficiency Bounds:** Conditional on Hawking's (1971) area theorem, proves the Schwarzschild equal-mass radiative efficiency ceiling `η ≤ 1 - 1 / √2 ∈ (29.28%, 29.29%)` (`schwarzschild_equal_mass_efficiency_bound`, `hawking_2929_bound`, `hawking_2928_lower_bound`, `schwarzschild_merger_efficiency_lt_2929`) and the extremal Kerr merger ceiling `η ≤ 1/2` with attainment (`extremal_merger_efficiency_le_half`, `extremal_merger_efficiency_attained`).
+
 ## Honest Scope Notice
 
-In `BlackHolePotentialsCore.lean`, the tortoise coordinate `r_*` is represented algebraically through multiplication by the Schwarzschild lapse factor `f(r) = 1 - 2M/r` rather than as a separate coordinate map, and full spectral/scattering theory is outside scope. In `KerrGeodesicISCOCore.lean`, the Bardeen–Press–Teukolsky (1972) algebraic formulas are defined directly rather than derived from the Kerr metric or geodesic equations; radial stability (`∂²V_eff/∂r² = 0`), root uniqueness, and the full exterior ordering `r_+ < r_ph < r_ISCO` are not formalized here. In `KerrShadowPenroseCore.lean`, physical subextremal hypotheses (`M > 0`, `a² ≤ M²`) govern the outer horizon and outer ergosphere, and shadow results are formulated in terms of Bardeen's impact parameters `(ξ, η)` for an equatorial observer (`θ₀ = π/2`) rather than full off-equatorial ray tracing.
+In `BlackHolePotentialsCore.lean`, the tortoise coordinate `r_*` is represented algebraically through multiplication by the Schwarzschild lapse factor `f(r) = 1 - 2M/r` rather than as a separate coordinate map, and full spectral/scattering theory is outside scope. In `KerrGeodesicISCOCore.lean`, the Bardeen–Press–Teukolsky (1972) algebraic formulas are defined directly rather than derived from the Kerr metric or geodesic equations; radial stability (`∂²V_eff/∂r² = 0`), root uniqueness, and the full exterior ordering `r_+ < r_ph < r_ISCO` are not formalized here. In `KerrShadowPenroseCore.lean`, physical subextremal hypotheses (`M > 0`, `a² ≤ M²`) govern the outer horizon and outer ergosphere, and shadow results are formulated in terms of Bardeen's impact parameters `(ξ, η)` for an equatorial observer (`θ₀ = π/2`) rather than full off-equatorial ray tracing. In `BlackHoleThermodynamicsCore.lean`, the first law is proved as a differential identity on the subextremal Kerr family, the third-law theorems establish the zero-temperature extremal limit rather than dynamical unattainability, and the binary merger efficiency ceilings are conditional on Hawking's area theorem.
 
 ## Reproduction
 
@@ -43,4 +52,5 @@ In `BlackHolePotentialsCore.lean`, the tortoise coordinate `r_*` is represented 
 lake env lean -DwarningAsError=true BlackHolePotentialsCore.lean
 lake env lean -DwarningAsError=true KerrGeodesicISCOCore.lean
 lake env lean -DwarningAsError=true KerrShadowPenroseCore.lean
+lake env lean -DwarningAsError=true BlackHoleThermodynamicsCore.lean
 ```
