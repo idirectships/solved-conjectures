@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use these formalizations, exact-arithmetic verifiers, or manuscripts, please cite this repository as below."
+title: "Solved Conjectures — Machine-Verified Mathematics"
+type: software
+authors:
+  - family-names: "Garman"
+    given-names: "Drew"
+    email: "dru@drewgarman.dev"
+    affiliation: "BeaconLight Research / iDirect Ships"
+repository-code: "https://github.com/idirectships/solved-conjectures"
+url: "https://github.com/idirectships/solved-conjectures"
+doi: "10.5281/zenodo.24669201"
+license: "MIT"
+date-released: "2026-12-01"
+keywords:
+  - "Lean 4"
+  - "Mathlib"
+  - "formal verification"
+  - "spectral graph theory"
+  - "simplicial complexes"
+  - "general relativity"
+  - "open problems"
+  - "exact arithmetic"

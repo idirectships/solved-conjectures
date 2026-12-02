@@ -242,6 +242,34 @@ In addition to the 19 flagship rows and 4 Lew scaffolding modules above, [`solve
 
 ---
 
+## Quick Facts & Verification
+
+| Field | Value |
+|---|---|
+| **MSC2020** | `05C50` (Graphs and linear algebra), `05E45` (Simplicial complexes), `05C05` (Trees), `83C57` (Black holes), `68V20` (Formalization of mathematics) |
+| **Repository Scope** | Archival monorepo indexing **51** bundles in [`solves/`](./solves/): **18** unconditionally closed open problems across 8 complete-resolution bundles, plus explicitly labeled partial-regime and conditional bundles |
+| **Verification Coverage** | **32** bundles with complete `0 sorry` Lean 4.33.1 formalizations (axioms strictly `[propext, Classical.choice, Quot.sound]`, `-DwarningAsError=true`), **19** bundles with exact-arithmetic Python/C++ verifiers and LaTeX PDFs (no Lean 4), **0** PDF-only bundles |
+| **Specification Audit** | Line-by-line semantic match, operator conventions, and non-vacuity checks documented in [`SPECIFICATION_AUDIT.md`](./SPECIFICATION_AUDIT.md) |
+| **One-Command Check** | `./scripts/verify_all.sh --python-only` (exact checkers) or `MATHLIB_PROJECT_DIR=/path/to/mathlib4 ./scripts/verify_all.sh --require-lean` |
+| **Zenodo Archive** | [10.5281/zenodo.24669201](https://doi.org/10.5281/zenodo.24669201) |
+
+---
+
+## For Mathematicians & Referees — Independent Validation
+
+Independent verification, formal-specification audits, and counterexample reports are welcomed.
+
+- **Report issues or counterexamples:** Open a [GitHub Issue](https://github.com/idirectships/solved-conjectures/issues) or email **Drew Garman** at `dru@drewgarman.dev`.
+- **2027 Lean 4 Preprints Hub:** [idirectships/beaconlight-lean4-preprints-2027](https://github.com/idirectships/beaconlight-lean4-preprints-2027)
+- **Domain-Specific Companion Repositories:**
+  - [idirectships/alan-lew-conjecture-1-5](https://github.com/idirectships/alan-lew-conjecture-1-5) — Alan Lew's Conjecture 1.5 (Lean 4.33.1 + 12 exact certificates)
+  - [idirectships/erdos-170-19-610-certified-proofs](https://github.com/idirectships/erdos-170-19-610-certified-proofs) — Open Erdős problems (`#128`, `#170`, `#19`, `#610`)
+  - [idirectships/general-relativity-black-hole-theorems](https://github.com/idirectships/general-relativity-black-hole-theorems) — 15 black-hole theorems in mathematical general relativity
+  - [idirectships/quantum-mub10-ame84-and-borsuk4](https://github.com/idirectships/quantum-mub10-ame84-and-borsuk4) — Discrete geometry (Borsuk $d=4,5,6$), quantum information (`AME(8,4)`, $\mathbb{C}^{10}$ MUBs), and $\mathrm{CAT}(0)$ tensor rank
+  - [idirectships/spectral-graph-and-simplicial-theorems](https://github.com/idirectships/spectral-graph-and-simplicial-theorems) — Spectral graph, simplicial, and Steklov theorems
+
+---
+
 ## Citation & License
 
 Authored by **Drew Garman** (*BeaconLight Research · iDirect Ships*, [`https://idirectships.com/beacon-light`](https://idirectships.com/beacon-light)). Released under the [MIT License](./LICENSE).

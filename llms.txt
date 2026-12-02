@@ -1,0 +1,37 @@
+# Solved Conjectures — Machine-Verified Mathematics
+
+> Archival monorepo of 51 open-problem bundles (32 with complete 0-sorry Lean 4.33.1 formalizations and 19 with exact-arithmetic Python/C++ verifiers and LaTeX manuscripts), including 18 unconditionally closed open conjectures and questions in spectral graph theory, combinatorics, and mathematical general relativity.
+
+## Quick Facts
+- Author: Drew Garman <dru@drewgarman.dev>
+- Repository: https://github.com/idirectships/solved-conjectures
+- Zenodo DOI: https://doi.org/10.5281/zenodo.24669201
+- MSC2020: 05C50, 05E45, 05C05, 83C57, 68V20
+- Unconditionally Closed Open Problems (18 across 8 bundles):
+  - Duhamel-Cazenave #239534 (mu_2 + rk(A) <= 2m, equality at K_2, K_3, P_4; Lean 4.33.1 + Python).
+  - Cazenave §7 featured conjectures #501193, Mined (i), #112951 (proved with equality) and #20829 (disproved for all n >= 11; Lean 4.33.1 + Python).
+  - Pinzon et al. (arXiv:2611.34794v1) 1-joined path trees exact characterization (Lean 4.33.1 + Python).
+  - Pineda Montoya et al. (arXiv:2611.21979v1) Open Question 7.5 parts 1, 2, 3 resolved negatively for all w > 0 (Lean 4.33.1 + Python).
+  - Six Duhamel-Cazenave open spectral conjectures (#1053896, #2637105, #767395, #767400, #767422, #3580) disproved (Lean 4.33.1 + Python).
+  - Cazenave #643 (R(G) > lambda_2 + 1 and 2m > lambda_1^2 + (lambda_2 + 1)^2; Python + C++17, DOI: 10.5281/zenodo.24669202).
+  - Kerr spin-2 Teukolsky-Starobinsky constant 150.5725059 < b_* < 150.5725061 (13 Lean 4.33.1 modules + Python + C++17, DOI: 10.5281/zenodo.24669305).
+  - Lew §7.2 signless higher-dimensional Brouwer disproof for all r >= 2, k = 2 (Python + C++17, DOI: 10.5281/zenodo.24669953).
+- Honest Scope Policy: Partial-regime results (e.g., Alan Lew Conjecture 1.5, Erdős #128, CAT(0) tensor rank bounds conditional on arXiv:2611.36285 Thm 2.3 and Zhou Thm 2.2) are explicitly distinguished from unconditionally closed problems.
+- Verification Standard: Four-gate protocol in `SPECIFICATION_AUDIT.md` (Statement Audit, Lean 4.33.1 `-DwarningAsError=true`, `#print axioms` strictly `[propext, Classical.choice, Quot.sound]`, zero-float exact checkers).
+- One-Command Verification: `./scripts/verify_all.sh --python-only` or `MATHLIB_PROJECT_DIR=/path/to/mathlib4 ./scripts/verify_all.sh --require-lean`
+
+## Key Files & Directories
+- `README.md`: Complete index of 19 flagship rows, 4 Lew scaffolding modules, and 28 companion archive bundles.
+- `SPECIFICATION_AUDIT.md`: Eight-point semantic and formal-definition audit.
+- `scripts/verify_all.sh`: Repository-wide verification harness.
+- `solves/`: All 51 self-contained problem bundles.
+- `CITATION.cff`: Machine-readable citation metadata.
+
+## Related Repositories & Contact
+- 2027 Lean 4 Preprints Hub: https://github.com/idirectships/beaconlight-lean4-preprints-2027
+- Alan Lew Conjecture 1.5: https://github.com/idirectships/alan-lew-conjecture-1-5
+- Erdős Certified Proofs (#128, #170, #19, #610): https://github.com/idirectships/erdos-170-19-610-certified-proofs
+- General Relativity Black-Hole Theorems: https://github.com/idirectships/general-relativity-black-hole-theorems
+- Quantum Information & Discrete Geometry: https://github.com/idirectships/quantum-mub10-ame84-and-borsuk4
+- Spectral Graph & Simplicial Theorems: https://github.com/idirectships/spectral-graph-and-simplicial-theorems
+- Independent Validation / Peer Review: https://github.com/idirectships/solved-conjectures/issues or dru@drewgarman.dev
