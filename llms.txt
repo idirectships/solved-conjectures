@@ -1,6 +1,6 @@
 # Solved Conjectures — Machine-Verified Mathematics
 
-> Archival monorepo of 53 open-problem bundles (34 with complete 0-sorry Lean 4.33.1 / 4.35.0 formalizations and 19 with exact-arithmetic Python/C++ verifiers and LaTeX manuscripts), including 18 unconditionally closed open conjectures and questions in spectral graph theory, combinatorics, and mathematical general relativity, 9 new spherical-code world records, 6-polytope Borsuk and Distance-Laplacian verifications, and 4 pinned Palomar-Registry Lean 4.35.0 Erdős formalizations.
+> Archival monorepo of 53 open-problem bundles (34 with complete 0-sorry Lean 4.33.1 / 4.35.0 formalizations and 19 with exact-arithmetic Python/C++ verifiers and LaTeX manuscripts), including 18 unconditionally closed open conjectures and questions in spectral graph theory, combinatorics, and mathematical general relativity, 30 kernel-verified spherical-code world records, 6-polytope Borsuk and Distance-Laplacian verifications, and 4 pinned Palomar-Registry Lean 4.35.0 Erdős formalizations.
 
 ## Quick Facts
 - Author: Drew Garman <dru@drewgarman.dev>
@@ -17,7 +17,7 @@
   - Kerr spin-2 Teukolsky-Starobinsky constant 150.5725059 < b_* < 150.5725061 (13 Lean 4.33.1 modules + Python + C++17, DOI: 10.5281/zenodo.24669305).
   - Lew §7.2 signless higher-dimensional Brouwer disproof for all r >= 2, k = 2 (Python + C++17, DOI: 10.5281/zenodo.24669953).
 - New Verified Discrete Geometry & Spherical-Code Breakthroughs:
-  - 9 Spherical-Code World Records (d=25, N=69..72 from BH(12,3), 191t^2+2t-1=0, delta -0.005813; d=29, N=80..84 from Paley-3 CW(14,13), 207t^2+2t-1=0, delta -0.007176; 27 public Lean 4 theorems, 0 sorry, verified on Lean v4.35.0 & v4.33.1; `solves/tammes-spherical-codes-records/`).
+  - 30 Kernel-Verified Spherical-Code World Records across d=25..32 (TammesRound10Records.lean 9 records + TammesRound11Records.lean 21 records; 2,286 LOC, 58 public Lean 4 theorems, 0 sorry, verified on Lean v4.35.0 & v4.33.1): rational t* = 1/19 63-regular code on S^30 (N=80) via Paley GW(10,9;Z_4) and (+)O_1 lifts (6 records); CW(15,12) = F_3 (x) CW(5,4) on S^30 (N=90) and (+)O_1 (3 records); BH(12,3) and (+)O_1,O_2 lifts (9 records); Paley-3 CW(14,13) and (+)O_1..O_3 lifts (12 records); `solves/tammes-spherical-codes-records/`.
   - 6-Polytope Borsuk & Distance-Laplacian Verification (24-cell, 5-demicube, Schläfli 2_21 / E_6, Gosset 3_21 / E_7, Gosset 4_21 / E_8, and 600-cell; 3 Lean 4.33.1 modules, 0 sorry + exact Python verifier + LaTeX PDF; `solves/borsuk-distlap-6-polytopes/`).
 - Palomar-Registry Lean 4.35.0 Formalizations (4 pinned repositories closing `google-deepmind/formal-conjectures` targets):
   - Erdős #1085 (`lower_d2`, `lower_d4_lenz`): https://github.com/BeaconLight-Research/palomar-erdos-1085 (commit `8482a3e2da5a0a25f77283475a01d1fdf9fc0bf5`)
