@@ -1,12 +1,12 @@
 # Solved Conjectures — Machine-Verified Mathematics
 
-> Archival monorepo of 51 open-problem bundles (32 with complete 0-sorry Lean 4.33.1 formalizations and 19 with exact-arithmetic Python/C++ verifiers and LaTeX manuscripts), including 18 unconditionally closed open conjectures and questions in spectral graph theory, combinatorics, and mathematical general relativity.
+> Archival monorepo of 53 open-problem bundles (34 with complete 0-sorry Lean 4.33.1 / 4.35.0 formalizations and 19 with exact-arithmetic Python/C++ verifiers and LaTeX manuscripts), including 18 unconditionally closed open conjectures and questions in spectral graph theory, combinatorics, and mathematical general relativity, 9 new spherical-code world records, 6-polytope Borsuk and Distance-Laplacian verifications, and 4 pinned Palomar-Registry Lean 4.35.0 Erdős formalizations.
 
 ## Quick Facts
 - Author: Drew Garman <dru@drewgarman.dev>
 - Repository: https://github.com/idirectships/solved-conjectures
 - Zenodo DOI: https://doi.org/10.5281/zenodo.24669201
-- MSC2020: 05C50, 05E45, 05C05, 83C57, 68V20
+- MSC2020: 05C50, 05E45, 05C05, 52A37, 52C17, 83C57, 68V20
 - Unconditionally Closed Open Problems (18 across 8 bundles):
   - Duhamel-Cazenave #239534 (mu_2 + rk(A) <= 2m, equality at K_2, K_3, P_4; Lean 4.33.1 + Python).
   - Cazenave §7 featured conjectures #501193, Mined (i), #112951 (proved with equality) and #20829 (disproved for all n >= 11; Lean 4.33.1 + Python).
@@ -16,19 +16,28 @@
   - Cazenave #643 (R(G) > lambda_2 + 1 and 2m > lambda_1^2 + (lambda_2 + 1)^2; Python + C++17, DOI: 10.5281/zenodo.24669202).
   - Kerr spin-2 Teukolsky-Starobinsky constant 150.5725059 < b_* < 150.5725061 (13 Lean 4.33.1 modules + Python + C++17, DOI: 10.5281/zenodo.24669305).
   - Lew §7.2 signless higher-dimensional Brouwer disproof for all r >= 2, k = 2 (Python + C++17, DOI: 10.5281/zenodo.24669953).
-- Honest Scope Policy: Partial-regime results (e.g., Alan Lew Conjecture 1.5, Erdős #128, CAT(0) tensor rank bounds conditional on arXiv:2611.36285 Thm 2.3 and Zhou Thm 2.2) are explicitly distinguished from unconditionally closed problems.
-- Verification Standard: Four-gate protocol in `SPECIFICATION_AUDIT.md` (Statement Audit, Lean 4.33.1 `-DwarningAsError=true`, `#print axioms` strictly `[propext, Classical.choice, Quot.sound]`, zero-float exact checkers).
+- New Verified Discrete Geometry & Spherical-Code Breakthroughs:
+  - 9 Spherical-Code World Records (d=25, N=69..72 from BH(12,3), 191t^2+2t-1=0, delta -0.005813; d=29, N=80..84 from Paley-3 CW(14,13), 207t^2+2t-1=0, delta -0.007176; 27 public Lean 4 theorems, 0 sorry, verified on Lean v4.35.0 & v4.33.1; `solves/tammes-spherical-codes-records/`).
+  - 6-Polytope Borsuk & Distance-Laplacian Verification (24-cell, 5-demicube, Schläfli 2_21 / E_6, Gosset 3_21 / E_7, Gosset 4_21 / E_8, and 600-cell; 3 Lean 4.33.1 modules, 0 sorry + exact Python verifier + LaTeX PDF; `solves/borsuk-distlap-6-polytopes/`).
+- Palomar-Registry Lean 4.35.0 Formalizations (4 pinned repositories closing `google-deepmind/formal-conjectures` targets):
+  - Erdős #1085 (`lower_d2`, `lower_d4_lenz`): https://github.com/BeaconLight-Research/palomar-erdos-1085 (commit `8482a3e2da5a0a25f77283475a01d1fdf9fc0bf5`)
+  - Erdős #503 (`lower_bound`, `lower_bound_plus_one`, `R6_lower`, `R8_lower`): https://github.com/BeaconLight-Research/palomar-erdos-503 (commit `76ff0c9ff5dfe0c5fe45d3215b109f434c4813ff`)
+  - Erdős #1008 (`folkman`, `three_quarters`, `lower_bound`): https://github.com/BeaconLight-Research/palomar-erdos-1008 (commit `e88d2fe56c356ecaea62c3feb2ecdc42158e21a2`)
+  - Erdős #78 (`nonconstructive`, `erdos_1947`): https://github.com/BeaconLight-Research/palomar-erdos-78 (commit `c90266a946fbdeb3383631dfce4de9bb610ddfaa`)
+- Honest Scope Policy: Partial-regime and conditional results (e.g., Alan Lew Conjecture 1.5, Erdős #128, CAT(0) tensor rank bounds conditional on arXiv:2611.36285 Thm 2.3 and Zhou Thm 2.2, near-Jung Borsuk covers for general sets in d=4..6) are explicitly distinguished from unconditionally closed problems.
+- Verification Standard: Four-gate protocol in `SPECIFICATION_AUDIT.md` (Statement Audit, Lean 4.33.1 / 4.35.0 `-DwarningAsError=true`, `#print axioms` strictly `[propext, Classical.choice, Quot.sound]`, zero-float exact checkers).
 - One-Command Verification: `./scripts/verify_all.sh --python-only` or `MATHLIB_PROJECT_DIR=/path/to/mathlib4 ./scripts/verify_all.sh --require-lean`
 
 ## Key Files & Directories
-- `README.md`: Complete index of 19 flagship rows, 4 Lew scaffolding modules, and 28 companion archive bundles.
+- `README.md`: Complete index of 21 flagship rows, 4 Lew scaffolding modules, 28 companion archive bundles, and 4 Palomar-Registry Erdős repositories.
 - `SPECIFICATION_AUDIT.md`: Eight-point semantic and formal-definition audit.
 - `scripts/verify_all.sh`: Repository-wide verification harness.
-- `solves/`: All 51 self-contained problem bundles.
+- `solves/`: All 53 self-contained problem bundles.
 - `CITATION.cff`: Machine-readable citation metadata.
 
 ## Related Repositories & Contact
 - 2027 Lean 4 Preprints Hub: https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027
+- Lean 4 Mathematical Corpus MCP Server: https://github.com/BeaconLight-Research/beaconlight-math-mcp
 - Alan Lew Conjecture 1.5: https://github.com/BeaconLight-Research/alan-lew-conjecture-1-5
 - Erdős Certified Proofs (#128, #170, #19, #610): https://github.com/BeaconLight-Research/erdos-170-19-610-certified-proofs
 - General Relativity Black-Hole Theorems: https://github.com/BeaconLight-Research/general-relativity-black-hole-theorems
