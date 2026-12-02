@@ -1,12 +1,12 @@
 # Solved Conjectures — Machine-Verified Mathematics
 
-> Archival monorepo of 60 open-problem and mathematical-foundations bundles (41 with complete 0-sorry Lean 4.33.1 / 4.35.0 formalizations totaling 41,440 LOC across 116 zero-sorry `.lean` files, and 19 with exact-arithmetic Python/C++ verifiers and LaTeX manuscripts), including 18 unconditionally closed open conjectures and questions in spectral graph theory, combinatorics, and mathematical general relativity, 30 kernel-verified spherical-code world records, polytope and infinite-family Borsuk/Distance-Laplacian verifications, 7 standalone Lean 4.35.0 foundations bundles, and 16 pinned Palomar-Registry Lean 4.35.0 repositories.
+> Archival monorepo of 69 open-problem and mathematical-foundations bundles (50 with complete 0-sorry Lean 4.33.1 / 4.35.0 formalizations totaling 46,479 LOC across 126 zero-sorry `.lean` files, and 19 with exact-arithmetic Python/C++ verifiers and LaTeX manuscripts), including 18 unconditionally closed open conjectures and questions in spectral graph theory, combinatorics, and mathematical general relativity, 30 kernel-verified spherical-code world records, polytope and infinite-family Borsuk/Distance-Laplacian verifications, 16 standalone Lean 4.35.0 foundations bundles, and 16 pinned Palomar-Registry Lean 4.35.0 repositories.
 
 ## Quick Facts
 - Author: Drew Garman <dru@drewgarman.dev>
 - Repository: https://github.com/idirectships/solved-conjectures
 - Zenodo DOI: https://doi.org/10.5281/zenodo.24669201
-- MSC2020: 05C50, 05E45, 05C05, 11B25, 14C30, 42B10, 52A37, 52C17, 81T25, 83C57, 94B65, 68V20
+- MSC2020: 05C35, 05C50, 05D05, 05E45, 05C05, 11B25, 11N05, 14C30, 41A10, 42B10, 52A37, 52C17, 60C05, 81T25, 83C57, 94B65, 68V20
 - Unconditionally Closed Open Problems (18 across 8 bundles):
   - Duhamel-Cazenave #239534 (mu_2 + rk(A) <= 2m, equality at K_2, K_3, P_4; Lean 4.33.1 + Python).
   - Cazenave §7 featured conjectures #501193, Mined (i), #112951 (proved with equality) and #20829 (disproved for all n >= 11; Lean 4.33.1 + Python).
@@ -19,14 +19,23 @@
 - Verified Discrete Geometry & Spherical-Code Bundles:
   - 30 Kernel-Verified Spherical-Code World Records across d=25..32 (`TammesRound10Records.lean` 9 records + `TammesRound11Records.lean` 21 records; 2,286 LOC, 58 public Lean 4 theorems, 0 sorry, verified on Lean v4.35.0 & v4.33.1); `solves/tammes-spherical-codes-records/`.
   - Polytope & Infinite-Family Borsuk & Distance-Laplacian Verification (24-cell, 5-demicube, Schläfli 2_21 / E_6, Gosset 3_21 / E_7, Gosset 4_21 / E_8, 600-cell, 120-cell, parametric D_n, Q_n, h\gamma_n, J(n,2), and tightened d=4..6 contact-simplex thresholds; 4 Lean 4.33.1/4.35.0 modules, 1,855 LOC, 0 sorry + exact Python verifier + LaTeX PDF); `solves/borsuk-distlap-6-polytopes/`.
-- Lean 4.35.0 Mathematical Foundations & Certificates (7 bundles, 9 modules, 6,850 LOC, 0 sorry):
+- Lean 4.35.0 Mathematical Foundations & Certificates (16 bundles, 19 modules, 11,889 LOC, 0 sorry):
   - `solves/yang-mills-lattice-foundations/`: Finite-lattice gauge invariance, reflection positivity, SU(2) Weyl characters/walk majorants, SU(3) Casimir gaps, and 4D plaquette-animal majorants (3 modules, 2,315 LOC; finite-lattice building blocks only, not a 4D continuum Yang-Mills Millennium solution).
   - `solves/fourier-uncertainty-bck/`: Discrete Donoho-Stark on ZMod N, radial Laguerre-Gaussian Fourier eigenfunctions (k in {0,1,2,3,4,6}), and BCK deg-6 witnesses in Lean (`FourierUncertaintyCore.lean`, 1,799 LOC); companion exact-Q Sturm deg-40 d=2 bound A_+(2) < 0.755551066 < 0.756207 in `bck_frontier_check.py`.
+  - `solves/delsarte-spherical-lp/`: Normalized Gegenbauer polynomials on S^{d-1}, traceless tensor PSD (deg <= 3), degree-3 spherical Delsarte LP bound, simplex, Rankin orthoplex, Welch, antipodal Welch, and Gerzon's bound (`DelsarteSphericalLP.lean`, 1,145 LOC).
   - `solves/cospectral-srg-16/`: Shrikhande vs 4x4 Rook SRG(16,6,2,2), 5-matrix Bose-Mesner cospectrality (A, L, Q, D, DL) and K_4 non-isomorphism (`CospectralSRGPhase2.lean`, 962 LOC).
-  - `solves/delsarte-lp-coding/`: Binary Krawtchouk polynomials, Delsarte dual inequalities, weak-duality Delsarte LP bound, Plotkin, Singleton, and Hamming bounds (`DelsarteLPCore.lean`, 443 LOC).
+  - `solves/finite-field-kakeya-dvir/`: Dvir's 2009 polynomial-method proof of the finite-field Kakeya theorem |K| >= C(q+n-1, n) (`FiniteFieldKakeyaCore.lean`, 719 LOC).
+  - `solves/ramsey-turan-extremal/`: Turan, Mantel, Goodman triangle supersaturation, Kovari-Sos-Turan C_4-free bound, and exact R(3,3)=6, R(3,4)=9, R(4,4)=18 (`RamseyTuranCore.lean` + `TuranExtremalCore.lean`, 612 LOC).
+  - `solves/kerr-horizon-identities-qnm/`: Spin-1/spin-2 Teukolsky-Starobinsky algebraic identities/bounds, Kerr horizon thermodynamics, Smarr's law, superradiant flux, and RN-dS/SdS surface gravities (`KerrQnmPhase2.lean`, 560 LOC; separation eigenvalues parameterized).
   - `solves/expander-mixing-hoffman/`: Expander Mixing Lemma, Hoffman ratio & coloring bounds, and discrete Cheeger cut inequality (`ExpanderMixingCore.lean`, 516 LOC).
-  - `solves/behrend-3ap-free-spheres/`: Finite Behrend 1946 spherical-shell 3-AP-free construction (`BehrendAdditiveCore.lean`, 388 LOC).
+  - `solves/lovasz-local-lemma-ksat/`: Asymmetric and symmetric Lovasz Local Lemma on finite probability spaces, Boolean-cube coordinate-support independence, hypergraph 2-coloring, and k-SAT (`LovaszLocalLemmaCore.lean`, 502 LOC).
+  - `solves/black-hole-potentials-isco/`: Schwarzschild Regge-Wheeler and Zerilli exterior positivity, Chandrasekhar-Detweiler Darboux identities, photon sphere (r=3M), and timelike ISCO (r=6M) (`BlackHolePotentialsCore.lean`, 445 LOC).
+  - `solves/delsarte-lp-coding/`: Binary Krawtchouk polynomials, Delsarte dual inequalities, weak-duality Delsarte LP bound, Plotkin, Singleton, and Hamming bounds (`DelsarteLPCore.lean`, 443 LOC).
+  - `solves/prime-sieve-chebyshev-bonferroni/`: Chebyshev upper bound theta(n) <= n log 4, Chebyshev pi(2n) lower bounds, Legendre sifting identity, and Bonferroni/Brun pure-sieve truncation bounds (`PrimeSieveCore.lean`, 428 LOC).
   - `solves/fermat-hodge-inductive/`: Combinatorial Shioda-Aoki ordered primitive Hodge-character criterion on X_2^2..X_6^2 and X_2^4, X_3^4 (`FermatHodgeInductive.lean`, 427 LOC).
+  - `solves/behrend-3ap-free-spheres/`: Finite Behrend 1946 spherical-shell 3-AP-free construction (`BehrendAdditiveCore.lean`, 388 LOC).
+  - `solves/chebyshev-minimax-markov/`: Unique minimax extremality of 2^{1-n} T_n on [-1,1], optimal Chebyshev nodal polynomial, degree-n Lagrange error, Bernstein/Markov inequalities, exterior growth, endpoint Markov, and quadratic Markov (`ChebyshevExtremalCore.lean`, 337 LOC).
+  - `solves/hypergraph-extremal-lym-ekr/`: LYM inequality via permutation initial segments, Sperner's theorem, Katona's cycle lemma, and Erdos-Ko-Rado (`HypergraphExtremalCore.lean`, 291 LOC).
 - Palomar-Registry Lean 4.35.0 Formalizations (16 pinned repositories under `BeaconLight-Research`):
   - Erdős #1085: https://github.com/BeaconLight-Research/palomar-erdos-1085 (`8482a3e2da5a0a25f77283475a01d1fdf9fc0bf5`)
   - Erdős #503: https://github.com/BeaconLight-Research/palomar-erdos-503 (`639dab8f3151b706f01544faa1adf38dd704676d`)
@@ -49,10 +58,10 @@
 - One-Command Verification: `./scripts/verify_all.sh --python-only` or `MATHLIB_PROJECT_DIR=/path/to/mathlib4 ./scripts/verify_all.sh --require-lean`
 
 ## Key Files & Directories
-- `README.md`: Complete index of 21 flagship rows, 4 Lew scaffolding modules, 7 Lean 4.35.0 foundations bundles, 28 companion archive bundles, and 16 Palomar-Registry repositories.
+- `README.md`: Complete index of 21 flagship rows, 4 Lew scaffolding modules, 16 Lean 4.35.0 foundations bundles, 28 companion archive bundles, and 16 Palomar-Registry repositories.
 - `SPECIFICATION_AUDIT.md`: Eight-point semantic and formal-definition audit.
 - `scripts/verify_all.sh`: Repository-wide verification harness.
-- `solves/`: All 60 self-contained problem and foundations bundles.
+- `solves/`: All 69 self-contained problem and foundations bundles.
 - `CITATION.cff`: Machine-readable citation metadata.
 
 ## Related Repositories & Contact
