@@ -1,12 +1,12 @@
 # Solved Conjectures — Machine-Verified Mathematics
 
-> Archival monorepo of 53 open-problem bundles (34 with complete 0-sorry Lean 4.33.1 / 4.35.0 formalizations and 19 with exact-arithmetic Python/C++ verifiers and LaTeX manuscripts), including 18 unconditionally closed open conjectures and questions in spectral graph theory, combinatorics, and mathematical general relativity, 30 kernel-verified spherical-code world records, 6-polytope Borsuk and Distance-Laplacian verifications, and 4 pinned Palomar-Registry Lean 4.35.0 Erdős formalizations.
+> Archival monorepo of 60 open-problem and mathematical-foundations bundles (41 with complete 0-sorry Lean 4.33.1 / 4.35.0 formalizations totaling 41,440 LOC across 116 zero-sorry `.lean` files, and 19 with exact-arithmetic Python/C++ verifiers and LaTeX manuscripts), including 18 unconditionally closed open conjectures and questions in spectral graph theory, combinatorics, and mathematical general relativity, 30 kernel-verified spherical-code world records, polytope and infinite-family Borsuk/Distance-Laplacian verifications, 7 standalone Lean 4.35.0 foundations bundles, and 16 pinned Palomar-Registry Lean 4.35.0 repositories.
 
 ## Quick Facts
 - Author: Drew Garman <dru@drewgarman.dev>
 - Repository: https://github.com/idirectships/solved-conjectures
 - Zenodo DOI: https://doi.org/10.5281/zenodo.24669201
-- MSC2020: 05C50, 05E45, 05C05, 52A37, 52C17, 83C57, 68V20
+- MSC2020: 05C50, 05E45, 05C05, 11B25, 14C30, 42B10, 52A37, 52C17, 81T25, 83C57, 94B65, 68V20
 - Unconditionally Closed Open Problems (18 across 8 bundles):
   - Duhamel-Cazenave #239534 (mu_2 + rk(A) <= 2m, equality at K_2, K_3, P_4; Lean 4.33.1 + Python).
   - Cazenave §7 featured conjectures #501193, Mined (i), #112951 (proved with equality) and #20829 (disproved for all n >= 11; Lean 4.33.1 + Python).
@@ -16,23 +16,43 @@
   - Cazenave #643 (R(G) > lambda_2 + 1 and 2m > lambda_1^2 + (lambda_2 + 1)^2; Python + C++17, DOI: 10.5281/zenodo.24669202).
   - Kerr spin-2 Teukolsky-Starobinsky constant 150.5725059 < b_* < 150.5725061 (13 Lean 4.33.1 modules + Python + C++17, DOI: 10.5281/zenodo.24669305).
   - Lew §7.2 signless higher-dimensional Brouwer disproof for all r >= 2, k = 2 (Python + C++17, DOI: 10.5281/zenodo.24669953).
-- New Verified Discrete Geometry & Spherical-Code Breakthroughs:
-  - 30 Kernel-Verified Spherical-Code World Records across d=25..32 (TammesRound10Records.lean 9 records + TammesRound11Records.lean 21 records; 2,286 LOC, 58 public Lean 4 theorems, 0 sorry, verified on Lean v4.35.0 & v4.33.1): rational t* = 1/19 63-regular code on S^30 (N=80) via Paley GW(10,9;Z_4) and (+)O_1 lifts (6 records); CW(15,12) = F_3 (x) CW(5,4) on S^30 (N=90) and (+)O_1 (3 records); BH(12,3) and (+)O_1,O_2 lifts (9 records); Paley-3 CW(14,13) and (+)O_1..O_3 lifts (12 records); `solves/tammes-spherical-codes-records/`.
-  - 6-Polytope Borsuk & Distance-Laplacian Verification (24-cell, 5-demicube, Schläfli 2_21 / E_6, Gosset 3_21 / E_7, Gosset 4_21 / E_8, and 600-cell; 3 Lean 4.33.1 modules, 0 sorry + exact Python verifier + LaTeX PDF; `solves/borsuk-distlap-6-polytopes/`).
-- Palomar-Registry Lean 4.35.0 Formalizations (4 pinned repositories closing `google-deepmind/formal-conjectures` targets):
-  - Erdős #1085 (`lower_d2`, `lower_d4_lenz`): https://github.com/BeaconLight-Research/palomar-erdos-1085 (commit `8482a3e2da5a0a25f77283475a01d1fdf9fc0bf5`)
-  - Erdős #503 (`lower_bound`, `lower_bound_plus_one`, `R6_lower`, `R8_lower`): https://github.com/BeaconLight-Research/palomar-erdos-503 (commit `76ff0c9ff5dfe0c5fe45d3215b109f434c4813ff`)
-  - Erdős #1008 (`folkman`, `three_quarters`, `lower_bound`): https://github.com/BeaconLight-Research/palomar-erdos-1008 (commit `e88d2fe56c356ecaea62c3feb2ecdc42158e21a2`)
-  - Erdős #78 (`nonconstructive`, `erdos_1947`): https://github.com/BeaconLight-Research/palomar-erdos-78 (commit `c90266a946fbdeb3383631dfce4de9bb610ddfaa`)
-- Honest Scope Policy: Partial-regime and conditional results (e.g., Alan Lew Conjecture 1.5, Erdős #128, CAT(0) tensor rank bounds conditional on arXiv:2611.36285 Thm 2.3 and Zhou Thm 2.2, near-Jung Borsuk covers for general sets in d=4..6) are explicitly distinguished from unconditionally closed problems.
+- Verified Discrete Geometry & Spherical-Code Bundles:
+  - 30 Kernel-Verified Spherical-Code World Records across d=25..32 (`TammesRound10Records.lean` 9 records + `TammesRound11Records.lean` 21 records; 2,286 LOC, 58 public Lean 4 theorems, 0 sorry, verified on Lean v4.35.0 & v4.33.1); `solves/tammes-spherical-codes-records/`.
+  - Polytope & Infinite-Family Borsuk & Distance-Laplacian Verification (24-cell, 5-demicube, Schläfli 2_21 / E_6, Gosset 3_21 / E_7, Gosset 4_21 / E_8, 600-cell, 120-cell, parametric D_n, Q_n, h\gamma_n, J(n,2), and tightened d=4..6 contact-simplex thresholds; 4 Lean 4.33.1/4.35.0 modules, 1,855 LOC, 0 sorry + exact Python verifier + LaTeX PDF); `solves/borsuk-distlap-6-polytopes/`.
+- Lean 4.35.0 Mathematical Foundations & Certificates (7 bundles, 9 modules, 6,850 LOC, 0 sorry):
+  - `solves/yang-mills-lattice-foundations/`: Finite-lattice gauge invariance, reflection positivity, SU(2) Weyl characters/walk majorants, SU(3) Casimir gaps, and 4D plaquette-animal majorants (3 modules, 2,315 LOC; finite-lattice building blocks only, not a 4D continuum Yang-Mills Millennium solution).
+  - `solves/fourier-uncertainty-bck/`: Discrete Donoho-Stark on ZMod N, radial Laguerre-Gaussian Fourier eigenfunctions (k in {0,1,2,3,4,6}), and BCK deg-6 witnesses in Lean (`FourierUncertaintyCore.lean`, 1,799 LOC); companion exact-Q Sturm deg-40 d=2 bound A_+(2) < 0.755551066 < 0.756207 in `bck_frontier_check.py`.
+  - `solves/cospectral-srg-16/`: Shrikhande vs 4x4 Rook SRG(16,6,2,2), 5-matrix Bose-Mesner cospectrality (A, L, Q, D, DL) and K_4 non-isomorphism (`CospectralSRGPhase2.lean`, 962 LOC).
+  - `solves/delsarte-lp-coding/`: Binary Krawtchouk polynomials, Delsarte dual inequalities, weak-duality Delsarte LP bound, Plotkin, Singleton, and Hamming bounds (`DelsarteLPCore.lean`, 443 LOC).
+  - `solves/expander-mixing-hoffman/`: Expander Mixing Lemma, Hoffman ratio & coloring bounds, and discrete Cheeger cut inequality (`ExpanderMixingCore.lean`, 516 LOC).
+  - `solves/behrend-3ap-free-spheres/`: Finite Behrend 1946 spherical-shell 3-AP-free construction (`BehrendAdditiveCore.lean`, 388 LOC).
+  - `solves/fermat-hodge-inductive/`: Combinatorial Shioda-Aoki ordered primitive Hodge-character criterion on X_2^2..X_6^2 and X_2^4, X_3^4 (`FermatHodgeInductive.lean`, 427 LOC).
+- Palomar-Registry Lean 4.35.0 Formalizations (16 pinned repositories under `BeaconLight-Research`):
+  - Erdős #1085: https://github.com/BeaconLight-Research/palomar-erdos-1085 (`8482a3e2da5a0a25f77283475a01d1fdf9fc0bf5`)
+  - Erdős #503: https://github.com/BeaconLight-Research/palomar-erdos-503 (`639dab8f3151b706f01544faa1adf38dd704676d`)
+  - Erdős #1008: https://github.com/BeaconLight-Research/palomar-erdos-1008 (`1432d9182a085b4efba5aad1e36a7b5256bf0deb`)
+  - Erdős #78: https://github.com/BeaconLight-Research/palomar-erdos-78 (`1394c2845c14f2138be7452b4226be2c780aee83`)
+  - Erdős #1051: https://github.com/BeaconLight-Research/palomar-erdos-1051 (`a7dca02c4f0f28ee194ce016daf816c40aa96029`)
+  - Erdős #120: https://github.com/BeaconLight-Research/palomar-erdos-120 (`088ff2567a3af2bc703b570ff4b3a07183f218a6`)
+  - Erdős #1122: https://github.com/BeaconLight-Research/palomar-erdos-1122 (`c636845b43778386538f03e32802eda6197eeffd`)
+  - Erdős #1114: https://github.com/BeaconLight-Research/palomar-erdos-1114 (`64c96b023f48fea96b532f21c71885a9ae63c3f1`)
+  - Graham-Pollak: https://github.com/BeaconLight-Research/palomar-graham-pollak (`98f3c04efb82a39a3d48a11aa16a8985d335a882`)
+  - Erdős #652: https://github.com/BeaconLight-Research/palomar-erdos-652 (`c459952fff80e28b0c453976997791ac118dedef`)
+  - Erdős #455: https://github.com/BeaconLight-Research/palomar-erdos-455 (`95e347c7eed87aedbb56c5ad0f464aa21a9ccd52`)
+  - Erdős #151: https://github.com/BeaconLight-Research/palomar-erdos-151 (`235065da869f99448ed7207fc87db0e7b3fa50fa`)
+  - Erdős #1129: https://github.com/BeaconLight-Research/palomar-erdos-1129 (`4accaafcc9344aeea7bf630e0407b4523fa47e18`)
+  - Erdős #712: https://github.com/BeaconLight-Research/palomar-erdos-712 (`517f54c7c246e13cbc89c6dff272bbfeb0e70f8b`)
+  - Burning Number of Paths: https://github.com/BeaconLight-Research/palomar-burning-number-path (`07af0ec634376af3482224e05c3b64856c415211`)
+  - Rowland Sequence: https://github.com/BeaconLight-Research/palomar-rowland-sequence (`83ab67931121dadb17266875f8dca7af83387aea`)
+- Honest Scope Policy: Partial-regime, conditional, and finite-model building-block results (e.g., Alan Lew Conjecture 1.5, Erdős #128, CAT(0) tensor rank bounds conditional on arXiv:2611.36285 Thm 2.3 and Zhou Thm 2.2, near-Jung Borsuk covers for general sets in d=4..6, finite-lattice Yang-Mills building blocks, combinatorial Fermat Hodge characters) are explicitly distinguished from unconditionally closed problems.
 - Verification Standard: Four-gate protocol in `SPECIFICATION_AUDIT.md` (Statement Audit, Lean 4.33.1 / 4.35.0 `-DwarningAsError=true`, `#print axioms` strictly `[propext, Classical.choice, Quot.sound]`, zero-float exact checkers).
 - One-Command Verification: `./scripts/verify_all.sh --python-only` or `MATHLIB_PROJECT_DIR=/path/to/mathlib4 ./scripts/verify_all.sh --require-lean`
 
 ## Key Files & Directories
-- `README.md`: Complete index of 21 flagship rows, 4 Lew scaffolding modules, 28 companion archive bundles, and 4 Palomar-Registry Erdős repositories.
+- `README.md`: Complete index of 21 flagship rows, 4 Lew scaffolding modules, 7 Lean 4.35.0 foundations bundles, 28 companion archive bundles, and 16 Palomar-Registry repositories.
 - `SPECIFICATION_AUDIT.md`: Eight-point semantic and formal-definition audit.
 - `scripts/verify_all.sh`: Repository-wide verification harness.
-- `solves/`: All 53 self-contained problem bundles.
+- `solves/`: All 60 self-contained problem and foundations bundles.
 - `CITATION.cff`: Machine-readable citation metadata.
 
 ## Related Repositories & Contact
