@@ -28,10 +28,10 @@
 - `CITATION.cff`: Machine-readable citation metadata.
 
 ## Related Repositories & Contact
-- 2027 Lean 4 Preprints Hub: https://github.com/idirectships/beaconlight-lean4-preprints-2027
-- Alan Lew Conjecture 1.5: https://github.com/idirectships/alan-lew-conjecture-1-5
-- Erdős Certified Proofs (#128, #170, #19, #610): https://github.com/idirectships/erdos-170-19-610-certified-proofs
-- General Relativity Black-Hole Theorems: https://github.com/idirectships/general-relativity-black-hole-theorems
-- Quantum Information & Discrete Geometry: https://github.com/idirectships/quantum-mub10-ame84-and-borsuk4
-- Spectral Graph & Simplicial Theorems: https://github.com/idirectships/spectral-graph-and-simplicial-theorems
+- 2027 Lean 4 Preprints Hub: https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027
+- Alan Lew Conjecture 1.5: https://github.com/BeaconLight-Research/alan-lew-conjecture-1-5
+- Erdős Certified Proofs (#128, #170, #19, #610): https://github.com/BeaconLight-Research/erdos-170-19-610-certified-proofs
+- General Relativity Black-Hole Theorems: https://github.com/BeaconLight-Research/general-relativity-black-hole-theorems
+- Quantum Information & Discrete Geometry: https://github.com/BeaconLight-Research/quantum-mub10-ame84-and-borsuk4
+- Spectral Graph & Simplicial Theorems: https://github.com/BeaconLight-Research/spectral-graph-and-simplicial-theorems
 - Independent Validation / Peer Review: https://github.com/idirectships/solved-conjectures/issues or dru@drewgarman.dev

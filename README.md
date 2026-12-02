@@ -260,13 +260,13 @@ In addition to the 19 flagship rows and 4 Lew scaffolding modules above, [`solve
 Independent verification, formal-specification audits, and counterexample reports are welcomed.
 
 - **Report issues or counterexamples:** Open a [GitHub Issue](https://github.com/idirectships/solved-conjectures/issues) or email **Drew Garman** at `dru@drewgarman.dev`.
-- **2027 Lean 4 Preprints Hub:** [idirectships/beaconlight-lean4-preprints-2027](https://github.com/idirectships/beaconlight-lean4-preprints-2027)
+- **2027 Lean 4 Preprints Hub:** [BeaconLight-Research/beaconlight-lean4-preprints-2027](https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027)
 - **Domain-Specific Companion Repositories:**
-  - [idirectships/alan-lew-conjecture-1-5](https://github.com/idirectships/alan-lew-conjecture-1-5) — Alan Lew's Conjecture 1.5 (Lean 4.33.1 + 12 exact certificates)
-  - [idirectships/erdos-170-19-610-certified-proofs](https://github.com/idirectships/erdos-170-19-610-certified-proofs) — Open Erdős problems (`#128`, `#170`, `#19`, `#610`)
-  - [idirectships/general-relativity-black-hole-theorems](https://github.com/idirectships/general-relativity-black-hole-theorems) — 15 black-hole theorems in mathematical general relativity
-  - [idirectships/quantum-mub10-ame84-and-borsuk4](https://github.com/idirectships/quantum-mub10-ame84-and-borsuk4) — Discrete geometry (Borsuk $d=4,5,6$), quantum information (`AME(8,4)`, $\mathbb{C}^{10}$ MUBs), and $\mathrm{CAT}(0)$ tensor rank
-  - [idirectships/spectral-graph-and-simplicial-theorems](https://github.com/idirectships/spectral-graph-and-simplicial-theorems) — Spectral graph, simplicial, and Steklov theorems
+  - [BeaconLight-Research/alan-lew-conjecture-1-5](https://github.com/BeaconLight-Research/alan-lew-conjecture-1-5) — Alan Lew's Conjecture 1.5 (Lean 4.33.1 + 12 exact certificates)
+  - [BeaconLight-Research/erdos-170-19-610-certified-proofs](https://github.com/BeaconLight-Research/erdos-170-19-610-certified-proofs) — Open Erdős problems (`#128`, `#170`, `#19`, `#610`)
+  - [BeaconLight-Research/general-relativity-black-hole-theorems](https://github.com/BeaconLight-Research/general-relativity-black-hole-theorems) — 15 black-hole theorems in mathematical general relativity
+  - [BeaconLight-Research/quantum-mub10-ame84-and-borsuk4](https://github.com/BeaconLight-Research/quantum-mub10-ame84-and-borsuk4) — Discrete geometry (Borsuk $d=4,5,6$), quantum information (`AME(8,4)`, $\mathbb{C}^{10}$ MUBs), and $\mathrm{CAT}(0)$ tensor rank
+  - [BeaconLight-Research/spectral-graph-and-simplicial-theorems](https://github.com/BeaconLight-Research/spectral-graph-and-simplicial-theorems) — Spectral graph, simplicial, and Steklov theorems
 
 ---
 
