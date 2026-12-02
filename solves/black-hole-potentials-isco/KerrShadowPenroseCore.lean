@@ -232,8 +232,8 @@ theorem extractableEnergyFraction_extremal (hM : 0 < M) (hext : |a| = M) :
   congr 1
   field_simp
 
-/-- Rational bounds enclosing the maximum extraction fraction. -/
-theorem penrose_ceiling_tight :
+/-- Rational bounds enclosing the maximum reversible extraction fraction. -/
+theorem extractableEnergyFraction_ceiling_tight :
     2928 / 10000 < 1 - 1 / Real.sqrt 2 ∧ 1 - 1 / Real.sqrt 2 < 2929 / 10000 := by
   have h : 1 / Real.sqrt 2 = Real.sqrt 2 / 2 := by
     field_simp
@@ -247,9 +247,10 @@ theorem penrose_ceiling_tight :
       (sq_lt_sq₀ (by norm_num) (Real.sqrt_nonneg _)).1 (by rw [Real.sq_sqrt (by norm_num)]; norm_num)
     linarith
 
-theorem penrose_ceiling :
+/-- Coarse rational bounds on the maximum reversible extraction fraction (`29% < 1 - 1/√2 < 30%`). -/
+theorem extractableEnergyFraction_ceiling :
     29 / 100 < 1 - 1 / Real.sqrt 2 ∧ 1 - 1 / Real.sqrt 2 < 30 / 100 := by
-  obtain ⟨hl, hu⟩ := penrose_ceiling_tight
+  obtain ⟨hl, hu⟩ := extractableEnergyFraction_ceiling_tight
   constructor <;> linarith
 
 /-! ## Spherical photon orbits and the shadow impact parameters -/
@@ -407,14 +408,16 @@ theorem xi_extremal_bounds (hM : 0 < M) (hr : M < r) (hu : r ≤ 4 * M) :
   · exact sub_lt_self _ (div_pos (sq_pos_of_ne_zero (sub_ne_zero.mpr hr.ne')) hM)
 
 /-- Arithmetic helper for the equatorial extremal shadow width `2M - (-7M) = 9M`,
-corresponding to `xi ∈ [-7M, 2M)` from `xi_extremal_four_mul` and `xi_nhek_limit`. -/
+corresponding to `xi ∈ [-7M, 2M)` from `xi_extremal_bounds` (with endpoints
+`xi_extremal_four_mul` and `xi_nhek_limit`). -/
 theorem extremal_shadow_width (M : ℝ) : 2 * M - (-7 * M) = 9 * M := by ring
 
 private theorem nhek_half_height (hM : 0 ≤ M) : Real.sqrt (3 * M ^ 2) = Real.sqrt 3 * M := by
   rw [Real.sqrt_mul (by norm_num : (0 : ℝ) ≤ 3), Real.sqrt_sq hM]
 
 /-- Arithmetic helper for the equatorial NHEK vertical edge height `2√(3M²) = 2√3 M`
-corresponding to `η ∈ [0, 3M²]` from `eta_nhek_limit`. -/
+at the endpoint limit `η → 3M²` (`eta_nhek_limit`), assuming the NHEK segment spans
+`η ∈ [0, 3M²]`. -/
 theorem nhek_edge_height (hM : 0 ≤ M) :
     2 * Real.sqrt (3 * M ^ 2) = 2 * Real.sqrt 3 * M := by rw [nhek_half_height hM, mul_assoc]
 

@@ -9,7 +9,7 @@ Reissner–Nordström photon-sphere critical point.
 
 ## Scope and conventions
 - **Units & parameters:** Geometric/Gaussian units (`G = c = 1`, `4πε₀ = 1`)
-  in Boyer–Lindquist parameters `(M, a, Q)` with angular momentum `J = M * a`
+  in Kerr–Newman physical parameters `(M, a, Q)` with angular momentum `J = M * a`
   and `Δ(r) = r^2 - 2 M r + a^2 + Q^2`.
 - **Scope:** All theorems are verified as algebraic and calculus identities on
   the standard closed-form horizon formulas. This file does not derive the
@@ -397,9 +397,8 @@ theorem nullPotentialRN_hasDerivAt_zero_at_rPhotonRN (hM : 0 < M) (hQ : |Q| ≤ 
   have hn := ((hx.pow 2).sub (hx.const_mul (2 * M))).add_const (Q ^ 2)
   apply (hn.div (hx.pow 4) (pow_ne_zero 4 hr.ne')).congr_deriv
   apply div_eq_zero_iff.mpr (Or.inl ?_)
-  change ((2 : ℝ) * r ^ (2 - 1) * 1 - 2 * M * 1) * r ^ 4 -
-    (r ^ 2 - 2 * M * r + Q ^ 2) * (4 * r ^ (4 - 1) * 1) = 0
   have heq : r ^ 2 - 3 * M * r + 2 * Q ^ 2 = 0 := rPhotonRN_root hQ
+  simp only [Pi.sub_apply, Pi.pow_apply, id_eq, Nat.cast_ofNat, Nat.reduceSub, pow_one, mul_one]
   linear_combination -2 * r ^ 3 * heq
 
 end PhotonSphere

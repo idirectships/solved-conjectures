@@ -28,9 +28,10 @@ for retrograde motion.
   corresponding exterior photon orbit (`r > r_ph ≥ r_+`, where
   `orbitDenomPoly M a σ r > 0`; stability additionally requires `r ≥ r_ISCO`).
   In particular, at the extremal prograde ISCO (`a = M`, `r = M`),
-  `circularEnergy M M 1 M` takes the junk value `0 / 0 = 0`; the physical
-  energy `1 / √3` is established via the right-hand limit `r → M⁺`
-  (`extremal_prograde_energy_tendsto`).
+  `circularEnergy M M 1 M` takes the junk value `0 / 0 = 0`; the value
+  `1 / √3` is established here as the right-hand limit `r → M⁺` along the
+  extremal (`a = M`) circular-orbit family (`extremal_prograde_energy_tendsto`),
+  as opposed to the subextremal spin limit `a → M⁻` along `r_ISCO(a)`.
 -/
 
 namespace KerrGeodesicISCOCore
@@ -222,9 +223,10 @@ theorem extremal_energy_extension_continuous : ContinuousAt extremalEnergyExtens
 theorem extremal_energy_extension_one : extremalEnergyExtension 1 = 1 / Real.sqrt 3 := by
   norm_num [extremalEnergyExtension]
 
-/-- Right-hand limit of the extremal prograde specific energy as `r → M⁺`.
-At `r = M` itself, `circularEnergy M M 1 M` evaluates to `0 / 0 = 0` in Lean,
-so the physical extremal prograde ISCO energy `1 / √3` is the `r → M⁺` limit. -/
+/-- Right-hand limit of the extremal (`a = M`) prograde circular-orbit specific energy as `r → M⁺`.
+At `r = M` itself, `circularEnergy M M 1 M` evaluates to `0 / 0 = 0` in Lean; this theorem
+establishes `1 / √3` as the `r → M⁺` limit along the extremal circular-orbit family (rather
+than the subextremal `a → M⁻` limit along `r_ISCO(a)`). -/
 theorem extremal_prograde_energy_tendsto {M : ℝ} (hM : 0 < M) :
     Filter.Tendsto (circularEnergy M M 1) (nhdsWithin M (Set.Ioi M))
       (nhds (1 / Real.sqrt 3)) := by
@@ -348,9 +350,9 @@ witnessed by `photon_prograde_exists`, which produces a root in `[M, 3M]`. -/
 theorem photon_ordering {M a p q : ℝ} (hM : 0 < M) (ha : 0 ≤ a) (haM : a ≤ M)
     (hp : M ≤ p) (hpro : orbitDenomPoly M a 1 p = 0)
     (hq : 0 < q) (hret : orbitDenomPoly M a (-1) q = 0) :
-    M ≤ p ∧ p ≤ 3 * M ∧ 3 * M ≤ q ∧ q ≤ 4 * M := by
+    p ≤ 3 * M ∧ 3 * M ≤ q ∧ q ≤ 4 * M := by
   unfold orbitDenomPoly at hpro hret
-  refine ⟨hp, ?_, ?_, ?_⟩
+  refine ⟨?_, ?_, ?_⟩
   · by_contra! h
     nlinarith only [hpro, mul_pos (hM.trans_le hp) (sub_pos.mpr h),
       mul_nonneg ha (Real.sqrt_nonneg (M * p))]

@@ -104,6 +104,13 @@ theorem horizonArea_extremal (ha : |a| = M) : horizonArea M a = 8 * Real.pi * M 
   simp only [horizonArea, rPlus, extremal_discriminant ha, Real.sqrt_zero, add_zero]
   ring
 
+/-- Bekenstein–Hawking entropy at either extremal spin (`S = 2 * π * M ^ 2`). -/
+theorem bekensteinHawkingEntropy_extremal (ha : |a| = M) :
+    bekensteinHawkingEntropy M a = 2 * Real.pi * M ^ 2 := by
+  unfold bekensteinHawkingEntropy
+  rw [horizonArea_extremal ha]
+  ring
+
 private theorem discriminant_pos (ha : |a| < M) : 0 < M ^ 2 - a ^ 2 := by
   obtain ⟨hl, hr⟩ := abs_lt.mp ha
   nlinarith only [mul_pos (sub_pos.mpr hr) (show 0 < M + a by linarith)]
@@ -379,11 +386,15 @@ theorem extremal_merger_efficiency_le_half (h1 : 0 < M1) (h2 : 0 < M2)
   unfold radiatedEfficiency
   linarith
 
-/-- Equal extremal initial holes and a Schwarzschild remnant saturate both inequalities. -/
+/-- Equal-mass extremal progenitors with antiparallel spins `(+M, -M)` (zero net angular
+momentum) merging into a `J = 0` Schwarzschild remnant saturate both the area bound and
+the `1 / 2` radiative-efficiency ceiling. -/
 theorem extremal_merger_efficiency_attained (hM : 0 < M) :
-    horizonArea M M + horizonArea M M = horizonArea M 0 ∧ radiatedEfficiency M M M = 1 / 2 := by
+    horizonArea M M + horizonArea M (-M) = horizonArea M 0 ∧ radiatedEfficiency M M M = 1 / 2 := by
   constructor
-  · rw [horizonArea_extremal (abs_of_pos hM), horizonArea_schwarzschild hM.le]
+  · rw [horizonArea_extremal (abs_of_pos hM),
+      horizonArea_extremal (by rw [abs_neg, abs_of_pos hM]),
+      horizonArea_schwarzschild hM.le]
     ring
   · unfold radiatedEfficiency
     field_simp

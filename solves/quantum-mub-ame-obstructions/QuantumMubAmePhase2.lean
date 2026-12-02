@@ -1369,10 +1369,94 @@ theorem no_ame_qubits_4_8_10 :
 def toFourQubitState (ψ : Word 4 2 → ℂ) : FourQubits.State :=
   fun b0 b1 b2 b3 => ψ ![b0, b1, b2, b3]
 
-/-- Bridge 2: Any 4-qubit `IsAME` state satisfies `FourQubits.IsAbsolutelyMaximal`. -/
+private def indexToWord (i : FourQubits.Index) : Word 4 2 :=
+  ![Fin.ofNat 2 i.val, Fin.ofNat 2 (i.val / 2), Fin.ofNat 2 (i.val / 4), Fin.ofNat 2 (i.val / 8)]
+
+private def wordToIndex (w : Word 4 2) : FourQubits.Index :=
+  Fin.ofNat 16 ((w 0).val + 2 * (w 1).val + 4 * (w 2).val + 8 * (w 3).val)
+
+private theorem amplitudes_toFourQubitState (ψ : Word 4 2 → ℂ) (i : FourQubits.Index) :
+    FourQubits.amplitudes (toFourQubitState ψ) i = ψ (indexToWord i) := rfl
+
+private def indexWordEquiv : FourQubits.Index ≃ Word 4 2 :=
+  ⟨indexToWord, wordToIndex, by decide +kernel, by decide +kernel⟩
+
+private theorem fourQubits_cut_density_eq {ψ : Word 4 2 → ℂ} (h : IsAME ψ)
+    (C : FourQubits.Cut) (hcols : 0 < C.cols) (s : List (Fin 4))
+    (hn : s.Nodup) (hl : s.length = 2)
+    (hagree : ∀ (i r : Fin C.rows) (k : Fin C.cols),
+      agrees s (indexToWord (C.index (i, ⟨0, hcols⟩))) (indexToWord (C.index (r, k))) =
+        decide (i = r))
+    (hsubst : ∀ (i j : Fin C.rows) (k : Fin C.cols),
+      (fun p => if p ∈ s then indexToWord (C.index (j, ⟨0, hcols⟩)) p
+        else indexToWord (C.index (i, k)) p) = indexToWord (C.index (j, k))) :
+    FourQubits.density (FourQubits.flatten C (FourQubits.amplitudes (toFourQubitState ψ))) =
+      (1 / 4 : ℂ) • 1 := by
+  ext i j
+  let k0 : Fin C.cols := ⟨0, hcols⟩
+  let a := indexToWord (C.index (i, k0))
+  let b := indexToWord (C.index (j, k0))
+  have hred := reduced_eq_of_isAME h hn (by omega) a b
+  have hred_sum : reduced ψ s a b =
+      FourQubits.density (FourQubits.flatten C (FourQubits.amplitudes (toFourQubitState ψ))) i j := by
+    unfold reduced
+    rw [← (C.index.trans indexWordEquiv).sum_comp]
+    simp only [Equiv.trans_apply, Fintype.sum_prod_type]
+    change ∑ r : Fin C.rows, ∑ k : Fin C.cols,
+        (if agrees s a (indexToWord (C.index (r, k))) then
+          ψ (indexToWord (C.index (r, k))) *
+            conj (ψ (fun p => if p ∈ s then b p else indexToWord (C.index (r, k)) p))
+        else 0) = _
+    have hinner : ∀ r : Fin C.rows,
+        (∑ k : Fin C.cols,
+          if agrees s a (indexToWord (C.index (r, k))) then
+            ψ (indexToWord (C.index (r, k))) *
+              conj (ψ (fun p => if p ∈ s then b p else indexToWord (C.index (r, k)) p))
+          else 0) =
+        if i = r then
+          ∑ k : Fin C.cols,
+            ψ (indexToWord (C.index (i, k))) * conj (ψ (indexToWord (C.index (j, k))))
+        else 0 := by
+      intro r
+      by_cases hir : i = r
+      · subst hir
+        simp only [ite_true]
+        apply Finset.sum_congr rfl
+        intro k _
+        rw [show agrees s a (indexToWord (C.index (i, k))) = true by simpa [a, k0] using hagree i i k]
+        simp only [ite_true, b, k0, hsubst i j k]
+      · simp only [hir, ite_false]
+        apply Finset.sum_eq_zero
+        intro k _
+        rw [show agrees s a (indexToWord (C.index (r, k))) = false by
+          simpa [a, k0, hir] using hagree i r k]
+        simp
+    simp_rw [hinner]
+    simp only [Finset.sum_ite_eq, Finset.mem_univ, ite_true]
+    simp [FourQubits.density, FourQubits.flatten, Matrix.mul_apply, Matrix.conjTranspose_apply,
+      amplitudes_toFourQubitState]
+  rw [← hred_sum, hred, hl]
+  have hab : agrees s a b = decide (i = j) := by simpa [a, b, k0] using hagree i j k0
+  rw [hab]
+  by_cases hij : i = j
+  · subst hij
+    simp
+    norm_num
+  · simp [hij]
+
+/-- Bridge 2: Any 4-qubit `IsAME` state satisfies `FourQubits.IsAbsolutelyMaximal`,
+proved directly from normalization and the three `2|2` balanced-cut marginals. -/
 theorem isAME_imp_fourQubits {ψ : Word 4 2 → ℂ} (h : IsAME ψ) :
-    FourQubits.IsAbsolutelyMaximal (toFourQubitState ψ) :=
-  (no_ame_qubits_4_8_10.1 ψ h).elim
+    FourQubits.IsAbsolutelyMaximal (toFourQubitState ψ) := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · simpa [amplitudes_toFourQubitState, indexWordEquiv] using
+      (indexWordEquiv.sum_comp (fun x => Complex.normSq (ψ x))).trans h.1
+  · exact fourQubits_cut_density_eq h FourQubits.cut3 (by decide) [0, 1]
+      (by decide) rfl (by decide +kernel) (by decide +kernel)
+  · exact fourQubits_cut_density_eq h FourQubits.cut5 (by decide) [0, 2]
+      (by decide) rfl (by decide +kernel) (by decide +kernel)
+  · exact fourQubits_cut_density_eq h FourQubits.cut9 (by decide) [0, 3]
+      (by decide) rfl (by decide +kernel) (by decide +kernel)
 
 /-- Equivalence between `Scott.Sites t = Fin t ⊕ Fin (t + 4)` and `Fin (2 * t + 4)`. -/
 def sitesEquiv (t : ℕ) : Scott.Sites t ≃ Fin (2 * t + 4) :=
