@@ -1,6 +1,4 @@
-import Mathlib.Analysis.Matrix.Spectrum
-import Mathlib.LinearAlgebra.Trace
-import Mathlib.Tactic
+import AlanLewEngine
 
 /-!
 # Alan Lew Conjecture 1.5 at (m, k) = (26, 5)
@@ -39,47 +37,16 @@ open scoped BigOperators RealInnerProductSpace
 
 /-! ## 1. Sharp edge recurrence, global variance and rank-one subtraction -/
 
-def wedgeOk (n h u : ℕ) : Bool :=
-  decide (2 * u * u + 7 * n * u ≤ 2 * n * h * u + 2 * n * n * (n - 1))
-
-def findWedgeCap (n h : ℕ) : ℕ → ℕ
-  | 0 => 0
-  | cap + 1 => if wedgeOk n h (cap + 1) then cap + 1 else findWedgeCap n h cap
-
-def crossCliqueCap (h h2 : ℕ) : ℕ :=
-  if h2 == h && h ≥ 3 then max h 6 else h2 * min 2 (h - 1)
-
-def nextRow (rowsU : List (List ℕ)) (n : ℕ) : List ℕ :=
-  let getU (m j : ℕ) : ℕ := (rowsU.getD m []).getD j 0
-  List.range (n + 1) |>.map fun h =>
-    if h == 0 then 0
-    else
-      let t := n - h
-      let cliqueEdges := h * (h - 1) / 2
-      let cap :=
-        if t == 0 then cliqueEdges
-        else
-          let maxH2 := min t h
-          let best := (List.range maxH2).foldl (fun acc idx =>
-            let h2 := idx + 1
-            let rem := t - h2
-            let val := crossCliqueCap h h2 + rem * min 2 (h - 1) + getU t h2
-            max acc val) 0
-          cliqueEdges + best
-      findWedgeCap n h cap
-
-def buildTableU : ℕ → List (List ℕ)
-  | 0 => [[0]]
-  | n + 1 =>
-    let prev := buildTableU n
-    prev ++ [nextRow prev (n + 1)]
+abbrev wedgeOk := AlanLewEngine.wedgeOk
+abbrev findWedgeCap := AlanLewEngine.findWedgeCap
+abbrev crossCliqueCap := AlanLewEngine.crossCliqueCap
+abbrev nextRow := AlanLewEngine.nextRow
+abbrev buildTableU := AlanLewEngine.buildTableU
 
 def tableU26 : List (List ℕ) := buildTableU 26
 
-def U_sharp (n h : ℕ) : ℕ := (tableU26.getD n []).getD h 0
-
-def W_sharp (n h : ℕ) : ℕ :=
-  (List.range (min n h + 1)).foldl (fun acc j => max acc (U_sharp n j)) 0
+abbrev U_sharp := AlanLewEngine.U_sharp tableU26
+abbrev W_sharp := AlanLewEngine.W_sharp tableU26
 
 set_option maxRecDepth 100000 in
 theorem U_sharp_26_values :
@@ -109,19 +76,7 @@ theorem global_variance_26_5 (e : ℕ) (he : e ≤ 118) :
 theorem global_variance_cutoff_m26 (e : ℕ) :
     2 * 5 * (26 - 5) * e ≤ 26 * 31 ^ 2 ↔ e ≤ 118 := by omega
 
-def testRankOne (n k h u : ℕ) : Bool :=
-  let D := n - k + k * (k - 1) / 2
-  let m := max k (n - k)
-  (List.range 20).any fun idx =>
-    let j := idx + 1
-    let lhs_d := 10 * n * D
-    let sub_d := j * h * m
-    if sub_d > lhs_d then false
-    else
-      let d := lhs_d - sub_d
-      let pos := 200 * n * u + j * j * h * h * (n - 1)
-      let neg := 20 * j * n * h * (h - 1)
-      decide (k * (n - k) * (pos - neg) ≤ d * d)
+abbrev testRankOne := AlanLewEngine.testRankOne
 
 /-- Exhaustive tenth-step rank-one test at the recurrence cap. -/
 theorem phase2_closes_h_ge_20 :
@@ -261,86 +216,15 @@ theorem two_pos_neg_cliques_spectral_m26 (d : I26 → ℝ) (P1 P2 L : ℝ)
   · exact mul_nonneg (by linarith) (by linarith)
 
 abbrev V26 := EuclideanSpace ℝ I26
-private noncomputable def rawSignedVec (C : Finset I26) (s : I26 → ℝ) : V26 :=
-  ∑ i ∈ C, s i • EuclideanSpace.basisFun I26 ℝ i
-private noncomputable def unitSignedVec (C : Finset I26) (s : I26 → ℝ) : V26 :=
-  ‖rawSignedVec C s‖⁻¹ • rawSignedVec C s
+
+open AlanLewEngine (unitSignedVec unitSignedVec_norm unitSignedVec_orthogonal unitSignedVec_ray)
 
 /-- Signed clique block in arbitrary facet-orientation gauge `s : I26 → {±1}`:
     `A i j = σ * s i * s j` for distinct `i, j ∈ C` and `0` on the diagonal.
     A star `C` and coface `D` may overlap in two facets when their blocks use
     independent orientations. -/
-def SignedCliqueBlock (A : Matrix I26 I26 ℝ) (C : Finset I26) (σ : ℝ) (s : I26 → ℝ) : Prop :=
-  (∀ i ∈ C, s i ^ 2 = 1) ∧ ∀ i ∈ C, ∀ j ∈ C, A i j = if i = j then 0 else σ * s i * s j
-
-private theorem rawSignedVec_sq (C : Finset I26) (s : I26 → ℝ) (hs : ∀ i ∈ C, s i ^ 2 = 1) :
-    ‖rawSignedVec C s‖ ^ 2 = C.card := by
-  rw [← real_inner_self_eq_norm_sq]
-  simp only [rawSignedVec, sum_inner, inner_sum, real_inner_smul_left, real_inner_smul_right,
-    OrthonormalBasis.inner_eq_ite]
-  calc
-    ∑ i ∈ C, ∑ j ∈ C, s i * (s j * if j = i then (1 : ℝ) else 0)
-        = ∑ i ∈ C, s i ^ 2 := by
-          apply Finset.sum_congr rfl
-          intro i hi
-          rw [Finset.sum_eq_single i]
-          · simp [pow_two]
-          · intro j _ hji; simp [hji]
-          · intro hi'; exact absurd hi hi'
-    _ = ∑ _i ∈ C, (1 : ℝ) := Finset.sum_congr rfl (fun i hi => hs i hi)
-    _ = C.card := by simp
-
-private theorem unitSignedVec_norm {C : Finset I26} {s : I26 → ℝ}
-    (h : 0 < C.card) (hs : ∀ i ∈ C, s i ^ 2 = 1) : ‖unitSignedVec C s‖ = 1 := by
-  have h' : 0 < (C.card : ℝ) := by exact_mod_cast h
-  have hn : ‖rawSignedVec C s‖ ≠ 0 := by nlinarith [rawSignedVec_sq C s hs]
-  simp [unitSignedVec, norm_smul, hn]
-
-private theorem unitSignedVec_orthogonal {C D : Finset I26} {s t : I26 → ℝ} (h : Disjoint C D) :
-    ⟪unitSignedVec C s, unitSignedVec D t⟫ = 0 := by
-  suffices hh : ⟪rawSignedVec C s, rawSignedVec D t⟫ = 0 by
-    simp [unitSignedVec, real_inner_smul_left, real_inner_smul_right, hh]
-  simp only [rawSignedVec, sum_inner, inner_sum, real_inner_smul_left, real_inner_smul_right,
-    OrthonormalBasis.inner_eq_ite]
-  exact Finset.sum_eq_zero (fun i hi => Finset.sum_eq_zero (fun j hj => by
-    have hne : j ≠ i := fun heq => Finset.disjoint_left.mp h hj (heq ▸ hi)
-    simp [hne]))
-
-private theorem unitSignedVec_ray {A : Matrix I26 I26 ℝ} {C : Finset I26} {σ : ℝ} {s : I26 → ℝ}
-    (h : 0 < C.card) (block : SignedCliqueBlock A C σ s) :
-    ⟪unitSignedVec C s, A.toEuclideanLin (unitSignedVec C s)⟫ = (C.card - 1 : ℝ) * σ := by
-  have entry (i j : I26) :
-      ⟪EuclideanSpace.basisFun I26 ℝ i, A.toEuclideanLin (EuclideanSpace.basisFun I26 ℝ j)⟫ = A i j := by
-    rw [EuclideanSpace.basisFun_inner, EuclideanSpace.basisFun_apply, Matrix.toLpLin_apply]
-    change (A.mulVec (Pi.single j 1)) i = A i j
-    rw [Matrix.mulVec_single_one, Matrix.col_apply]
-  have sumRow (i : I26) (hi : i ∈ C) : ∑ j ∈ C, s i * (s j * A i j) = (C.card - 1 : ℝ) * σ := by
-    calc
-      _ = ∑ j ∈ C, (σ - if i = j then σ else 0) := by
-        apply Finset.sum_congr rfl; intro j hj
-        rw [block.2 i hi j hj]
-        split
-        · simp
-        · have hsi : s i ^ 2 = 1 := block.1 i hi
-          have hsj : s j ^ 2 = 1 := block.1 j hj
-          have hid : s i * (s j * (σ * s i * s j)) = σ * (s i ^ 2) * (s j ^ 2) := by ring
-          rw [hid, hsi, hsj]
-          ring
-      _ = _ := by simp [sum_sub_distrib, hi]; ring
-  have rawVal : ⟪rawSignedVec C s, A.toEuclideanLin (rawSignedVec C s)⟫ = C.card * ((C.card - 1 : ℝ) * σ) := by
-    simp only [rawSignedVec, map_sum, map_smul, sum_inner, inner_sum, real_inner_smul_left,
-      real_inner_smul_right, entry]
-    rw [Finset.sum_comm]
-    have hswap : ∑ x ∈ C, ∑ x_1 ∈ C, s x_1 * (s x * A x x_1) =
-        ∑ x ∈ C, ∑ x_1 ∈ C, s x * (s x_1 * A x x_1) :=
-      Finset.sum_congr rfl (fun x _ => Finset.sum_congr rfl (fun x_1 _ => by ring))
-    rw [hswap, Finset.sum_congr rfl sumRow]
-    simp
-  have hc : 0 < (C.card : ℝ) := by exact_mod_cast h
-  have hn : ‖rawSignedVec C s‖ ≠ 0 := by nlinarith [rawSignedVec_sq C s block.1]
-  simp only [unitSignedVec, map_smul, real_inner_smul_left, real_inner_smul_right, rawVal]
-  field_simp
-  rw [rawSignedVec_sq C s block.1]
+abbrev SignedCliqueBlock (A : Matrix I26 I26 ℝ) (C : Finset I26) (σ : ℝ) (s : I26 → ℝ) : Prop :=
+  AlanLewEngine.SignedCliqueBlock A C σ s
 
 private theorem rayleigh_bounds_from_operator {V : Type*} [NormedAddCommGroup V]
     [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] {A : V →ₗ[ℝ] V} (hA : A.IsSymmetric)
@@ -1797,14 +1681,8 @@ theorem exterior_cut_caps_m26 :
 
 /-! ### Uniform Row-Partition Engine with Line-Graph Row Options -/
 
-def partitionsFuel : ℕ → ℕ → ℕ → List (List ℕ)
-  | _, 0, _ => [[]]
-  | 0, _ + 1, _ => []
-  | fuel + 1, n + 1, k =>
-      (List.range (min (n + 1) k)).flatMap fun i =>
-        (partitionsFuel fuel (n - i) (i + 1)).map (fun xs => (i + 1) :: xs)
-
-def partitions (n k : ℕ) : List (List ℕ) := partitionsFuel n n k
+abbrev partitionsFuel := AlanLewEngine.partitionsFuel
+abbrev partitions := AlanLewEngine.partitions
 
 /-- Uniform line-graph row options `(internal, loss, triangles, maxHits)` for a row of size `s`
     under star size `h` and exterior clique cap `j`:
@@ -2366,23 +2244,10 @@ private theorem cube_lower_bound_bot_gen {n : ℕ} (f : Fin n → ℝ) (M : ℝ)
   simpa only [Finset.sum_sub_distrib, Finset.sum_add_distrib, ← Finset.mul_sum,
     Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] using h
 
-private theorem matrix_moment {A : Matrix I26 I26 ℝ} (hA : A.IsHermitian) (k : ℕ) :
-    (A ^ k).trace = ∑ i : I26, (hA.eigenvalues₀ (Fin.cast (Fintype.card_fin 26).symm i)) ^ k := by
-  let e : Fin (Fintype.card I26) ≃ I26 := Fintype.equivOfCardEq (Fintype.card_fin _)
-  calc
-    _ = ∑ i, (hA.eigenvalues i) ^ k := by
-      conv_lhs => rw [hA.spectral_theorem, ← map_pow]
-      rw [Unitary.conjStarAlgAut_apply, Matrix.trace_mul_cycle]
-      simp [Matrix.diagonal_pow, Matrix.trace_diagonal]
-    _ = ∑ i, (hA.eigenvalues₀ i) ^ k := e.symm.sum_comp (fun i => (hA.eigenvalues₀ i) ^ k)
-    _ = _ := ((finCongr (Fintype.card_fin 26).symm).sum_comp
-      (fun i => (hA.eigenvalues₀ i) ^ k)).symm
-
 private theorem split_matrix_moment {A : Matrix I26 I26 ℝ} (hA : A.IsHermitian) (k : ℕ) :
     let f (i : I26) := hA.eigenvalues₀ (Fin.cast (Fintype.card_fin 26).symm i)
     (A ^ k).trace = (∑ i : Fin 5, (f (i.castAdd 21)) ^ k) + ∑ i : Fin 21, (f (i.natAdd 5)) ^ k :=
-  (matrix_moment hA k).trans (Fin.sum_univ_add (fun i : Fin (5 + 21) =>
-    (hA.eigenvalues₀ (Fin.cast (Fintype.card_fin 26).symm i)) ^ k))
+  AlanLewEngine.split_matrix_moment (k := 5) (l := 21) hA k
 
 /-- With stars of size at most five, 135 edges support at most 131 positive triangles. -/
 theorem h345_positive_triangle_cap_m26 (e r₂ r₃ r₄ r₅ : ℕ)
@@ -2602,20 +2467,9 @@ theorem matrix_top_five_eq_m26 {A : Matrix I26 I26 ℝ} (hA : A.IsHermitian) :
 theorem global_variance_matrix_m26 {A : Matrix I26 I26 ℝ} (hA : A.IsHermitian)
     (e : ℕ) (he : e ≤ 118) (tr₁ : A.trace = 0) (tr₂ : (A ^ 2).trace = 2 * e) :
     (∑ i : Fin 5, hA.eigenvalues₀ (Fin.cast (Fintype.card_fin 26).symm (i.castAdd 21))) ≤ 31 := by
-  let f (i : I26) := hA.eigenvalues₀ (Fin.cast (Fintype.card_fin 26).symm i)
-  let top (i : Fin 5) := f (i.castAdd 21)
-  let bot (i : Fin 21) := f (i.natAdd 5)
-  have h₁ : (∑ i, top i) + (∑ i, bot i) = 0 := by
-    simpa [top, bot, f] using (split_matrix_moment hA 1).symm.trans (by simpa using tr₁)
-  have h₂ : (∑ i, top i ^ 2) + (∑ i, bot i ^ 2) = 2 * e :=
-    (split_matrix_moment hA 2).symm.trans tr₂
-  have qa := expand2 top (31 / 5)
-  have qb := expand2 bot (-(31 / 21))
-  have ha : 0 ≤ ∑ i, (top i - (31 / 5)) ^ 2 := sum_nonneg fun _ _ => sq_nonneg _
-  have hb : 0 ≤ ∑ i, (bot i - (-(31 / 21))) ^ 2 := sum_nonneg fun _ _ => sq_nonneg _
+  apply AlanLewEngine.global_variance_matrix (k := 5) (l := 21) hA (by decide) (by norm_num) tr₁ tr₂.le
   have he' : (e : ℝ) ≤ 118 := by exact_mod_cast he
-  change (∑ i, top i) ≤ 31
-  norm_num at qa qb hb
+  norm_num
   linarith
 
 end AlanLewM26K5

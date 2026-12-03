@@ -17,3 +17,7 @@ Each bundle builds directly on published conjectures, frameworks, and benchmark 
 | [`erdos-128-witness/`](./erdos-128-witness/) | Building on Erdős–Faudree–Pach–Spencer (1988), Razborov (2022), and Balogh–Clemen–Lidický (2021) on Erdős Problem #128: witness arithmetic for the universal sparse-half bound $487/20000 = 0.024350$, dense-branch bound $76/3125 = 0.024320$, pentagon/$A_3$ witnesses, and a conditional two-pentagon mixture bound. | [`Challenge.lean`](./erdos-128-witness/Challenge.lean) | Certifies exact rational arithmetic for the pentagon and Andrásfai $A_3$ $1/50$ sparse-half witnesses, the mixture bound given a crossing cost of at most $1/25$, and the threshold/margin inequalities supporting the universal $487/20000$ envelope. | [Verification receipt](./DUAL_KERNEL_RECEIPT.md) |
 
 See [`DUAL_KERNEL_RECEIPT.md`](./DUAL_KERNEL_RECEIPT.md) for pinned verifier commits, file SHA-256 digests, verbatim dual-kernel logs, and reproduction instructions.
+
+## Open challenge
+
+The rank-five Alan Lew challenge states the up-Laplacian bound through 27 facets. Its equivalence note identifies which reductions still need Lean proofs before dual-kernel verification. [Statement](./alan-lew-n5-27/Challenge.lean) · [Equivalence](./alan-lew-n5-27/EQUIVALENCE.md)
