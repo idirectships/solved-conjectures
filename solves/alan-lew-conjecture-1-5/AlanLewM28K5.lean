@@ -11,7 +11,10 @@ for the five largest eigenvalues is 33. The trace is zero and each adjacent
 facet pair contributes two to the trace of the square. This already gives the
 bound through 132 edges. Above that threshold the trace of the cube distinguishes
 positive ridge triangles from negative coface triangles. We compare it to the
-cubic moment forced by a leading sum greater than 33.
+cubic moment forced by a leading sum greater than 33. The mixed fourth moment
+of the adjacency controls families with at most six facets per ridge. Removing
+a large carrier leaves at most two crossing edges per exterior facet, and
+interlacing controls the spectrum when a coface contains at least ten facets.
 -/
 
 namespace AlanLewM28K5
@@ -714,7 +717,7 @@ private def withinEnergy (e : ℕ) (pos neg : ℚ) : Bool := decide (2 * (e : �
 /-- Test both signs of the exterior block. When its size exceeds every coface,
 only a positive exterior block is possible. The central block may itself be a
 coface if its size equals the largest clique size. -/
-private def signBudget (h q j e : ℕ) : Bool :=
+def signBudget (h q j e : ℕ) : Bool :=
   let p := positiveCost h
   let b := (1089 : ℚ) / 23
   let n := if q ≥ 3 then negativeCost q else b
@@ -821,6 +824,7 @@ private def checkExterior (h j q : ℕ) : Bool :=
       (28 - h) j q (23 - h) 19 a
 
 set_option maxRecDepth 100000 in
+set_option maxHeartbeats 16000000 in
 theorem exterior_cuts_m28 :
     [7, 8, 9, 10, 11].all (fun h => (List.range (h + 1)).all fun j =>
       (List.range (j + 1)).all fun q => checkExterior h j q) = true ∧
@@ -834,7 +838,7 @@ private def checkStage (h : ℕ) (stage : Stage) : Bool :=
 
 /-- At size seven the row for a seven-coface is taken after complementing
 the facets. It applies only when that coface actually exists. -/
-private def middleRowCeiling (h q j : ℕ) : ℕ :=
+def middleRowCeiling (h q j : ℕ) : ℕ :=
   (stages h).foldl (fun bound (qMax,lo,hi,cap) =>
     if q ≤ qMax ∧ lo ≤ j ∧ j ≤ hi ∧ (h ≠ 7 ∨ qMax ≠ 7 ∨ q = 7)
     then min bound cap else bound) (U_sharp tableU28 28 h)
@@ -2870,28 +2874,31 @@ theorem five_ridge_family_m28 {n r : ℕ} (F : Finset (KSub n (r+1))) (hm : F.ca
        _ ≤ 33 + 5*((r : ℝ)+1) := add_le_add_left bound _
        _ = _ := by rw [hm]; push_cast; ring
 
-/-- A supporting parabola controls the squared eigenvalues in each spectral
-block. The centers for squared eigenvalues are (33/5)² in the leading
-block and 15/2 in the trailing block. -/
-theorem quartic_matrix_m28 {A : Matrix I28 I28 ℝ} (hA : A.IsHermitian)
-    (traceBound : (A ^ 4).trace ≤ 4536 + 15 * (A ^ 2).trace) : topFive hA ≤ 33 := by
-  let f (i : I28) := hA.eigenvalues₀ (Fin.cast (Fintype.card_fin 28).symm i)
-  let x (i : Fin 5) := f (i.castAdd 23)
-  let y (j : Fin 23) := f (j.natAdd 5)
-  have tangent {m : ℕ} (v : Fin m → ℝ) (c : ℝ) :
-      2*c*(∑ i, v i) - m*c^2 ≤ ∑ i, v i^2 := by
-    have h := sum_nonneg (s := univ) (fun i => fun _ => sq_nonneg (v i - c))
-    rw [sum_deviations] at h
-    linarith only [h]
-  have fourth : (∑ i, x i^4) + ∑ j, y j^4 ≤
-      4536 + 15*((∑ i, x i^2) + ∑ j, y j^2) := by
-    simpa only [split_matrix_moment (k := 5) (l := 23) hA] using traceBound
-  have mean := tangent x (33/5)
-  have upper := tangent (fun i => x i^2) (1089/25)
-  have lower := tangent (fun j => y j^2) (15/2)
-  norm_num only [Nat.cast_ofNat, ← pow_mul, Nat.reduceMul] at mean upper lower
+/-- Centering the signed two-step walk count by two makes the trace of its
+square large whenever the leading five eigenvalues have sum greater than 33. -/
+theorem mixed_quartic_matrix_m28 {A : Matrix I28 I28 ℝ} (hA : A.IsHermitian)
+    (bound : (A^4).trace + 4*(A^3).trace + 4*(A^2).trace ≤ 16000) : topFive hA ≤ 33 := by
+  let d := orderedSpectrum hA
+  let x (i : Fin 5) := d (i.castAdd 23)
+  let y (j : Fin 23) := d (j.natAdd 5)
+  let g (z : ℝ) := z^2 + 2*z
+  have moments :
+      (∑ i, (g (x i))^2) + (∑ j, (g (y j))^2) ≤ 16000 := by
+    have expand (z : ℝ) : (g z)^2 = z^4 + 4*z^3 + 4*z^2 := by dsimp [g]; ring
+    simp only [expand, sum_add_distrib, ← mul_sum]
+    rw [split_matrix_moment (k:=5) (l:=23) hA 2, split_matrix_moment (k:=5) (l:=23) hA 3,
+      split_matrix_moment (k:=5) (l:=23) hA 4] at bound
+    change (∑ i, x i^4) + (∑ j, y j^4) + 4*((∑ i, x i^3) + (∑ j, y j^3)) +
+      4*((∑ i, x i^2) + (∑ j, y j^2)) ≤ 16000 at bound
+    linarith only [bound]
+  have tail := sum_nonneg (s:=univ) (fun (j : Fin 23) _ => sq_nonneg (g (y j)))
+  have lead := sum_nonneg (s:=univ) (fun (i : Fin 5) _ => sq_nonneg (x i - 33/5))
+  have shifted := sum_nonneg (s:=univ) (fun (i : Fin 5) _ => sq_nonneg (g (x i) - 56))
+  rw [sum_deviations] at lead shifted
+  simp only [g, sum_add_distrib, ← mul_sum] at shifted
   change (∑ i, x i) ≤ 33
-  linarith only [mean, upper, lower, fourth]
+  norm_num only [Nat.cast_ofNat] at lead shifted
+  linarith only [lead, shifted, tail, moments]
 
 private def coface_rows {n r : ℕ} (F : Finset (KSub n (r+1))) (ι : I28 ≃ F) (i j : I28) :=
   spare F (fun w => w.val ⊆ (ι i).val.val ∪ (ι j).val.val) (ι i).val (ι j).val
@@ -2951,23 +2958,25 @@ private theorem signed_row_bound {n r : ℕ} (F : Finset (KSub n (r+1))) (ι : I
   rw [sum_add_distrib,← mul_sum,equiv_indicator F ι S sub] at row
   exact row.trans (by exact_mod_cast Nat.mul_le_mul_left 2 limit)
 
-private theorem quartic_scalar {L s b : ℝ} (hb : 1 ≤ b) (pair : L+s ≤ 2*b)
-    (opp : L-s ≤ 2*b) (lo : |s| ≤ L) : L+s^2 ≤ b*(b+1) := by
-  have hi : L+|s| ≤ 2*b := by cases le_total 0 s with
-    | inl h => simpa [abs_of_nonneg h] using pair
-    | inr h => simpa [abs_of_nonpos h,sub_eq_add_neg] using opp
-  have ub : |s| ≤ b := by linarith
-  have prod := mul_nonneg (sub_nonneg.mpr ub) (show 0 ≤ b+|s|-1 by linarith [abs_nonneg s])
-  nlinarith only [prod,hi,sq_abs s]
+private theorem mixed_adjacent_scalar {L s : ℝ} (b : ℕ) (cases : b = 4 ∨ b = 5)
+    (pos : L+s ≤ 2*(b : ℝ)) (neg : L-s ≤ 14) (small : |s| ≤ L) :
+    3*L + (s+2)^2 ≤ 48 + 16*((b : ℝ)-4) := by
+  have low : -7 ≤ s := by linarith [neg_le_abs s]
+  have up : s ≤ (b : ℝ) := by linarith [le_abs_self s]
+  rcases cases with rfl | rfl <;> norm_num only [Nat.cast_ofNat] at * <;> by_cases h : s ≤ -4
+  all_goals first
+    | nlinarith only [neg, mul_nonpos_of_nonpos_of_nonneg (show s ≤ 0 by linarith)
+        (show 0 ≤ s+7 by linarith)]
+    | nlinarith only [pos, mul_nonpos_of_nonneg_of_nonpos (show 0 ≤ s+5 by linarith)
+        (show s-4 ≤ 0 by linarith)]
+    | nlinarith only [pos, mul_nonpos_of_nonneg_of_nonpos (show 0 ≤ s+6 by linarith)
+        (show s-5 ≤ 0 by linarith)]
 
-/-- On an adjacent pair, positive and negative two-step contributions are
-    bounded by the other facets on its ridge and coface respectively. -/
-theorem adjacent_quartic_bound {n r : ℕ} (F : Finset (KSub n (r+1))) (ι : I28 ≃ F) (b : ℕ) (hb : 1 ≤ b)
-    (star : ∀ R : KSub n r, (F.filter (R.val ⊆ ·.val)).card ≤ b+2)
-    (coface : ∀ Q : KSub n (r+2), (F.filter (·.val ⊆ Q.val)).card ≤ b+2)
-    (i j : I28) (ij : (ι j).val ∈ neighbors F (ι i).val) :
-    ((neighbors (neighbors F (ι i).val) (ι j).val).card : ℝ) + (((facetAdjacency F ι)^2) i j)^2
-      ≤ (b : ℝ) * (b+1) := by
+theorem mixed_adjacent_cost {n r : ℕ} (F : Finset (KSub n (r+1))) (ι : I28 ≃ F)
+    (b : ℕ) (cases : b=4 ∨ b=5)
+    (coface : ∀ Q : KSub n (r+2), (F.filter (·.val ⊆ Q.val)).card ≤ 9)
+    (i j : I28) (ij : (ι j).val ∈ neighbors F (ι i).val) (limit : (ridge_rows F ι i j).card ≤ b) :
+    3*((neighbors (neighbors F (ι i).val) (ι j).val).card : ℝ) + (((facetAdjacency F ι)^2) i j + 2 * facetAdjacency F ι i j)^2 ≤ 48 + 16*((b : ℝ)-4) := by
   let A := facetAdjacency F ι
   let w (k : I28) := A i k * A k j * A j i
   let L := (neighbors (neighbors F (ι i).val) (ι j).val).card
@@ -2975,20 +2984,23 @@ theorem adjacent_quartic_bound {n r : ℕ} (F : Finset (KSub n (r+1))) (ι : I28
     simp only [w,A,triangle_abs,ij,↓reduceIte]
     exact equiv_indicator F ι _ ((filter_subset ..).trans (filter_subset ..))
   have pos := signed_row_bound F ι w (ridge_rows F ι i j) (sdiff_subset.trans (filter_subset ..))
-    (ridge_row_cap F ι b star i j ij) (fun k => by simpa only [ij,↓reduceIte] using ridge_triangle F ι i j k)
+    limit (fun k => by simpa only [ij,↓reduceIte] using ridge_triangle F ι i j k)
   have neg := signed_row_bound F ι (fun k => -w k) (coface_rows F ι i j) (sdiff_subset.trans (filter_subset ..))
-    (coface_row_cap F ι b coface i j ij) (coface_triangle F ι i j · ij)
+    (coface_row_cap F ι 7 coface i j ij) (coface_triangle F ι i j · ij)
   rw [absSum] at pos
   simp only [abs_neg,sum_neg_distrib,absSum,← sub_eq_add_neg] at neg
   have small := (Finset.abs_sum_le_sum_abs w univ).trans_eq absSum
-  have total := quartic_scalar (by exact_mod_cast hb) pos neg small
+  have total := mixed_adjacent_scalar b cases pos (by norm_num at neg; linarith only [neg]) small
   have sji : |A j i| = 1 := by
     rw [show A j i = A i j by simpa using (facetAdjacency_hermitian F ι).apply i j]
     simpa only [ij,↓reduceIte] using adj_abs F ι i j
   have square : (A j i)^2 = 1 := by rw [← sq_abs,sji]; norm_num
   have signed : (∑ k, w k) = (A^2) i j * A j i := by simp [w,pow_two,Matrix.mul_apply,sum_mul]
-  rw [signed,mul_pow,square,mul_one] at total
-  exact total
+  have same : A i j = A j i := by simpa using (facetAdjacency_hermitian F ι).apply j i
+  have cost : ((A^2) i j * A j i + 2)^2 = ((A^2) i j + 2 * A i j)^2 := by
+    rw [same]
+    nlinarith only [square, congrArg (fun z : ℝ => ((A^2) i j)^2*z) square]
+  simpa only [signed,cost] using total
 
 open Finset LewScissorsAndBookCovers LewLab11 LewLab13 Matrix
 
@@ -3047,10 +3059,10 @@ private theorem full_two_step_zero {n r : ℕ} {u v : KSub n (r+1)} (uv : kernel
 /-- A nonadjacent pair has at most four possible intermediate facets.
 Completing the family cancels the signed sum, so a selected signed sum has
 absolute value at most both the selected and the omitted counts. -/
-theorem far_quartic_cost {n r : ℕ} (F : Finset (KSub n (r+1))) (ι : I28 ≃ F)
+theorem mixed_far_cost {n r : ℕ} (F : Finset (KSub n (r+1))) (ι : I28 ≃ F)
     (i j : I28) (ij : i ≠ j) (far : (ι j).val ∉ neighbors F (ι i).val) :
-    ((neighbors (neighbors F (ι i).val) (ι j).val).card : ℝ) +
-      (((facetAdjacency F ι)^2) i j)^2 ≤ 6 := by
+    3*((neighbors (neighbors F (ι i).val) (ι j).val).card : ℝ) +
+      (((facetAdjacency F ι)^2) i j)^2 ≤ 12 := by
   classical
   let u := (ι i).val
   let v := (ι j).val
@@ -3092,21 +3104,22 @@ theorem far_quartic_cost {n r : ℕ} (F : Finset (KSub n (r+1))) (ι : I28 ≃ F
     simp only [signedEntry_eq]
     rw [ι.sum_comp (fun w : F => f w.val), sum_coe_sort]
   rw [entry]
-  change ((N F).card : ℝ) + (∑ w ∈ F, f w)^2 ≤ 6
+  change 3*((N F).card : ℝ) + (∑ w ∈ F, f w)^2 ≤ 12
   have card : (N F).card ≤ 4 := by omega
   have bound₁ := sq_le_sq' ((neg_le_neg short).trans (neg_abs_le _)) ((le_abs_self _).trans short)
   have bound₂ := sq_le_sq' ((neg_le_neg short2).trans (neg_abs_le _)) ((le_abs_self _).trans short2)
   generalize hz : (N F).card = k at *
   interval_cases k <;> push_cast at bound₁ bound₂ ⊢ <;> nlinarith only [bound₁,bound₂]
 
-/-- Sum the local square costs. A diagonal entry of the squared adjacency is
-a degree. Summing unsigned two-step counts over both endpoints gives the
-sum of the squares of the degrees, so these diagonal terms cancel. -/
-theorem quartic_cost_sum (A W : Matrix I28 I28 ℝ)
-    (aSym : A.IsHermitian) (wSym : ∀ i j, W i j = W j i) (wDiag : ∀ i, W i i = 0)
+/-- Bound the squared norm of the shifted two-step matrix by summing over
+ordered endpoint pairs. Cauchy–Schwarz bounds the squared degrees from below. -/
+private theorem mixed_quartic_sum (A W E : Matrix I28 I28 ℝ)
+    (aSym : A.IsHermitian) (wSym : ∀ i j, W i j = W j i)
+    (wDiag : ∀ i, W i i = 0) (aDiag : ∀ i, A i i = 0)
     (diagA : ∀ i, (A^2) i i = ∑ j, W i j) (diagW : ∀ i, (W^2) i i = ∑ j, W i j)
-    (off : ∀ i j, i ≠ j → (W^2) i j + ((A^2) i j)^2 ≤ 6 + 14 * W i j) :
-    (A^4).trace ≤ 4536 + 15*(A^2).trace := by
+    (nonneg : ∀ i j, 0 ≤ E i j) (budget : (∑ i, ∑ j, E i j) ≤ 98)
+    (off : ∀ i j, i ≠ j → 3*(W^2) i j + ((A^2) i j + 2*A i j)^2 ≤ 12 + 36*W i j + 16*E i j) :
+    (A^4).trace + 4*(A^3).trace + 4*(A^2).trace ≤ 16000 := by
   let d (i : I28) := ∑ j, W i j
   have allWalks : (∑ i, ∑ j, (W^2) i j) = ∑ i, (d i)^2 := by
     simp only [sq W, Matrix.mul_apply]
@@ -3119,36 +3132,48 @@ theorem quartic_cost_sum (A W : Matrix I28 I28 ℝ)
           rw [sum_comm]
           apply sum_congr rfl; intro k _
           rw [← sum_mul, show ∑ i, W i k = d k from sum_congr rfl (fun i _ => wSym i k), sq]
-  have p : (A^2).trace = ∑ i, d i := sum_congr rfl (fun i _ => diagA i)
-  have square : ∑ i, ∑ j, ((A^2) i j)^2 = (A^4).trace := by
-    have sym (i j) : (A^2) i j = (A^2) j i := by simpa using (aSym.pow 2).apply j i
-    rw [show A^4 = A^2 * A^2 by noncomm_ring]
+  let B := A^2 + 2 • A
+  have be (i j) : B i j = (A^2) i j + 2*A i j := by
+    change (A^2 + (2 : ℕ) • A) i j = _
+    rw [Matrix.add_apply, Matrix.smul_apply, nsmul_eq_mul, Nat.cast_ofNat]
+  have sym (i j) : B i j = B j i := by
+    simpa only [be] using
+      congrArg₂ (fun (x y : ℝ) => x + 2*y)
+        (show (A^2) i j = (A^2) j i by simpa using (aSym.pow 2).apply j i)
+        (show A i j = A j i by simpa using aSym.apply j i)
+  have square : ∑ i, ∑ j, (B i j)^2 = (B^2).trace := by
+    rw [sq B]
     apply sum_congr rfl; intro i _
-    change (∑ j, ((A^2) i j)^2) = ∑ j, (A^2) i j * (A^2) j i
-    exact sum_congr rfl (fun j _ => by rw [sq ((A^2) i j), sym i j])
-  have bill (i j : I28) : (W^2) i j + ((A^2) i j)^2 ≤
-      (if j = i then (d i)^2 + d i - 6 else 0) + 6 + 14 * W i j := by
+    change (∑ j, (B i j)^2) = ∑ j, B i j * B j i
+    exact sum_congr rfl (fun j _ => by rw [sq (B i j), sym i j])
+  have bill (i j : I28) : 3*(W^2) i j + (B i j)^2 ≤
+      (if j = i then (d i)^2 + 3*d i - 12 else 0) + 12 + 36*W i j + 16*E i j := by
     by_cases eq : j=i
     · subst j
-      simp [diagW,diagA,wDiag,d]
+      have h := nonneg i i
+      simp [be,diagW,diagA,wDiag,aDiag,d]
       linarith
-    · simpa only [eq,ite_false,zero_add] using off i j (Ne.symm eq)
+    · simpa only [eq,ite_false,zero_add,be] using off i j (Ne.symm eq)
   have total := sum_le_sum (s := univ) (fun i _ => sum_le_sum (s := univ) (fun j _ => bill i j))
   simp only [sum_add_distrib, sum_ite_eq', mem_univ, ite_true, sum_sub_distrib,
     ← mul_sum, sum_const, card_univ, Fintype.card_fin, Nat.cast_ofNat, nsmul_eq_mul,
     allWalks, square] at total
-  rw [p]
-  change (∑ i, (d i)^2) + (A^4).trace ≤ _ at total
-  change _ ≤ 4536 + 15 * (∑ i, ∑ j, W i j)
-  dsimp only [d] at total
-  linarith only [total]
+  have cs := sq_sum_le_card_mul_sum_sq (s := univ) (f := d)
+  simp only [card_univ,Fintype.card_fin,Nat.cast_ofNat] at cs
+  have norm : (B^2).trace ≤ 16000 := by
+    change 3*(∑ i, (d i)^2) + (B^2).trace ≤ (∑ i, (d i)^2) + 3*(∑ i, d i) - _ + _ +
+      36*(∑ i, d i) + 16*(∑ i, ∑ j, E i j) at total
+    nlinarith only [cs, total, budget, sq_nonneg ((∑ i, d i)-273)]
+  have expand : B^2 = A^4 + 4 • A^3 + 4 • A^2 := by dsimp [B]; noncomm_ring
+  rw [expand, Matrix.trace_add, Matrix.trace_add, Matrix.trace_smul, Matrix.trace_smul] at norm
+  simpa only [nsmul_eq_mul, Nat.cast_ofNat] using norm
 
-/-- Every family with at most six facets in each ridge and coface has the
-fourth moment bound. The entrywise absolute adjacency counts unsigned walks. -/
-theorem six_carrier_quartic_bound {n r : ℕ} (F : Finset (KSub n (r+1))) (ι : I28 ≃ F)
-    (star : ∀ R : KSub n r, (F.filter (R.val ⊆ ·.val)).card ≤ 6)
-    (coface : ∀ Q : KSub n (r+2), (F.filter (·.val ⊆ Q.val)).card ≤ 6) :
-    ((facetAdjacency F ι)^4).trace ≤ 4536 + 15*((facetAdjacency F ι)^2).trace := by
+theorem mixed_quartic_bound {n r : ℕ} (F : Finset (KSub n (r+1))) (ι : I28 ≃ F)
+    (S : Finset (KSub n r)) (few : S.card ≤ 2) (star : ∀ R, ridgeDegree F R ≤ 7)
+    (small : ∀ R ∉ S, ridgeDegree F R ≤ 6)
+    (coface : ∀ Q : KSub n (r+2), (F.filter (·.val ⊆ Q.val)).card ≤ 9) :
+    ((facetAdjacency F ι)^4).trace + 4*((facetAdjacency F ι)^3).trace +
+      4*((facetAdjacency F ι)^2).trace ≤ 16000 := by
   let A := facetAdjacency F ι
   let W : Matrix I28 I28 ℝ := fun i j => |A i j|
   have sym (i j) : A i j = A j i := by simpa using (facetAdjacency_hermitian F ι).apply j i
@@ -3168,49 +3193,677 @@ theorem six_carrier_quartic_bound {n r : ℕ} (F : Finset (KSub n (r+1))) (ι : 
     simp only [W,A,signedEntry_eq,← abs_mul]
     rw [ι.sum_comp (fun w : F => |signedEntry (ι i).val w.val * signedEntry w.val (ι j).val|),
         sum_coe_sort (s := F) (f := fun w => |signedEntry (ι i).val w * signedEntry w (ι j).val|),common_abs_sum]
-  apply quartic_cost_sum A W (facetAdjacency_hermitian F ι) ws dg ga gw
+  have diagA (i) : A i i = 0 := abs_eq_zero.mp (dg i)
+  let inc (R : KSub n r) (i : I28) : ℝ := if R.val ⊆ (ι i).val.val then 1 else 0
+  let E (i j : I28) : ℝ := ∑ R ∈ S, inc R i * inc R j
+  have pos (R : KSub n r) (i) : 0 ≤ inc R i := by dsimp [inc]; split <;> norm_num
+  have nonneg (i j) : 0 ≤ E i j := sum_nonneg (fun R _ => mul_nonneg (pos R i) (pos R j))
+  have degree (R : KSub n r) : (∑ i, inc R i) = (ridgeDegree F R : ℝ) := by
+    simpa only [inc, mem_filter, (ι _).property, true_and, ridgeDegree] using
+      equiv_indicator F ι (F.filter (R.val ⊆ ·.val)) (filter_subset ..)
+  have budget : (∑ i, ∑ j, E i j) ≤ 98 := by
+    calc (∑ i, ∑ j, E i j) = ∑ R ∈ S, (ridgeDegree F R : ℝ)^2 := by
+          simp only [E, sum_comm (s:=univ) (t:=S), ← mul_sum, ← sum_mul, degree, sq]
+         _ ≤ ∑ _R ∈ S, (49 : ℝ) := by
+          apply sum_le_sum; intro R _
+          have bound : (ridgeDegree F R : ℝ) ≤ 7 := by exact_mod_cast star R
+          nlinarith only [mul_nonneg (show 0 ≤ 7-(ridgeDegree F R : ℝ) by linarith)
+            (show 0 ≤ 7+(ridgeDegree F R : ℝ) by positivity)]
+         _ ≤ 98 := by simp; exact_mod_cast (show S.card*49 ≤ 98 by omega)
+  apply mixed_quartic_sum A W E (facetAdjacency_hermitian F ι) ws dg diagA ga gw nonneg budget
   intro i j ij
   rw [paths,indicator]
   by_cases touch : (ι j).val ∈ neighbors F (ι i).val
-  · simpa only [touch,↓reduceIte,mul_one,show (6:ℝ)+14=20 by norm_num] using
-      (show _ ≤ (20:ℝ) by exact_mod_cast adjacent_quartic_bound F ι 4 (by decide) star coface i j touch)
-  · simpa only [touch,↓reduceIte,mul_zero,add_zero] using far_quartic_cost F ι i j ij touch
+  · simp only [touch,↓reduceIte,mul_one,show (12:ℝ)+36=48 by norm_num]
+    let R : KSub n r := ⟨(ι i).val.val ∩ (ι j).val.val,(step_sizes (mem_filter.mp touch).2).1⟩
+    by_cases marked : R ∈ S
+    · have one : 1 ≤ E i j := by
+        have z := single_le_sum (f:=fun V => inc V i * inc V j)
+          (fun V (_ : V ∈ S) => mul_nonneg (pos V i) (pos V j)) marked
+        simpa only [inc, R, inter_subset_left, inter_subset_right, ite_true, one_mul] using z
+      have h := mixed_adjacent_cost F ι 5 (Or.inr rfl) coface i j touch (ridge_row_cap F ι 5 star i j touch)
+      norm_num only [Nat.cast_ofNat] at h
+      linarith only [h, one]
+    · have ne : (ι i).val ≠ (ι j).val := fun h => ij (ι.injective (Subtype.ext h))
+      have limit : (ridge_rows F ι i j).card ≤ 4 := spare_cap F (R.val ⊆ ·.val) _ _
+        (ι i).property (ι j).property ne inter_subset_left inter_subset_right (small R marked)
+      have h := mixed_adjacent_cost F ι 4 (Or.inl rfl) coface i j touch limit
+      norm_num only [Nat.cast_ofNat] at h
+      linarith only [h, nonneg i j]
+  · have zero : A i j = 0 := abs_eq_zero.mp (show W i j = 0 by simp [indicator,touch])
+    simp only [touch,↓reduceIte,mul_zero,add_zero,zero]
+    linarith only [mixed_far_cost F ι i j ij touch, nonneg i j]
 
-/-- Lew's inequality for all 28-facet families with ridge and coface sizes
-at most six, in every ambient dimension. -/
-theorem six_carrier_family_m28 {n r : ℕ} (F : Finset (KSub n (r+1))) (hm : F.card = 28)
-    (star : ∀ R : KSub n r, (F.filter (R.val ⊆ ·.val)).card ≤ 6)
-    (coface : ∀ Q : KSub n (r+2), (F.filter (·.val ⊆ Q.val)).card ≤ 6) :
+/-- At most two ridges of size seven can contribute at most 98 exceptional
+ordered pairs, counting also their diagonals. -/
+theorem two_seven_ridges_of_coface_cap_m28 {n r : ℕ} (F : Finset (KSub n (r+1))) (hm : F.card=28)
+    (S : Finset (KSub n r)) (few : S.card ≤ 2) (star : ∀ R, ridgeDegree F R ≤ 7)
+    (small : ∀ R ∉ S, ridgeDegree F R ≤ 6)
+    (coface : ∀ Q : KSub n (r+2), (F.filter (·.val ⊆ Q.val)).card ≤ 9) :
     sumTopEigs F 5 ≤ (F.card : ℝ) + 5*(r : ℝ) + 10 := by
   classical
   let ι : I28 ≃ F := Fintype.equivOfCardEq (by simp [hm])
-  have bound := quartic_matrix_m28 (facetAdjacency_hermitian F ι) (six_carrier_quartic_bound F ι star coface)
+  have bound := mixed_quartic_matrix_m28 (facetAdjacency_hermitian F ι)
+    (mixed_quartic_bound F ι S few star small coface)
   calc _ = _ := facet_top_five F ι
        _ ≤ 33 + 5*((r : ℝ)+1) := add_le_add_left bound _
        _ = _ := by rw [hm]; push_cast; ring
+
+open Finset AlanLewEngine LewLab21 LewLab11 LewLab13 LewScissorsAndBookCovers
+
+/-- A ridge gives a positive clique and a coface gives a negative clique. -/
+abbrev Carrier (n r : ℕ) := KSub n r ⊕ KSub n (r+2)
+
+/-- Facets incident with the indicated ridge or coface. -/
+def carrierFacets {n r : ℕ} (G : Finset (KSub n (r+1))) : Carrier n r → Finset (KSub n (r+1))
+  | .inl R => ridgeBlock G R
+  | .inr Q => cofaceBlock G Q
+
+private theorem carrier_subset {n r : ℕ} (G : Finset (KSub n (r+1))) (c : Carrier n r) :
+    carrierFacets G c ⊆ G := by cases c <;> exact filter_subset ..
+
+private theorem carrier_mono {n r : ℕ} {F G : Finset (KSub n (r+1))} (sub : G ⊆ F)
+    (a : Carrier n r) : carrierFacets G a ⊆ carrierFacets F a := by
+  cases a <;> exact filter_subset_filter _ sub
+
+private theorem carrier_signed {n r : ℕ} (F G : Finset (KSub n (r+1))) (sub : G ⊆ F)
+    (ι : I28 ≃ F) (c : Carrier n r) :
+    let S := carrierFacets G c
+    let C := univ.filter fun i : I28 => (ι i).val ∈ S
+    C.card = S.card ∧ ∃ s, SignedCliqueBlock (facetAdjacency F ι) C
+      (Sum.elim (fun _ => 1) (fun _ => -1) c) s := by
+  cases c with
+  | inl R =>
+    obtain ⟨size, signed⟩ := carrier_block_on F (ridgeBlock G R) ι ((filter_subset ..).trans sub)
+      1 (Bmat n r R)
+      (fun t ht => by rw [sq, Bmat_sq_eq_Cmat]; simp [Cmat, (mem_filter.mp ht).2])
+      (fun t ht u hu ne => by rw [one_mul]; exact kernel_common ne R (mem_filter.mp ht).2 (mem_filter.mp hu).2)
+    exact ⟨size, _, signed⟩
+  | inr Q =>
+    obtain ⟨size, signed⟩ := carrier_block_on F (cofaceBlock G Q) ι ((filter_subset ..).trans sub)
+      (-1) (fun t => Bmat n (r+1) t Q)
+      (fun t ht => by rw [sq, Bmat_sq_eq_Cmat]; simp [Cmat, (mem_filter.mp ht).2])
+      (fun t ht u hu ne => by rw [kernel_upper ne Q (mem_filter.mp ht).2 (mem_filter.mp hu).2]; ring)
+    exact ⟨size, _, signed⟩
+
+private theorem attained_positive {α : Type*} [Fintype α] (f : α → ℕ) (pos : 0 < univ.sup f) :
+    ∃ a, univ.sup f = f a := by
+  obtain ⟨a, ha, _⟩ := Finset.lt_sup_iff.mp pos
+  obtain ⟨b, _, hb⟩ := exists_mem_eq_sup univ ⟨a, ha⟩ f
+  exact ⟨b, hb⟩
+
+/-- The measured edge count and incident facet sets realize the signed matrix
+certificate for either choice of the largest carrier. -/
+theorem middle_budget_family_m28 {n r : ℕ} (F : Finset (KSub n (r+1))) (hm : F.card = 28)
+    (c : Carrier n r) (largest : ∀ a, (carrierFacets F a).card ≤ (carrierFacets F c).card)
+    (lo : 8 ≤ (carrierFacets F c).card) (e : ℕ) (edges : twiceRidgePairs F ≤ 2*e)
+    (budget : let S := carrierFacets F c
+              let q := univ.sup fun Q => (cofaceBlock F Q).card
+              let j := max 1 (univ.sup fun a => (carrierFacets (F \ S) a).card)
+              signBudget S.card q j e = true) :
+    sumTopEigs F 5 ≤ (F.card : ℝ) + 5*(r : ℝ) + 10 := by
+  classical
+  let S := carrierFacets F c
+  let T := F \ S
+  let h := S.card
+  let q := univ.sup fun Q => (cofaceBlock F Q).card
+  let j := max 1 (univ.sup fun a => (carrierFacets T a).card)
+  let ι : I28 ≃ F := Fintype.equivOfCardEq (by simp [hm])
+  let idx (B : Finset (KSub n (r+1))) := univ.filter fun i : I28 => (ι i).val ∈ B
+  have hlow : 8 ≤ h := lo
+  have hhigh : h ≤ 28 := hm ▸ card_le_card (carrier_subset F c)
+  have qhi : q ≤ h := Finset.sup_le (fun Q _ => largest (.inr Q))
+  have jhi : j ≤ h := max_le (by omega)
+    (Finset.sup_le (fun a _ => (card_le_card (carrier_mono (show T ⊆ F from sdiff_subset) a)).trans (largest a)))
+  obtain ⟨tr, sqs⟩ := facet_adjacency_moments F ι
+  have energy : ((facetAdjacency F ι)^2).trace ≤ 2*(e : ℝ) := by rw [sqs]; exact_mod_cast edges
+  have bound : topFive (facetAdjacency_hermitian F ι) ≤ 33 := by
+    apply middle_clique_matrix (facetAdjacency_hermitian F ι) tr (by omega : 8 ≤ h) (by omega)
+      qhi jhi energy _ _ budget
+    · intro hq
+      obtain ⟨Q, size⟩ := attained_positive (fun Q => (cofaceBlock F Q).card) (by omega : 0 < q)
+      obtain ⟨card, s, signed⟩ := carrier_signed F F Subset.rfl ι (.inr Q)
+      exact ⟨_, s, card.trans size.symm, signed⟩
+    · intro lt
+      have sign : Sum.elim (fun _ => (1:ℝ)) (fun _ => -1) c = 1 := by
+        cases c with
+        | inl R => rfl
+        | inr Q => exact (lt.not_ge (Finset.le_sup (f := fun Q => (cofaceBlock F Q).card) (mem_univ Q))).elim
+      obtain ⟨card, s, signed⟩ := carrier_signed F F Subset.rfl ι c
+      refine ⟨idx S, s, card, sign ▸ signed, ?_⟩
+      intro three
+      have jsup : j = univ.sup (fun a => (carrierFacets T a).card) := by change max 1 _ = _; change 3 ≤ max 1 _ at three; omega
+      obtain ⟨a, ha⟩ := attained_positive (fun a => (carrierFacets T a).card) (by omega)
+      obtain ⟨size, v, block⟩ := carrier_signed F T sdiff_subset ι a
+      have dis : Disjoint (idx S) (idx (carrierFacets T a)) := by
+        exact Finset.disjoint_left.mpr fun _ inside outside =>
+          (mem_sdiff.mp (carrier_subset T a (mem_filter.mp outside).2)).2 (mem_filter.mp inside).2
+      refine ⟨_, v, dis, size.trans (jsup.trans ha).symm, ?_⟩
+      cases a with
+      | inl R => exact Or.inl block
+      | inr Q =>
+        have qbound := Finset.le_sup (f := fun Q => (cofaceBlock F Q).card) (mem_univ Q)
+        exact Or.inr ⟨(jsup.trans ha).le.trans ((card_le_card (carrier_mono (show T ⊆ F from sdiff_subset) (.inr Q))).trans qbound), block⟩
+  calc _ = _ := facet_top_five F ι
+       _ ≤ 33 + 5*((r : ℝ)+1) := add_le_add_left bound _
+       _ = _ := by rw [hm]; push_cast; ring
+
+/-- In the middle range, the row's edge bound suffices for the original facet
+family. Its three indices are the largest carrier size, the largest coface
+size, and the largest carrier left after removing the first one. The signs and
+the orthogonality used in the spectral certificate follow from these facets. -/
+theorem middle_row_family_m28 {n r : ℕ} (F : Finset (KSub n (r+1))) (hm : F.card = 28)
+    (c : Carrier n r) (largest : ∀ a, (carrierFacets F a).card ≤ (carrierFacets F c).card)
+    (lo : 10 ≤ (carrierFacets F c).card) (hi : (carrierFacets F c).card ≤ 17)
+    (edges : let S := carrierFacets F c
+             let q := univ.sup fun Q => (cofaceBlock F Q).card
+             let j := max 1 (univ.sup fun a => (carrierFacets (F \ S) a).card)
+             twiceRidgePairs F ≤ 2 * middleRowCeiling S.card q j) :
+    sumTopEigs F 5 ≤ (F.card : ℝ) + 5*(r : ℝ) + 10 := by
+  let S := carrierFacets F c
+  let T := F \ S
+  let h := S.card
+  let q := univ.sup fun Q => (cofaceBlock F Q).card
+  let j := max 1 (univ.sup fun a => (carrierFacets T a).card)
+  have low : 10 ≤ h := lo
+  have high : h ≤ 17 := hi
+  have qhi : q ≤ h := Finset.sup_le (fun Q _ => largest (.inr Q))
+  have tsize : T.card = 28-h := (card_sdiff_of_subset (carrier_subset F c)).trans (by rw [hm])
+  have jhi : j ≤ min h (28-h) := by
+    apply max_le (by omega)
+    apply Finset.sup_le
+    intro a _
+    exact le_min ((card_le_card (carrier_mono (show T ⊆ F from sdiff_subset) a)).trans (largest a))
+      ((card_le_card (carrier_subset T a)).trans_eq tsize)
+  have jpos : 1 ≤ j := le_max_left ..
+  have allRows := List.all_eq_true.mp middle_signs_m28 (h-10) (List.mem_range.mpr (by omega))
+  rw [show h-10+10 = h by omega] at allRows
+  have row := List.all_eq_true.mp (List.all_eq_true.mp allRows q (List.mem_range.mpr (by omega)))
+    (j-1) (List.mem_range.mpr (by omega))
+  exact middle_budget_family_m28 F hm c largest (by omega) _ edges (by
+    simpa only [show j-1+1 = j by omega] using row)
+
+private def cofaceEnergy (h : ℕ) : ℚ :=
+  4 + ((h : ℚ) - 1)^2 + (38 - h)^2 / 18
+
+/-- Four of the trailing eigenvalues are at least one by interlacing on
+the coface. The final eigenvalue is at most one minus the coface size. -/
+private theorem cofaceCenter {A : Matrix I28 I28 ℝ} (hA : A.IsHermitian)
+    (tr : A.trace = 0) {C : Finset I28} {s : I28 → ℝ} {h p : ℕ} (hc : C.card = h)
+    (block : AlanLewEngine.SignedCliqueBlock A C (-1) s) (lo : 10 ≤ h) (hi : h ≤ 28)
+    (energy : (A^2).trace ≤ (p : ℝ))
+    (budget : (p : ℚ) ≤ 1089/5 + cofaceEnergy h ∨ ∃ j : ℕ, 8 ≤ j ∧ j ≤ 28 ∧
+      (∃ D t, D.card = j ∧ AlanLewEngine.SignedCliqueBlock A D 1 t) ∧
+      (p : ℚ) ≤ positiveCost j + cofaceEnergy h) : topFive hA ≤ 33 := by
+  let d := orderedSpectrum hA
+  obtain ⟨zero, sqs⟩ := ordered_spectral_moments hA tr
+  have last := (signed_clique_extremes hA (by omega : 0 < C.card) block).1
+  rw [hc, mul_neg_one] at last
+  have mid (i : I28) (_ : 5 ≤ i.val) (il : i.val < 5 + 4) : -(-1 : ℝ) ≤ d i := by
+    simpa using negative_clique_interlacing hA block i (by omega)
+  have solve (x y : ℝ) (total : x+4*y = 33) (pos : 0 ≤ y)
+      (first : 0 ≤ (x-y)*(d 0-x))
+      (cap : (p : ℝ) ≤ x^2+4*y^2 + 4 + ((h : ℝ)-1)^2 + (38-h)^2/18) : topFive hA ≤ 33 := by
+    have hlo : (10 : ℝ) ≤ h := by exact_mod_cast lo
+    have hhi : (h : ℝ) ≤ 28 := by exact_mod_cast hi
+    apply spectral_center_at 4 (by decide) d x y y (-1) ((38-h)/18) (h-1)
+      (by linarith) (by norm_num; ring) (by linarith)
+      first (by simp) (mul_nonneg (by linarith) (by linarith only [last]))
+      (by linarith) (Or.inr mid) zero
+    norm_num
+    nlinarith only [sqs.le.trans energy, cap]
+  rcases budget with one | ⟨j, jlo, jhi, ⟨D,t,hd,star⟩, cap⟩
+  · apply solve (33/5) (33/5) (by norm_num) (by norm_num) (by simp)
+    have claim : (p : ℝ) ≤ ((1089/5 + cofaceEnergy h : ℚ) : ℝ) := by exact_mod_cast one
+    push_cast [cofaceEnergy] at claim
+    linarith only [claim]
+  · have lead := (signed_clique_extremes hA (by omega : 0 < D.card) star).2
+    rw [hd, mul_one] at lead
+    have low : (8 : ℝ) ≤ j := by exact_mod_cast jlo
+    have high : (j : ℝ) ≤ 28 := by exact_mod_cast jhi
+    apply solve (j-1) ((34-j)/4) (by ring) (by linarith)
+      (mul_nonneg (by linarith) (by linarith only [lead]))
+    have claim : (p : ℝ) ≤ ((positiveCost j + cofaceEnergy h : ℚ) : ℝ) := by exact_mod_cast cap
+    push_cast [positiveCost, cofaceEnergy] at claim
+    linarith only [claim]
+
+private theorem carrier_cut {n r : ℕ} (G : Finset (KSub n (r+1))) (v : Carrier n r) :
+    ∀ t ∈ G \ carrierFacets G v, (neighbors (carrierFacets G v) t).card ≤ 2 := by
+  rcases v with R | Q
+  · exact ridge_carrier_cross G R
+  · intro t ht
+    obtain ⟨gt, outside⟩ := mem_sdiff.mp ht
+    exact coface_exterior_contacts _ Q (fun _ h => (mem_filter.mp h).2) t
+      (fun h => outside (mem_filter.mpr ⟨gt,h⟩))
+
+/-- Ten facets with carrier size at most eight have at least one missing edge. -/
+private theorem ten_contacts {n r : ℕ} (G : Finset (KSub n (r+1))) (size : G.card = 10)
+    (small : ∀ v, (carrierFacets G v).card ≤ 8) : twiceRidgePairs G ≤ 88 := by
+  by_cases eight : ∃ v, (carrierFacets G v).card = 8
+  · obtain ⟨v,hv⟩ := eight
+    have peeled := carrier_contacts G _ (carrier_subset G v) (carrier_cut G v)
+    rw [size,hv] at peeled
+    omega
+  · push Not at eight
+    have seven (v) : (carrierFacets G v).card ≤ 7 := by have := small v; have := eight v; omega
+    have walks := bounded_clique_walk (c := 6) G (fun R => seven (.inl R)) (by decide)
+      (fun V => seven (.inr V))
+    rw [size] at walks
+    omega
+
+private def exteriorEnergy (n j : ℕ) : ℕ :=
+  if j = 0 then 4*n*(n+29)/19 else
+    j*(j-1)+4*(n-j) + (if n=18 ∧ j=8 then 88 else (n-j)*(n-j-1))
+
+private theorem cofacePeelingBudget (h j : ℕ) (lo : 10 ≤ h) (hi : h ≤ 14) (fit : j ≤ 28-h)
+    (large : j = 0 ∨ 8 ≤ j) :
+    let p : ℚ := (h*(h-1)+4*(28-h)+exteriorEnergy (28-h) j : ℕ)
+    p ≤ 1089/5 + cofaceEnergy h ∨
+      (h < j ∧ 8 ≤ j ∧ p ≤ positiveCost j + cofaceEnergy h) := by
+  have verified : ∀ (a : Fin 5) (z : Fin 19),
+      let h := a.val+10
+      let j := z.val
+      let p : ℚ := (h*(h-1)+4*(28-h)+exteriorEnergy (28-h) j : ℕ)
+      j ≤ 28-h → (j = 0 ∨ 8 ≤ j) → p ≤ 1089/5 + cofaceEnergy h ∨
+        (h < j ∧ 8 ≤ j ∧ p ≤ positiveCost j + cofaceEnergy h) := by decide +kernel
+  simpa only [show h-10+10 = h by omega] using verified ⟨h-10,by omega⟩ ⟨j,by omega⟩
+    (by simpa only [show h-10+10 = h by omega] using fit) large
+
+/-- A coface with ten facets forces the rank-five bound. Its exterior
+either has small carriers everywhere, or another carrier can be peeled off.
+A positive exterior carrier supplies a second extreme eigenvalue if needed. -/
+theorem ten_coface_family_m28 {n r : ℕ} (F : Finset (KSub n (r+1))) (hm : F.card = 28)
+    (Q₀ : KSub n (r+2)) (large : 10 ≤ (cofaceBlock F Q₀).card) :
+    sumTopEigs F 5 ≤ (F.card : ℝ) + 5*(r : ℝ) + 10 := by
+  classical
+  obtain ⟨Q, _, maxQ⟩ := univ.exists_max_image (fun Q => (cofaceBlock F Q).card) ⟨Q₀, mem_univ _⟩
+  let S := cofaceBlock F Q
+  let T := F \ S
+  have lo : 10 ≤ S.card := large.trans (maxQ Q₀ (mem_univ _))
+  by_cases veryLarge : 15 ≤ S.card
+  · exact large_coface_family_m28 F hm Q veryLarge
+  have hi : S.card ≤ 14 := by omega
+  have sub : S ⊆ F := filter_subset ..
+  have tsub : T ⊆ F := sdiff_subset
+  have size : T.card = 28-S.card := (card_sdiff_of_subset sub).trans (by rw [hm])
+  have cut := contacts_after_removal F S sub (carrier_cut F (.inr Q))
+  let ι : I28 ≃ F := Fintype.equivOfCardEq (by simp [hm])
+  let A := facetAdjacency F ι
+  let ha := facetAdjacency_hermitian F ι
+  obtain ⟨card, signs, neg⟩ := carrier_signed F F Subset.rfl ι (.inr Q)
+  let Target := sumTopEigs F 5 ≤ (F.card : ℝ) + 5*(r : ℝ) + 10
+  have finish (j : ℕ) (fit : j ≤ T.card) (kind : j=0 ∨ 8 ≤ j)
+      (bound : twiceRidgePairs T ≤ exteriorEnergy T.card j)
+      (pos : S.card < j → ∃ D t, D.card = j ∧ AlanLewEngine.SignedCliqueBlock A D 1 t) : Target := by
+    let p := S.card*(S.card-1)+4*(28-S.card)+exteriorEnergy (28-S.card) j
+    have pq : twiceRidgePairs F ≤ p := by
+      change twiceRidgePairs F ≤ S.card*(S.card-1)+4*T.card+twiceRidgePairs T at cut
+      dsimp only [p]; rw [← size]
+      exact cut.trans (Nat.add_le_add_left bound _)
+    obtain ⟨tr,sq⟩ := facet_adjacency_moments F ι
+    have cap := cofacePeelingBudget S.card j lo hi (fit.trans_eq size) kind
+    have spectral : topFive ha ≤ 33 := by
+      apply cofaceCenter ha tr (h := S.card) card neg lo (hi.trans (by decide)) (p := p) (sq.le.trans (by exact_mod_cast pq))
+      rcases cap with small | ⟨bigger, eight, energy⟩
+      · exact Or.inl small
+      · exact Or.inr ⟨j,eight,by omega,pos bigger,energy⟩
+    calc sumTopEigs F 5 = _ := facet_top_five F ι
+         _ ≤ 33 + 5*((r : ℝ)+1) := add_le_add_left spectral _
+         _ = _ := by rw [hm]; push_cast; ring
+  obtain ⟨v, _, maximal⟩ := univ.exists_max_image (fun v => (carrierFacets T v).card)
+    ⟨Sum.inr Q, mem_univ _⟩
+  let B := carrierFacets T v
+  have bsub : B ⊆ T := carrier_subset T v
+  by_cases eight : 8 ≤ B.card
+  · refine finish B.card (card_le_card bsub) (Or.inr eight) ?_ ?_
+    · have cutB := contacts_after_removal T B bsub (carrier_cut T v)
+      have sz := card_sdiff_of_subset bsub
+      by_cases special : T.card=18 ∧ B.card=8
+      · have sparse := ten_contacts (T \ B) (by omega) (fun w =>
+          (card_le_card (carrier_mono sdiff_subset w)).trans ((maximal w (mem_univ _)).trans_eq special.2))
+        simpa only [exteriorEnergy, ite_eq_right (by omega : B.card ≠ 0), ite_eq_left special, ← sz] using
+          cutB.trans (Nat.add_le_add_left sparse _)
+      · simpa only [exteriorEnergy, ite_eq_right (by omega : B.card ≠ 0), ite_eq_right special] using
+          carrier_contacts T B bsub (carrier_cut T v)
+    · intro larger
+      rcases v with R | V
+      · obtain ⟨hd, t, star⟩ := carrier_signed F T tsub ι (.inl R)
+        exact ⟨_,t,hd,star⟩
+      · have lim : B.card ≤ S.card := (card_le_card (carrier_mono tsub (.inr V))).trans (maxQ V (mem_univ _))
+        omega
+  · refine finish 0 (Nat.zero_le _) (Or.inl rfl) ?_ (by omega)
+    have seven (w) : (carrierFacets T w).card ≤ 7 :=
+      (maximal w (mem_univ _)).trans (by change B.card ≤ 7; omega)
+    have walk := bounded_clique_walk (c := 6) T (fun R => seven (.inl R)) (by decide)
+      (fun V => seven (.inr V))
+    simp only [exteriorEnergy, ↓reduceIte]
+    apply (Nat.le_div_iff_mul_le (by decide)).2
+    nlinarith only [walk]
+
+
+/-- The two endpoints of an exchange edge occupy two places on both its
+ridge and its coface. Every common neighbor occupies another place on one
+of these carriers. -/
+theorem common_neighbors_carrier_bound {n r a b : ℕ} (F : Finset (KSub n (r+1)))
+    (star : ∀ R : KSub n r, (F.filter (R.val ⊆ ·.val)).card ≤ a+2)
+    (coface : ∀ Q : KSub n (r+2), (F.filter (·.val ⊆ Q.val)).card ≤ b+2)
+    {u v : KSub n (r+1)} (hu : u ∈ F) (hv : v ∈ neighbors F u) :
+    (neighbors (neighbors F u) v).card ≤ a+b := by
+  obtain ⟨vf, uv⟩ := mem_filter.mp hv
+  let R : KSub n r := ⟨u.val ∩ v.val, (step_sizes uv).1⟩
+  let Q : KSub n (r+2) := ⟨u.val ∪ v.val, (step_sizes uv).2⟩
+  let S := spare F (R.val ⊆ ·.val) u v
+  let T := spare F (·.val ⊆ Q.val) u v
+  have ne : u ≠ v := by rintro rfl; simp at uv
+  have hs : S.card ≤ a := spare_cap _ _ _ _ hu vf ne inter_subset_left inter_subset_right (star R)
+  have ht : T.card ≤ b := spare_cap _ _ _ _ hu vf ne subset_union_left subset_union_right (coface Q)
+  have sub : neighbors (neighbors F u) v ⊆ S ∪ T := by
+    intro w hw
+    obtain ⟨h, vw⟩ := mem_filter.mp hw
+    obtain ⟨wf, uw⟩ := mem_filter.mp h
+    have wu : w ≠ u := by rintro rfl; simp at uw
+    have wv : w ≠ v := by rintro rfl; simp at vw
+    have outside : w ∉ ({u,v} : Finset _) := by simp [wu,wv]
+    exact (third_carrier uv uw vw).elim (fun h => mem_union_left T
+      (mem_sdiff.mpr ⟨mem_filter.mpr ⟨wf,h⟩,outside⟩)) (fun h => mem_union_right S
+      (mem_sdiff.mpr ⟨mem_filter.mpr ⟨wf,h⟩,outside⟩))
+  exact (card_le_card sub).trans ((card_union_le ..).trans (Nat.add_le_add hs ht))
+
+/-- The wedge test in the edge-cap recurrence holds for any actual family
+whose ridge and coface carriers have size at most `h+2`. -/
+theorem facet_wedgeOk {n r h e : ℕ} (F : Finset (KSub n (r+1)))
+    (star : ∀ R : KSub n r, (F.filter (R.val ⊆ ·.val)).card ≤ h+2)
+    (coface : ∀ Q : KSub n (r+2), (F.filter (·.val ⊆ Q.val)).card ≤ h+2)
+    (edges : twiceRidgePairs F = 2*e) : wedgeOk F.card (h+2) e = true := by
+  have bound := facet_wedge_bound F (h+h)
+    (fun _ hu _ hv => common_neighbors_carrier_bound F star coface hu hv)
+  dsimp only at bound
+  rw [edges] at bound
+  simp only [wedgeOk, decide_eq_true_eq]
+  cases size : F.card with
+  | zero => rw [size] at bound; simp at bound; simp [bound]
+  | succ m => rw [size] at bound; simp only [Nat.add_sub_cancel] ; nlinarith only [bound]
+
+/-- At most two ridges of size seven are allowed, with all remaining ridges
+of size at most six. This statement places no condition on cofaces. -/
+theorem two_seven_ridges_family_m28 {n r : ℕ} (F : Finset (KSub n (r+1))) (hm : F.card=28)
+    (S : Finset (KSub n r)) (few : S.card ≤ 2) (star : ∀ R, ridgeDegree F R ≤ 7)
+    (small : ∀ R ∉ S, ridgeDegree F R ≤ 6) :
+    sumTopEigs F 5 ≤ (F.card : ℝ) + 5*(r : ℝ) + 10 := by
+  classical
+  by_cases big : ∃ Q : KSub n (r+2), 10 ≤ (cofaceBlock F Q).card
+  · obtain ⟨Q,hQ⟩ := big
+    exact ten_coface_family_m28 F hm Q hQ
+  push Not at big
+  exact two_seven_ridges_of_coface_cap_m28 F hm S few star small (fun Q => Nat.le_of_lt_succ (big Q))
+
+theorem six_ridge_family_m28 {n r : ℕ} (F : Finset (KSub n (r+1))) (hm : F.card=28)
+    (star : ∀ R, ridgeDegree F R ≤ 6) : sumTopEigs F 5 ≤ (F.card : ℝ) + 5*(r : ℝ) + 10 :=
+  two_seven_ridges_family_m28 F hm ∅ (by simp) (fun R => (star R).trans (by decide)) (fun R _ => star R)
+
+/-- If a counterexample has no ridge of size at least eight, it has three
+distinct ridges of size seven. -/
+theorem counterexample_seven_ridges_m28 {n r : ℕ} (F : Finset (KSub n (r+1))) (hm : F.card=28)
+    (violates : (F.card : ℝ) + 5*(r : ℝ) + 10 < sumTopEigs F 5) :
+    (∃ R, 8 ≤ ridgeDegree F R) ∨ 3 ≤ (univ.filter (fun R => 7 ≤ ridgeDegree F R)).card := by
+  classical
+  by_contra! h
+  let S := univ.filter fun R => 7 ≤ ridgeDegree F R
+  exact (not_le.mpr violates) (two_seven_ridges_family_m28 F hm S (Nat.le_of_lt_succ h.2)
+    (fun R => Nat.le_of_lt_succ (h.1 R)) (fun R hR => by
+      have hr : ¬7 ≤ ridgeDegree F R := fun t => hR (mem_filter.mpr ⟨mem_univ _,t⟩)
+      omega))
+
+
+/-- If no coface contains three facets, an exterior facet can meet at most
+one page of a ridge. Two such pages and the exterior facet would form a
+triangle on their common coface. -/
+theorem thin_coface_ridge_cut {n r : ℕ} (F : Finset (KSub n (r+1))) (R : KSub n r)
+    (thin : ∀ Q, (cofaceBlock F Q).card ≤ 2) :
+    ∀ t ∈ F \ ridgeBlock F R, (neighbors (ridgeBlock F R) t).card ≤ 1 := by
+  intro t ht
+  obtain ⟨tf, outside⟩ := mem_sdiff.mp ht
+  apply card_le_one.mpr
+  intro u hu v hv
+  by_contra ne
+  obtain ⟨us, tu⟩ := mem_filter.mp hu
+  obtain ⟨vs, tv⟩ := mem_filter.mp hv
+  obtain ⟨uf, ru⟩ := mem_filter.mp us
+  obtain ⟨vf, rv⟩ := mem_filter.mp vs
+  have inter := (common_sup_sub_of_inter_card u v ne).2.1 R ru rv
+  have diff := card_sdiff_add_card_inter u.val v.val
+  rw [← inter, R.property, u.property] at diff
+  have uv : (u.val \ v.val).card = 1 := by omega
+  let Q : KSub n (r+2) := ⟨u.val ∪ v.val, (step_sizes uv).2⟩
+  rw [diff_sym] at tu tv
+  have inside : t.val ⊆ Q.val :=
+    (third_carrier uv tu tv).resolve_left (fun hit => outside (mem_filter.mpr ⟨tf, inter ▸ hit⟩))
+  have bound := spare_cap F (·.val ⊆ Q.val) u v uf vf ne subset_union_left subset_union_right
+    (show (cofaceBlock F Q).card ≤ 0+2 from thin Q)
+  have present : t ∈ spare F (·.val ⊆ Q.val) u v := by
+    refine mem_sdiff.mpr ⟨mem_filter.mpr ⟨tf, inside⟩, ?_⟩
+    have ntu : t ≠ u := fun eq => outside (eq ▸ us)
+    have ntv : t ≠ v := fun eq => outside (eq ▸ vs)
+    simp [ntu, ntv]
+  have := card_pos.mpr ⟨t, present⟩
+  omega
+
+private def cutFactor (thin : Bool) (h : ℕ) := if thin = true ∧ 3 ≤ h then 2 else 4
+
+private theorem geometricCut {n r : ℕ} (F : Finset (KSub n (r+1))) (a : Carrier n r)
+    (thin : Bool) (limit : thin = true → ∀ Q, (cofaceBlock F Q).card ≤ 2) :
+    let S := carrierFacets F a
+    let T := F \ S
+    twiceRidgePairs F ≤ S.card*(S.card-1)+cutFactor thin S.card*T.card+twiceRidgePairs T := by
+  let S := carrierFacets F a
+  let T := F \ S
+  have sub := carrier_subset F a
+  by_cases tight : thin=true ∧ 3 ≤ S.card
+  · have cross : ∀ t ∈ T, (neighbors S t).card ≤ 1 := by
+      cases a with
+      | inl R => exact thin_coface_ridge_cut F R (limit tight.1)
+      | inr Q => have hQ := limit tight.1 Q; exact False.elim ((by omega : ¬ 3 ≤ (cofaceBlock F Q).card) tight.2)
+    have bound : contacts T S ≤ T.card := by simpa [contacts] using sum_le_sum cross
+    have joined := contacts_self_split (show Disjoint S T from disjoint_sdiff)
+    rw [union_sdiff_of_subset sub] at joined
+    have cap := contacts_self_le S
+    change twiceRidgePairs F ≤ S.card*(S.card-1)+cutFactor thin S.card*T.card+twiceRidgePairs T
+    simp only [cutFactor,ite_eq_left tight,← adjacency_sum]
+    change contacts F F ≤ S.card*(S.card-1)+2*T.card+contacts T T
+    omega
+  · change twiceRidgePairs F ≤ S.card*(S.card-1)+cutFactor thin S.card*T.card+twiceRidgePairs T
+    simpa only [cutFactor, ite_eq_right tight] using contacts_after_removal F S sub (carrier_cut F a)
+
+/-- Bounds the ordered contact count after successively removing largest
+carriers. At each step one may instead use the two-step walk or the complete
+graph bound. A facet outside a carrier has at most two neighbors in it. -/
+def geometricRow (thin : Bool) : ℕ → ℕ → ℕ → ℕ
+  | 0, m, _ => m*(m-1)
+  | fuel+1, m, h =>
+    if h ≤ 1 then 0 else
+      let c := h-1
+      let walk := 4*m*(c*(c-1)+m-1)/(3*c+1)
+      let t := m-h
+      let inner := (Icc 1 (max 1 (min h t))).sup (geometricRow thin fuel t)
+      let edgeCap := 2 * AlanLewEngine.findWedgeCap m h (m*(m-1)/2)
+      min edgeCap (min walk (h*(h-1)+cutFactor thin h*t+inner))
+
+private abbrev maxCarrier {n r : ℕ} (G : Finset (KSub n (r+1))) :=
+  max 1 (univ.sup fun a => (carrierFacets G a).card)
+
+private theorem contact_parity {n r : ℕ} (F : Finset (KSub n (r+1))) : 2 ∣ twiceRidgePairs F := by
+  apply dvd_sum; intro R _
+  rcases Nat.even_or_odd (ridgeDegree F R) with ev|⟨t,eq⟩
+  · exact dvd_mul_of_dvd_left ev.two_dvd _
+  · exact dvd_mul_of_dvd_right ⟨t,by omega⟩ _
+
+private theorem geometricRow_sound {n r : ℕ} (thin : Bool) (fuel : ℕ) (G : Finset (KSub n (r+1)))
+    (limit : thin=true → ∀ Q, (cofaceBlock G Q).card ≤ 2) :
+    twiceRidgePairs G ≤ geometricRow thin fuel G.card (maxCarrier G) := by
+  have complete : twiceRidgePairs G ≤ G.card*(G.card-1) := by
+    rw [← adjacency_sum]; exact contacts_self_le G
+  induction fuel generalizing G with
+  | zero => exact complete
+  | succ k ih =>
+    let h := maxCarrier G
+    have bound (a : Carrier n r) : (carrierFacets G a).card ≤ h :=
+      (le_sup (f := fun a => (carrierFacets G a).card) (mem_univ a)).trans (le_max_right ..)
+    rw [geometricRow]
+    split_ifs with singleton
+    · apply Nat.le_of_eq
+      apply sum_eq_zero
+      intro R _
+      have cap : ridgeDegree G R ≤ 1 := (bound (.inl R)).trans singleton
+      rcases (by omega : ridgeDegree G R = 0 ∨ ridgeDegree G R = 1) with h | h <;> simp [h]
+    have lo : 2 ≤ h := by unfold h; omega
+    obtain ⟨e,edges⟩ := contact_parity G
+    have wedge := facet_wedgeOk (h := h-2) G
+      (fun R => (bound (.inl R)).trans (by omega)) (fun Q => (bound (.inr Q)).trans (by omega)) edges
+    rw [show h-2+2=h by omega] at wedge
+    have cap : e ≤ G.card*(G.card-1)/2 := by omega
+    have edgeCap := Nat.mul_le_mul_left 2 (AlanLewEngine.le_findWedgeCap cap wedge)
+    rw [← edges] at edgeCap
+    apply le_min edgeCap
+    have hs : h = univ.sup (fun a => (carrierFacets G a).card) := by
+      apply max_eq_right
+      change ¬ max 1 _ ≤ 1 at singleton
+      omega
+    obtain ⟨a,ha⟩ := attained_positive (fun a => (carrierFacets G a).card) (by omega)
+    let S := carrierFacets G a
+    let T := G \ S
+    have size : S.card = h := (hs.trans ha).symm
+    have sub : S ⊆ G := carrier_subset G a
+    have remain : T.card = G.card-h := by rw [show T.card = G.card-S.card from card_sdiff_of_subset sub,size]
+    have hwalk := bounded_clique_walk (c := h-1) G (fun R => (bound (.inl R)).trans (by omega))
+      (by omega) (fun Q => (bound (.inr Q)).trans (by omega))
+    apply le_min
+    · apply (Nat.le_div_iff_mul_le (by omega)).2
+      have hm : 1 ≤ G.card := by have := card_le_card sub; omega
+      have adj : 1 ≤ (h-1)*(h-1-1)+G.card := by omega
+      have arith := Nat.sub_add_cancel adj
+      change twiceRidgePairs G * (3*(h-1)+1) ≤ 4*G.card*((h-1)*(h-1-1)+G.card-1)
+      nlinarith only [hwalk,congrArg (fun k => 4*G.card*k) arith]
+    · have peeling := geometricCut G a thin limit
+      have fit : maxCarrier T ∈ Icc 1 (max 1 (min h (G.card-h))) := by
+        refine mem_Icc.mpr ⟨le_max_left ..,max_le (le_max_left ..) ?_⟩
+        apply Finset.sup_le; intro b _
+        have larger : carrierFacets T b ⊆ carrierFacets G b := carrier_mono sdiff_subset b
+        exact (le_min ((card_le_card larger).trans (bound b)) ((card_le_card (carrier_subset T b)).trans_eq remain)).trans (le_max_right ..)
+      have next := ih T (fun h Q => (card_le_card (carrier_mono (show T ⊆ G from sdiff_subset) (.inr Q))).trans (limit h Q)) (by rw [← adjacency_sum]; exact contacts_self_le T)
+      rw [remain] at next
+      have tail := next.trans (Finset.le_sup (f := geometricRow thin k (G.card-h)) fit)
+      change twiceRidgePairs G ≤ S.card*(S.card-1)+cutFactor thin S.card*T.card+twiceRidgePairs T at peeling
+      rw [size,remain] at peeling
+      exact peeling.trans (Nat.add_le_add_left tail _)
+
+/-- Edge bound for an actual family with a largest carrier of size `h`
+and a largest remaining carrier of size `j`. -/
+def geometricPeelEdges (thin : Bool) (m h j : ℕ) :=
+  min (geometricRow thin 2 m h) (h*(h-1)+cutFactor thin h*(m-h)+geometricRow thin 2 (m-h) j) / 2
+
+theorem geometricPeelEdges_sound {n r : ℕ} (F : Finset (KSub n (r+1))) (a : Carrier n r)
+    (largest : ∀ b, (carrierFacets F b).card ≤ (carrierFacets F a).card)
+    (nonempty : 1 ≤ (carrierFacets F a).card) (thin : Bool)
+    (limit : thin=true → ∀ Q, (cofaceBlock F Q).card ≤ 2) :
+    let S := carrierFacets F a
+    twiceRidgePairs F ≤ 2 * geometricPeelEdges thin F.card S.card (maxCarrier (F \ S)) := by
+  let S := carrierFacets F a
+  let T := F \ S
+  have sub := carrier_subset F a
+  have h : maxCarrier F = S.card := le_antisymm
+    (max_le nonempty (Finset.sup_le (fun b _ => largest b))) ((le_sup (f := fun a => (carrierFacets F a).card) (mem_univ a)).trans (le_max_right ..))
+  have first := geometricRow_sound thin 2 F limit
+  rw [h] at first
+  have second := geometricCut F a thin limit
+  change twiceRidgePairs F ≤ S.card*(S.card-1)+cutFactor thin S.card*T.card+twiceRidgePairs T at second
+  have tail := geometricRow_sound thin 2 T (fun h Q =>
+    (card_le_card (carrier_mono (show T ⊆ F from sdiff_subset) (.inr Q))).trans (limit h Q))
+  have size : T.card = F.card-S.card := card_sdiff_of_subset sub
+  rw [size] at second tail
+  have both := le_min first (second.trans (Nat.add_le_add_left tail _))
+  obtain ⟨e,he⟩ := contact_parity F
+  let k := min (geometricRow thin 2 F.card S.card) (S.card*(S.card-1)+cutFactor thin S.card*(F.card-S.card)+geometricRow thin 2 (F.card-S.card) (maxCarrier T))
+  change twiceRidgePairs F ≤ k at both
+  change twiceRidgePairs F ≤ 2*(k/2)
+  omega
+
+set_option maxRecDepth 100000 in
+private theorem geometric_mixed_budgets :
+    (List.range 7).all (fun d =>
+      let h := 11+d
+      (List.range (min h (28-h))).all fun z =>
+        let j := z+1
+        (List.range 11).all fun q =>
+          !(decide (min 10 (23-h) ≤ q ∨ (h=13 ∧ q=9) ∨ (12 ≤ h ∧ q ≤ 2))) ||
+            signBudget h q j (geometricPeelEdges (decide (q ≤ 2)) 28 h j)) = true := by
+  decide +kernel
+
+theorem geometric_mixed_budget {h q j : ℕ} (lo : 11 ≤ h) (hi : h ≤ 17)
+    (small : q ≤ 10) (coverage : min 10 (23-h) ≤ q ∨ (h=13 ∧ q=9) ∨ (12 ≤ h ∧ q ≤ 2))
+    (jpos : 1 ≤ j) (jfit : j ≤ min h (28-h)) :
+    signBudget h q j (geometricPeelEdges (decide (q ≤ 2)) 28 h j) = true := by
+  have a := List.all_eq_true.mp geometric_mixed_budgets (h-11) (List.mem_range.mpr (by omega))
+  rw [show 11+(h-11) = h by omega] at a
+  have b := List.all_eq_true.mp a (j-1) (List.mem_range.mpr (by omega))
+  have c := List.all_eq_true.mp b q (List.mem_range.mpr (by omega))
+  simpa only [show j-1+1=j by omega, decide_eq_true coverage, Bool.not_true, Bool.false_or] using c
+
+/-- Repeated carrier removal bounds the energy for every exterior size in
+these mixed cases. Here `q` is the largest coface and `h` the largest carrier. -/
+theorem mixed_carriers_family_m28 {n r : ℕ} (F : Finset (KSub n (r+1))) (hm : F.card = 28)
+    (c : Carrier n r) (largest : ∀ a, (carrierFacets F a).card ≤ (carrierFacets F c).card)
+    (range : let h := (carrierFacets F c).card
+             let q := univ.sup fun Q => (cofaceBlock F Q).card
+             11 ≤ h ∧ h ≤ 17 ∧ q ≤ 10 ∧ (min 10 (23-h) ≤ q ∨ (h=13 ∧ q=9) ∨ (12 ≤ h ∧ q ≤ 2))) :
+    sumTopEigs F 5 ≤ (F.card : ℝ) + 5*(r : ℝ) + 10 := by
+  classical
+  let S := carrierFacets F c
+  let T := F \ S
+  let h := S.card
+  let j := maxCarrier T
+  let q := univ.sup fun Q => (cofaceBlock F Q).card
+  obtain ⟨lo,hi,small,condition⟩ := range
+  have thin (test : decide (q ≤ 2) = true) (Q : KSub n (r+2)) : (cofaceBlock F Q).card ≤ 2 :=
+    (Finset.le_sup (f := fun Q => (cofaceBlock F Q).card) (mem_univ Q)).trans (of_decide_eq_true test)
+  have measured := geometricPeelEdges_sound F c largest (by omega) (decide (q ≤ 2)) thin
+  rw [hm] at measured
+  apply middle_budget_family_m28 F hm c largest (by omega) (geometricPeelEdges (decide (q ≤ 2)) 28 h j) measured
+  apply geometric_mixed_budget lo hi small condition (le_max_left ..)
+  have tsize : T.card = 28-h := (card_sdiff_of_subset (carrier_subset F c)).trans (by rw [hm])
+  change max 1 _ ≤ min h (28-h)
+  apply max_le (by dsimp [h,S]; omega)
+  apply Finset.sup_le; intro a _
+  exact le_min ((card_le_card (carrier_mono (show T ⊆ F from sdiff_subset) a)).trans (largest a))
+    ((card_le_card (carrier_subset T a)).trans_eq tsize)
+
+/-- The ambient simplex on the actual support bounds each up-Laplacian
+eigenvalue. A violating family must therefore use at least r + 8 vertices. -/
+theorem support_of_counterexample_m28 {n r : ℕ} (F : Finset (KSub n (r+1))) (hm : F.card = 28)
+    (violates : (F.card : ℝ) + 5*(r : ℝ) + 10 < sumTopEigs F 5) :
+    r + 8 ≤ (F.biUnion (fun t => t.val)).card := by
+  let V := F.biUnion fun t => t.val
+  have bound := sum_support_cap F V (fun t => subset_biUnion_of_mem _ t.property) 5
+  by_contra! small
+  have cap : 5*V.card ≤ F.card + 5*r + 10 := by dsimp [V]; omega
+  exact (not_le.mpr violates) (bound.trans (by exact_mod_cast cap))
 
 /-- A family violating the 28-facet bound would have to satisfy each of
 these measured restrictions on its adjacency graph, ridges and cofaces. -/
 theorem counterexample_bounds_m28 {n r : ℕ} (F : Finset (KSub n (r+1))) (hm : F.card = 28)
     (violates : (F.card : ℝ) + 5*(r : ℝ) + 10 < sumTopEigs F 5) :
     264 < twiceRidgePairs F ∧
-    (∃ R : KSub n r, 6 ≤ ridgeDegree F R) ∧
+    (∃ R : KSub n r, 7 ≤ ridgeDegree F R) ∧
     (∀ R : KSub n r, ridgeDegree F R ≤ 17) ∧
-    (∀ Q : KSub n (r+2), (F.filter (·.val ⊆ Q.val)).card ≤ 14) ∧
-    ((∃ R : KSub n r, 7 ≤ ridgeDegree F R) ∨
-      ∃ Q : KSub n (r+2), 7 ≤ (F.filter (·.val ⊆ Q.val)).card) := by
+    (∀ Q : KSub n (r+2), (F.filter (·.val ⊆ Q.val)).card ≤ 9) := by
   classical
   have impossible := not_le.mpr violates
-  refine ⟨lt_of_not_ge (fun h => impossible (sparse_family_m28 F hm h)), ?_, ?_, ?_, ?_⟩
+  refine ⟨lt_of_not_ge (fun h => impossible (sparse_family_m28 F hm h)), ?_, ?_, ?_⟩
   · by_contra! small
-    exact impossible (five_ridge_family_m28 F hm (fun R => Nat.le_of_lt_succ (small R)))
+    exact impossible (six_ridge_family_m28 F hm (fun R => Nat.le_of_lt_succ (small R)))
   · intro R
     exact Nat.le_of_lt_succ (lt_of_not_ge (fun h => impossible (eighteen_ridge_family_m28 F hm R h)))
   · intro Q
-    exact Nat.le_of_lt_succ (lt_of_not_ge (fun h => impossible (large_coface_family_m28 F hm Q h)))
-  · by_contra! small
-    exact impossible (six_carrier_family_m28 F hm (fun R => Nat.le_of_lt_succ (small.1 R))
-      (fun Q => Nat.le_of_lt_succ (small.2 Q)))
+    exact Nat.le_of_lt_succ (lt_of_not_ge (fun h => impossible (ten_coface_family_m28 F hm Q h)))
 
 end AlanLewM28K5
 
