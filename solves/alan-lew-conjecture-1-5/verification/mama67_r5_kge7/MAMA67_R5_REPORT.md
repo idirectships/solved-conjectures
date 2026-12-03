@@ -21,7 +21,7 @@ Let $B=\partial_5$ be the signed boundary on the $m=f_5(X)$ five-dimensional fac
 
 ## Inputs and induction
 
-The link of a vertex is a four-dimensional family. Its prefix budget here is **exactly** $s+g_4(j)$ at every rank, where $s$ is its number of four-dimensional faces. We use the supplied dimension-five base ranks, the supplied small-order theorem through 14 vertices, and the established near-diagonal theorem $k\ge n-7$. The tail from 14 is needed only for the cutoff statement. The computations here cover the ten requested ranks. [Dimension-four closure](../lew-mama66-r4-k6-9-finisher/MAMA66_R4_CLOSED_REPORT.md) · [Near-diagonal theorem](../lew-claude-audit-dru8f/dru8f/REPORT_DRU8F_CODIM7.md)
+The link of a vertex is a four-dimensional family. Its prefix budget here is **exactly** $s+g_4(j)$ at every rank, where $s$ is its number of four-dimensional faces. We use the supplied dimension-five base ranks, the supplied small-order theorem through 14 vertices, and the established near-diagonal theorem $k\ge n-7$. The tail from 14 is needed only for the cutoff statement. The computations here cover the ten requested ranks.
 
 For the exterior five-dimensional family write $W_j$ for its excess ceiling. Begin with the supplied sharp ranks 1–3. Prove the three positive-error bounds in increasing order, then prove ranks 7–13 in increasing order. Some later comparisons use outward-rounded, weaker ceilings. In units of $1/64$ the permitted errors at ranks 4, 5, 6 and 7 are respectively $32,52,64,64$. The corresponding proved errors are $30,52,58,0$. All ranks from 8 onward use zero error once established. In each target row $W_k$ is that row's actual target. Its use on a proper subfamily follows from minimality.
 
