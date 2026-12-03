@@ -29,9 +29,10 @@ def topFive {n r : ℕ} (F : Finset (Faces n (r + 1))) : ℝ :=
   ∑ i : Fin 5, if h : i.val < Fintype.card (Faces n r)
     then (upLaplacian_isHermitian F).eigenvalues₀ ⟨i.val, h⟩ else 0
 
-/-- N(5) ≥ 27. Here r is the dimension and F contains all r-simplices. -/
-theorem n5_ge_27 {n r : ℕ} (hr : 1 ≤ r) (F : Finset (Faces n (r + 1))) (hm : F.card ≤ 27) :
-    topFive F ≤ (F.card : ℝ) + 5 * (r : ℝ) + 10 := by sorry
+/-- N(5) ≥ 27 statement: for dimension r ≥ 1 and at most 27 r-simplices F, topFive F ≤ |F| + 5r + 10. -/
+def N5Ge27Claim : Prop :=
+  ∀ {n r : ℕ}, 1 ≤ r → ∀ (F : Finset (Faces n (r + 1))), F.card ≤ 27 →
+    topFive F ≤ (F.card : ℝ) + 5 * (r : ℝ) + 10
 
 end
 end AlanLewN5
