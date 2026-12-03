@@ -1,36 +1,28 @@
-# Mathematical Equivalence Proof: `Challenge.lean` vs. Classical Spherical Codes (`spherical-codes.org`)
+# Spherical-code bounds and the exact Paley contact
 
-This document establishes that the 39-line Lean 4 specification [`Challenge.lean`](Challenge.lean) (independently verified by both Lean `v4.35.0` and the external `nanoda` kernel) has the exact same mathematical truth value as the classical spherical-code packing bounds tabulated on Henry Cohn’s `spherical-codes.org` registry (building on the sphere-packing and spherical-code framework of Cohn & Kumar, Hardin & Sloane, and Sloane et al.).
+[Challenge.lean](Challenge.lean) states two existence results for finite sets of unit vectors in Euclidean space. One identifies the maximum inner product of a specific 80-point construction. The other gives strict improvements over 30 listed comparison values from Henry Cohn’s Table of Spherical Codes. These comparisons use the spherical-code framework of Cohn and Kumar, Hardin and Sloane, and their collaborators.
 
----
+## Meaning of a code
 
-## 1. Classical Problem Statement
+For a code $X$, let $M(X)=\max_{i\ne j}\langle X_i,X_j\rangle$. All instances here have at least two points. Minimizing $M(X)$ maximizes the minimum angular separation.
 
-For positive integers $d, N \ge 1$ and $t \in [-1, 1)$, a finite subset $X = \{x_1, \dots, x_N\}$ of the unit sphere
-$$S^{d-1} = \{x \in \mathbb{R}^d : \|x\|_2 = 1\}$$
-is an **$N$-point spherical code in $\mathbb{R}^d$ with maximum inner product at most $t$** (equivalently, minimum angular separation $\theta \ge \arccos(t)$) if:
-1. $\|x_i\|_2 = 1$ for all $1 \le i \le N$, and
-2. $\langle x_i, x_j \rangle \le t$ for all $1 \le i \ne j \le N$.
+| Lean expression | Geometric meaning |
+|---|---|
+| `Fin N → Fin d → ℝ` | An indexed family of $N$ vectors in $\mathbb R^d$. |
+| `eucDot u v` | The ordinary inner product $\sum_{k=0}^{d-1} u_k v_k$. |
+| `IsSphericalCode d N t X` | Every vector has squared norm one, and every distinct pair has inner product at most $t$. When $t<1$ this also implies distinct points, since repeated vectors would have inner product one. |
+| `BeatsBound d N b` | Some code satisfies $M(X)\le t<b$. Conversely, for any code with $M(X)<b$ one can take $t=M(X)$. |
 
-A construction strictly improves an existing upper bound $b$ on the optimal maximum inner product $t^*(d, N)$ if there exists such a code with $t < b$.
+## What the two theorems certify
 
----
+**Paley contact.** `paleyGW10_s30_code` exhibits one code $X$ on $S^{30}$ with $M(X)\le 1/19$ and two distinct indices in that same code whose inner product equals $1/19$. Thus $M(X)=1/19$. The proof uses the lower-layer vertices in blocks 0 and 1, taking tetrahedron vertex 0 in each. In the lower-layer dot-product formula the block contribution vanishes between different blocks, leaving $t(3,9)=1/19$. The bijection with `Fin 80` preserves the distinction between these vertices. For the optimum over **all** 80-point codes in dimension 31, the conclusion is an upper bound of $1/19$. Certifying the full set of Gram entries would require a separate statement.
 
-## 2. Exact Term-by-Term Mapping to `Challenge.lean`
+**Table comparisons.** Each conjunct of `all_30_spherical_code_records` certifies a maximum strictly below its displayed rational baseline $p/10^{12}$. The witness $t$ may exceed the actual maximum of its code. The table values are fixed inputs to Lean. Their provenance and registry status can be checked separately in the [registry submission](https://spherical-codes.org/submissions/98D7gkWmtyts2_M1TKIJFw).
 
-| Classical Object | `Challenge.lean` Definition | Equivalence Justification |
-|---|---|---|
-| Ambient space $\mathbb{R}^d$ | `Fin d → ℝ` | Standard canonical coordinate basis of $\mathbb{R}^d$ in Mathlib. |
-| Euclidean inner product $\langle u, v \rangle$ | `def eucDot {d : ℕ} (u v : Fin d → ℝ) : ℝ := ∑ i : Fin d, u i * v i` | Exact finite sum $\sum_{i=0}^{d-1} u_i v_i$. |
-| Unit-sphere condition $\|x_i\|_2 = 1$ | `∀ i, eucDot (X i) (X i) = 1` | For $x \in \mathbb{R}^d$, $\langle x, x \rangle = 1 \iff \|x\|_2 = 1$ since $\|x\|_2 \ge 0$. |
-| Pairwise separation $\langle x_i, x_j \rangle \le t$ | `∀ i j, i ≠ j → eucDot (X i) (X j) ≤ t` | Distinct indices $i \ne j$ in `Fin N` automatically guarantee all $N$ points are distinct whenever $t < 1$ (since $x_i = x_j \implies \langle x_i, x_j \rangle = 1 > t$). |
-| Strict improvement $t^*(d, N) < b$ | `def BeatsBound (d N : ℕ) (bound : ℝ) : Prop := ∃ (t : ℝ) (X : Fin N → Fin d → ℝ), IsSphericalCode d N t X ∧ t < bound` | Directly exhibits both the explicit real threshold $t$ and the explicit point configuration $X : \mathrm{Fin}\,N \to S^{d-1}$ with $t < b$. |
+## Verification boundary
 
----
+[Challenge.lean](Challenge.lean) imports only Mathlib. It defines the inner product, the two code predicates, and the closed targets `TammesChallenge.PaleyGW10S30Contact` and `TammesChallenge.ThirtyTableBounds`. The target definitions can be read and built independently of the construction.
 
-## 3. Non-Vacuity & Zero-Gap Verification
+The comparator requires named theorems on both sides. Its reference module and solution module import the specification and separately supply proofs of those exact target types. Both use the checked construction in `TammesRound11Records.lean`, so that file belongs to the reference module’s trusted import closure. [Reference module](ChallengeReference.lean) · [Solution module](Solution.lean) · [Construction](TammesRound11Records.lean)
 
-1. **No vacuous hypotheses:** `paleyGW10_s30_code` and `all_30_spherical_code_records` have **zero assumptions** — they are pure unconditional existential theorems (`∃ X, ...`) over Mathlib's real numbers `ℝ`.
-2. **Exact rational comparison bounds:** Each rational fraction `bound = p / 10^12` in `all_30_spherical_code_records` matches the 12-digit decimal baseline recorded on `spherical-codes.org` prior to submission (2026-12-01), and the strict inequality `t < bound` holds in `ℝ` without floating-point approximation.
-3. **External registry confirmation:** The four base algebraic constructions (`BH(12,3)`, `CW(14,13)`, `CW(15,12)`, `GW(10,9; ℤ₄)`) and their $X \oplus O_r$ antiprism lifts yielding all 30/30 records across $S^{24}\text{–}S^{31}$ were independently verified and accepted live on `spherical-codes.org` (`https://spherical-codes.org/submissions/98D7gkWmtyts2_M1TKIJFw`).
-4. **Trusted kernel boundary:** Verified under both Lean `v4.35.0` and `nanoda v0.4.6-beta` (`comparator` + Landlock `landrun`) with `0 sorry`, `0` custom axioms, and `0 native_decide`.
+The verification receipt distinguishes the checks on the attained maximum from the earlier run on the pairwise upper bound. [Verification receipt](../DUAL_KERNEL_RECEIPT.md)

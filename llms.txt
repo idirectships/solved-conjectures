@@ -8,8 +8,8 @@
 - Zenodo DOI: https://doi.org/10.5281/zenodo.24669201
 - MSC2020: 05C05, 05C30, 05C35, 05C40, 05C48, 05C50, 05C55, 05C70, 05D05, 05D10, 05E30, 05E45, 06A07, 06E30, 11A15, 11B25, 11B30, 11E25, 11H06, 11L05, 11N05, 14C30, 15A15, 15A18, 15A42, 15A63, 15B48, 15B51, 41A10, 42B10, 52A35, 52A37, 52C17, 55M20, 60C05, 60E15, 60J10, 81P40, 81T25, 83C57, 94A17, 94B65, 68V20
 - Dual-Kernel (`Lean 4.35.0` + `nanoda` + `landrun`) Flagship Palomar Bundles (`dual-kernel-palomar/`):
-  - `dual-kernel-palomar/tammes-round11-records/`: Building on Cohn, Kumar, Hardin & Sloane's `spherical-codes.org` table, 30 sharpened spherical-code constructions across S^24..S^31 (d=25..32) including an exact rational-Gram 80-point S^30 code at t*=1/19 (`Challenge.lean`, 39 lines, Mathlib-only; verified by both Lean 4.35.0 and `nanoda`).
-  - `dual-kernel-palomar/erdos-128-witness/`: Building on Erdős-Faudree-Pach-Spencer (1988), Razborov (2022), and Balogh-Clemen-Lidický (2021), witness arithmetic supporting the universal sparse-half bound 487/20000 = 0.024350, dense-branch bound 76/3125 = 0.024320, pentagon/A_3 1/50 witnesses, and two-pentagon mixture identity (`Challenge.lean`, 47 lines, `Std`-only; verified by both Lean 4.35.0 and `nanoda`).
+  - `dual-kernel-palomar/tammes-round11-records/`: Building on Cohn, Kumar, Hardin & Sloane's `spherical-codes.org` table, 30 sharpened spherical-code constructions across S^24..S^31 (d=25..32) including an 80-point S^30 code whose maximum inner product between distinct points is exactly 1/19.
+  - `dual-kernel-palomar/erdos-128-witness/`: Building on Erdős-Faudree-Pach-Spencer (1988), Razborov (2022), and Balogh-Clemen-Lidický (2021), witness arithmetic supporting the universal sparse-half bound 487/20000 = 0.024350, dense-branch bound 76/3125 = 0.024320, pentagon/A_3 1/50 witnesses, and a two-pentagon mixture bound assuming crossing cost at most 1/25. The separate exact verifier selects the witnesses for 25,531 crossing relations.
   - Receipt: `dual-kernel-palomar/DUAL_KERNEL_RECEIPT.md`.
 - Frontier Open-Problem Certificates — Unconditionally Closed Open Problems (18 across 8 bundles):
   - Duhamel-Cazenave #239534 (mu_2 + rk(A) <= 2m, equality at K_2, K_3, P_4; Lean 4.33.1 + Python).
@@ -150,7 +150,7 @@
 - One-Command Verification: `./scripts/verify_all.sh --python-only` or `MATHLIB_PROJECT_DIR=/path/to/mathlib4 ./scripts/verify_all.sh --require-lean`
 
 ## Key Files & Directories
-- `dual-kernel-palomar/`: Self-contained Palomar dual-kernel (`Lean 4.35.0` + `nanoda`) flagship bundles (`tammes-round11-records/`, `erdos-128-witness/`) with 39–47 line `Challenge.lean` statements and `DUAL_KERNEL_RECEIPT.md`.
+- `dual-kernel-palomar/`: Self-contained Palomar dual-kernel (`Lean 4.35.0` + `nanoda`) flagship bundles (`tammes-round11-records/`, `erdos-128-witness/`) with concise `Challenge.lean` statements and `DUAL_KERNEL_RECEIPT.md`.
 - `README.md`: Structured index separating Frontier Open-Problem Breakthroughs & Dual-Kernel Records from Supporting/Foundation Modules and 16 Palomar-Registry repositories.
 - `SPECIFICATION_AUDIT.md`: Eight-point semantic and formal-definition audit.
 - `scripts/verify_all.sh`: Repository-wide verification harness.

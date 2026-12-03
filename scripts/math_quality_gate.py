@@ -4,11 +4,11 @@
 Zero external dependencies (Python 3 standard library only).
 
 Hard-fails (exit 1) on:
-  1. Lean soundness / kernel-bypass tokens in real code (solves/**/*.lean,
-     after stripping nested /- ... -/ block comments and -- line comments):
+  1. Lean soundness / kernel-bypass tokens in .lean files under solves/ and
+     dual-kernel-palomar/, after stripping nested block comments and line comments:
        sorry, sorryAx, admit, axiom, native_decide, unsafe,
        @[implemented_by ...], @[extern ...]
-  2. Suspicious vacuous-predicate helpers in real code (solves/**/*.lean):
+  2. Suspicious vacuous-predicate helpers in the same Lean sources:
        := fun ... => True
   3. OPSEC leaks across solves/, dual-kernel-palomar/, README.md, llms.txt:
        /Users/, /home/, internal node hostnames, AI vendor/model names
@@ -29,6 +29,7 @@ import pathlib
 import re
 import sys
 from dataclasses import dataclass
+from itertools import chain
 from typing import Iterable, List, Tuple
 
 MAX_CHALLENGE_LINES = 60
@@ -208,13 +209,13 @@ OPSEC_RULES: List[Tuple[str, re.Pattern[str]]] = [
 LOC_VANITY_RE = re.compile(r"\b\d{2,3},\d{3}\s+[^\n]*\bLOC\b", re.IGNORECASE)
 
 
-def check_lean_solves(root: pathlib.Path) -> Tuple[int, List[Finding], List[Finding]]:
+def check_lean_sources(root: pathlib.Path) -> Tuple[int, List[Finding], List[Finding]]:
     solves_dir = root / "solves"
     failures: List[Finding] = []
     warnings: List[Finding] = []
     scanned = 0
 
-    for path in iter_files(solves_dir):
+    for path in chain(iter_files(solves_dir), iter_files(root / "dual-kernel-palomar")):
         if path.suffix != ".lean":
             continue
         scanned += 1
@@ -237,7 +238,11 @@ def check_lean_solves(root: pathlib.Path) -> Tuple[int, List[Finding], List[Find
                 )
 
         total_lines = len(raw.splitlines())
-        if total_lines > MONOLITH_WARN_LINES and not ENGINE_IMPORT_RE.search(stripped):
+        if (
+            total_lines > MONOLITH_WARN_LINES
+            and path.is_relative_to(solves_dir)
+            and not ENGINE_IMPORT_RE.search(stripped)
+        ):
             warnings.append(
                 Finding(
                     category="SIZE",
@@ -366,7 +371,7 @@ def check_dual_kernel_challenges(root: pathlib.Path) -> Tuple[List[Tuple[str, in
 
 
 def run_gate(root: pathlib.Path) -> int:
-    lean_count, lean_failures, warnings = check_lean_solves(root)
+    lean_count, lean_failures, warnings = check_lean_sources(root)
     opsec_count, opsec_failures = check_opsec(root)
     vanity_failures = check_loc_vanity(root)
     dk_verified, dk_failures = check_dual_kernel_challenges(root)
@@ -377,7 +382,7 @@ def run_gate(root: pathlib.Path) -> int:
     print("Solved Conjectures — Deterministic Math Quality Gate")
     print(f"Root: {root}")
     print("=" * 72)
-    print(f"[INFO] Lean files audited (solves/**/*.lean): {lean_count}")
+    print(f"[INFO] Lean files audited (solves + Palomar): {lean_count}")
     print(f"[INFO] Text files audited for OPSEC:          {opsec_count}")
     print(f"[INFO] Dual-kernel Challenge.lean verified:   {len(dk_verified)}")
     for rel, lines in dk_verified:

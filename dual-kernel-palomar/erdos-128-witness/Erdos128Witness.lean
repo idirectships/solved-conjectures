@@ -4,8 +4,11 @@ import Std
 count each unordered edge once. The finite covers are checked separately. -/
 namespace Erdos128Witness
 
+def crossCost (h k : List Rat) (edges : List (Nat × Nat)) : Rat :=
+  (edges.map fun e => h[e.1]! * k[e.2]!).sum
+
 def edgeCost (h : List Rat) (edges : List (Nat × Nat)) : Rat :=
-  (edges.map fun e => h[e.1]! * h[e.2]!).sum
+  crossCost h h edges
 
 def pentagon : List (Nat × Nat) :=
   [(0,1), (1,2), (2,3), (3,4), (4,0)]
@@ -29,11 +32,17 @@ theorem a3_face_witness :
 -- from the crossing cost 4/100, the two diagonal ones from 2/100.
 theorem crossing_coefficient : (50 : Rat) * (4/100) = 2 := by decide +kernel
 
-theorem two_pentagon_mixture (a b : Rat) (mass : a + b = 1) :
-    a*a + 2*a*b + b*b = 1 := by
+theorem two_pentagon_mixture (a b : Rat) (ha : 0 ≤ a) (hb : 0 ≤ b) (mass : a + b = 1)
+    (h k : List Rat) (edges : List (Nat × Nat))
+    (hc : edgeCost h pentagon = 1/50) (kc : edgeCost k pentagon = 1/50)
+    (cross : crossCost h k edges ≤ 1/25) :
+    a*a * edgeCost h pentagon + b*b * edgeCost k pentagon + a*b * crossCost h k edges ≤ 1/50 := by
+  have bound := Rat.mul_le_mul_of_nonneg_left cross (Rat.mul_nonneg ha hb)
+  rw [hc, kc]
   calc
-    a*a + 2*a*b + b*b = (a+b)*(a+b) := by grind
-    _ = 1 := by simp [mass]
+    _ ≤ a*a * (1/50) + b*b * (1/50) + a*b * (1/25) := Rat.add_le_add_left.mpr bound
+    _ = (a + b) * (a + b) * (1/50) := by grind
+    _ = 1/50 := by simp [mass]
 
 theorem universal_comparison :
     (1/50 : Rat) < 2449/100000 ∧ (2449/100000 : Rat) < 491/20000 := by decide +kernel
