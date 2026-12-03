@@ -1,5 +1,5 @@
 {
-  "challenge_module": "Challenge",
+  "challenge_module": "ChallengeReference",
   "solution_module": "Solution",
   "theorem_names": [
     "TammesRound11Records.paleyGW10_s30_code",

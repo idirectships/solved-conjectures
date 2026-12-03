@@ -7,10 +7,11 @@ project:
     Complete, sorry-free Lean 4 / Mathlib formalization certifying 30 strict world-record
     spherical codes on S^24 through S^31 (d = 25..32) improving Cohn's Table of Spherical Codes
     (spherical-codes.org, December 2026 snapshot). Constructs explicit m-simplex generalized-weighing
-    antiprism codes over Paley GW(10, 9; Z_4) (80-point rational-Gram code on S^30 with t* = 1/19),
+    antiprism codes over Paley GW(10, 9; Z_4) (80 points on S^30 with attained maximum inner product 1/19),
     CW(15, 12), BH(12, 3), and Paley-3 CW(14, 13), together with the general orthogonal direct-sum
-    lift X (+) O_r. Every theorem uses only standard axioms [propext, Classical.choice, Quot.sound]
-    and passes Palomar dual-kernel verification (Lean 4.35.0 + nanoda + landrun).
+    lift X (+) O_r. The Palomar verifier configuration permits only the standard axioms
+    propext, Classical.choice and Quot.sound. Verification commands and results are recorded
+    for each revision in the bundle receipt.
   authors:
     - name: "Drew Garman"
       github: "idirectships"

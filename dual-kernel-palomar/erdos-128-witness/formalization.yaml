@@ -5,8 +5,8 @@ project:
   name: "Erdős Problem 128: Universal Sparse-Half Density Bound 487/20000 (0.024350) Witness Arithmetic"
   description: >-
     Complete, sorry-free Lean 4 formalization of the exact rational witness arithmetic,
-    pentagon and A3 sparse-half witnesses, two-pentagon mixture identity, and Round 9
-    universal threshold envelope inequalities certifying the universal constant
+    pentagon and A3 sparse-half witnesses, the two-pentagon bound given a crossing
+    cost at most 1/25, and Round 9 threshold inequalities supporting the universal bound
     487/20000 = 0.024350 (and dense-branch constant 76/3125 = 0.024320) for Erdős Problem 128.
   authors:
     - name: "Drew Garman"

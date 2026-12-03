@@ -803,12 +803,24 @@ def paleyGW10 (i j : Fin 10) : Option (Fin 4) :=
 theorem paleyGW10_isGWZ4 : IsGWZ4 10 9 paleyGW10 := by
   decide
 
-/-- Certified `80`-point rational-Gram spherical code on `S^30` (`d = 31`) with exact `t* = 1/19`. -/
-theorem paleyGW10_s30_code :
-    ∃ X : Fin 80 → Fin 31 → ℝ, IsSphericalCode 31 80 (1 / 19 : ℝ) X := by
-  obtain ⟨X, hX⟩ := tetraAntiprism_code (by norm_num) paleyGW10_isGWZ4
-  rw [Nat.cast_ofNat, tStarSimplex_3_9] at hX
-  exact ⟨X, hX⟩
+/-- Distinct lower blocks give a pair attaining the common upper bound on this code. -/
+theorem Construction.paleyGW10_s30_code :
+    ∃ X : Fin 80 → Fin 31 → ℝ, IsSphericalCode 31 80 (1 / 19 : ℝ) X ∧
+      ∃ i j : Fin 80, i ≠ j ∧ eucDot (X i) (X j) = 1 / 19 := by
+  let e : TetraAntiprismIdx 10 ≃ Fin 80 := Fintype.equivFinOfCardEq (card_tetraAntiprismIdx 10)
+  let x : TetraAntiprismIdx 10 := (true, 0, 0)
+  let y : TetraAntiprismIdx 10 := (true, 1, 0)
+  have hs : 1 ≤ 9 := by decide
+  refine ⟨fun i => tetraAntiprismVec paleyGW10 9 (e.symm i), ⟨?_, ?_⟩, e x, e y, ?_, ?_⟩
+  · exact fun i => tetraAntiprismVec_unit_norm hs paleyGW10_isGWZ4 (e.symm i)
+  · intro i j hij
+    simpa only [Nat.cast_ofNat, tStarSimplex_3_9] using
+      tetraAntiprismVec_inner_le hs paleyGW10_isGWZ4 (e.symm.injective.ne hij)
+  · exact e.injective.ne (by decide : x ≠ y)
+  · simp only [Equiv.symm_apply_apply, x, y, tetra_lower_dot hs paleyGW10_isGWZ4,
+      show (0 : Fin 10) ≠ 1 by decide, ite_false, zero_add, Nat.cast_ofNat, tStarSimplex_3_9]
+
+export Construction (paleyGW10_s30_code)
 
 /-! ## 4. Complex Butson-3 / Paley-3 Triangle Antiprisms in `R^(2k+1)` -/
 
@@ -1371,7 +1383,7 @@ theorem records_paleyGW10_six :
     BeatsBound 32 80 (53534514949 / 1000000000000 : ℝ) ∧
     BeatsBound 32 81 (55106618498 / 1000000000000 : ℝ) ∧
     BeatsBound 32 82 (56479375116 / 1000000000000 : ℝ) := by
-  obtain ⟨X, hX⟩ := paleyGW10_s30_code
+  obtain ⟨X, hX, _⟩ := paleyGW10_s30_code
   have ht : (0 : ℝ) ≤ (1 / 19 : ℝ) := by norm_num
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
   · obtain ⟨Y, hY⟩ := sphericalCode_subcode (N' := 78) ht hX (by omega)
@@ -1477,5 +1489,42 @@ theorem all_21_round11_records :
      BeatsBound 32 92 (67962485364 / 1000000000000 : ℝ)) :=
   ⟨records_bh12_lifts_five, records_paley14_lifts_seven,
    records_paleyGW10_six, records_cw15_three⟩
+
+theorem records_bh12_base_four :
+    BeatsBound 25 69 (68627665916 / 1000000000000 : ℝ) ∧
+    BeatsBound 25 70 (70498203367 / 1000000000000 : ℝ) ∧
+    BeatsBound 25 71 (71653670437 / 1000000000000 : ℝ) ∧
+    BeatsBound 25 72 (73123871178 / 1000000000000 : ℝ) := by
+  obtain ⟨X, hX⟩ := bh12_s24_code
+  have ht : 0 ≤ tStarSimplex 2 12 := (tStarSimplex_pos (by norm_num) (by norm_num)).le
+  have hub := tStar_2_12_bounds.2
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · obtain ⟨Y, hY⟩ := sphericalCode_subcode (N' := 69) ht hX (by omega)
+    exact ⟨tStarSimplex 2 12, Y, hY, by linarith⟩
+  · obtain ⟨Y, hY⟩ := sphericalCode_subcode (N' := 70) ht hX (by omega)
+    exact ⟨tStarSimplex 2 12, Y, hY, by linarith⟩
+  · obtain ⟨Y, hY⟩ := sphericalCode_subcode (N' := 71) ht hX (by omega)
+    exact ⟨tStarSimplex 2 12, Y, hY, by linarith⟩
+  · exact ⟨tStarSimplex 2 12, X, hX, by linarith⟩
+
+theorem records_paley14_base_five :
+    BeatsBound 29 80 (65598673678 / 1000000000000 : ℝ) ∧
+    BeatsBound 29 81 (66870334612 / 1000000000000 : ℝ) ∧
+    BeatsBound 29 82 (68320020913 / 1000000000000 : ℝ) ∧
+    BeatsBound 29 83 (70354694071 / 1000000000000 : ℝ) ∧
+    BeatsBound 29 84 (72017737577 / 1000000000000 : ℝ) := by
+  obtain ⟨X, hX⟩ := paley14_s28_code
+  have ht : 0 ≤ tStarSimplex 2 13 := (tStarSimplex_pos (by norm_num) (by norm_num)).le
+  have hub := tStar_2_13_bounds.2
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · obtain ⟨Y, hY⟩ := sphericalCode_subcode (N' := 80) ht hX (by omega)
+    exact ⟨tStarSimplex 2 13, Y, hY, by linarith⟩
+  · obtain ⟨Y, hY⟩ := sphericalCode_subcode (N' := 81) ht hX (by omega)
+    exact ⟨tStarSimplex 2 13, Y, hY, by linarith⟩
+  · obtain ⟨Y, hY⟩ := sphericalCode_subcode (N' := 82) ht hX (by omega)
+    exact ⟨tStarSimplex 2 13, Y, hY, by linarith⟩
+  · obtain ⟨Y, hY⟩ := sphericalCode_subcode (N' := 83) ht hX (by omega)
+    exact ⟨tStarSimplex 2 13, Y, hY, by linarith⟩
+  · exact ⟨tStarSimplex 2 13, X, hX, by linarith⟩
 
 end TammesRound11Records

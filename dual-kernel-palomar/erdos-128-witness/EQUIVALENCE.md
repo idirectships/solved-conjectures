@@ -1,6 +1,6 @@
 # Mathematical Equivalence & Scope Boundary: `Challenge.lean` vs. Erdős Problem #128
 
-This document makes explicit both **(a)** the exact equivalence between the 47-line Lean 4 specification [`Challenge.lean`](Challenge.lean) and the witness/threshold inequalities in our Erdős Problem #128 manuscript, and **(b)** the exact verification boundary between what is checked inside the `Lean 4 + nanoda` kernels and what is checked by our standalone exact-rational Python/SymPy Cholesky verifier.
+The Lean specification covers two explicit sparse halves, the arithmetic step for mixing two pentagons, and the rational inequalities used in the Round 9 bound. The graph certificates have separate exact-arithmetic verifiers. [Challenge.lean](Challenge.lean)
 
 ---
 
@@ -13,15 +13,15 @@ Our Round 9 manuscript establishes the universal upper bound $\beta(G) \le 487/2
 
 ---
 
-## 2. Exact Scope of `Challenge.lean` (What `Lean 4 + nanoda` Proves)
+## 2. Statements in `Challenge.lean`
 
-Every theorem in [`Challenge.lean`](Challenge.lean) is an unconditional, zero-`sorry`, zero-custom-axiom proposition over exact rationals (`Rat`), independently accepted by both Lean `v4.35.0` and `nanoda v0.4.6-beta`:
+These statements use exact rational arithmetic. The receipt identifies the revised kernel checks by export digest and the earlier Linux comparator run by source hash. [Dual-kernel receipt](../DUAL_KERNEL_RECEIPT.md)
 
 | `Challenge.lean` Theorem | Classical Meaning |
 |---|---|
 | `pentagon_witness` | The explicit vertex-weight vector `[1/5, 0, 1/5, 0, 1/10]` on $C_5$ has total mass $1/2$ and weighted induced edge density exactly $1/50$. |
 | `a3_face_witness` | The explicit vertex-weight vector `[0, 1/5, 0, 1/5, 1/10, 0, 0, 0]` on the 8-vertex Andrásfai graph $A_3$ has total mass $1/2$ and weighted induced edge density exactly $1/50$. |
-| `two_pentagon_mixture` | Algebraic identity $(a+b)^2 = 1$ for mixture weights $a + b = 1$ in the two-pentagon sparse-half construction. |
+| `two_pentagon_mixture` | For two pentagon weight vectors with internal costs $1/50$ and crossing cost $c \le 1/25$, the combined edge cost $a^2/50 + b^2/50 + ab c$ is at most $1/50$ for all nonnegative rational $a,b$ with $a+b=1$. |
 | `universal_487_20000_comparison` & `universal_487_20000_margins` | Exact rational ordering $1/50 < 76/3125 < 487/20000 < 61/2500 < 489/20000 < 2449/100000 < 27/1024$ and exact improvement margins. |
 | `universal_487_20000_thresholds` | Exact verification that the conservative max-degree cap $D = 1473/4000$ satisfies the Razborov completion envelope $P(D) = 779187/32000000 < 487/20000$ with positive margin $13/32000000$, and that the dense-branch density threshold $2M = 3197/10000 > 8T$ and Balogh–Clemen–Lidický budget comparison $4T(2/3)^2 = 487/11250 > 2/47$ hold strictly. |
 
@@ -29,9 +29,11 @@ Every theorem in [`Challenge.lean`](Challenge.lean) is an unconditional, zero-`s
 
 ## 3. Transparent Verification Boundary (No Overclaiming)
 
-To prevent any ambiguity between formal kernel verification and exact-rational computer-assisted verification:
+For the mixture theorem, `crossCost h k edges` sums $h_i k_j$ over crossing edges from the first cycle to the second. Each internal edge contributes a factor of $a^2$ or $b^2$, and each crossing edge contributes $ab$. Lean assumes the three cost conditions for the supplied vectors and crossing list, then proves the upper bound.
 
-- **Checked inside `Lean 4.35.0` + `nanoda`:** All explicit rational witness evaluations (`pentagon_witness`, `a3_face_witness`), rational threshold/envelope margins (`universal_487_20000_thresholds`), and comparative inequalities in `Challenge.lean`.
+The choice of feasible half-mass vectors for each triangle-free crossing relation is made by `pentagon_pairs()`. It enumerates all 25,531 relations and finds two vectors with entries in $\{0,1,2\}/10$, each of mass $1/2$ and internal cost $1/50$, whose crossing cost is at most $4/100$. This external finite check supplies the hypotheses for each relation. [Python verifier](../../solves/erdos-128-sparse-half/hard_certificate_v2.py) · [Manuscript](../../solves/erdos-128-sparse-half/paper.tex)
+
+- **Checked in Lean.** The two explicit witness evaluations, the conditional mixture bound, the envelope and threshold evaluations, and the comparisons in the table above.
 - **Checked outside Lean (standalone zero-float `python3 -O` exact `Fraction`/`int` verifier):** The **905 exact-rational Cholesky SDP Farkas dual certificates** covering all 1,400 general-branch and 65 dense-branch leaves of the three-colored order-5 flag-algebra partition (archived with SHA-256 receipts in `BeaconLight-Research/beaconlight-lean4-preprints-2027/2027-02-erdos-128/`).
 - **External published inputs (cited explicitly in the manuscript):** Theorem 2 of Balogh–Clemen–Lidický (`arXiv:2103.14179`) for the triangle-free max-cut budgets (`q + j ≤ 2/47` in general; `q + j ≤ 1/25` for edge density `≥ 3197/20000`).
 
