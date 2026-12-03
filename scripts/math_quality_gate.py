@@ -336,6 +336,18 @@ def check_dual_kernel_challenges(root: pathlib.Path) -> Tuple[List[Tuple[str, in
             )
             continue
 
+        equiv = bundle / "EQUIVALENCE.md"
+        if not equiv.is_file():
+            failures.append(
+                Finding(
+                    category="PALOMAR",
+                    rule="missing_equivalence_md",
+                    path=str(equiv.relative_to(root)),
+                    line=0,
+                    detail=f"Missing EQUIVALENCE.md in dual-kernel bundle '{bundle.name}'",
+                )
+            )
+
         line_count = len(challenge.read_text(encoding="utf-8", errors="replace").splitlines())
         if line_count > MAX_CHALLENGE_LINES:
             failures.append(
