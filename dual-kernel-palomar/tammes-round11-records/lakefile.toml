@@ -1,0 +1,26 @@
+name = "tammes_round11_records"
+version = "0.1.0"
+defaultTargets = ["Challenge", "TammesRound11Records", "Solution"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+weak.linter.mathlibStandardSet = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "TammesRound11Records"
+roots = ["TammesRound11Records"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]

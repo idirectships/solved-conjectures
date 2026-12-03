@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Tammes Spherical Codes: 30 New World Records on S^24 through S^31 via Simplex Generalized-Weighing Antiprisms"
+  description: >-
+    Complete, sorry-free Lean 4 / Mathlib formalization certifying 30 strict world-record
+    spherical codes on S^24 through S^31 (d = 25..32) improving Cohn's Table of Spherical Codes
+    (spherical-codes.org, December 2026 snapshot). Constructs explicit m-simplex generalized-weighing
+    antiprism codes over Paley GW(10, 9; Z_4) (80-point rational-Gram code on S^30 with t* = 1/19),
+    CW(15, 12), BH(12, 3), and Paley-3 CW(14, 13), together with the general orthogonal direct-sum
+    lift X (+) O_r. Every theorem uses only standard axioms [propext, Classical.choice, Quot.sound]
+    and passes Palomar dual-kernel verification (Lean 4.35.0 + nanoda + landrun).
+  authors:
+    - name: "Drew Garman"
+      github: "idirectships"
+  license: "MIT"
+  responsible_maintainers:
+    - name: "Drew Garman"
+      github: "idirectships"
+
+classification:
+  arxiv: ["math.MG", "math.CO"]
+  msc2020: ["52C17", "05B20", "94B65"]
+
+sources:
+  - title: "Table of Spherical Codes"
+    authors:
+      - "Henry Cohn"
+    id: "hdl:1721.1/153543"
+    type: "dataset"
+    location: "https://spherical-codes.org/"
+    relationship: "improves"
+    note: >-
+      Certifies 30 strict improvements over the December 2026 Table of Spherical Codes
+      across dimensions d = 25..32.
+    license: "unknown"
+    author_endorsement: "not-contacted"

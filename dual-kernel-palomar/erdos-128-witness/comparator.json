@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos128Witness.pentagon_witness",
+    "Erdos128Witness.a3_face_witness",
+    "Erdos128Witness.two_pentagon_mixture",
+    "Erdos128Witness.universal_487_20000_comparison",
+    "Erdos128Witness.universal_487_20000_margins",
+    "Erdos128Witness.universal_487_20000_thresholds"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

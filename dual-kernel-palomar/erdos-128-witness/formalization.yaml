@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 128: Universal Sparse-Half Density Bound 487/20000 (0.024350) Witness Arithmetic"
+  description: >-
+    Complete, sorry-free Lean 4 formalization of the exact rational witness arithmetic,
+    pentagon and A3 sparse-half witnesses, two-pentagon mixture identity, and Round 9
+    universal threshold envelope inequalities certifying the universal constant
+    487/20000 = 0.024350 (and dense-branch constant 76/3125 = 0.024320) for Erdős Problem 128.
+  authors:
+    - name: "Drew Garman"
+      github: "idirectships"
+  license: "MIT"
+  responsible_maintainers:
+    - name: "Drew Garman"
+      github: "idirectships"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C35", "05C69"]
+
+sources:
+  - title: "Erdős Problem 128"
+    authors:
+      - "Thomas Bloom"
+    id: "Erdos-Problem-128"
+    type: "website"
+    location: "https://www.erdosproblems.com/128"
+    relationship: "formalizes"
+    note: >-
+      Exact rational arithmetic and envelope witness bounds supporting the universal
+      sparse-half density constant 487/20000 = 0.024350.
+    license: "unknown"
+    author_endorsement: "not-contacted"
