@@ -145,28 +145,28 @@ theorem tietze_drop_nat : (1509 : Nat) * 390 < 5887 * 100 := by decide
 theorem durer_drop_nat : (1439 : Nat) * 1976 < 28449 * 100 := by decide
 theorem trunctet_drop_nat : (1421 : Nat) * 419 < 5955 * 100 := by decide
 
-/-! ### Conditional links (external axioms: B&B certificates, CAT(0) Thm 2.3, Zhou Thm 2.2) -/
-/-- CN4 relaxation value of a graph (paper definition; abstract here). -/
-axiom cn4Value : List (Nat × Nat) → Rat
-/-- True Zhou copositive-relaxation value (abstract here). -/
-axiom zhouValue : List (Nat × Nat) → Rat
-/-- External: exact-rational B&B certificates. -/
-axiom bb_tietze : cn4Value tietze_edges ≤ 1509 / 100
-axiom bb_durer : cn4Value durer_edges ≤ 1439 / 100
-axiom bb_trunctet : cn4Value trunctet_edges ≤ 1421 / 100
-/-- External: Zhou Thm 2.2 values (LP-guess rationals, unverified). -/
-axiom zhou_thm_2_2_tietze : zhouValue tietze_edges = zhou_tietze
-axiom zhou_thm_2_2_durer : zhouValue durer_edges = zhou_durer
-axiom zhou_thm_2_2_trunctet : zhouValue trunctet_edges = zhou_trunctet
-/-- External: CAT(0) Thm 2.3 — the CN4 value upper-bounds the optimum, so a CN4 bound below Zhou is a strict improvement. -/
-axiom cat0_thm_2_3 : ∀ E, cn4Value E ≤ zhouValue E
+/-! ### Conditional strict-drop reductions (explicit hypotheses, zero custom axioms) -/
 
-theorem tietze_strict : cn4Value tietze_edges < zhouValue tietze_edges := by
-  rw [zhou_thm_2_2_tietze]; have := bb_tietze; have := tietze_drop; grind
-theorem durer_strict : cn4Value durer_edges < zhouValue durer_edges := by
-  rw [zhou_thm_2_2_durer]; have := bb_durer; have := durer_drop; grind
-theorem trunctet_strict : cn4Value trunctet_edges < zhouValue trunctet_edges := by
-  rw [zhou_thm_2_2_trunctet]; have := bb_trunctet; have := trunctet_drop; grind
+/-- Conditional on the exact-rational B&B upper bound and Zhou Thm 2.2 equality for Tietze. -/
+theorem tietze_strict (cn4Value zhouValue : List (Nat × Nat) → Rat)
+    (h_bb : cn4Value tietze_edges ≤ 1509 / 100)
+    (h_zhou : zhouValue tietze_edges = zhou_tietze) :
+    cn4Value tietze_edges < zhouValue tietze_edges := by
+  rw [h_zhou]; have := tietze_drop; grind
+
+/-- Conditional on the exact-rational B&B upper bound and Zhou Thm 2.2 equality for Dürer. -/
+theorem durer_strict (cn4Value zhouValue : List (Nat × Nat) → Rat)
+    (h_bb : cn4Value durer_edges ≤ 1439 / 100)
+    (h_zhou : zhouValue durer_edges = zhou_durer) :
+    cn4Value durer_edges < zhouValue durer_edges := by
+  rw [h_zhou]; have := durer_drop; grind
+
+/-- Conditional on the exact-rational B&B upper bound and Zhou Thm 2.2 equality for truncated tetrahedron. -/
+theorem trunctet_strict (cn4Value zhouValue : List (Nat × Nat) → Rat)
+    (h_bb : cn4Value trunctet_edges ≤ 1421 / 100)
+    (h_zhou : zhouValue trunctet_edges = zhou_trunctet) :
+    cn4Value trunctet_edges < zhouValue trunctet_edges := by
+  rw [h_zhou]; have := trunctet_drop; grind
 
 end Challenge
 

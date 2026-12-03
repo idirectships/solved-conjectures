@@ -90,20 +90,14 @@ def cn4_ico : Rat := 2099 / 100
 theorem ico_drop : cn4_ico < W_ico := by unfold cn4_ico W_ico; grind
 theorem ico_drop_nat : 2099 * 50000000 < 1049897287 * 100 := by decide
 
-/-! ### Conditional link (named external axioms) -/
-/-- CN4 relaxation value (abstract). -/
-axiom cn4Value : List (Nat × Nat) → Rat
-/-- True Zhou copositive-relaxation value (abstract). -/
-axiom zhouValue : List (Nat × Nat) → Rat
-/-- External: exact-rational B&B certificate (`Icosahedron_cert.txt`). -/
-axiom bb_ico : cn4Value ico_edges ≤ 2099 / 100
-/-- External: Zhou Thm 2.2 — Zhou value ≥ `sum_E P` of any strictly copositive triangle-feasible `P`. -/
-axiom zhou_thm_2_2_ico : W_ico ≤ zhouValue ico_edges
-/-- External: CAT(0) Thm 2.3 (declared; not needed by the proof below). -/
-axiom cat0_thm_2_3 : ∀ E, cn4Value E ≤ zhouValue E
+/-! ### Conditional strict-drop reduction (explicit hypotheses, zero custom axioms) -/
 
-theorem icosahedron_strict : cn4Value ico_edges < zhouValue ico_edges := by
-  have := bb_ico; have := zhou_thm_2_2_ico; have := ico_drop
+/-- Conditional on the exact-rational B&B certificate (`Icosahedron_cert.txt`) and Zhou Thm 2.2. -/
+theorem icosahedron_strict (cn4Value zhouValue : List (Nat × Nat) → Rat)
+    (h_bb : cn4Value ico_edges ≤ 2099 / 100)
+    (h_zhou : W_ico ≤ zhouValue ico_edges) :
+    cn4Value ico_edges < zhouValue ico_edges := by
+  have := ico_drop
   unfold cn4_ico W_ico at *; grind
 
 #print axioms Icosahedron.euler_identity

@@ -122,25 +122,22 @@ def cn4_gp82 : Rat := 507 / 25
 theorem gp82_drop : cn4_gp82 < W_gp82 := by unfold cn4_gp82 W_gp82; grind
 theorem gp82_drop_nat : 507 * 200000000000000 < 4056935974064769 * 25 := by decide
 
-/-! ### Conditional links (named external axioms) -/
-/-- CN4 relaxation value (abstract). -/
-axiom cn4Value : List (Nat × Nat) → Rat
-/-- True Zhou copositive-relaxation value (abstract). -/
-axiom zhouValue : List (Nat × Nat) → Rat
-/-- External: exact-rational B&B certificates (`GP*_cert_data.txt.gz`). -/
-axiom bb_gp72 : cn4Value gp72_edges ≤ 349 / 20
-axiom bb_gp82 : cn4Value gp82_edges ≤ 507 / 25
-/-- External: Zhou Thm 2.2 — the Zhou value is at least `sum_E P` of any strictly copositive triangle-feasible `P`. -/
-axiom zhou_thm_2_2_gp72 : W_gp72 ≤ zhouValue gp72_edges
-axiom zhou_thm_2_2_gp82 : W_gp82 ≤ zhouValue gp82_edges
-/-- External: CAT(0) Thm 2.3 (declared; not needed by the two proofs below). -/
-axiom cat0_thm_2_3 : ∀ E, cn4Value E ≤ zhouValue E
+/-! ### Conditional strict-drop reductions (explicit hypotheses, zero custom axioms) -/
 
-theorem gp72_strict : cn4Value gp72_edges < zhouValue gp72_edges := by
-  have := bb_gp72; have := zhou_thm_2_2_gp72; have := gp72_drop
+/-- Conditional on the exact-rational B&B certificate (`GP72_cert_data.txt.gz`) and Zhou Thm 2.2. -/
+theorem gp72_strict (cn4Value zhouValue : List (Nat × Nat) → Rat)
+    (h_bb : cn4Value gp72_edges ≤ 349 / 20)
+    (h_zhou : W_gp72 ≤ zhouValue gp72_edges) :
+    cn4Value gp72_edges < zhouValue gp72_edges := by
+  have := gp72_drop
   unfold cn4_gp72 W_gp72 at *; grind
-theorem gp82_strict : cn4Value gp82_edges < zhouValue gp82_edges := by
-  have := bb_gp82; have := zhou_thm_2_2_gp82; have := gp82_drop
+
+/-- Conditional on the exact-rational B&B certificate (`GP82_cert_data.txt.gz`) and Zhou Thm 2.2. -/
+theorem gp82_strict (cn4Value zhouValue : List (Nat × Nat) → Rat)
+    (h_bb : cn4Value gp82_edges ≤ 507 / 25)
+    (h_zhou : W_gp82 ≤ zhouValue gp82_edges) :
+    cn4Value gp82_edges < zhouValue gp82_edges := by
+  have := gp82_drop
   unfold cn4_gp82 W_gp82 at *; grind
 
 end Challenge
