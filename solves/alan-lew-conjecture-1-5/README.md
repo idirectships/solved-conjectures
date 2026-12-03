@@ -16,8 +16,8 @@
   - Exact `(m, k) = (23, 5)` Lean `v4.35.0` certificate (`1,565` LOC, `57` theorems/lemmas (`40` public theorems), `0 sorry`, `0 native_decide`, standard axioms `[propext, Classical.choice, Quot.sound]` only): [`AlanLewM23K5.lean`](./AlanLewM23K5.lean)
   - Exact `(m, k) = (24, 5)` Lean `v4.35.0` certificate (`1,993` LOC, `83` theorems/lemmas (`69` public theorems/lemmas), `0 sorry`, `0 native_decide`, standard axioms `[propext, Classical.choice, Quot.sound]` only): [`AlanLewM24K5.lean`](./AlanLewM24K5.lean)
   - Exact `(m, k) = (25, 5)` Lean `v4.35.0` certificate (`2,144` LOC, `86` theorems/lemmas (`73` public theorems/lemmas), `0 sorry`, `0 native_decide`, standard axioms `[propext, Classical.choice, Quot.sound]` only): [`AlanLewM25K5.lean`](./AlanLewM25K5.lean)
-  - Exact `(m, k) = (26, 5)` Lean `v4.35.0` certificate (`2,706` LOC, `110` theorems/lemmas (`84` public theorems/lemmas), `0 sorry`, `0 native_decide`, standard axioms `[propext, Classical.choice, Quot.sound]` only): [`AlanLewM26K5.lean`](./AlanLewM26K5.lean)
-  - Exact `(m, k) = (27, 5)` Lean `v4.35.0` certificate (`3,585` LOC, `148` theorems/lemmas (`104` public theorems/lemmas), `0 sorry`, `0 native_decide`, standard axioms `[propext, Classical.choice, Quot.sound]` only): [`AlanLewM27K5.lean`](./AlanLewM27K5.lean)
+  - The 26- and 27-facet certificates share signed-clique, trace-moment and edge-cap lemmas in [AlanLewEngine.lean](./AlanLewEngine.lean).
+  - Rank-five certificates for [26 facets](./AlanLewM26K5.lean) and [27 facets](./AlanLewM27K5.lean) supply the case data and proofs. The [cutoff specification](../../dual-kernel-palomar/alan-lew-n5-27/Challenge.lean) states the bound for all families with at most 27 facets.
   - Algebraic & finite-certificate Phase 2 Lean `v4.35.0` suite (`577` LOC, `25` theorems/lemmas, `0 sorry`, `0 native_decide`, standard axioms `[propext, Classical.choice, Quot.sound]` only): [`AlanLewPhase2.lean`](./AlanLewPhase2.lean)
 
 ## Summary of `AlanLewM16K5.lean`
@@ -143,6 +143,8 @@ lake env lean -DwarningAsError=true AlanLewM22K5.lean
 lake env lean -DwarningAsError=true AlanLewM23K5.lean
 lake env lean -DwarningAsError=true AlanLewM24K5.lean
 lake env lean -DwarningAsError=true AlanLewM25K5.lean
+mkdir -p .lake/build/lib/lean
+lake env lean -DwarningAsError=true -o .lake/build/lib/lean/AlanLewEngine.olean AlanLewEngine.lean
 lake env lean -DwarningAsError=true AlanLewM26K5.lean
 lake env lean -DwarningAsError=true AlanLewM27K5.lean
 lake env lean -DwarningAsError=true AlanLewPhase2.lean
