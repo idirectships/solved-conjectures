@@ -124,6 +124,16 @@ Kernel-verifies the algebraic cores, spectral moment bounds, signed obstruction 
 - **Signed Obstruction & Conference PSD Identities:** Verifies distance-two signed cancellation and chordless `C_4` / diamond obstructions (`distanceTwoSigns`, `chordlessC4Positive`, `distanceTwoCancellation`, `diamondObstruction`), shifted moments and wedge polynomials (`shiftMoments`, `wedgePolynomial`), conference PSD intervals (`conferencePSD`, `conferencePSDIntervals`, `classBlowupSlack`, `conferenceOrder2kComparison`), and finite rank-5 / 16-vertex arithmetic certificates (`smallFamilyArithmetic`, `firstRankFiveCells`, `connectedSixteen`).
 - **Equality-Family Identities:** Verifies star slack and facet identities (`starSlack`, `starFacetIdentity`), split-graph equality (`splitGraphEquality`), and nonconstant leading equality (`nonconstantLeadingEquality`).
 
+## Rank five on 28 facets
+
+`AlanLewM28K5.lean` uses `AlanLewEngine` to certify the numerical cases for largest clique sizes 1 through 28. The target is 33 for the sum of the five largest eigenvalues of the signed facet adjacency matrix. The 23 remaining eigenvalues give a variance cutoff of 132 adjacent pairs. Beyond it, the proofs use signed-clique interlacing and the third trace moment.
+
+For 28 facets, `facet_top_five` identifies the signed matrix inequality with the up-Laplacian bound. The bound holds through 132 adjacent pairs, when a ridge belongs to at least 18 facets, or when a coface contains at least ten. A mixed fourth-moment estimate also covers every family with at most seven facets per ridge and at most two ridges of size seven.
+
+For largest carrier sizes 10 through 17, `middle_row_family_m28` constructs the signed blocks from the facets and proves the inequality whenever the measured edge count satisfies the corresponding row bound. Repeated removal of a largest ridge or coface proves that bound or an alternative spectral budget in several ranges, recorded in `mixed_carriers_family_m28`.
+
+The universal cutoff at 28 remains open in this formalization. For example, take the edges of a graph on eleven vertices as facets. Join three vertices to one another and to all eight others, and add one edge among the eight. The resulting 28 facets have largest ridge size 10, largest coface size 3, and exterior clique size 9 after removing a largest ridge. Their 165 adjacent pairs exceed the row ceiling of 138. The five largest graph Laplacian eigenvalues are 11, 11, 11, 5, and 3, giving 41 against Lew’s bound of 43. Applying the numerical ladder to every family still requires a geometric reduction or another bound.
+
 ## Honest Scope Notice
 
 Alan Lew's Conjecture 1.5 remains **open in general** in the intermediate regime `r ≥ 6`, `5 ≤ k < 5,200`. Together with the companion manuscript, `AlanLewM16K5.lean`, `AlanLewM17K5.lean`, `AlanLewM18K5.lean`, `AlanLewM19K5.lean`, `AlanLewM20K5.lean`, `AlanLewM21K5.lean`, `AlanLewM22K5.lean`, `AlanLewM23K5.lean`, `AlanLewM24K5.lean`, `AlanLewM25K5.lean`, `AlanLewM26K5.lean`, and `AlanLewM27K5.lean` support the 12-step contiguous universal cutoff progression `N(5): 15 → 16 → 17 → 18 → 19 → 20 → 21 → 22 → 23 → 24 → 25 → 26 → 27` across all dimensions `r ≥ 1`. Within these Lean `v4.35.0` modules and `AlanLewPhase2.lean`, the Lean kernel verifies all finite table evaluations, arithmetic check lemmas (such as `h10_h2_eq8_other_signs_top5`, `h9_t1_eq0_other_branches_closed`, `h10_t1_eq0_other_branches_closed`, `h11_t1_eq0_other_branches_closed`, `h12_t1_eq0_other_branches_closed`, `h13_t1_eq0_other_branches_closed`, `h14_t1_eq0_other_branches_closed`, `h15_t1_eq0_other_branches_closed`, `h16_t1_eq0_other_branches_closed`, `h17_t1_eq0_other_branches_closed`, `partitions_counts_verified`, `z_cutoffs_m19`, and `z_cutoffs_m20`), spectral-variance and row-partition certificates, Tier A Hermitian-matrix quadratic-center, mixed-sign clique, and third-moment eigenvalue theorems, convex-hull and wedge-refined coordinate-cut recurrences, signed-obstruction identities, and real-algebraic AM–GM / sum-of-squares certificates. The geometric and combinatorial reductions from a simplicial facet family to those explicit hypotheses — including the minimal-counterexample reduction to `r ≥ 6`, `c ≥ 9` (via Kothari–Tudose 2026 for `r = 1` and companion manuscript Theorems 1.1 and 1.2(b) for `r ∈ {2, 3, 4, 5}` and `c ≤ 8`), Ky Fan decompositions, clique-block spectral setups, the star-clique line-graph row-partition model, and the coordinate-cut strong-induction setup — are proved in the accompanying mathematical text rather than formalized end-to-end from simplicial complexes in these modules.
@@ -147,5 +157,10 @@ mkdir -p .lake/build/lib/lean
 lake env lean -DwarningAsError=true -o .lake/build/lib/lean/AlanLewEngine.olean AlanLewEngine.lean
 lake env lean -DwarningAsError=true AlanLewM26K5.lean
 lake env lean -DwarningAsError=true AlanLewM27K5.lean
+for module in Base10 LewContacts LewFan LewTetraContacts LewRookWalks LewShifted; do
+  lake env lean -DwarningAsError=true -Dlinter.deprecated=false \
+    -o ".lake/build/lib/lean/${module}.olean" "verification/lean4_lab46r/${module}.lean" || exit 1
+done
+lake env lean -DwarningAsError=true AlanLewM28K5.lean
 lake env lean -DwarningAsError=true AlanLewPhase2.lean
 ```
